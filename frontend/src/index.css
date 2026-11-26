@@ -1,1 +1,106 @@
+@import "@fontsource/cairo/400.css";
+@import "@fontsource/cairo/500.css";
+@import "@fontsource/cairo/600.css";
+@import "@fontsource/cairo/700.css";
+
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+
 @import "tailwindcss";
+
+@theme {
+    --color-khadra-forest: #1B4332;
+    --color-khadra-primary: #2D6A4F;
+    --color-khadra-secondary: #40916C;
+    --color-khadra-soft: #95D5B2;
+    --color-khadra-cream: #F7F5EE;
+    --color-khadra-earth: #A98467;
+
+    --color-khadra-white: #FFFFFF;
+    --color-khadra-text: #24352B;
+    --color-khadra-muted: #6B7280;
+    --color-khadra-border: #E2E8E4;
+
+    --color-khadra-success: #16A34A;
+    --color-khadra-warning: #D97706;
+    --color-khadra-danger: #DC2626;
+    --color-khadra-info: #2563EB;
+
+    --font-arabic: "Cairo", Arial, sans-serif;
+    --font-english: "Poppins", Arial, sans-serif;
+}
+
+:root {
+    color: #1B4332;
+    background-color: #F7F5EE;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html[lang="ar"] {
+    font-family: var(--font-arabic);
+}
+
+html[lang="en"] {
+    font-family: var(--font-english);
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+#root {
+    min-height: 100vh;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #40916C;
+    outline-offset: 4px;
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+::selection {
+    background-color: #95D5B2;
+    color: #1B4332;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

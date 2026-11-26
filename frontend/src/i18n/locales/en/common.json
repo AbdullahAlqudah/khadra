@@ -1,0 +1,16 @@
+{
+    "appName": "KHADRA",
+    "tagline": "A smarter agricultural platform for a sustainable future",
+    "systemStatus": "System Status",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "database": "Database",
+    "connected": "Connected",
+    "operational": "Operational",
+    "disconnected": "Disconnected",
+    "loading": "Checking connection...",
+    "retry": "Retry",
+    "language": "العربية",
+    "initialization": "Project Initialization",
+    "unknown": "Unknown"
+}

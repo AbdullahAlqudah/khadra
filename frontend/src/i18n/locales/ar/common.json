@@ -1,0 +1,16 @@
+{
+    "appName": "خضراء",
+    "tagline": "منصة زراعية ذكية نحو مستقبل أكثر استدامة",
+    "systemStatus": "حالة النظام",
+    "frontend": "الواجهة الأمامية",
+    "backend": "الخادم",
+    "database": "قاعدة البيانات",
+    "connected": "متصل",
+    "operational": "يعمل بنجاح",
+    "disconnected": "غير متصل",
+    "loading": "جاري التحقق...",
+    "retry": "إعادة المحاولة",
+    "language": "English",
+    "initialization": "مرحلة تأسيس المشروع",
+    "unknown": "غير معروف"
+}
