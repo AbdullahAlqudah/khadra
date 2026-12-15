@@ -1,0 +1,159 @@
+.kea-workspace {
+    display: grid;
+    gap: 20px;
+    padding: clamp(16px, 3vw, 28px);
+    margin-block: 20px;
+    background: #fff;
+    color: #20392b;
+    border: 1px solid #dce7df;
+    border-radius: 18px;
+    min-width: 0;
+}
+
+.kea-header,
+.kea-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kea-header h2,
+.kea-header h3 {
+    margin: 6px 0 0;
+}
+
+.kea-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+}
+
+.kea-workspace button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #d6e4da;
+    border-radius: 10px;
+    background: #f5faf6;
+    color: #244b32;
+    padding: 10px 14px;
+}
+
+.kea-workspace button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.kea-workspace button:focus-visible {
+    outline: 3px solid #86b89b;
+    outline-offset: 3px;
+}
+
+.kea-workspace .kea-card {
+    display: grid;
+    gap: 10px;
+    padding: 18px;
+    text-align: start;
+}
+
+.kea-card strong {
+    font-size: 1.9rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kea-card[aria-pressed="true"] {
+    outline: 2px solid #28643e;
+}
+
+.kea-workspace .kea-critical {
+    background: #fff4f3;
+    color: #9c2828;
+}
+
+.kea-workspace .kea-warning {
+    background: #fff9ed;
+    color: #865c19;
+}
+
+.kea-workspace .kea-information {
+    background: #f2f7fc;
+    color: #345a7e;
+}
+
+.kea-notice {
+    padding: 12px;
+    border-inline-start: 3px solid #91aa99;
+    background: #f5f8f5;
+    border-radius: 8px;
+    font-size: .88rem;
+}
+
+.kea-list,
+.kea-details {
+    border: 1px solid #e0e9e2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.kea-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-bottom: 1px solid #e0e9e2;
+}
+
+.kea-row:last-child {
+    border-bottom: 0;
+}
+
+.kea-row > div {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.kea-row small {
+    color: #627267;
+}
+
+.kea-count {
+    font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kea-details {
+    display: grid;
+    gap: 16px;
+    padding: 16px;
+}
+
+.kea-table-wrap {
+    overflow-x: auto;
+}
+
+.kea-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.kea-table-wrap th,
+.kea-table-wrap td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e9e2;
+    text-align: start;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .kea-workspace {
+        padding: 14px;
+    }
+
+    .kea-row {
+        flex-wrap: wrap;
+    }
+}

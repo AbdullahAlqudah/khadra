@@ -1,5 +1,7 @@
 # KHADRA — System Architecture
 
+The original design overview below predates much of the implementation. For current interfaces and data ownership, see the [API documentation](API_DOCUMENTATION.md), [foundation ERD](DATABASE_ERD.md), and [database dictionary](DATABASE_DICTIONARY.md). Current operational decisions and unresolved boundaries are recorded in the [decision log](DECISION_LOG.md).
+
 ## 1. Architecture Overview
 
 KHADRA is an integrated, intelligent agricultural platform

@@ -1,0 +1,862 @@
+
+
+{
+    "connection": "PASSED",
+    "database": "khadra",
+    "server_version": "10.4.32-MariaDB",
+    "checked_at": "2026-12-09T20:09:11+00:00",
+    "tables": {
+        "activities": {
+            "count": 5
+        },
+        "addresses": {
+            "count": 0
+        },
+        "agricultural_appointment_events": {
+            "count": 0
+        },
+        "agricultural_appointment_notifications": {
+            "count": 0
+        },
+        "agricultural_appointment_responses": {
+            "count": 0
+        },
+        "agricultural_citations": {
+            "count": 0
+        },
+        "agricultural_equipment": {
+            "count": 15,
+            "status": [
+                {
+                    "status": "available",
+                    "total": 15
+                }
+            ]
+        },
+        "agricultural_projects": {
+            "count": 0,
+            "status": []
+        },
+        "agricultural_services": {
+            "count": 20
+        },
+        "agricultural_service_appointments": {
+            "count": 0,
+            "status": []
+        },
+        "agricultural_service_quotes": {
+            "count": 0,
+            "status": []
+        },
+        "agricultural_service_requests": {
+            "count": 0,
+            "status": []
+        },
+        "ai_conversations": {
+            "count": 0,
+            "status": []
+        },
+        "ai_messages": {
+            "count": 0
+        },
+        "ai_plant_diagnoses": {
+            "count": 0,
+            "status": []
+        },
+        "ai_usage_logs": {
+            "count": 0,
+            "status": []
+        },
+        "approval_decisions": {
+            "count": 0
+        },
+        "approval_requests": {
+            "count": 0,
+            "status": []
+        },
+        "approval_request_steps": {
+            "count": 0,
+            "status": []
+        },
+        "approval_workflows": {
+            "count": 0
+        },
+        "approval_workflow_steps": {
+            "count": 0
+        },
+        "approval_workflow_versions": {
+            "count": 0,
+            "status": []
+        },
+        "attendance_records": {
+            "count": 0,
+            "status": []
+        },
+        "audit_logs": {
+            "count": 0
+        },
+        "authorization_scopes": {
+            "count": 0
+        },
+        "branches": {
+            "count": 0,
+            "status": []
+        },
+        "cache": {
+            "count": 0
+        },
+        "cache_locks": {
+            "count": 0
+        },
+        "category_attributes": {
+            "count": 99
+        },
+        "climate_zones": {
+            "count": 8
+        },
+        "content_announcements": {
+            "count": 0,
+            "status": []
+        },
+        "content_campaigns": {
+            "count": 0,
+            "status": []
+        },
+        "content_categories": {
+            "count": 0
+        },
+        "content_entries": {
+            "count": 0,
+            "status": []
+        },
+        "content_faqs": {
+            "count": 0,
+            "status": []
+        },
+        "corporate_initiatives": {
+            "count": 0,
+            "status": []
+        },
+        "corporate_partnerships": {
+            "count": 0,
+            "status": []
+        },
+        "countries": {
+            "count": 1
+        },
+        "crm_interactions": {
+            "count": 0,
+            "status": []
+        },
+        "currencies": {
+            "count": 5
+        },
+        "customers": {
+            "count": 31,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 31
+                }
+            ]
+        },
+        "customer_addresses": {
+            "count": 0
+        },
+        "customer_feedback": {
+            "count": 0,
+            "status": []
+        },
+        "delivery_events": {
+            "count": 0,
+            "status": []
+        },
+        "departments": {
+            "count": 14
+        },
+        "districts": {
+            "count": 0
+        },
+        "document_sequences": {
+            "count": 25
+        },
+        "employees": {
+            "count": 23,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 23
+                }
+            ]
+        },
+        "employee_assignments": {
+            "count": 23,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 23
+                }
+            ]
+        },
+        "employee_compensations": {
+            "count": 0
+        },
+        "employee_documents": {
+            "count": 0,
+            "status": []
+        },
+        "employee_schedules": {
+            "count": 0,
+            "status": []
+        },
+        "employee_status_history": {
+            "count": 0
+        },
+        "equipment_maintenance": {
+            "count": 0,
+            "status": []
+        },
+        "equipment_rentals": {
+            "count": 0,
+            "status": []
+        },
+        "expert_profiles": {
+            "count": 5,
+            "status": [
+                {
+                    "status": "pending",
+                    "total": 5
+                }
+            ],
+            "verification_status": [
+                {
+                    "verification_status": "unverified",
+                    "total": 5
+                }
+            ]
+        },
+        "expert_specializations": {
+            "count": 0
+        },
+        "external_payment_events": {
+            "count": 0,
+            "status": []
+        },
+        "failed_jobs": {
+            "count": 0
+        },
+        "fleet_drivers": {
+            "count": 0
+        },
+        "fleet_vehicles": {
+            "count": 0,
+            "status": []
+        },
+        "gardens": {
+            "count": 1,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 1
+                }
+            ]
+        },
+        "garden_plants": {
+            "count": 0,
+            "status": []
+        },
+        "goods_receipts": {
+            "count": 0,
+            "status": []
+        },
+        "goods_receipt_lines": {
+            "count": 0
+        },
+        "governorates": {
+            "count": 12
+        },
+        "growing_advisor_sessions": {
+            "count": 0
+        },
+        "idempotency_keys": {
+            "count": 0,
+            "status": []
+        },
+        "inventory_items": {
+            "count": 100
+        },
+        "jobs": {
+            "count": 0
+        },
+        "job_batches": {
+            "count": 0
+        },
+        "languages": {
+            "count": 2
+        },
+        "legal_policies": {
+            "count": 0
+        },
+        "legal_policy_versions": {
+            "count": 0,
+            "status": []
+        },
+        "legal_policy_version_translations": {
+            "count": 0
+        },
+        "localities": {
+            "count": 0
+        },
+        "logistics_deliveries": {
+            "count": 0,
+            "status": []
+        },
+        "marketplace_cart_lines": {
+            "count": 0
+        },
+        "marketplace_credit_notes": {
+            "count": 0
+        },
+        "marketplace_invoices": {
+            "count": 0
+        },
+        "marketplace_invoice_lines": {
+            "count": 0
+        },
+        "marketplace_journal_accounts": {
+            "count": 4
+        },
+        "marketplace_journal_entries": {
+            "count": 0
+        },
+        "marketplace_journal_lines": {
+            "count": 0
+        },
+        "marketplace_orders": {
+            "count": 0,
+            "status": []
+        },
+        "marketplace_order_lines": {
+            "count": 0
+        },
+        "marketplace_payment_attempts": {
+            "count": 0,
+            "status": []
+        },
+        "marketplace_payment_events": {
+            "count": 0
+        },
+        "marketplace_returns": {
+            "count": 0,
+            "status": []
+        },
+        "marketplace_settlements": {
+            "count": 0
+        },
+        "marketplace_shipments": {
+            "count": 0
+        },
+        "material_issues": {
+            "count": 0,
+            "status": []
+        },
+        "material_issue_lines": {
+            "count": 0
+        },
+        "material_returns": {
+            "count": 0,
+            "status": []
+        },
+        "material_return_lines": {
+            "count": 0
+        },
+        "media_attachments": {
+            "count": 0
+        },
+        "media_files": {
+            "count": 6,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 6
+                }
+            ],
+            "scan_status": [
+                {
+                    "scan_status": "clean",
+                    "total": 6
+                }
+            ]
+        },
+        "migrations": {
+            "count": 68
+        },
+        "model_has_permissions": {
+            "count": 0
+        },
+        "model_has_roles": {
+            "count": 93
+        },
+        "notifications": {
+            "count": 0
+        },
+        "nursery_batch_events": {
+            "count": 0
+        },
+        "nursery_production_batches": {
+            "count": 0,
+            "status": []
+        },
+        "nursery_profiles": {
+            "count": 8
+        },
+        "organizations": {
+            "count": 19,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 1
+                },
+                {
+                    "status": "pending",
+                    "total": 18
+                }
+            ],
+            "verification_status": [
+                {
+                    "verification_status": "unverified",
+                    "total": 19
+                }
+            ]
+        },
+        "organization_addresses": {
+            "count": 0
+        },
+        "organization_invitations": {
+            "count": 0,
+            "status": []
+        },
+        "organization_members": {
+            "count": 41,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 41
+                }
+            ]
+        },
+        "outbox_events": {
+            "count": 0,
+            "status": []
+        },
+        "partners": {
+            "count": 19,
+            "status": [
+                {
+                    "status": "pending",
+                    "total": 19
+                }
+            ],
+            "verification_status": [
+                {
+                    "verification_status": "unverified",
+                    "total": 18
+                },
+                {
+                    "verification_status": "verified",
+                    "total": 1
+                }
+            ]
+        },
+        "partner_activities": {
+            "count": 42,
+            "status": [
+                {
+                    "status": "inactive",
+                    "total": 42
+                }
+            ],
+            "approval_status": [
+                {
+                    "approval_status": "pending",
+                    "total": 42
+                }
+            ],
+            "verification_status": [
+                {
+                    "verification_status": "unverified",
+                    "total": 42
+                }
+            ]
+        },
+        "partner_activity_status_history": {
+            "count": 0
+        },
+        "partner_addresses": {
+            "count": 0
+        },
+        "partner_commission_policies": {
+            "count": 0
+        },
+        "partner_commission_policy_events": {
+            "count": 0
+        },
+        "partner_status_history": {
+            "count": 0
+        },
+        "password_reset_tokens": {
+            "count": 0
+        },
+        "payment_transfer_records": {
+            "count": 0,
+            "status": []
+        },
+        "payment_transfer_reviews": {
+            "count": 0
+        },
+        "permissions": {
+            "count": 367
+        },
+        "personal_access_tokens": {
+            "count": 0
+        },
+        "plant_care_tasks": {
+            "count": 0,
+            "status": []
+        },
+        "plant_families": {
+            "count": 19
+        },
+        "plant_growing_profiles": {
+            "count": 34
+        },
+        "plant_growing_seasons": {
+            "count": 0
+        },
+        "plant_growth_logs": {
+            "count": 0
+        },
+        "plant_health_conditions": {
+            "count": 0
+        },
+        "plant_health_condition_species": {
+            "count": 0
+        },
+        "plant_health_logs": {
+            "count": 0,
+            "status": []
+        },
+        "plant_irrigation_profiles": {
+            "count": 68
+        },
+        "plant_nutrition_profiles": {
+            "count": 68
+        },
+        "plant_species": {
+            "count": 34
+        },
+        "plant_treatments": {
+            "count": 0
+        },
+        "plant_varieties": {
+            "count": 0
+        },
+        "positions": {
+            "count": 32
+        },
+        "procurement_preview_goods_receipts": {
+            "count": 0
+        },
+        "procurement_preview_goods_receipt_lines": {
+            "count": 0
+        },
+        "procurement_preview_purchase_orders": {
+            "count": 0,
+            "status": []
+        },
+        "procurement_preview_purchase_order_lines": {
+            "count": 0
+        },
+        "products": {
+            "count": 102,
+            "status": [
+                {
+                    "status": "draft",
+                    "total": 2
+                },
+                {
+                    "status": "published",
+                    "total": 100
+                }
+            ]
+        },
+        "product_attributes": {
+            "count": 44
+        },
+        "product_attribute_options": {
+            "count": 36
+        },
+        "product_attribute_values": {
+            "count": 7
+        },
+        "product_categories": {
+            "count": 10
+        },
+        "product_plant_links": {
+            "count": 35,
+            "verification_status": [
+                {
+                    "verification_status": "pending",
+                    "total": 35
+                }
+            ]
+        },
+        "product_variants": {
+            "count": 102
+        },
+        "product_variant_attribute_values": {
+            "count": 9
+        },
+        "product_warranties": {
+            "count": 0,
+            "status": []
+        },
+        "professional_qualifications": {
+            "count": 0,
+            "verification_status": []
+        },
+        "project_expenses": {
+            "count": 0
+        },
+        "project_materials": {
+            "count": 0
+        },
+        "project_phases": {
+            "count": 0
+        },
+        "project_progress_logs": {
+            "count": 0
+        },
+        "project_tasks": {
+            "count": 0,
+            "status": []
+        },
+        "project_task_assignments": {
+            "count": 0
+        },
+        "project_team_assignments": {
+            "count": 0
+        },
+        "purchase_orders": {
+            "count": 0,
+            "status": []
+        },
+        "purchase_order_lines": {
+            "count": 0
+        },
+        "purchase_requests": {
+            "count": 0,
+            "status": []
+        },
+        "purchase_request_lines": {
+            "count": 0
+        },
+        "quality_corrective_actions": {
+            "count": 0,
+            "status": []
+        },
+        "quality_inspections": {
+            "count": 0,
+            "status": []
+        },
+        "roles": {
+            "count": 11
+        },
+        "role_has_permissions": {
+            "count": 406
+        },
+        "scientific_sources": {
+            "count": 0,
+            "verification_status": []
+        },
+        "security_events": {
+            "count": 89
+        },
+        "seller_listings": {
+            "count": 100
+        },
+        "service_provider_profiles": {
+            "count": 5
+        },
+        "sessions": {
+            "count": 0
+        },
+        "shifts": {
+            "count": 0
+        },
+        "soil_types": {
+            "count": 8
+        },
+        "specializations": {
+            "count": 20
+        },
+        "stock_balances": {
+            "count": 100
+        },
+        "stock_batches": {
+            "count": 0,
+            "status": []
+        },
+        "stock_batch_allocations": {
+            "count": 0,
+            "status": []
+        },
+        "stock_movements": {
+            "count": 100
+        },
+        "stock_reconciliations": {
+            "count": 0,
+            "status": []
+        },
+        "stock_reconciliation_lines": {
+            "count": 0
+        },
+        "stock_reservations": {
+            "count": 0,
+            "status": []
+        },
+        "stock_transfers": {
+            "count": 0
+        },
+        "stock_write_offs": {
+            "count": 0,
+            "status": []
+        },
+        "subscription_plans": {
+            "count": 0
+        },
+        "subscription_plan_features": {
+            "count": 0
+        },
+        "supplier_profiles": {
+            "count": 10
+        },
+        "support_tickets": {
+            "count": 0,
+            "status": []
+        },
+        "support_ticket_messages": {
+            "count": 0
+        },
+        "sustainability_metrics": {
+            "count": 0
+        },
+        "sustainability_records": {
+            "count": 0,
+            "status": []
+        },
+        "sustainability_targets": {
+            "count": 0,
+            "status": []
+        },
+        "system_settings": {
+            "count": 14
+        },
+        "teams": {
+            "count": 0,
+            "status": []
+        },
+        "team_members": {
+            "count": 0,
+            "status": []
+        },
+        "units": {
+            "count": 24
+        },
+        "unit_conversions": {
+            "count": 13
+        },
+        "users": {
+            "count": 77,
+            "status": [
+                {
+                    "status": "active",
+                    "total": 77
+                }
+            ]
+        },
+        "user_consents": {
+            "count": 0
+        },
+        "user_preferences": {
+            "count": 0
+        },
+        "user_security_settings": {
+            "count": 1
+        },
+        "user_status_history": {
+            "count": 0
+        },
+        "user_subscriptions": {
+            "count": 0,
+            "status": []
+        },
+        "verification_documents": {
+            "count": 6,
+            "status": [
+                {
+                    "status": "approved",
+                    "total": 2
+                },
+                {
+                    "status": "pending",
+                    "total": 4
+                }
+            ]
+        },
+        "verification_requests": {
+            "count": 5,
+            "status": [
+                {
+                    "status": "approved",
+                    "total": 2
+                },
+                {
+                    "status": "draft",
+                    "total": 3
+                }
+            ]
+        },
+        "verification_reviews": {
+            "count": 2
+        },
+        "verification_types": {
+            "count": 9
+        },
+        "wallet_ledger_accounts": {
+            "count": 0,
+            "status": []
+        },
+        "wallet_ledger_entries": {
+            "count": 0
+        },
+        "wallet_ledger_transactions": {
+            "count": 0
+        },
+        "warehouses": {
+            "count": 18
+        },
+        "warehouse_locations": {
+            "count": 0
+        },
+        "warranty_claims": {
+            "count": 0,
+            "status": []
+        },
+        "work_logs": {
+            "count": 0,
+            "status": []
+        }
+    },
+    "total_tables": 211
+}

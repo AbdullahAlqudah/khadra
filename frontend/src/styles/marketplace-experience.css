@@ -1,0 +1,127 @@
+.kh-cart-summary {
+    display: grid;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid #dce9e0;
+    border-radius: 18px;
+    background: #fff;
+    color: #203d2c;
+}
+
+.kh-cart-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.kh-cart-summary-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #e8f4ec;
+    color: #2d6a4f;
+}
+
+.kh-cart-summary-header h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.kh-cart-summary-header p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.kh-cart-summary-details {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+}
+
+.kh-cart-summary-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kh-cart-summary-details dt {
+    color: #475569;
+    font-size: 14px;
+}
+
+.kh-cart-summary-details dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.kh-cart-total {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 18px;
+}
+
+.kh-cart-total dd {
+    color: #1b5e3c;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.kh-cart-information,
+.kh-cart-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.kh-cart-information {
+    background: #f0f7f2;
+    color: #365c45;
+}
+
+.kh-cart-warning {
+    background: #fff7e6;
+    color: #854d0e;
+    border: 1px solid #f4d69c;
+}
+
+.kh-cart-information svg,
+.kh-cart-warning svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.kh-cart-information p,
+.kh-cart-warning p {
+    margin: 0;
+}
+
+.kh-cart-line-total {
+    color: #236247;
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .kh-cart-summary {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .kh-cart-total dd {
+        font-size: 21px;
+    }
+
+    .kh-cart-summary-header h2 {
+        font-size: 17px;
+    }
+}

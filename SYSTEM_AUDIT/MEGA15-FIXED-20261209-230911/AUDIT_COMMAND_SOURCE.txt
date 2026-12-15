@@ -1,0 +1,1748 @@
+================================================================================
+backend\app\Console\Commands\CreateSuperAdmin.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\User;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Support\Str;
+use Spatie\Permission\Models\Role;
+
+class CreateSuperAdmin extends Command
+{
+    protected $signature = 'khadra:create-super-admin';
+
+    protected $description = 'Create a KHADRA super administrator securely';
+
+    public function handle(): int
+    {
+        $name = trim((string) $this->ask('Full name'));
+
+        $email = Str::lower(
+            trim((string) $this->ask('Email address'))
+        );
+
+        $password = $this->secret('Password');
+
+        $confirmation = $this->secret('Confirm password');
+
+        $validator = Validator::make([
+            'name' => $name,
+            'email' => $email,
+            'password' => $password,
+            'password_confirmation' => $confirmation,
+        ], [
+            'name' => ['required', 'string', 'min:2', 'max:150'],
+
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                'unique:users,email',
+            ],
+
+            'password' => [
+                'required',
+                'confirmed',
+                Password::min(12)
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols(),
+            ],
+        ]);
+
+        if ($validator->fails()) {
+            foreach ($validator->errors()->all() as $error) {
+                $this->error($error);
+            }
+
+            return self::FAILURE;
+        }
+
+        if (strlen($password) > 72) {
+            $this->error('Password must not exceed 72 bytes.');
+
+            return self::FAILURE;
+        }
+
+        $role = Role::query()
+            ->where('name', 'super_admin')
+            ->where('guard_name', 'web')
+            ->first();
+
+        if (!$role) {
+            $this->error('Super admin role does not exist.');
+
+            return self::FAILURE;
+        }
+
+        if (!$this->confirm(
+            "Create a privileged administrator for {$email}?"
+        )) {
+            return self::FAILURE;
+        }
+
+        $user = DB::transaction(function () use (
+            $name,
+            $email,
+            $password,
+            $role
+        ) {
+            $user = new User();
+
+            $user->forceFill([
+                'public_id' => (string) Str::ulid(),
+                'name' => $name,
+                'email' => $email,
+                'password' => Hash::make($password),
+                'status' => 'active',
+                'email_verified_at' => now(),
+            ]);
+
+            $user->save();
+
+            $user->assignRole($role);
+
+            return $user;
+        }, 3);
+
+        $this->info('Super administrator created successfully.');
+
+        $this->table(
+            ['Field', 'Value'],
+            [
+                ['Public ID', $user->public_id],
+                ['Name', $user->name],
+                ['Email', $user->email],
+                ['Role', 'super_admin'],
+                ['Status', 'active'],
+            ]
+        );
+
+        $this->warn(
+            'Enable two-factor authentication before accessing administration.'
+        );
+
+        return self::SUCCESS;
+    }
+}
+================================================================================
+backend\app\Console\Commands\ExpireStockReservations.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use App\Modules\Inventory\Services\StockService;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+
+class ExpireStockReservations extends Command
+{
+    protected $signature = 'khadra:expire-stock-reservations';
+
+    protected $description = 'Release stock reserved by expired holds';
+
+    public function handle(StockService $stock): int
+    {
+        $expired = DB::table('stock_reservations as r')
+            ->join('stock_balances as b', 'b.id', '=', 'r.stock_balance_id')
+            ->where('r.status', 'held')
+            ->where('r.expires_at', '<=', now()->utc()->toDateTimeString())
+            ->orderBy('r.expires_at')->orderBy('r.id')
+            ->limit(500)
+            ->get(['r.public_id', 'r.stock_balance_id', 'b.organization_id']);
+
+        foreach ($expired as $reservation) {
+            $stock->expire($reservation->organization_id, $reservation->stock_balance_id, $reservation->public_id);
+        }
+
+        return self::SUCCESS;
+    }
+}
+
+================================================================================
+backend\app\Console\Commands\InspectDatabaseCommand.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+use Throwable;
+
+class InspectDatabaseCommand extends Command
+{
+    protected $signature = 'khadra:inspect-database';
+
+    protected $description =
+    'Inspect KHADRA database constraints and referential integrity';
+
+    private int $passed = 0;
+
+    private int $failed = 0;
+
+    private array $issues = [];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Command Execution
+    |--------------------------------------------------------------------------
+    */
+
+    public function handle(): int
+    {
+        $this->newLine();
+
+        $this->info('KHADRA - Database Inspector');
+
+        $this->line(str_repeat('=', 60));
+
+        try {
+            $database = DB::connection()->getDatabaseName();
+
+            $this->line("Database: {$database}");
+
+            $tables = $this->getTables($database);
+
+            $constraints = $this->getConstraintSummary(
+                $database
+            );
+
+            $foreignKeys = $this->getForeignKeys(
+                $database
+            );
+
+            $this->displayDatabaseSummary(
+                $tables,
+                $constraints
+            );
+
+            if (empty($tables)) {
+                $this->error('No database tables found.');
+
+                return self::FAILURE;
+            }
+
+            $this->inspectForeignKeyChecks();
+
+            $this->inspectTables($tables);
+
+            $this->inspectForeignKeys($foreignKeys);
+
+            $this->displayResults();
+
+            return $this->failed === 0
+                ? self::SUCCESS
+                : self::FAILURE;
+        } catch (Throwable $exception) {
+            $this->error($exception->getMessage());
+
+            return self::FAILURE;
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Database Metadata
+    |--------------------------------------------------------------------------
+    */
+
+    private function getTables(string $database): array
+    {
+        return DB::select(
+            "
+            SELECT
+                TABLE_NAME AS table_name,
+                ENGINE AS engine
+            FROM information_schema.TABLES
+            WHERE TABLE_SCHEMA = ?
+                AND TABLE_TYPE = 'BASE TABLE'
+            ORDER BY TABLE_NAME
+            ",
+            [$database]
+        );
+    }
+
+    private function getConstraintSummary(
+        string $database
+    ): array {
+        return DB::select(
+            "
+            SELECT
+                CONSTRAINT_TYPE AS constraint_type,
+                COUNT(*) AS total
+            FROM information_schema.TABLE_CONSTRAINTS
+            WHERE TABLE_SCHEMA = ?
+            GROUP BY CONSTRAINT_TYPE
+            ORDER BY CONSTRAINT_TYPE
+            ",
+            [$database]
+        );
+    }
+
+    private function getForeignKeys(
+        string $database
+    ): array {
+        return DB::select(
+            "
+            SELECT
+                CONSTRAINT_NAME AS constraint_name,
+                TABLE_NAME AS table_name,
+                COLUMN_NAME AS column_name,
+                REFERENCED_TABLE_SCHEMA AS referenced_schema,
+                REFERENCED_TABLE_NAME AS referenced_table,
+                REFERENCED_COLUMN_NAME AS referenced_column,
+                ORDINAL_POSITION AS ordinal_position
+            FROM information_schema.KEY_COLUMN_USAGE
+            WHERE TABLE_SCHEMA = ?
+                AND REFERENCED_TABLE_NAME IS NOT NULL
+            ORDER BY
+                TABLE_NAME,
+                CONSTRAINT_NAME,
+                ORDINAL_POSITION
+            ",
+            [$database]
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Database Summary
+    |--------------------------------------------------------------------------
+    */
+
+    private function displayDatabaseSummary(
+        array $tables,
+        array $constraints
+    ): void {
+        $this->newLine();
+
+        $this->info('Database Summary');
+
+        $this->line(
+            'Total Tables: ' . count($tables)
+        );
+
+        $rows = [];
+
+        $total = 0;
+
+        foreach ($constraints as $constraint) {
+            $count = (int) $constraint->total;
+
+            $rows[] = [
+                $constraint->constraint_type,
+                $count,
+            ];
+
+            $total += $count;
+        }
+
+        $this->table(
+            ['Constraint Type', 'Count'],
+            $rows
+        );
+
+        $this->line(
+            'Total Constraints: ' . $total
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Foreign Key Configuration
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectForeignKeyChecks(): void
+    {
+        $result = DB::selectOne(
+            'SELECT @@SESSION.foreign_key_checks AS enabled'
+        );
+
+        if ((int) $result->enabled !== 1) {
+            $this->recordFailure(
+                'Database',
+                'Foreign Key Checks',
+                'Foreign key checks are disabled.'
+            );
+
+            return;
+        }
+
+        $this->passed++;
+
+        $this->info(
+            'Foreign Key Checks: ENABLED'
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Table Inspection
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectTables(array $tables): void
+    {
+        $this->newLine();
+
+        $this->info('Inspecting database tables...');
+
+        foreach ($tables as $table) {
+            $this->inspectStorageEngine(
+                $table->table_name,
+                $table->engine
+            );
+
+            $this->inspectPrimaryKey(
+                $table->table_name
+            );
+        }
+    }
+
+    private function inspectStorageEngine(
+        string $table,
+        ?string $engine
+    ): void {
+        if (strtolower((string) $engine) !== 'innodb') {
+            $this->recordFailure(
+                $table,
+                'Storage Engine',
+                "Expected InnoDB, found {$engine}."
+            );
+
+            return;
+        }
+
+        $this->passed++;
+    }
+
+    private function inspectPrimaryKey(
+        string $table
+    ): void {
+        $result = DB::selectOne(
+            "
+            SELECT COUNT(*) AS total
+            FROM information_schema.TABLE_CONSTRAINTS
+            WHERE TABLE_SCHEMA = DATABASE()
+                AND TABLE_NAME = ?
+                AND CONSTRAINT_TYPE = 'PRIMARY KEY'
+            ",
+            [$table]
+        );
+
+        if ((int) $result->total !== 1) {
+            $this->recordFailure(
+                $table,
+                'Primary Key',
+                'Expected exactly one primary key constraint.'
+            );
+
+            return;
+        }
+
+        $this->passed++;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Foreign Key Inspection
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectForeignKeys(
+        array $foreignKeys
+    ): void {
+        $this->newLine();
+
+        $this->info('Inspecting foreign keys...');
+
+        $groups = [];
+
+        foreach ($foreignKeys as $foreignKey) {
+            $key = $foreignKey->table_name
+                . ':'
+                . $foreignKey->constraint_name;
+
+            $groups[$key][] = $foreignKey;
+        }
+
+        $this->line(
+            'Foreign Key Constraints: ' . count($groups)
+        );
+
+        $progress = $this->output->createProgressBar(
+            count($groups)
+        );
+
+        $progress->start();
+
+        foreach ($groups as $columns) {
+            try {
+                $this->inspectForeignKey($columns);
+            } catch (Throwable $exception) {
+                $this->recordFailure(
+                    $columns[0]->table_name,
+                    $columns[0]->constraint_name,
+                    $exception->getMessage()
+                );
+            }
+
+            $progress->advance();
+        }
+
+        $progress->finish();
+
+        $this->newLine(2);
+    }
+
+    private function inspectForeignKey(
+        array $columns
+    ): void {
+        $foreignKey = $columns[0];
+
+        $childTable = $this->quoteIdentifier(
+            $foreignKey->table_name
+        );
+
+        $parentSchema = $this->quoteIdentifier(
+            $foreignKey->referenced_schema
+        );
+
+        $parentTable = $this->quoteIdentifier(
+            $foreignKey->referenced_table
+        );
+
+        $joinConditions = [];
+
+        $notNullConditions = [];
+
+        foreach ($columns as $column) {
+            $childColumn = $this->quoteIdentifier(
+                $column->column_name
+            );
+
+            $parentColumn = $this->quoteIdentifier(
+                $column->referenced_column
+            );
+
+            $joinConditions[] =
+                "parent.{$parentColumn} = child.{$childColumn}";
+
+            $notNullConditions[] =
+                "child.{$childColumn} IS NOT NULL";
+        }
+
+        $join = implode(
+            ' AND ',
+            $joinConditions
+        );
+
+        $notNull = implode(
+            ' AND ',
+            $notNullConditions
+        );
+
+        $result = DB::selectOne(
+            "
+            SELECT COUNT(*) AS total
+            FROM {$childTable} AS child
+            WHERE {$notNull}
+                AND NOT EXISTS (
+                    SELECT 1
+                    FROM {$parentSchema}.{$parentTable} AS parent
+                    WHERE {$join}
+                )
+            "
+        );
+
+        $orphans = (int) $result->total;
+
+        if ($orphans > 0) {
+            $this->recordFailure(
+                $foreignKey->table_name,
+                $foreignKey->constraint_name,
+                "Found {$orphans} orphan records."
+            );
+
+            return;
+        }
+
+        $this->passed++;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | SQL Identifier Protection
+    |--------------------------------------------------------------------------
+    */
+
+    private function quoteIdentifier(
+        string $identifier
+    ): string {
+        return '`'
+            . str_replace('`', '``', $identifier)
+            . '`';
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Failure Reporting
+    |--------------------------------------------------------------------------
+    */
+
+    private function recordFailure(
+        string $table,
+        string $check,
+        string $details
+    ): void {
+        $this->failed++;
+
+        $this->issues[] = [
+            $table,
+            $check,
+            $details,
+        ];
+    }
+
+    private function displayResults(): void
+    {
+        $this->newLine();
+
+        if (!empty($this->issues)) {
+            $this->table(
+                ['Table', 'Check', 'Details'],
+                $this->issues
+            );
+        }
+
+        $this->info('Inspection Summary');
+
+        $this->line(
+            'Total Checks: '
+                . ($this->passed + $this->failed)
+        );
+
+        $this->info(
+            'Passed: ' . $this->passed
+        );
+
+        $this->line(
+            'Failed: ' . $this->failed
+        );
+
+        if ($this->failed === 0) {
+            $this->info(
+                'All executed database integrity checks passed.'
+            );
+
+            return;
+        }
+
+        $this->error(
+            'Database integrity inspection failed.'
+        );
+    }
+}
+
+================================================================================
+backend\app\Console\Commands\InspectModelsCommand.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\File;
+use ReflectionClass;
+use Throwable;
+
+class InspectModelsCommand extends Command
+{
+    protected $signature = 'khadra:inspect-models';
+
+    protected $description =
+    'Inspect KHADRA models and validate database mappings';
+
+    private int $passed = 0;
+
+    private int $failed = 0;
+
+    private array $results = [];
+
+    public function handle(): int
+    {
+        $this->newLine();
+
+        $this->info('KHADRA - Model Inspector');
+
+        $this->line(str_repeat('=', 60));
+
+        $classes = $this->discoverClasses();
+
+        foreach ($classes as $class) {
+            $this->inspectModel($class);
+        }
+
+        $this->newLine();
+
+        $this->table(
+            ['Model', 'Table', 'Status', 'Details'],
+            $this->results
+        );
+
+        $this->newLine();
+
+        $this->info('Inspection Summary');
+
+        $this->line(
+            'Total Models: ' .
+                ($this->passed + $this->failed)
+        );
+
+        $this->info(
+            'Passed: ' . $this->passed
+        );
+
+        $this->line(
+            'Failed: ' . $this->failed
+        );
+
+        if ($this->failed > 0) {
+            $this->error(
+                'Model inspection failed.'
+            );
+
+            return self::FAILURE;
+        }
+
+        if ($this->passed === 0) {
+            $this->error(
+                'No models were discovered.'
+            );
+
+            return self::FAILURE;
+        }
+
+        $this->info(
+            'All discovered models passed inspection.'
+        );
+
+        return self::SUCCESS;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Model Discovery
+    |--------------------------------------------------------------------------
+    */
+
+    private function discoverClasses(): array
+    {
+        $classes = [];
+
+        $directories = [
+            app_path('Models'),
+            app_path('Shared/Models'),
+            app_path('Modules'),
+        ];
+
+        foreach ($directories as $directory) {
+            if (!File::isDirectory($directory)) {
+                continue;
+            }
+
+            foreach (File::allFiles($directory) as $file) {
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+
+                $path = str_replace(
+                    '\\',
+                    '/',
+                    $file->getPathname()
+                );
+
+                if (!str_contains($path, '/Models/')) {
+                    continue;
+                }
+
+                $appPath = str_replace(
+                    '\\',
+                    '/',
+                    app_path()
+                );
+
+                $relativePath = substr(
+                    $path,
+                    strlen($appPath) + 1
+                );
+
+                $class = 'App\\' . str_replace(
+                    '/',
+                    '\\',
+                    substr($relativePath, 0, -4)
+                );
+
+                $classes[] = $class;
+            }
+        }
+
+        $classes = array_values(
+            array_unique($classes)
+        );
+
+        sort($classes);
+
+        return $classes;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Model Inspection
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectModel(string $class): void
+    {
+        $table = '-';
+
+        try {
+            if (!class_exists($class)) {
+                $this->recordFailure(
+                    $class,
+                    $table,
+                    'Class could not be loaded.'
+                );
+
+                return;
+            }
+
+            $reflection = new ReflectionClass($class);
+
+            if ($reflection->isAbstract()) {
+                return;
+            }
+
+            if (!$reflection->isSubclassOf(Model::class)) {
+                return;
+            }
+
+            /** @var Model $model */
+            $model = $reflection->newInstance();
+
+            $table = $model->getTable();
+
+            $schema = $model
+                ->getConnection()
+                ->getSchemaBuilder();
+
+            if (!$schema->hasTable($table)) {
+                $this->recordFailure(
+                    $class,
+                    $table,
+                    'Database table does not exist.'
+                );
+
+                return;
+            }
+
+            $columns = $schema->getColumnListing(
+                $table
+            );
+
+            $errors = [];
+
+            $errors = array_merge(
+                $errors,
+                $this->validatePrimaryKey(
+                    $model,
+                    $columns
+                ),
+                $this->validateFillable(
+                    $model,
+                    $columns
+                ),
+                $this->validateCasts(
+                    $model,
+                    $columns
+                ),
+                $this->validateTimestamps(
+                    $model,
+                    $columns
+                ),
+                $this->validateSoftDeletes(
+                    $model,
+                    $columns
+                ),
+                $this->validateUniqueIds(
+                    $model,
+                    $columns
+                ),
+                $this->validateRouteKey(
+                    $model,
+                    $columns
+                )
+            );
+
+            if (!empty($errors)) {
+                $this->recordFailure(
+                    $class,
+                    $table,
+                    implode(' | ', $errors)
+                );
+
+                return;
+            }
+
+            // Read-only query to validate table access.
+            $model->newQuery()->limit(1)->get();
+
+            $this->passed++;
+
+            $this->results[] = [
+                class_basename($class),
+                $table,
+                'PASS',
+                'Mapping valid',
+            ];
+        } catch (Throwable $exception) {
+            $this->recordFailure(
+                $class,
+                $table,
+                $exception->getMessage()
+            );
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Primary Key Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validatePrimaryKey(
+        Model $model,
+        array $columns
+    ): array {
+        $primaryKey = $model->getKeyName();
+
+        if (!in_array($primaryKey, $columns, true)) {
+            return [
+                "Missing primary key column: {$primaryKey}",
+            ];
+        }
+
+        return [];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Fillable Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateFillable(
+        Model $model,
+        array $columns
+    ): array {
+        $errors = [];
+
+        foreach ($model->getFillable() as $field) {
+            if (!in_array($field, $columns, true)) {
+                $errors[] =
+                    "Invalid fillable field: {$field}";
+            }
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Cast Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateCasts(
+        Model $model,
+        array $columns
+    ): array {
+        $errors = [];
+
+        foreach ($model->getCasts() as $field => $cast) {
+            if (!in_array($field, $columns, true)) {
+                $errors[] =
+                    "Invalid cast field: {$field}";
+            }
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Timestamp Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateTimestamps(
+        Model $model,
+        array $columns
+    ): array {
+        if (!$model->usesTimestamps()) {
+            return [];
+        }
+
+        $errors = [];
+
+        $createdAt = $model->getCreatedAtColumn();
+
+        $updatedAt = $model->getUpdatedAtColumn();
+
+        if (
+            $createdAt !== null
+            && !in_array($createdAt, $columns, true)
+        ) {
+            $errors[] =
+                "Missing timestamp: {$createdAt}";
+        }
+
+        if (
+            $updatedAt !== null
+            && !in_array($updatedAt, $columns, true)
+        ) {
+            $errors[] =
+                "Missing timestamp: {$updatedAt}";
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Soft Delete Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateSoftDeletes(
+        Model $model,
+        array $columns
+    ): array {
+        $traits = class_uses_recursive($model);
+
+        if (!in_array(SoftDeletes::class, $traits, true)) {
+            return [];
+        }
+
+        $column = $model->getDeletedAtColumn();
+
+        if (!in_array($column, $columns, true)) {
+            return [
+                "Missing soft delete column: {$column}",
+            ];
+        }
+
+        return [];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Unique Identifier Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateUniqueIds(
+        Model $model,
+        array $columns
+    ): array {
+        if (!$model->usesUniqueIds()) {
+            return [];
+        }
+
+        $errors = [];
+
+        foreach ($model->uniqueIds() as $column) {
+            if (!in_array($column, $columns, true)) {
+                $errors[] =
+                    "Missing unique ID column: {$column}";
+            }
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Route Key Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateRouteKey(
+        Model $model,
+        array $columns
+    ): array {
+        $routeKey = $model->getRouteKeyName();
+
+        if (!in_array($routeKey, $columns, true)) {
+            return [
+                "Missing route key column: {$routeKey}",
+            ];
+        }
+
+        return [];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Failure Reporting
+    |--------------------------------------------------------------------------
+    */
+
+    private function recordFailure(
+        string $class,
+        string $table,
+        string $message
+    ): void {
+        $this->failed++;
+
+        $this->results[] = [
+            class_basename($class),
+            $table,
+            'FAIL',
+            $message,
+        ];
+    }
+}
+
+================================================================================
+backend\app\Console\Commands\InspectRelationshipsCommand.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\Relations\MorphOneOrMany;
+use Illuminate\Support\Facades\File;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionNamedType;
+use Throwable;
+
+class InspectRelationshipsCommand extends Command
+{
+    protected $signature = 'khadra:inspect-relationships
+                            {--verbose-results : Display successful relationships}';
+
+    protected $description =
+    'Inspect KHADRA Eloquent relationships and database mappings';
+
+    private int $models = 0;
+
+    private int $passed = 0;
+
+    private int $failed = 0;
+
+    private int $deferred = 0;
+
+    private array $results = [];
+
+    /*
+    |--------------------------------------------------------------------------
+    | Command Execution
+    |--------------------------------------------------------------------------
+    */
+
+    public function handle(): int
+    {
+        $this->newLine();
+
+        $this->info('KHADRA - Relationship Inspector');
+
+        $this->line(str_repeat('=', 60));
+
+        foreach ($this->discoverModels() as $class) {
+            try {
+                $reflection = new ReflectionClass($class);
+
+                if (
+                    $reflection->isAbstract()
+                    || !$reflection->isSubclassOf(Model::class)
+                ) {
+                    continue;
+                }
+
+                $model = $reflection->newInstance();
+
+                $this->models++;
+
+                $this->inspectModel(
+                    $model,
+                    $reflection
+                );
+            } catch (Throwable $exception) {
+                $this->recordFailure(
+                    $class,
+                    '-',
+                    $exception->getMessage()
+                );
+            }
+        }
+
+        if (!empty($this->results)) {
+            $this->table(
+                ['Model', 'Relationship', 'Status', 'Details'],
+                $this->results
+            );
+        }
+
+        $this->newLine();
+
+        $this->info('Inspection Summary');
+
+        $this->line(
+            'Models Inspected: ' . $this->models
+        );
+
+        $this->line(
+            'Total Checks: ' .
+                ($this->passed + $this->failed + $this->deferred)
+        );
+
+        $this->info(
+            'Passed: ' . $this->passed
+        );
+
+        $this->line(
+            'Deferred: ' . $this->deferred
+        );
+
+        $this->line(
+            'Failed: ' . $this->failed
+        );
+
+        if ($this->failed > 0) {
+            $this->error(
+                'Relationship inspection failed.'
+            );
+
+            return self::FAILURE;
+        }
+
+        if ($this->models === 0 || $this->passed === 0) {
+            $this->error(
+                'No valid relationships were inspected.'
+            );
+
+            return self::FAILURE;
+        }
+
+        $this->info(
+            'All executed relationship checks passed.'
+        );
+
+        return self::SUCCESS;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Model Discovery
+    |--------------------------------------------------------------------------
+    */
+
+    private function discoverModels(): array
+    {
+        $classes = [];
+
+        $directories = [
+            app_path('Models'),
+            app_path('Shared/Models'),
+            app_path('Modules'),
+        ];
+
+        $appPath = str_replace(
+            '\\',
+            '/',
+            app_path()
+        );
+
+        foreach ($directories as $directory) {
+            if (!File::isDirectory($directory)) {
+                continue;
+            }
+
+            foreach (File::allFiles($directory) as $file) {
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+
+                $path = str_replace(
+                    '\\',
+                    '/',
+                    $file->getPathname()
+                );
+
+                if (!str_contains($path, '/Models/')) {
+                    continue;
+                }
+
+                $relativePath = substr(
+                    $path,
+                    strlen($appPath) + 1
+                );
+
+                $classes[] = 'App\\' . str_replace(
+                    '/',
+                    '\\',
+                    substr($relativePath, 0, -4)
+                );
+            }
+        }
+
+        $classes = array_values(
+            array_unique($classes)
+        );
+
+        sort($classes);
+
+        return $classes;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationship Discovery
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectModel(
+        Model $model,
+        ReflectionClass $reflection
+    ): void {
+        foreach (
+            $reflection->getMethods(
+                ReflectionMethod::IS_PUBLIC
+            ) as $method
+        ) {
+            if (!$this->isRelationshipMethod($method)) {
+                continue;
+            }
+
+            $this->inspectRelationship(
+                $model,
+                $method
+            );
+        }
+    }
+
+    private function isRelationshipMethod(
+        ReflectionMethod $method
+    ): bool {
+        if (
+            $method->isStatic()
+            || $method->getNumberOfParameters() > 0
+        ) {
+            return false;
+        }
+
+        $returnType = $method->getReturnType();
+
+        if (!$returnType instanceof ReflectionNamedType) {
+            return false;
+        }
+
+        if ($returnType->isBuiltin()) {
+            return false;
+        }
+
+        return is_a(
+            $returnType->getName(),
+            Relation::class,
+            true
+        );
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationship Inspection
+    |--------------------------------------------------------------------------
+    */
+
+    private function inspectRelationship(
+        Model $model,
+        ReflectionMethod $method
+    ): void {
+        $name = $method->getName();
+
+        try {
+            $relation = $method->invoke($model);
+
+            if (!$relation instanceof Relation) {
+                throw new \RuntimeException(
+                    'Method did not return an Eloquent relationship.'
+                );
+            }
+
+            $errors = $this->validateRelationship(
+                $model,
+                $relation
+            );
+
+            if (!empty($errors)) {
+                $this->recordFailure(
+                    get_class($model),
+                    $name,
+                    implode(' | ', $errors)
+                );
+
+                return;
+            }
+
+            /*
+             * MorphTo requires a populated morph type
+             * before its target can be fully validated.
+             */
+
+            if ($relation instanceof MorphTo) {
+                $this->deferred++;
+
+                $this->results[] = [
+                    class_basename($model),
+                    $name,
+                    'DEFERRED',
+                    'Morph columns valid; target requires data',
+                ];
+
+                return;
+            }
+
+            /*
+             * Execute a read-only query to validate
+             * relationship SQL and joined tables.
+             */
+
+            $relation->getQuery()
+                ->limit(1)
+                ->get();
+
+            $this->passed++;
+
+            if ($this->option('verbose-results')) {
+                $this->results[] = [
+                    class_basename($model),
+                    $name,
+                    'PASS',
+                    class_basename($relation),
+                ];
+            }
+        } catch (Throwable $exception) {
+            $this->recordFailure(
+                get_class($model),
+                $name,
+                $exception->getMessage()
+            );
+        }
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Relationship Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateRelationship(
+        Model $model,
+        Relation $relation
+    ): array {
+        $errors = [];
+
+        if ($relation instanceof MorphTo) {
+            return array_merge(
+                $this->validateColumn(
+                    $model,
+                    $relation->getForeignKeyName()
+                ),
+                $this->validateColumn(
+                    $model,
+                    $relation->getMorphType()
+                )
+            );
+        }
+
+        $related = $relation->getRelated();
+
+        $schema = $related
+            ->getConnection()
+            ->getSchemaBuilder();
+
+        if (!$schema->hasTable($related->getTable())) {
+            return [
+                'Related table does not exist: ' .
+                    $related->getTable(),
+            ];
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | BelongsTo
+        |--------------------------------------------------------------------------
+        */
+
+        if ($relation instanceof BelongsTo) {
+            $errors = array_merge(
+                $errors,
+                $this->validateColumn(
+                    $model,
+                    $relation->getForeignKeyName()
+                ),
+                $this->validateColumn(
+                    $related,
+                    $relation->getOwnerKeyName()
+                )
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | HasOne / HasMany / MorphOne / MorphMany
+        |--------------------------------------------------------------------------
+        */
+
+        if ($relation instanceof HasOneOrMany) {
+            $errors = array_merge(
+                $errors,
+                $this->validateColumn(
+                    $related,
+                    $relation->getForeignKeyName()
+                ),
+                $this->validateColumn(
+                    $model,
+                    $relation->getLocalKeyName()
+                )
+            );
+        }
+
+        if ($relation instanceof MorphOneOrMany) {
+            $errors = array_merge(
+                $errors,
+                $this->validateColumn(
+                    $related,
+                    $relation->getMorphType()
+                )
+            );
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | BelongsToMany
+        |--------------------------------------------------------------------------
+        */
+
+        if ($relation instanceof BelongsToMany) {
+            $errors = array_merge(
+                $errors,
+                $this->validatePivot($relation),
+                $this->validateColumn(
+                    $model,
+                    $relation->getParentKeyName()
+                ),
+                $this->validateColumn(
+                    $related,
+                    $relation->getRelatedKeyName()
+                )
+            );
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Column Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validateColumn(
+        Model $model,
+        string $column
+    ): array {
+        $schema = $model
+            ->getConnection()
+            ->getSchemaBuilder();
+
+        $table = $model->getTable();
+
+        if (!$schema->hasColumn($table, $column)) {
+            return [
+                "Missing column: {$table}.{$column}",
+            ];
+        }
+
+        return [];
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Pivot Validation
+    |--------------------------------------------------------------------------
+    */
+
+    private function validatePivot(
+        BelongsToMany $relation
+    ): array {
+        $schema = $relation
+            ->getRelated()
+            ->getConnection()
+            ->getSchemaBuilder();
+
+        $table = $relation->getTable();
+
+        if (!$schema->hasTable($table)) {
+            return [
+                "Missing pivot table: {$table}",
+            ];
+        }
+
+        $columns = $schema->getColumnListing($table);
+
+        $requiredColumns = array_unique([
+            $relation->getForeignPivotKeyName(),
+            $relation->getRelatedPivotKeyName(),
+            ...$relation->getPivotColumns(),
+        ]);
+
+        $errors = [];
+
+        foreach ($requiredColumns as $column) {
+            if (!in_array($column, $columns, true)) {
+                $errors[] =
+                    "Missing pivot column: {$table}.{$column}";
+            }
+        }
+
+        return $errors;
+    }
+
+    /*
+    |--------------------------------------------------------------------------
+    | Failure Reporting
+    |--------------------------------------------------------------------------
+    */
+
+    private function recordFailure(
+        string $class,
+        string $relationship,
+        string $message
+    ): void {
+        $this->failed++;
+
+        $this->results[] = [
+            class_basename($class),
+            $relationship,
+            'FAIL',
+            $message,
+        ];
+    }
+}
+
+================================================================================
+backend\app\Console\Commands\ReconcileMarketplaceJournal.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use App\Modules\Commerce\Services\MarketplaceJournalService;
+use App\Modules\Commerce\Services\SandboxPaymentGateway;
+use Illuminate\Console\Command;
+
+class ReconcileMarketplaceJournal extends Command
+{
+    protected $signature = 'khadra:reconcile-marketplace-journal {--apply : Post missing sandbox entries}';
+
+    protected $description = 'Compare sandbox marketplace journal entries with their finalized sources';
+
+    public function handle(MarketplaceJournalService $journal, SandboxPaymentGateway $gateway): int
+    {
+        $apply = (bool) $this->option('apply');
+        if ($apply && !$gateway->enabled()) {
+            $this->error('Applying changes requires sandbox payments to be enabled in the local or testing environment.');
+
+            return self::FAILURE;
+        }
+
+        $result = $journal->reconcile($apply);
+        $this->table(['Result', 'Count'], collect($result)->map(fn (int $count, string $label) => [$label, $count])->values()->all());
+
+        return $result['missing'] + $result['mismatched'] + $result['orphaned'] === 0 ? self::SUCCESS : self::FAILURE;
+    }
+}
+
+================================================================================
+backend\app\Console\Commands\ScanPrivateMedia.php
+================================================================================
+<?php
+
+namespace App\Console\Commands;
+
+use App\Shared\Services\Media\PrivateMediaScanner;
+use Illuminate\Console\Command;
+use Throwable;
+
+class ScanPrivateMedia extends Command
+{
+    protected $signature = 'khadra:scan-private-media {--limit=10}';
+
+    protected $description = 'Scan quarantined private uploads with ClamAV';
+
+    public function handle(PrivateMediaScanner $scanner): int
+    {
+        $binary = config('media.clamav_binary');
+        if (!is_string($binary) || trim($binary) === '') {
+            $this->error('Set MEDIA_CLAMAV_BINARY to the path of clamscan.');
+
+            return self::FAILURE;
+        }
+
+        $limit = filter_var($this->option('limit'), FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 100],
+        ]);
+        if ($limit === false) {
+            $this->error('The scan limit must be between 1 and 100.');
+
+            return self::FAILURE;
+        }
+
+        try {
+            $results = $scanner->scanPending($binary, $limit);
+        } catch (Throwable) {
+            $this->error('Private media scan could not finish. Check storage, database, and ClamAV availability.');
+
+            return self::FAILURE;
+        }
+
+        foreach ($results as $status => $count) {
+            $this->line("{$status} {$count}");
+        }
+
+        return self::SUCCESS;
+    }
+}
+

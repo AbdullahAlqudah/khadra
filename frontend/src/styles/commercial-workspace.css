@@ -1,0 +1,130 @@
+.cw-panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    background: #fff;
+    color: #194536;
+    border: 1px solid #dce6df;
+    border-radius: 20px;
+    min-width: 0;
+}
+
+.cw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.cw-header h2 {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 700;
+}
+
+.cw-header p {
+    color: #52665b;
+    line-height: 1.8;
+}
+
+.cw-count {
+    padding: .5rem .8rem;
+    background: #edf5ed;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.cw-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1rem;
+}
+
+.cw-card {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    padding: 1.2rem;
+    border: 1px solid #dce6df;
+    border-radius: 16px;
+    background: #f8faf7;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.cw-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.cw-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #e4efe5;
+    color: #24664e;
+}
+
+.cw-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: auto;
+    padding: .6rem 1rem;
+    background: #194536;
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.cw-link:hover {
+    background: #24664e;
+    color: #fff;
+}
+
+.cw-reason {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+    color: #805318;
+    background: #fff3dd;
+    border-radius: 10px;
+    padding: .75rem;
+    font-size: .85rem;
+    line-height: 1.7;
+    margin-top: auto;
+}
+
+.cw-reason svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.cw-verification {
+    justify-self: start;
+    min-height: 44px;
+}
+
+.cw-panel :focus-visible {
+    outline: 3px solid #327b52;
+    outline-offset: 3px;
+}
+
+[dir="rtl"] .cw-link svg {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 640px) {
+    .cw-verification {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .cw-grid {
+        grid-template-columns: 1fr;
+    }
+}

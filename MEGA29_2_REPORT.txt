@@ -1,0 +1,1192 @@
+﻿KHADRA MEGA29.2
+
+
+
+   PASS  Tests\Unit\AccountActivationPolicyTest
+  ✓ customer with active profile can activate                       0.01s  
+  ✓ customer without profile cannot activate
+  ✓ new business account can activate
+  ✓ invalid business account cannot activate
+  ✓ partner with customer profile cannot activate
+  ✓ privileged roles cannot activate
+  ✓ unknown role cannot activate
+  ✓ account without roles cannot activate
+  ✓ mixed customer and partner roles are rejected
+  ✓ expert role is not a public registration role
+
+
+
+
+
+   PASS  Tests\Unit\AccountNotificationLinksTest
+  ✓ password reset email targets the react route                    0.27s  
+  ✓ invitation email keeps its token in the fragment                0.05s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\AdminDashboardAccessTest
+  ✓ dashboard permission is required                                0.09s  
+  ✓ admin only sees authorized sections                             0.07s  
+  ✓ workforce requires both permissions                             0.06s  
+  ✓ customer cannot access admin sections                           0.03s  
+  ✓ super admin can access known sections                           0.04s  
+
+
+
+   PASS  Tests\Unit\AdminDashboardRestrictedDataTest
+  ✓ restricted sections do not query database                       0.04s  
+
+   PASS  Tests\Unit\AgriculturalServiceWorkflowTest
+  ✓ requested service can receive quote
+  ✓ quoted service can receive revised quote
+  ✓ accepted service cannot receive new quote
+  ✓ customer can cancel requested service
+  ✓ customer can cancel quoted service
+  ✓ completed service cannot be cancelled
+  ✓ only offered quote can be accepted
+  ✓ cancelled request cannot accept quote
+  ✓ accepted request can be scheduled
+  ✓ scheduled request can start
+  ✓ in progress request can complete
+  ✓ workflow cannot skip states
+  ✓ unknown action is rejected
+  ✓ terminal states are recognized
+  ✓ service cannot start early
+  ✓ service can start on scheduled date
+  ✓ missing schedule is rejected
+
+   NOTI  Tests\Unit\AiRequestPolicyTest
+  ✓ message validation                                              0.01s  
+  ✓ languages
+  ✓ operations
+  ✓ usage limits
+  ! invalid images are rejected → getimagesizefromstring(): Error…  0.01s  
+
+   PASS  Tests\Unit\AppointmentBookingPolicyTest
+  ✓ accepted request can receive proposal
+  ✓ unaccepted request cannot receive proposal
+  ✓ proposed appointment can receive response
+  ✓ confirmed appointment cannot be confirmed again
+  ✓ completed request cannot receive response
+  ✓ confirmed appointment can be cancelled
+  ✓ in progress service cannot be cancelled
+  ✓ terminal appointment cannot be cancelled
+  ✓ customer can read own appointment
+  ✓ expert can read assigned appointment
+  ✓ unrelated user cannot read appointment
+  ✓ administrator can read appointment
+  ✓ only assigned expert can respond
+  ✓ confirmed in progress appointment can complete
+  ✓ proposed appointment cannot complete
+
+   PASS  Tests\Unit\AppointmentConsentPolicyTest
+  ✓ customer role                                                   0.01s  
+  ✓ expert role
+  ✓ unrelated user has no role
+  ✓ self booking has no role
+  ✓ no responses remain proposed
+  ✓ customer approval alone is insufficient
+  ✓ expert approval alone is insufficient
+  ✓ both approvals confirm appointment
+  ✓ customer can decline
+  ✓ expert can decline
+  ✓ invalid decision is rejected
+
+   PASS  Tests\Unit\AppointmentEventContextTest
+  ✓ default context is empty
+  ✓ context is available during operation
+  ✓ context is restored after exception
+  ✓ nested context restores parent
+  ✓ context returns operation result
+
+   PASS  Tests\Unit\AppointmentEventPolicyTest
+  ✓ customer acceptance event
+  ✓ customer decline event
+  ✓ expert acceptance event
+  ✓ expert decline event
+  ✓ invalid role is rejected
+  ✓ invalid decision is rejected
+  ✓ proposal event
+  ✓ confirmation event
+  ✓ cancellation event
+  ✓ completion event
+  ✓ unchanged status has no event
+  ✓ unknown status has no event
+  ✓ system event notifies both participants
+  ✓ customer action notifies expert
+  ✓ expert action notifies customer
+  ✓ duplicate recipients are removed
+  ✓ invalid recipient is excluded
+
+   PASS  Tests\Unit\AppointmentExpirationPolicyTest
+  ✓ future proposal is not expired                                  0.01s  
+  ✓ proposal expires at start boundary
+  ✓ past proposal is expired
+  ✓ confirmed appointment does not expire
+  ✓ expired proposal releases availability
+  ✓ future proposal blocks availability
+  ✓ confirmed appointment blocks availability
+  ✓ terminal states do not block availability
+  ✓ expiration respects timezone offsets
+
+   PASS  Tests\Unit\AppointmentLifecycleTest
+  ✓ proposed can be confirmed
+  ✓ proposed can be declined
+  ✓ proposed can be cancelled
+  ✓ confirmed can be completed
+  ✓ confirmed can be cancelled
+  ✓ proposed cannot skip confirmation
+  ✓ completed is terminal
+  ✓ cancelled is terminal
+  ✓ declined is terminal
+  ✓ proposed blocks availability
+  ✓ confirmed blocks availability
+  ✓ terminal states release availability
+  ✓ invalid transition throws
+  ✓ unknown status throws
+
+   PASS  Tests\Unit\AppointmentWindowTest
+  ✓ valid duration                                                  0.01s  
+  ✓ overlapping appointments
+  ✓ adjacent appointments do not overlap
+  ✓ contained appointment overlaps
+  ✓ equal appointments overlap
+  ✓ reversed dates are rejected
+  ✓ zero duration is rejected
+  ✓ short duration is rejected
+  ✓ excessive duration is rejected
+  ✓ timezone normalization
+  ✓ future appointment
+  ✓ start time boundary
+  ✓ midnight crossing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  ✓ self approval is denied                                         0.06s  
+  ✓ suspended user is denied                                        0.04s  
+  ✓ unverified user is denied                                       0.04s  
+  ✓ request assigned to another user is denied                      0.04s  
+  ✓ organization scope requires organization                        0.04s  
+  ✓ unknown scope is denied                                         0.03s  
+  ✓ missing role and permission are denied                          0.04s  
+  ✓ missing scoped permission is denied                             0.04s  
+  ✓ correct scoped role can approve                                 0.04s  
+  ✓ wrong organization permission is denied                         0.05s  
+
+   PASS  Tests\Unit\BatchAllocationLifecycleTest
+  ✓ held can be consumed                                            0.01s  
+  ✓ held can be released
+  ✓ held can expire
+  ✓ consumption retry is allowed
+  ✓ consumed cannot be released
+  ✓ expired cannot be consumed
+  ✓ released cannot be held again
+  ✓ unknown status is rejected
+  ✓ available quantity
+  ✓ overallocation is rejected
+  ✓ negative quantity is rejected
+  ✓ exact reservation allocation
+  ✓ partial allocation is invalid
+  ✓ excess allocation is invalid
+  ✓ empty allocation is invalid
+  ✓ non integer quantity is invalid
+
+   PASS  Tests\Unit\BatchPostingPolicyTest
+  ✓ adjustment policy with data set "untracked addition"            0.01s  
+  ✓ adjustment policy with data set "untracked deduction"
+  ✓ adjustment policy with data set "negative stock"
+  ✓ adjustment policy with data set "reserved stock protected"
+  ✓ adjustment policy with data set "tracked direct addition blocked"
+  ✓ adjustment policy with data set "tracked direct deduction blocked"
+  ✓ adjustment policy with data set "batch-aware deduction"
+  ✓ adjustment policy with data set "batch-aware addition"
+  ✓ adjustment policy with data set "depleted batch history protected"
+  ✓ adjustment policy with data set "invalid reservation balance"
+  ✓ adjustment policy with data set "negative reservation"
+  ✓ adjustment policy with data set "negative batch total"
+  ✓ adjustment policy with data set "maximum stock exceeded"
+  ✓ adjustment policy with data set "exact reserved quantity remains"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\CommerceIntegratedSettlementTest
+  ✓ commission is calculated after refunds                          0.05s  
+  ✓ zero commission                                                 0.03s  
+  ✓ full refund has no remaining proceeds                           0.04s  
+  ✓ full commission is balanced                                     0.04s  
+  ✓ calculated settlements satisfy integrity rules                  0.04s  
+  ✓ excess refund is rejected                                       0.05s  
+  ✓ invalid commission is rejected                                  0.04s  
+
+   PASS  Tests\Unit\CommerceIntegrityRulesTest
+  ✓ full refund is allowed
+  ✓ partial refund is allowed
+  ✓ excess refund is rejected
+  ✓ duplicate full refund is rejected
+  ✓ negative refund is rejected
+  ✓ zero refund is rejected
+  ✓ invalid capture is rejected
+  ✓ invalid refund history is rejected
+  ✓ balanced settlement
+  ✓ incorrect settlement is rejected
+  ✓ negative settlement is rejected
+  ✓ commission cannot exceed gross
+  ✓ zero fee settlement is balanced
+  ✓ balanced journal
+  ✓ unbalanced journal
+  ✓ empty journal is invalid
+  ✓ zero journal is invalid
+  ✓ integer amounts are summed
+  ✓ negative amount is rejected
+  ✓ decimal amount is rejected
+  ✓ numeric string is rejected
+  ✓ integer overflow is rejected
+
+   PASS  Tests\Unit\DisabledAiProviderTest
+  ✓ provider is unavailable                                         0.01s  
+  ✓ chat does not generate fake response
+  ✓ diagnosis does not generate fake result
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ExpertProfileEligibilityContractTest
+  ✓ ineligible expert is not operational                            0.05s  
+  ✓ eligible expert is operational                                  0.04s  
+  ✓ private expert is hidden                                        0.04s  
+  ✓ unverified expert is hidden                                     0.04s  
+  ✓ suspended expert is hidden                                      0.04s  
+  ✓ directory uses central publication policy                       0.04s  
+  ✓ online consultation uses central policy                         0.04s  
+  ✓ field consultation uses central policy                          0.04s  
+  ✓ disabled consultation modes are rejected                        0.04s  
+  ✓ missing user is rejected                                        0.04s  
+
+   PASS  Tests\Unit\FefoAllocationPolicyTest
+  ✓ earliest expiry first                                           0.01s  
+  ✓ expired batches are excluded
+  ✓ non expiring batches are last
+  ✓ unavailable batches are excluded
+  ✓ insufficient quantity throws
+  ✓ duplicate batch is rejected
+  ✓ zero request is rejected
+  ✓ equal expiry uses stable id order
+  ✓ expiry today is eligible
+
+   PASS  Tests\Unit\FoundingPartnerEligibilityTest
+  ✓ eligible partner can activate benefit
+  ✓ inactive partners are rejected
+  ✓ unverified partners are rejected
+  ✓ eligible activity is required
+  ✓ benefit cannot be activated twice
+  ✓ founding period is ninety days
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\GeminiProviderTest
+  ✓ provider requires api key                                       0.04s  
+  ✓ provider requires valid model                                   0.04s  
+  ✓ manager resolves gemini                                         0.05s  
+  ✓ disabled configuration is preserved                             0.03s  
+  ✓ image processing is disabled by default                         0.03s  
+  ✓ image capability can be enabled                                 0.04s  
+  ✓ successful chat response                                        0.07s  
+  ✓ provider rejects incomplete response                            0.04s  
+  ✓ provider rejects empty response                                 0.04s  
+  ✓ provider handles rate limit                                     0.04s  
+
+   PASS  Tests\Unit\InventoryIntegrityRulesTest
+  ✓ empty stock is valid                                            0.01s  
+  ✓ reserved stock is valid
+  ✓ negative reserved is invalid
+  ✓ reserved cannot exceed stock
+  ✓ negative stock is invalid
+  ✓ stock limit is enforced
+  ✓ available stock excludes reservations
+  ✓ invalid balance cannot return availability
+  ✓ available stock can be transferred
+  ✓ reserved stock cannot be transferred
+  ✓ zero transfer is invalid
+  ✓ partial acceptance is valid
+  ✓ full rejection is valid
+  ✓ receipt must balance
+  ✓ negative receipt is invalid
+  ✓ zero receipt is invalid
+  ✓ partial order receipt is valid
+  ✓ over receipt is invalid
+  ✓ complete receipt is valid
+
+   PASS  Tests\Unit\InvoiceAmountsTest
+  ✓ exact minor unit calculation                                    0.01s  
+  ✓ invoice total
+  ✓ credit note remaining amount
+  ✓ full credit is supported
+  ✓ credit cannot exceed invoice
+  ✓ negative price is rejected
+  ✓ zero quantity is rejected
+  ✓ integer overflow is rejected
+  ✓ total overflow is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MarketplaceSettlementCalculatorTest
+  ✓ normal settlement                                               0.04s  
+  ✓ founding partner zero commission                                0.04s  
+  ✓ full refund                                                     0.05s  
+  ✓ half up rounding                                                0.04s  
+  ✓ maximum commission rate                                         0.05s  
+  ✓ large amount does not overflow                                  0.04s  
+  ✓ invalid gross is rejected                                       0.04s  
+  ✓ excessive refund is rejected                                    0.04s  
+  ✓ negative refund is rejected                                     0.04s  
+  ✓ negative commission is rejected                                 0.04s  
+  ✓ excessive commission is rejected                                0.04s  
+  ✓ settlement balances                                             0.04s  
+
+   PASS  Tests\Unit\MonetizationCommissionTest
+  ✓ calculation with data set #0                                    0.01s  
+  ✓ calculation with data set #1
+  ✓ calculation with data set #2
+  ✓ calculation with data set #3
+  ✓ calculation with data set #4
+  ✓ calculation with data set #5
+  ✓ calculation with data set #6
+  ✓ founding boundary with data set #0
+  ✓ founding boundary with data set #1
+  ✓ founding boundary with data set #2
+  ✓ founding boundary with data set #3
+  ✓ founding boundary with data set #4
+  ✓ invalid rate
+  ✓ negative amount
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MonetizationSubscriptionTest
+  ✓ billing period with data set #0                                 0.04s  
+  ✓ billing period with data set #1                                 0.03s  
+  ✓ billing period with data set #2                                 0.04s  
+  ✓ billing period with data set #3                                 0.04s  
+  ✓ invalid interval                                                0.05s  
+  ✓ feature snapshot                                                0.06s  
+  ✓ invalid snapshot with data set #0                               0.04s  
+  ✓ invalid snapshot with data set #1                               0.04s  
+  ✓ invalid snapshot with data set #2                               0.04s  
+  ✓ invalid snapshot with data set #3                               0.04s  
+  ✓ invalid snapshot with data set #4                               0.04s  
+  ✓ invalid snapshot with data set #5                               0.04s  
+  ✓ invalid snapshot with data set #6                               0.05s  
+  ✓ zero limit                                                      0.04s  
+  ✓ expiry boundary                                                 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\OpenAiProviderTest
+  ✓ provider requires credentials                                   0.05s  
+  ✓ disabled provider remains disabled                              0.04s  
+  ✓ manager resolves openai provider                                0.04s  
+  ✓ images are disabled by default                                  0.05s  
+  ✓ chat validates and returns response                             0.06s  
+  ✓ empty provider response is rejected                             0.06s  
+  ✓ provider failure is handled                                     0.05s  
+
+   PASS  Tests\Unit\OperationalPriorityTest
+  ✓ zero findings are clear                                         0.01s  
+  ✓ critical finding
+  ✓ warning finding
+  ✓ information finding
+  ✓ negative count is rejected
+  ✓ invalid severity is rejected
+  ✓ summary counts finding types
+
+   PASS  Tests\Unit\OperationsPaymentPolicyTest
+  ✓ free pending subscription                                       0.01s  
+  ✓ paid pending subscription
+  ✓ active paid subscription requires verification
+  ✓ free active subscription
+  ✓ paid rental is not verified
+  ✓ active paid rental requires review
+  ✓ closed rental
+  ✓ negative amount is invalid
+  ✓ fractional minor amount is invalid
+  ✓ unknown resource is invalid
+  ✓ unknown status requires review
+  ✓ large amount is not converted to float
+  ✓ no unverified payment methods
+
+   PASS  Tests\Unit\OrderPaymentReconciliationTest
+  ✓ valid transfer is eligible                                      0.01s  
+  ✓ paid order is rejected
+  ✓ expired order is rejected
+  ✓ wrong customer is rejected
+  ✓ unmatched transfer is rejected
+  ✓ missing review is rejected
+  ✓ self review is rejected
+  ✓ wrong amount is rejected
+  ✓ wrong currency is rejected
+  ✓ duplicate capture is rejected
+  ✓ pending payment is rejected
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  ✓ available sandbox                                               0.01s  
+  ✓ disabled sandbox
+  ✓ expired order
+  ✓ closed order
+  ✓ transfer blocks sandbox
+  ✓ pending sandbox can resume
+  ✓ duplicate attempts block payment
+  ✓ sandbox capture is not real revenue
+  ✓ paid without capture requires review
+  ✓ external capture requires verification
+  ✓ captured pending order is blocked
+  ✓ transfer and attempt conflict
+
+   PASS  Tests\Unit\PartnerCommissionBoundaryTest
+  ✓ before founding start uses normal rate
+  ✓ founding start is inclusive
+  ✓ last second before expiry is free
+  ✓ exact expiry restores commission
+  ✓ revocation restores commission immediately
+  ✓ default rate is restored when no custom rate exists
+  ✓ explicit zero custom rate is preserved
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  ✓ active founding partner pays no commission
+  ✓ expired benefit uses default rate
+  ✓ expired benefit uses custom rate
+  ✓ revoked benefit uses normal rate
+  ✓ benefit does not apply before activation
+  ✓ founding benefit overrides custom rate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\PaymentFoundationTest
+  ✓ exact amount and currency                                       0.10s  
+  ✓ invalid amounts are rejected                                    0.05s  
+  ✓ refund limits                                                   0.04s  
+  ✓ disabled gateway                                                0.03s  
+  ✓ unknown gateway                                                 0.03s  
+  ✓ stripe requires credentials                                     0.04s  
+  ✓ unimplemented gateway stays disabled                            0.05s  
+  ✓ valid webhook signature                                         0.06s  
+  ✓ invalid webhook signature                                       0.04s  
+  ✓ expired webhook                                                 0.04s  
+  ✓ modified webhook payload                                        0.04s  
+  ✓ transfer reference normalization                                0.04s  
+  ✓ invalid transfer reference                                      0.04s  
+
+   PASS  Tests\Unit\PaymentGatewayMoneyTest
+  ✓ jordanian dinar precision                                       0.01s  
+  ✓ usd precision
+  ✓ zero decimal currency
+  ✓ small amount
+  ✓ currency mismatch
+  ✓ precision mismatch
+  ✓ negative amount is rejected
+  ✓ zero amount is rejected
+  ✓ excess precision is rejected
+  ✓ scientific notation is rejected
+
+   PASS  Tests\Unit\PaymentGatewaySecurityTest
+  ✓ verified capture matches                                        0.01s  
+  ✓ unverified capture is rejected
+  ✓ wrong amount is rejected
+  ✓ wrong reference is rejected
+  ✓ pending payment is not capture
+  ✓ pending can be captured
+  ✓ cancelled cannot be captured
+  ✓ refunded cannot be captured
+  ✓ partial refund
+  ✓ excess refund is rejected
+  ✓ zero refund is rejected
+  ✓ fingerprint changes with amount
+  ✓ fingerprint is deterministic
+
+   PASS  Tests\Unit\PlantCompatibilityEngineTest
+  ✓ matching conditions                                             0.01s  
+  ✓ outside range reduces score
+  ✓ missing information reduces coverage
+  ✓ no measurements have no score
+  ✓ season crossing calendar year
+  ✓ normal season
+
+   PASS  Tests\Unit\PlantCompatibilityIntegrityTest
+  ✓ all matching conditions
+  ✓ missing conditions are not assumed
+  ✓ missing profile reduces coverage
+  ✓ reversed range is unknown
+  ✓ invalid values are not coerced to zero
+  ✓ invalid ph is rejected
+  ✓ outside range is not unknown
+  ✓ numeric database strings are supported
+  ✓ normal season boundaries
+  ✓ cross year season
+  ✓ invalid months are rejected
+
+   PASS  Tests\Unit\PlatformManagementTest
+  ✓ draft content can be published
+  ✓ archived content cannot skip draft
+  ✓ verified record cannot be rejected
+  ✓ initiative cannot skip activation
+  ✓ no data does not mean success
+  ✓ consumption limit exceeded
+  ✓ open consumption period is not final
+  ✓ minimum target achieved
+  ✓ minimum target not achieved
+  ✓ internal records are not public content
+
+   PASS  Tests\Unit\QualityWorkflowTest
+  ✓ inspection requires start before result                         0.01s  
+  ✓ active inspection can fail
+  ✓ corrective action requires resolution
+  ✓ resolved action can be verified
+  ✓ claim cannot skip review
+  ✓ approved claim can be resolved
+  ✓ closed ticket cannot transition
+  ✓ feedback can be moderated
+  ✓ unknown resource is rejected
+
+   PASS  Tests\Unit\ReceiptIntegrityRulesTest
+  ✓ partial receipt is valid
+  ✓ full rejection is valid
+  ✓ unbalanced receipt is invalid
+  ✓ over receipt is invalid
+  ✓ exact remaining quantity is valid
+  ✓ invalid previous progress is rejected
+  ✓ zero receipt is invalid
+  ✓ batch number requires tracking
+  ✓ expiration requires tracking
+  ✓ manufacture date requires tracking
+  ✓ untracked receipt
+  ✓ generated batch reference
+  ✓ supplier batch number is preserved
+  ✓ movement reference is lowercase
+  ✓ different lines have different keys
+
+   PASS  Tests\Unit\ReceiptQualityPolicyTest
+  ✓ fully accepted                                                  0.01s  
+  ✓ fully rejected
+  ✓ partially accepted
+  ✓ invalid totals
+  ✓ negative quantities
+  ✓ zero received is invalid
+  ✓ empty rate is not zero
+  ✓ valid percentage
+  ✓ invalid percentage
+
+   PASS  Tests\Unit\ReceiptTrackingPolicyTest
+  ✓ tracking policy with data set "first tracked receipt"
+  ✓ tracking policy with data set "existing tracked stock"
+  ✓ tracking policy with data set "mixed stock rejected"
+  ✓ tracking policy with data set "legacy reservation rejected"
+  ✓ tracking policy with data set "allocated reservation allowed"
+  ✓ tracking policy with data set "zero receipt rejected"
+  ✓ tracking policy with data set "negative receipt rejected"
+  ✓ tracking policy with data set "invalid resulting balance"
+  ✓ tracking policy with data set "excess reservation"
+  ✓ tracking policy with data set "negative allocation"
+  ✓ tracking policy with data set "negative batch quantity"
+  ✓ tracking policy with data set "excess allocated quantity"
+
+   PASS  Tests\Unit\RentalRulesTest
+  ✓ same day rental
+  ✓ inclusive rental period
+  ✓ exact rental amount
+  ✓ shared boundary is overlap
+  ✓ separate periods do not overlap
+  ✓ invalid period is rejected
+  ✓ amount overflow is rejected
+  ✓ free rental is supported
+
+   PASS  Tests\Unit\ServiceQuotationRulesTest
+  ✓ three decimal currency
+  ✓ two decimal currency
+  ✓ zero decimal currency
+  ✓ zero amount is rejected
+  ✓ negative amount is rejected
+  ✓ exponential notation is rejected
+  ✓ invalid currency precision is rejected
+  ✓ trailing zeroes do not change precision
+  ✓ invalid amounts are rejected
+  ✓ amount length is bounded
+
+   PASS  Tests\Unit\StripeEventPolicyTest
+  ✓ supported event is received
+  ✓ unsupported event is ignored
+  ✓ invalid event id is rejected
+  ✓ invalid live mode is rejected
+  ✓ invalid payment object is rejected
+  ✓ invalid payment id is rejected
+  ✓ missing object is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\StripePaymentClientTest
+  ✓ create intent uses idempotency key                              0.04s  
+  ✓ retrieve intent                                                 0.03s  
+  ✓ valid capture                                                   0.04s  
+  ✓ wrong amount is rejected                                        0.04s  
+  ✓ test mode cannot confirm live payment                           0.05s  
+  ✓ pending payment is not capture                                  0.04s  
+  ✓ stripe not exposed to checkout yet                              0.04s  
+  ✓ provider failure                                                0.04s  
+
+   PASS  Tests\Unit\SubscriptionLifecycleTest
+  ✓ transition with data set #0                                     0.01s  
+  ✓ transition with data set #1
+  ✓ transition with data set #2
+  ✓ transition with data set #3
+  ✓ transition with data set #4
+  ✓ transition with data set #5
+  ✓ transition with data set #6
+  ✓ transition with data set #7
+  ✓ transition with data set #8
+  ✓ transition with data set #9
+  ✓ transition with data set #10
+  ✓ transition with data set #11
+  ✓ transition with data set #12
+  ✓ transition with data set #13
+
+   PASS  Tests\Unit\SupplierOrderResponsePolicyTest
+  ✓ issued order can be accepted
+  ✓ issued order can be declined
+  ✓ accepted order can be prepared
+  ✓ prepared order can be dispatched
+  ✓ supplier cannot skip preparation
+  ✓ draft order has no actions
+  ✓ cancelled order has no actions
+  ✓ received order has no actions
+  ✓ declined response is terminal
+  ✓ dispatched response is terminal
+  ✓ unknown response is denied
+  ✓ supplier cannot confirm receipt
+  ✓ supplier cannot confirm payment
+
+   PASS  Tests\Unit\SupplierProductLifecycleTest
+  ✓ draft can be activated
+  ✓ active can be archived
+  ✓ archived cannot be reactivated
+  ✓ archived cannot be edited
+  ✓ archive is idempotent
+  ✓ unknown status is rejected
+  ✓ unknown target is rejected
+
+   PASS  Tests\Unit\SupplierQuantityMathTest
+  ✓ exact decimal increase
+  ✓ exact decimal decrease
+  ✓ unchanged quantity
+  ✓ opening quantity
+  ✓ large quantity
+  ✓ negative quantity is rejected
+  ✓ excess precision is rejected
+  ✓ scientific notation is rejected
+
+   PASS  Tests\Unit\SupplierReceiptPolicyTest
+  ✓ declined order cannot receive goods
+  ✓ manual procurement remains supported
+  ✓ accepted order can receive goods
+  ✓ preparing order can receive goods
+  ✓ dispatched order can receive goods
+  ✓ partial receipt can continue
+  ✓ draft order cannot receive goods
+  ✓ cancelled order cannot receive goods
+  ✓ completed order cannot receive goods
+  ✓ unknown response is denied
+  ✓ unknown order status is denied
+
+   PASS  Tests\Unit\SupplierWorkspaceBoundaryTest
+  ✓ missing membership is denied                                    0.01s  
+  ✓ unknown owner type is denied
+  ✓ empty activity identifier is denied
+  ✓ manager is allowed
+  ✓ string operational flag is denied
+  ✓ missing activities are denied
+
+   PASS  Tests\Unit\SupplierWorkspacePolicyTest
+  ✓ individual supplier can manage
+  ✓ inactive workspace is denied
+  ✓ customer is denied
+  ✓ organization owner is allowed
+  ✓ organization member is denied
+  ✓ unapproved activity is denied
+  ✓ marketplace activity is not supplier
+
+   PASS  Tests\Unit\TransferOwnershipTest
+  ✓ actor and customer are distinct
+  ✓ wrong customer is denied
+  ✓ wrong order is denied
+  ✓ legacy unverified binding is denied
+  ✓ independent reviewer is allowed
+  ✓ submitter cannot approve
+  ✓ previous reviewer cannot approve
+  ✓ missing previous reviewer is denied
+  ✓ reference fingerprint named arguments
+
+   PASS  Tests\Unit\TransferReconciliationTest
+  ✓ valid statement matches
+  ✓ wrong amount is rejected
+  ✓ wrong currency is rejected
+  ✓ wrong account is rejected
+  ✓ wrong reference is rejected
+  ✓ pending statement is rejected
+  ✓ debit is not collection
+  ✓ missing bank reference is rejected
+  ✓ transfer lifecycle
+  ✓ unreconciled transfer is not revenue
+
+   PASS  Tests\Unit\WalletBalanceReplayTest
+  ✓ credit replays correctly
+  ✓ debit replays correctly
+  ✓ full debit is allowed
+  ✓ wrong recorded balance is rejected
+  ✓ negative balance is rejected
+  ✓ invalid direction is rejected
+  ✓ zero entry is rejected
+  ✓ limit is enforced
+
+   PASS  Tests\Unit\WalletLedgerTest
+  ✓ transfer preserves total balance
+  ✓ full balance can be transferred
+  ✓ insufficient balance is rejected
+  ✓ zero amount is rejected
+  ✓ negative amount is rejected
+  ✓ negative balance is rejected
+  ✓ balance limit is enforced
+  ✓ compatible accounts are allowed
+  ✓ cross currency transfer is rejected
+  ✓ live account is rejected
+  ✓ frozen account is rejected
+  ✓ same account is rejected
+  ✓ operation digest is deterministic
+  ✓ changed amount changes digest
+
+   PASS  Tests\Unit\WorkforceIntegrityRulesTest
+  ✓ valid closed period
+  ✓ open period
+  ✓ reversed period is invalid
+  ✓ invalid calendar date
+  ✓ leap date
+  ✓ adjacent periods do not overlap
+  ✓ shared end date overlaps
+  ✓ open periods overlap
+  ✓ invalid period throws
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AdministrativeRateLimitIsolationTest
+  ✓ report routes keep security and isolated limits                 0.03s  
+  ✓ report budgets are independent                                  0.13s  
+  ✓ report requests do not consume write budget                     0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  ✓ all appointment routes are registered                           0.04s  
+  ✓ all appointment routes require authentication                   0.04s  
+  ✓ admin routes preserve two factor security                       0.04s  
+  ✓ no appointment mutation uses get                                0.03s  
+  ✓ customer consent route is registered                            0.03s  
+  ✓ expert consent route is preserved                               0.04s  
+  ✓ appointment route names are unique                              0.04s  
+
+
+
+
+
+
+
+
+
+
+
+   FAIL  Tests\Feature\AgriculturalAppointmentSchemaTest
+  ⨯ appointment table exists                                        8.24s  
+  ⨯ required columns exist                                          8.17s  
+  ⨯ foreign keys exist                                              8.14s  
+  ⨯ schedule index exists                                           8.10s  
+  ✓ internal identifiers are hidden                                 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentAuditRouteTest
+  ✓ audit route exists                                              0.04s  
+  ✓ audit requires authentication                                   0.05s  
+  ✓ audit requires super admin                                      0.07s  
+  ✓ audit preserves two factor authentication                       0.08s  
+  ✓ audit is read only                                              0.06s  
+  ✓ audit uses sensitive no cache                                   0.06s  
+  ✓ audit service is resolvable                                     0.07s  
+  ✓ observer is resolvable                                          0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpertDirectoryRouteTest
+  ✓ directory route exists                                          0.06s  
+  ✓ directory is read only                                          0.05s  
+  ✓ directory requires authentication                               0.05s  
+  ✓ directory requires active account                               0.05s  
+  ✓ directory requires super admin                                  0.04s  
+  ✓ directory preserves admin 2fa                                   0.04s  
+  ✓ directory requires secure session                               0.04s  
+  ✓ directory disables sensitive caching                            0.04s  
+  ✓ directory service is resolvable                                 0.05s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpirationScheduleTest
+  ✓ expiration service is resolvable                                0.06s  
+  ✓ expiration command is registered                                0.14s  
+  ✓ expiration command is scheduled every minute                    0.06s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentNotificationRouteTest
+  ✓ three notification routes exist                                 0.06s  
+  ✓ notification routes are authenticated                           0.07s  
+  ✓ notification mutations use post                                 0.06s  
+  ✓ notification services are resolvable                            0.08s  
+  ✓ notification route names are unique                             0.03s  
+
+
+
+
+
+
+
+
+
+   FAIL  Tests\Feature\AppointmentObserverTransactionTest
+  ✓ creation requires transaction                                   0.05s  
+  ✓ status update requires transaction                              0.04s  
+  ✓ unchanged status does not require transaction                   0.04s  
+  ⨯ creation is allowed inside transaction                          8.17s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentSynchronizationSafetyTest
+  ✓ context is shared in current scope                              0.04s  
+  ✓ cancellation requires transaction                               0.05s  
+  ✓ expiration requires transaction                                 0.04s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentTransactionGuardTest
+  ✓ conflict check requires transaction                             0.04s  
+  ✓ cancellation requires transaction                               0.04s  
+  ✓ expiration requires transaction                                 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   FAIL  Tests\Feature\AtomicBatchReservationTest
+  ✓ safe database                                                   0.04s  
+  ✓ reservation service resolves                                    0.06s  
+  ✓ allocation requires transaction                                 0.05s  
+  ✓ resolution requires transaction                                 0.04s  
+  ⨯ monitor report structure                                        8.15s  
+  ⨯ monitor status is valid                                         8.28s  
+  ⨯ monitor does not modify stock                                   8.18s  
+  ✓ monitor route is protected                                      0.05s  
+  ✓ monitor command exists                                          0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   FAIL  Tests\Feature\Authentication\LoginTest
+  ⨯ active user can login
+  ⨯ invalid password is rejected
+  ⨯ unknown email is rejected
+  ⨯ suspended user cannot login
+  ⨯ pending user cannot login
+  ⨯ login requires email
+  ⨯ login requires password
+  ⨯ invalid email format is rejected
+  ⨯ two factor user requires challenge
+  ⨯ successful login updates last login
+  ⨯ successful login creates security event
+  ⨯ failed login creates security event
+
+
+
+
+
+
+^C

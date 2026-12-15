@@ -1,0 +1,142 @@
+.kh-encyclopedia-results {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.kh-encyclopedia-reviewed {
+    display: inline-flex;
+    align-items: center;
+    margin-block-start: 1rem;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    background: #ecfdf3;
+    color: #166534;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+.kh-plant-calendar {
+    display: grid;
+    gap: 1rem;
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid #d5e5da;
+    border-radius: 14px;
+}
+
+.kh-plant-calendar h5 {
+    margin-block-end: .6rem;
+    font-weight: 700;
+}
+
+.kh-plant-months {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .4rem;
+}
+
+.kh-plant-month {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    min-height: 40px;
+    padding: .4rem;
+    background: #f1f5f3;
+    color: #52645a;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: .75rem;
+    text-align: center;
+}
+
+.kh-plant-month.is-planting {
+    background: #dcfce7;
+    border-color: #86c99a;
+    color: #14532d;
+    font-weight: 700;
+}
+
+.kh-plant-month.is-harvest {
+    background: #fef3c7;
+    border-color: #e4c16a;
+    color: #78350f;
+    font-weight: 700;
+}
+
+.kh-plant-muted {
+    font-size: .85rem;
+    line-height: 1.7;
+    opacity: .75;
+}
+
+.kh-scientific-references {
+    margin-block-start: 1rem;
+    border: 1px solid #d5e5da;
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.kh-scientific-references summary {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .6rem;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.kh-scientific-references summary:focus-visible,
+.kh-scientific-source a:focus-visible {
+    outline: 3px solid #15803d;
+    outline-offset: 4px;
+}
+
+.kh-scientific-source {
+    display: grid;
+    gap: .35rem;
+    padding-block: 1rem;
+    border-block-end: 1px solid #d5e5da;
+    overflow-wrap: anywhere;
+}
+
+.kh-scientific-source:last-child {
+    border-block-end: 0;
+    padding-block-end: 0;
+}
+
+.kh-scientific-source p {
+    font-size: .85rem;
+    line-height: 1.6;
+}
+
+.kh-scientific-source a {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    width: fit-content;
+    color: #15803d;
+    text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+    .kh-plant-months {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kh-plant-calendar,
+    .kh-scientific-references {
+        padding: .75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-plant-calendar *,
+    .kh-scientific-references * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

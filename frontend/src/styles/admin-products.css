@@ -1,0 +1,345 @@
+.kh-product-admin {
+    --product-green: #24734b;
+    display: grid;
+    gap: 20px;
+    padding: 24px;
+    color: #20382b;
+}
+
+.kh-product-admin * {
+    box-sizing: border-box;
+}
+
+.kh-product-header,
+.kh-product-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kh-product-header h1 {
+    font-size: 28px;
+    font-weight: 750;
+    margin: 6px 0;
+}
+
+.kh-product-header h2,
+.kh-product-panel h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.kh-product-panel h3 {
+    font-size: 16px;
+    font-weight: 650;
+    margin: 14px 0;
+}
+
+.kh-product-header p,
+.kh-product-panel > p {
+    color: #64756b;
+    margin: 8px 0;
+}
+
+.kh-product-eyebrow {
+    color: #24734b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.kh-product-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+}
+
+.kh-product-summary > div {
+    background: #fff;
+    border: 1px solid #dce6df;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.kh-product-summary small {
+    display: block;
+    color: #64756b;
+}
+
+.kh-product-summary strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 8px;
+    color: #24734b;
+}
+
+.kh-product-panel {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #dce6df;
+    border-radius: 14px;
+}
+
+.kh-product-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 230px), 1fr)
+    );
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.kh-product-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.kh-product-admin input,
+.kh-product-admin select,
+.kh-product-admin textarea {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #ccd9cf;
+    background: #fff;
+    color: #20382b;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.kh-product-admin textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.kh-product-admin input:focus,
+.kh-product-admin select:focus,
+.kh-product-admin textarea:focus {
+    outline: 2px solid #70b88d;
+    outline-offset: 1px;
+}
+
+.kh-product-admin button {
+    border: 1px solid #d5e2d8;
+    background: #f3f8f4;
+    color: #245c3c;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    transition: background .15s ease;
+}
+
+.kh-product-admin button:hover:not(:disabled) {
+    background: #e3f0e7;
+}
+
+.kh-product-admin .kh-product-primary {
+    background: var(--product-green);
+    color: white;
+    border-color: var(--product-green);
+}
+
+.kh-product-admin .kh-product-primary:hover:not(:disabled) {
+    background: #195d3a;
+}
+
+.kh-product-admin button:disabled,
+.kh-product-admin input:disabled,
+.kh-product-admin select:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.kh-product-admin fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.kh-product-table-wrap {
+    overflow-x: auto;
+    margin: 18px 0;
+}
+
+.kh-product-admin table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: start;
+}
+
+.kh-product-admin th,
+.kh-product-admin td {
+    text-align: start;
+    padding: 14px 10px;
+    border-bottom: 1px solid #e7eee9;
+}
+
+.kh-product-admin th {
+    background: #f4f8f5;
+    font-weight: 650;
+}
+
+.kh-product-admin tbody tr:hover {
+    background: #f9fcf9;
+}
+
+.kh-product-slug {
+    display: block;
+    color: #829087;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.kh-product-status {
+    display: inline-block;
+    background: #eef5ef;
+    color: #356447;
+    border: 1px solid #dce8de;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.kh-product-variant,
+.kh-product-science {
+    background: #f7faf7;
+    border: 1px solid #dce8de;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 14px 0;
+}
+
+.kh-product-science small,
+.kh-product-science strong {
+    display: block;
+}
+
+.kh-product-science small {
+    color: #64756b;
+    margin-bottom: 6px;
+}
+
+.kh-product-notice {
+    position: fixed;
+    bottom: 24px;
+    inset-inline-end: 24px;
+    z-index: 1000;
+    background: #e9f7ed;
+    color: #205e39;
+    border: 1px solid #a9d6b7;
+    padding: 14px 18px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #0002;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: calc(100vw - 48px);
+}
+
+.kh-product-notice.is-error {
+    background: #fff0f0;
+    border-color: #efb6b6;
+    color: #a12525;
+}
+
+.kh-product-search {
+    max-width: 420px;
+}
+
+.kh-product-admin [role="alert"]:not(.kh-product-notice) {
+    color: #a12525;
+    margin: 10px 0;
+}
+
+@media (max-width: 640px) {
+    .kh-product-admin {
+        padding: 12px;
+    }
+
+    .kh-product-panel {
+        padding: 14px;
+    }
+
+    .kh-product-header h1 {
+        font-size: 22px;
+    }
+}
+/* KHADRA_PRODUCT_MODAL_V1 */
+
+.kh-product-dialog {
+    width: min(1150px, calc(100vw - 40px));
+    max-width: calc(100vw - 40px);
+    max-height: 92vh;
+    padding: 0;
+    margin: auto;
+    border: 1px solid #dce6df;
+    border-radius: 20px;
+    background: #f3f7f3;
+    color: #20382b;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 24px 90px #0005;
+}
+
+.kh-product-dialog::backdrop {
+    background: rgba(15, 35, 24, .65);
+    backdrop-filter: blur(3px);
+}
+
+.kh-product-dialog-body {
+    padding: 20px;
+    display: grid;
+    gap: 18px;
+}
+
+.kh-product-dialog-body > .kh-product-panel:first-of-type
+> .kh-product-header {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 12px 0;
+    z-index: 10;
+    border-bottom: 1px solid #e4ebe5;
+}
+
+.kh-product-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.kh-product-filter-note {
+    font-size: 12px;
+    color: #64756b;
+}
+
+.kh-product-dialog .kh-product-notice {
+    z-index: 100;
+}
+
+@media (max-width: 640px) {
+    .kh-product-dialog {
+        width: calc(100vw - 16px);
+        max-width: calc(100vw - 16px);
+        max-height: 96vh;
+        border-radius: 12px;
+    }
+
+    .kh-product-dialog-body {
+        padding: 10px;
+    }
+
+    .kh-product-filters {
+        grid-template-columns: 1fr;
+    }
+}

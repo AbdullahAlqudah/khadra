@@ -1,0 +1,98 @@
+
+
+
+  POST       api/v1/admin/commissions/{partner} api.v1.admin.commissions.update › App\Modules\Finance\Http\Controllers\PartnerCommissionController@update
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:super_admin
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:30,1
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:5,1
+  GET|HEAD   api/v1/admin/commissions/{partner}/history api.v1.admin.commissions.history › App\Modules\Finance\Http\Controllers\PartnerCommissionController@history
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:super_admin
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:30,1
+  GET|HEAD   api/v1/admin/partners api.v1.admin.partners.index › App\Modules\Partners\Http\Controllers\AdminPartnerController@index
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.view
+  POST       api/v1/admin/partners/{partnerPublicId}/activities/{activityPublicId}/activate api.v1.admin.partners.activities.activate › App\Modules\Partners\Http\Controllers\PartnerActivationController@activateActivity
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1
+  GET|HEAD   api/v1/admin/partners/{publicId} api.v1.admin.partners.show › App\Modules\Partners\Http\Controllers\AdminPartnerController@show
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.view
+  POST       api/v1/admin/partners/{publicId}/activate api.v1.admin.partners.activate › App\Modules\Partners\Http\Controllers\PartnerActivationController@activate
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:partners.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1
+  POST       api/v1/auth/register/partner api.v1.auth.register.partner › App\Modules\Identity\Http\Controllers\RegistrationController@partner
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ App\Shared\Http\Middleware\EnsureRequiredLegalConsents
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:5,1
+  GET|HEAD   api/v1/partners/{partnerPublicId}/activities/{activityPublicId}/profiles/{profileType} api.v1.partners.activity-profiles.show › App\Modules\Partners\Http\Controllers\PartnerActivityProfileController@show
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1
+  PATCH      api/v1/partners/{partnerPublicId}/activities/{activityPublicId}/profiles/{profileType} api.v1.partners.activity-profiles.update › App\Modules\Partners\Http\Controllers\PartnerActivityProfileController@update
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:20,1
+
+                         Showing [9] routes
+

@@ -1,17 +1,19 @@
-import axios from "axios";
+import { http } from "./api";
 
-export const csrfService = {
-    async initialize() {
-        await axios.get(
-            `${import.meta.env.VITE_BACKEND_URL}/sanctum/csrf-cookie`,
-            {
-                withCredentials: true,
-                withXSRFToken: true,
+let pendingRequest = null;
 
-                headers: {
-                    Accept: "application/json",
-                },
-            }
-        );
-    },
-};
+export function initializeCsrf() {
+    if (!pendingRequest) {
+        pendingRequest = http
+            .get("/sanctum/csrf-cookie")
+            .finally(() => {
+                pendingRequest = null;
+            });
+    }
+
+    return pendingRequest;
+}
+
+export const getCsrfCookie = initializeCsrf;
+
+export default initializeCsrf;

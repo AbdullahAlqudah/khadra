@@ -1,0 +1,7696 @@
+{
+  "startedAt": "2026-12-07T10:23:01.231Z",
+  "pages": [
+    {
+      "route": "/",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "ازرع اليوم.\nلمستقبل أكثر خضرة.",
+        "كل ما تحتاجه للزراعة",
+        "اكتشف المنتجات الزراعية",
+        "الذكاء الاصطناعي الزراعي",
+        "حديقتي",
+        "نمّ أعمالك مع خضراء"
+      ],
+      "controls": 31,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/register",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أنشئ حسابك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/catalog",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "كل ما تحتاجه لحديقتك",
+        "التصنيفات",
+        "تصفح المنتجات"
+      ],
+      "controls": 86,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/services-hub",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "عالمك الزراعي في مكان واحد",
+        "المستشار الزراعي",
+        "الخدمات الزراعية",
+        "دليل الخدمات",
+        "السوق الزراعي",
+        "حديقتي",
+        "الموسوعة الزراعية",
+        "الخبراء الزراعيون",
+        "تأجير المعدات",
+        "خطط الاشتراك",
+        "مركز المعرفة",
+        "خدمة العملاء",
+        "مؤسساتي",
+        "انضم كشريك"
+      ],
+      "controls": 22,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/encyclopedia",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "الموسوعة النباتية"
+      ],
+      "controls": 12,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/growing-advisor",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "المستشار الزراعي"
+      ],
+      "controls": 6,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/experts",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/experts",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "دليل الخبراء الزراعيين",
+        "لا توجد نتائج",
+        "هل تحتاج إلى خدمة زراعية؟"
+      ],
+      "controls": 4,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/agricultural-services",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "الخدمات الزراعية"
+      ],
+      "controls": 8,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/equipment-rentals",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "المعدات الزراعية"
+      ],
+      "controls": 3,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/membership-plans",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/membership-plans",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "خطط الاشتراك"
+      ],
+      "controls": 3,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/content-center",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "خضراء للمعرفة والمجتمع"
+      ],
+      "controls": 7,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/discover-services",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "اكتشف عالم خضراء",
+        "الزراعة والمعرفة",
+        "الخدمات الزراعية",
+        "المعرفة والمجتمع"
+      ],
+      "controls": 12,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "مستقبل أكثر خضرة",
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "ازرع اليوم.\nلمستقبل أكثر خضرة.",
+        "كل ما تحتاجه للزراعة",
+        "اكتشف المنتجات الزراعية",
+        "الذكاء الاصطناعي الزراعي",
+        "حديقتي",
+        "نمّ أعمالك مع خضراء"
+      ],
+      "controls": 27,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/register",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أنشئ حسابك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/catalog",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "كل ما تحتاجه لحديقتك",
+        "التصنيفات",
+        "تصفح المنتجات"
+      ],
+      "controls": 83,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/services-hub",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "عالمك الزراعي في مكان واحد",
+        "المستشار الزراعي",
+        "الخدمات الزراعية",
+        "دليل الخدمات",
+        "السوق الزراعي",
+        "حديقتي",
+        "الموسوعة الزراعية",
+        "الخبراء الزراعيون",
+        "تأجير المعدات",
+        "خطط الاشتراك",
+        "مركز المعرفة",
+        "خدمة العملاء",
+        "مؤسساتي",
+        "انضم كشريك"
+      ],
+      "controls": 22,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/encyclopedia",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "الموسوعة النباتية"
+      ],
+      "controls": 12,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/growing-advisor",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "المستشار الزراعي"
+      ],
+      "controls": 6,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/experts",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/experts",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "دليل الخبراء الزراعيين",
+        "لا توجد نتائج",
+        "هل تحتاج إلى خدمة زراعية؟"
+      ],
+      "controls": 4,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/agricultural-services",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "الخدمات الزراعية"
+      ],
+      "controls": 8,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/equipment-rentals",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "المعدات الزراعية"
+      ],
+      "controls": 3,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/membership-plans",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/membership-plans",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "خطط الاشتراك"
+      ],
+      "controls": 3,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/content-center",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "خضراء للمعرفة والمجتمع"
+      ],
+      "controls": 7,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/discover-services",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "اكتشف عالم خضراء",
+        "الزراعة والمعرفة",
+        "الخدمات الزراعية",
+        "المعرفة والمجتمع"
+      ],
+      "controls": 12,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "finalUrl": "http://localhost:5173/auth/login",
+      "status": 200,
+      "title": "KHADRA | خضراء",
+      "headings": [
+        "أهلاً بعودتك"
+      ],
+      "controls": 9,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      ],
+      "apiErrors": [
+        {
+          "status": 401,
+          "url": "http://localhost:8000/api/v1/auth/me"
+        }
+      ],
+      "failedRequests": []
+    }
+  ],
+  "issues": [
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/auth/login\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-agave\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-aglaonema\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-almond-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-aloe-vera\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-amaryllis-bulbs\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-apple-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-apricot-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-barrel-cactus\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-basil\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-bougainvillea\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cactus-mix\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-calathea\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-carnation\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-carrot-seeds\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cherry-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-chrysanthemum\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-coco-peat\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-compost\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-coriander\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cucumber-seeds\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/auth/login\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-agave\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-aglaonema\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-almond-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-aloe-vera\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-amaryllis-bulbs\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-apple-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-apricot-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-barrel-cactus\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-basil\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-bougainvillea\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cactus-mix\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-calathea\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-carnation\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-carrot-seeds\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cherry-tree\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-chrysanthemum\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-coco-peat\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-compost\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-coriander\",\"type\":null,\"disabled\":false}"
+    },
+    {
+      "severity": "REVIEW",
+      "route": "/catalog",
+      "type": "Unnamed control",
+      "detail": "{\"tag\":\"A\",\"text\":\"\",\"href\":\"/catalog/demo-cucumber-seeds\",\"type\":null,\"disabled\":false}"
+    }
+  ],
+  "controls": [
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "السوق",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تسجيل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تصفح السوق",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "اكتشف ما يمكنك زراعته",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "السوق الزراعي\n\nاكتشف النباتات والأشجار والمستلزمات الزراعية.\n\nاستكشف",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية\n\nخدمات الزراعة والصيانة وتنسيق الحدائق.\n\nاستكشف",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تأجير المعدات\n\nاكتشف المعدات الزراعية المتاحة للتأجير.\n\nاستكشف",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة الزراعية\n\nتعرف على النباتات واحتياجاتها الزراعية.\n\nاستكشف",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي\n\nاكتشف النباتات المناسبة لظروف الزراعة لديك.\n\nاستكشف",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "خطط الاشتراك\n\nاستكشف الخطط والخدمات المتاحة.\n\nاستكشف",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أغاف\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أجلونيما\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "لوز\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "ألوفيرا\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أمارلس\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تفاح\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "مشمش\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "صبار كروي\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "جميع المنتجات",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "اكتشف الأدوات",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "ابدأ الآن",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "إنشاء حساب أعمال",
+      "href": "/auth/register?type=business",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "جميع خدمات خضراء",
+      "href": "/services-hub",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المحتوى الزراعي",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إنشاء حساب",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تسجيل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المتجر",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "السلة",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "جميع المنتجات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "النباتات العطرية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأبصال والدرنات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الصباريات والعصاريات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "نباتات الزينة المزهرة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأشجار المثمرة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأدوات الزراعية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "النباتات الداخلية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأصص وأنظمة الري",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التربة وبيئات الزراعة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "بذور الخضراوات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أغاف",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أجلونيما",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "لوز",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "ألوفيرا",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أمارلس",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تفاح",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "مشمش",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "صبار كروي",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "ريحان",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "جهنمية",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تربة صباريات",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "كلاثيا",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "قرنفل",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "بذور جزر",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "كرز",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أقحوان",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "كوكوبيت",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "كومبوست",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "كزبرة",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "بذور خيار",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": "button",
+      "disabled": true
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة الزراعية\nاستكشف المعلومات العلمية المنشورة.",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي\nقيّم ظروف الزراعة لديك.",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية\nاستكشف الخدمات الزراعية المهنية المتاحة.",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي\nأدر نباتاتك وسجلات العناية بها.",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انضم إلى خضراء",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "جميع الخدمات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التسوق",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الزراعة والتعلم",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الخدمات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأعمال",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/discover-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/experts",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/customer-support",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "desktop",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "مسح الفلاتر",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي\nقيّم ظروف الزراعة لديك.",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف المنتجات\nابحث في كتالوج المنتجات المنشورة.",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية\nاستكشف الخدمات الزراعية المهنية المتاحة.",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي\nأدر نباتاتك وسجلات العناية بها.",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "ابحث عن النباتات المناسبة",
+      "href": null,
+      "type": "submit",
+      "disabled": true
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إعادة ضبط",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "desktop",
+      "tag": "A",
+      "text": "استكشف الخدمات",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "دليل الخدمات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/membership-plans",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/membership-plans",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/membership-plans",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "المقالات والأخبار",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الأسئلة الشائعة",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الإعلانات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "الحملات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/content-center",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخبراء الزراعيون",
+      "href": "/experts",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "موسوعة النباتات",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الذكاء الاصطناعي الزراعي",
+      "href": "/agricultural-ai",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "السوق الزراعي",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "تأجير المعدات",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "خطط الاشتراك",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "مركز المعرفة",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "desktop",
+      "tag": "A",
+      "text": "دعم العملاء",
+      "href": "/customer-support",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "desktop",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تسجيل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تصفح السوق",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "اكتشف ما يمكنك زراعته",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "السوق الزراعي\n\nاكتشف النباتات والأشجار والمستلزمات الزراعية.\n\nاستكشف",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية\n\nخدمات الزراعة والصيانة وتنسيق الحدائق.\n\nاستكشف",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تأجير المعدات\n\nاكتشف المعدات الزراعية المتاحة للتأجير.\n\nاستكشف",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الموسوعة الزراعية\n\nتعرف على النباتات واحتياجاتها الزراعية.\n\nاستكشف",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي\n\nاكتشف النباتات المناسبة لظروف الزراعة لديك.\n\nاستكشف",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "خطط الاشتراك\n\nاستكشف الخطط والخدمات المتاحة.\n\nاستكشف",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أغاف\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أجلونيما\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "لوز\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "ألوفيرا\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أمارلس\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تفاح\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "مشمش\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "صبار كروي\n\nعرض التفاصيل والأسعار\n\nعرض المنتج",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "جميع المنتجات",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "اكتشف الأدوات",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "ابدأ الآن",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "إنشاء حساب أعمال",
+      "href": "/auth/register?type=business",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "جميع خدمات خضراء",
+      "href": "/services-hub",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المحتوى الزراعي",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/auth/login",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إنشاء حساب",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/auth/register",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تسجيل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "السلة",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "جميع المنتجات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "النباتات العطرية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأبصال والدرنات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الصباريات والعصاريات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "نباتات الزينة المزهرة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأشجار المثمرة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأدوات الزراعية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "النباتات الداخلية",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأصص وأنظمة الري",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التربة وبيئات الزراعة",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "بذور الخضراوات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أغاف",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-agave",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أجلونيما",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-aglaonema",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "لوز",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-almond-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "ألوفيرا",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-aloe-vera",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أمارلس",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-amaryllis-bulbs",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تفاح",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-apple-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "مشمش",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-apricot-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "صبار كروي",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-barrel-cactus",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "ريحان",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-basil",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "جهنمية",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-bougainvillea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تربة صباريات",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cactus-mix",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "كلاثيا",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-calathea",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "قرنفل",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-carnation",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "بذور جزر",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-carrot-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "كرز",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cherry-tree",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أقحوان",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-chrysanthemum",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "كوكوبيت",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-coco-peat",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "كومبوست",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-compost",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "كزبرة",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-coriander",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "بذور خيار",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "عرض التفاصيل والأسعار",
+      "href": "/catalog/demo-cucumber-seeds",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": "button",
+      "disabled": true
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الموسوعة الزراعية\nاستكشف المعلومات العلمية المنشورة.",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي\nقيّم ظروف الزراعة لديك.",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية\nاستكشف الخدمات الزراعية المهنية المتاحة.",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/catalog",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي\nأدر نباتاتك وسجلات العناية بها.",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انضم إلى خضراء",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "جميع الخدمات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التسوق",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الزراعة والتعلم",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الخدمات",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأعمال",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/discover-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/experts",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمة",
+      "href": "/customer-support",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/services-hub",
+      "device": "mobile",
+      "tag": "A",
+      "text": "سجل الدخول",
+      "href": "/auth/login",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "مسح الفلاتر",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي\nقيّم ظروف الزراعة لديك.",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف المنتجات\nابحث في كتالوج المنتجات المنشورة.",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية\nاستكشف الخدمات الزراعية المهنية المتاحة.",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/encyclopedia",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي\nأدر نباتاتك وسجلات العناية بها.",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/growing-advisor",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "ابحث عن النباتات المناسبة",
+      "href": null,
+      "type": "submit",
+      "disabled": true
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/my-garden",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "بحث",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إعادة ضبط",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/experts",
+      "device": "mobile",
+      "tag": "A",
+      "text": "استكشف الخدمات",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الموسوعة",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "دليل الخدمات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/agricultural-services",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/equipment-rentals",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/membership-plans",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/membership-plans",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/membership-plans",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/agricultural-ai",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer-support",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "المقالات والأخبار",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الأسئلة الشائعة",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الإعلانات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "الحملات",
+      "href": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "السابق",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/content-center",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "التالي",
+      "href": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخبراء الزراعيون",
+      "href": "/experts",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "موسوعة النباتات",
+      "href": "/encyclopedia",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "المستشار الزراعي",
+      "href": "/growing-advisor",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الذكاء الاصطناعي الزراعي",
+      "href": "/agricultural-ai",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "حديقتي",
+      "href": "/my-garden",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "السوق الزراعي",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الخدمات الزراعية",
+      "href": "/agricultural-services",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "تأجير المعدات",
+      "href": "/equipment-rentals",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "خطط الاشتراك",
+      "href": "/membership-plans",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "مركز المعرفة",
+      "href": "/content-center",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/discover-services",
+      "device": "mobile",
+      "tag": "A",
+      "text": "دعم العملاء",
+      "href": "/customer-support",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/workspaces",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/profile",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/security",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/organizations",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/verification",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/account/partner",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/cart",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/customer/orders",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/partner/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/employee/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "انتقل إلى المحتوى",
+      "href": "#main-content",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "KHADRA\nخضراء",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الكتالوج",
+      "href": "/catalog",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "الرئيسية",
+      "href": "/",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "English",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "إظهار كلمة المرور",
+      "href": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "نسيت كلمة المرور؟",
+      "href": "/auth/forgot-password",
+      "type": null,
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "BUTTON",
+      "text": "تسجيل الدخول",
+      "href": null,
+      "type": "submit",
+      "disabled": false
+    },
+    {
+      "route": "/admin/dashboard",
+      "device": "mobile",
+      "tag": "A",
+      "text": "أنشئ حساباً",
+      "href": "/auth/register",
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "blockedRequests": [],
+  "limitations": [
+    "Guest browser tests only.",
+    "No business mutations were allowed.",
+    "Button inventory does not prove button functionality.",
+    "Protected routes require authenticated acceptance tests.",
+    "External destinations were not visited."
+  ],
+  "finishedAt": "2026-12-07T10:25:02.774Z"
+}

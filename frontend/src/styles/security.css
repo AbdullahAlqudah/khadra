@@ -1,0 +1,307 @@
+.security-page {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: #183e30;
+}
+
+.security-page * {
+    box-sizing: border-box;
+}
+
+.security-hero {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 30px;
+    border-radius: 22px;
+    background: linear-gradient(125deg, #153f30, #2d6a4f);
+    color: #fff;
+}
+
+.security-hero-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    background: rgba(255,255,255,.12);
+    color: #b7e4c7;
+}
+
+.security-eyebrow {
+    color: #b7e4c7;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.security-hero h1 {
+    margin: 7px 0;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 800;
+    color: #fff;
+}
+
+.security-hero p {
+    margin: 0;
+    color: #d8eee0;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.security-card,
+.security-password-card {
+    background: #fff;
+    border: 1px solid #dce7df;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(27,67,50,.045);
+}
+
+.security-card {
+    padding: 28px;
+    display: grid;
+    gap: 24px;
+}
+
+.security-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.security-icon {
+    display: grid;
+    place-items: center;
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #e9f5ed;
+    color: #2d6a4f;
+}
+
+.security-page h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    font-weight: 750;
+    color: #183e30;
+}
+
+.security-card-heading p,
+.security-password-title p {
+    margin: 0;
+    color: #687b70;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.security-notice,
+.security-instructions {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border-radius: 13px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.security-notice {
+    background: #fffbeb;
+    border: 1px solid #f0e2b6;
+    color: #795719;
+}
+
+.security-notice p {
+    margin: 4px 0 0;
+}
+
+.security-notice svg,
+.security-instructions svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.security-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.security-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 12px;
+    border: 1px solid #dce7df;
+    border-radius: 12px;
+    background: #f7faf7;
+    font-size: 13px;
+}
+
+.security-step span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: #2d6a4f;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.security-instructions {
+    background: #f2f8f4;
+    border: 1px solid #d9eade;
+    color: #28533c;
+}
+
+.security-instructions ol {
+    margin: 8px 0 0;
+    padding-inline-start: 22px;
+}
+
+.security-instructions li {
+    margin: 5px 0;
+}
+
+.security-factor-content {
+    padding-top: 22px;
+    border-top: 1px solid #e4ebe6;
+}
+
+.security-page .account-panel {
+    display: grid;
+    gap: 18px;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.security-page .account-stack,
+.security-page form {
+    display: grid;
+    gap: 18px;
+}
+
+.security-page .account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.security-page label {
+    font-size: 14px;
+    font-weight: 650;
+    color: #234b37;
+}
+
+.security-page input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    padding: 13px 16px;
+    border: 1px solid #cbdcd0;
+    border-radius: 11px;
+    background: #f8fbf9;
+    color: #173e2d;
+    font: inherit;
+    outline: none;
+}
+
+.security-page input:focus {
+    border-color: #40916c;
+    box-shadow: 0 0 0 3px rgba(64,145,108,.13);
+}
+
+.security-page .account-primary,
+.security-page button[type="submit"]:not(.account-danger) {
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 11px;
+    background: #2d6a4f;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.security-page button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.security-page button:focus-visible,
+.security-page summary:focus-visible {
+    outline: 3px solid #74c69d;
+    outline-offset: 3px;
+}
+
+.security-page code {
+    overflow-wrap: anywhere;
+}
+
+.security-password-card summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 24px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.security-password-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.security-password-title {
+    flex: 1;
+}
+
+.security-chevron {
+    color: #597267;
+    transition: transform .2s ease;
+}
+
+.security-password-card[open] .security-chevron {
+    transform: rotate(180deg);
+}
+
+.security-password-content {
+    padding: 24px;
+    border-top: 1px solid #e4ebe6;
+}
+
+@media (max-width: 650px) {
+    .security-page {
+        gap: 16px;
+    }
+
+    .security-card,
+    .security-hero,
+    .security-password-card summary,
+    .security-password-content {
+        padding: 18px;
+    }
+
+    .security-hero-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .security-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .security-notice,
+    .security-instructions {
+        padding: 14px;
+    }
+}

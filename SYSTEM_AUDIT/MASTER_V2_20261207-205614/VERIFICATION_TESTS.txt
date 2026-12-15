@@ -1,0 +1,12 @@
+
+
+
+   PASS  Tests\Unit\OperationsPaymentPolicyTest
+  ✓ active paid subscription requires verification
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  ✓ external capture requires verifi… 0.01s  
+
+  Tests:    2 passed (3 assertions)
+  Duration: 0.38s
+

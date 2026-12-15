@@ -1,0 +1,1812 @@
+[
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/action-center",
+        "name":  "api.v1.admin.erp.action-center",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\ErpActionCenterController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-erp-action-center:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/action-center/batches",
+        "name":  "api.v1.admin.erp.action-center.batches",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\ErpActionCenterController@batches",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-erp-action-center:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/action-center/stock",
+        "name":  "api.v1.admin.erp.action-center.stock",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\ErpActionCenterController@stock",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-erp-action-center:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/business-operations",
+        "name":  "api.v1.admin.erp.business-operations",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\BusinessOperationsReportController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.erp.business-operations:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/operations",
+        "name":  "api.v1.admin.erp.operations",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\ErpOperationsController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.erp.operations:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/readiness",
+        "name":  "api.v1.admin.erp.readiness",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\ErpReadinessController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.erp.readiness:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/erp/workflow-audit",
+        "name":  "api.v1.admin.erp.workflow-audit",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsWorkflowAuditController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/commerce-monitor",
+        "name":  "api.v1.admin.finance.commerce-monitor",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\CommerceFinancialMonitorController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.finance.commerce-monitor:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/external-payments",
+        "name":  "api.v1.admin.finance.external-payments",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\ExternalPaymentMonitorController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.finance.external-payments:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/financial-readiness",
+        "name":  "api.v1.admin.finance.financial-readiness",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinancialReadinessController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.finance.financial-readiness:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/monetization-integrity",
+        "name":  "api.v1.admin.finance.monetization-integrity",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\MonetizationIntegrityController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.finance.monetization-integrity:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/overview",
+        "name":  "api.v1.admin.finance.overview",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@overview",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/payment-reconciliation/{transfer}",
+        "name":  "api.v1.admin.finance.payment-reconciliation",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\TransferReconciliationController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.finance.payment-reconciliation:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/payments",
+        "name":  "api.v1.admin.finance.payments",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@payments",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/reconciliation",
+        "name":  "api.v1.admin.finance.reconciliation",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@reconciliation",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-finance-reconciliation:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/refunds",
+        "name":  "api.v1.admin.finance.refunds",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@refunds",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/sellers",
+        "name":  "api.v1.admin.finance.sellers",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@sellers",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/subscription-report",
+        "name":  "api.v1.admin.finance.subscription-report",
+        "action":  "App\\Modules\\Subscriptions\\Http\\Controllers\\SubscriptionFinancialController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.finance.subscription-report:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/transfer-integrity",
+        "name":  "api.v1.admin.finance.transfer-integrity",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\TransferIntegrityController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.finance.transfer-integrity:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/transfers",
+        "name":  "api.v1.admin.finance.transfers.index",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\AdminTransferController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-finance-transfers:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/transfers/overview",
+        "name":  "api.v1.admin.finance.transfers.overview",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\AdminTransferController@overview",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-finance-transfers:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/transfers/{transfer}/history",
+        "name":  "api.v1.admin.finance.transfers.history",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\TransferReviewHistoryController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin.finance.transfers.history:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/finance/transfers/{transfer}/review",
+        "name":  "api.v1.admin.finance.transfers.review",
+        "action":  "App\\Modules\\Commerce\\Http\\Controllers\\AdminTransferController@review",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1,khadra-admin-finance-transfers:",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-transfer-review:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/trial-balance",
+        "name":  "api.v1.admin.finance.trial-balance",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\FinanceController@trialBalance",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/finance/wallet-integrity",
+        "name":  "api.v1.admin.finance.wallet-integrity",
+        "action":  "App\\Modules\\Finance\\Http\\Controllers\\WalletIntegrityController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,khadra-admin.finance.wallet-integrity:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/inventory/batch-allocations",
+        "name":  "api.v1.admin.inventory.batch-allocations",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\BatchAllocationMonitorController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.inventory.batch-allocations:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/inventory/integrity",
+        "name":  "api.v1.admin.inventory.integrity",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\InventoryIntegrityController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.inventory.integrity:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/balances",
+        "name":  "api.v1.admin.inventory.balances.index",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\AdminInventoryController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:inventory.view"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/balances",
+        "name":  "api.v1.admin.inventory.balances.store",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\AdminInventoryController@storeBalance",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:inventory.create",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,inventory-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/balances/{balance}/adjustments",
+        "name":  "api.v1.admin.inventory.balances.adjust",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\AdminInventoryController@adjust",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:inventory.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,inventory-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/transfers",
+        "name":  "api.v1.admin.inventory.transfers.index",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\StockTransferController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:inventory.view"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/transfers",
+        "name":  "api.v1.admin.inventory.transfers.store",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\StockTransferController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:inventory.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,inventory-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/inventory/organizations/{organization}/warehouses",
+        "name":  "api.v1.admin.inventory.warehouses.store",
+        "action":  "App\\Modules\\Inventory\\Http\\Controllers\\AdminInventoryController@storeWarehouse",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:warehouses.create",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,inventory-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/operations/currencies",
+        "name":  "api.v1.operations.currencies",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsController@currencies",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/operations/deliveries/{delivery}/history",
+        "name":  "api.v1.admin.operations.deliveries.history",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\DeliveryHistoryController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/operations/plans/{record}/features",
+        "name":  "api.v1.operations.feature",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsController@feature",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/operations/{resource}",
+        "name":  "api.v1.operations.index",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/operations/{resource}",
+        "name":  "api.v1.operations.store",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/operations/{resource}/{record}/transition",
+        "name":  "api.v1.operations.transition",
+        "action":  "App\\Modules\\Logistics\\Http\\Controllers\\OperationsController@transition",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:30,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/employees",
+        "name":  "api.v1.admin.workforce.employees.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/employees",
+        "name":  "api.v1.admin.workforce.employees.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/employees/{organizationPublicId}/{publicId}",
+        "name":  "api.v1.admin.workforce.employees.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/employees/{organizationPublicId}/{publicId}",
+        "name":  "api.v1.admin.workforce.employees.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PATCH",
+        "uri":  "api/v1/admin/workforce/employees/{organizationPublicId}/{publicId}/status",
+        "name":  "api.v1.admin.workforce.employees.status",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeController@changeStatus",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/integrity",
+        "name":  "api.v1.admin.workforce.integrity",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceIntegrityController",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:5,1,khadra-admin.workforce.integrity:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments",
+        "name":  "api.v1.admin.workforce.employee-assignments.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeAssignmentController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments",
+        "name":  "api.v1.admin.workforce.employee-assignments.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeAssignmentController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId}",
+        "name":  "api.v1.admin.workforce.employee-assignments.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeAssignmentController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId}",
+        "name":  "api.v1.admin.workforce.employee-assignments.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeAssignmentController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PATCH",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId}/end",
+        "name":  "api.v1.admin.workforce.employee-assignments.end",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeAssignmentController@end",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance",
+        "name":  "api.v1.admin.workforce.employee-attendance.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/check-in",
+        "name":  "api.v1.admin.workforce.employee-attendance.check-in",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@checkIn",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}",
+        "name":  "api.v1.admin.workforce.employee-attendance.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/approve",
+        "name":  "api.v1.admin.workforce.employee-attendance.approve",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@approve",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/check-out",
+        "name":  "api.v1.admin.workforce.employee-attendance.check-out",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@checkOut",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/reject",
+        "name":  "api.v1.admin.workforce.employee-attendance.reject",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminAttendanceController@reject",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations",
+        "name":  "api.v1.admin.workforce.employee-compensations.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeCompensationController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations",
+        "name":  "api.v1.admin.workforce.employee-compensations.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeCompensationController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId}",
+        "name":  "api.v1.admin.workforce.employee-compensations.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeCompensationController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId}",
+        "name":  "api.v1.admin.workforce.employee-compensations.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeCompensationController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId}/approve",
+        "name":  "api.v1.admin.workforce.employee-compensations.approve",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeCompensationController@approve",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents",
+        "name":  "api.v1.admin.workforce.employee-documents.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeDocumentController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents",
+        "name":  "api.v1.admin.workforce.employee-documents.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeDocumentController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId}",
+        "name":  "api.v1.admin.workforce.employee-documents.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeDocumentController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId}",
+        "name":  "api.v1.admin.workforce.employee-documents.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeDocumentController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId}/download",
+        "name":  "api.v1.admin.workforce.employee-documents.download",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeDocumentController@download",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules",
+        "name":  "api.v1.admin.workforce.employee-schedules.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeScheduleController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules",
+        "name":  "api.v1.admin.workforce.employee-schedules.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeScheduleController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId}",
+        "name":  "api.v1.admin.workforce.employee-schedules.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeScheduleController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId}",
+        "name":  "api.v1.admin.workforce.employee-schedules.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeScheduleController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId}/cancel",
+        "name":  "api.v1.admin.workforce.employee-schedules.cancel",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminEmployeeScheduleController@cancel",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/shifts",
+        "name":  "api.v1.admin.workforce.shifts.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminShiftController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/shifts",
+        "name":  "api.v1.admin.workforce.shifts.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminShiftController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId}",
+        "name":  "api.v1.admin.workforce.shifts.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminShiftController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId}",
+        "name":  "api.v1.admin.workforce.shifts.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminShiftController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PATCH",
+        "uri":  "api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId}/status",
+        "name":  "api.v1.admin.workforce.shifts.status",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminShiftController@changeStatus",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs",
+        "name":  "api.v1.admin.workforce.work-logs.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminWorkLogController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs",
+        "name":  "api.v1.admin.workforce.work-logs.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminWorkLogController@save",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.create",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,work-log-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog}",
+        "name":  "api.v1.admin.workforce.work-logs.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminWorkLogController@save",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,work-log-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog}/decision",
+        "name":  "api.v1.admin.workforce.work-logs.decision",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminWorkLogController@decide",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.approve",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,work-log-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog}/submit",
+        "name":  "api.v1.admin.workforce.work-logs.submit",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminWorkLogController@submit",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:work_logs.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,work-log-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams",
+        "name":  "api.v1.admin.workforce.teams.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams",
+        "name":  "api.v1.admin.workforce.teams.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.create",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,team-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams/departments",
+        "name":  "api.v1.admin.workforce.teams.departments",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@departments",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.create"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members",
+        "name":  "api.v1.admin.workforce.teams.members.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@members",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members",
+        "name":  "api.v1.admin.workforce.teams.members.join",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@join",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,team-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PATCH",
+        "uri":  "api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members/{memberId}/end",
+        "name":  "api.v1.admin.workforce.teams.members.end",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\AdminTeamController@end",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.view",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Spatie\\Permission\\Middleware\\PermissionMiddleware:teams.update",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:10,1,team-write:"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/{module}",
+        "name":  "api.v1.admin.workforce.index",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceStructureController@index",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "POST",
+        "uri":  "api/v1/admin/workforce/{module}",
+        "name":  "api.v1.admin.workforce.store",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceStructureController@store",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "GET|HEAD",
+        "uri":  "api/v1/admin/workforce/{module}/{publicId}",
+        "name":  "api.v1.admin.workforce.show",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceStructureController@show",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PUT",
+        "uri":  "api/v1/admin/workforce/{module}/{publicId}",
+        "name":  "api.v1.admin.workforce.update",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceStructureController@update",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    },
+    {
+        "domain":  null,
+        "method":  "PATCH",
+        "uri":  "api/v1/admin/workforce/{module}/{publicId}/status",
+        "name":  "api.v1.admin.workforce.status",
+        "action":  "App\\Modules\\Workforce\\Http\\Controllers\\Admin\\WorkforceStructureController@changeStatus",
+        "middleware":  [
+                           "api",
+                           "App\\Shared\\Http\\Middleware\\EnsureStatefulSession",
+                           "App\\Shared\\Http\\Middleware\\PreventSensitiveResponseCaching",
+                           "Illuminate\\Auth\\Middleware\\Authenticate:web",
+                           "App\\Shared\\Http\\Middleware\\EnsureSessionSecurityVersion",
+                           "App\\Shared\\Http\\Middleware\\EnsureAccountIsActive",
+                           "App\\Shared\\Http\\Middleware\\EnsureAdministrativeTwoFactor",
+                           "Spatie\\Permission\\Middleware\\RoleMiddleware:admin|super_admin",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:60,1",
+                           "Illuminate\\Routing\\Middleware\\ThrottleRequests:20,1"
+                       ],
+        "path":  null
+    }
+]

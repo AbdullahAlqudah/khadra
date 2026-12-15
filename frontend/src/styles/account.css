@@ -1,0 +1,560 @@
+/* KHADRA ACCOUNT DESIGN SYSTEM START */
+
+.account-shell {
+    --account-green: #28664d;
+    --account-dark: #173f30;
+    --account-muted: #64766c;
+    --account-border: #dfe7e1;
+    --account-surface: #ffffff;
+
+    min-height: 100vh;
+    background: #f5f6f2;
+    color: var(--account-dark);
+    font-family: inherit;
+    line-height: 1.65;
+}
+
+.account-shell * {
+    box-sizing: border-box;
+}
+
+.account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 76px;
+    padding: 14px clamp(20px, 5vw, 80px);
+    background: #ffffff;
+    border-bottom: 1px solid var(--account-border);
+}
+
+.account-header > strong {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.account-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--account-green);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.account-back:hover {
+    text-decoration: underline;
+}
+
+.account-shell[dir="rtl"] .account-back svg,
+[dir="rtl"] .account-shell .account-back svg {
+    transform: rotate(180deg);
+}
+
+.account-container {
+    width: min(1440px, 100%);
+    margin: 0 auto;
+    padding: 30px clamp(18px, 4vw, 56px) 60px;
+}
+
+.account-heading {
+    margin-bottom: 26px;
+}
+
+.account-heading h1 {
+    margin: 0 0 5px;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.account-heading p {
+    margin: 0;
+    color: var(--account-muted);
+    font-size: 14px;
+}
+
+.account-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 26px;
+}
+
+.account-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: sticky;
+    top: 24px;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--account-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(23,63,48,.035);
+}
+
+.account-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 49px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #52675a;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .15s, color .15s;
+}
+
+.account-nav-link svg {
+    flex-shrink: 0;
+}
+
+.account-nav-link:hover {
+    background: #f0f6f1;
+    color: var(--account-green);
+}
+
+.account-nav-link.active,
+.account-nav-link[aria-current="page"] {
+    background: #e6f2e9;
+    border-color: #cfe4d5;
+    color: #205b40;
+    font-weight: 750;
+}
+
+.account-content {
+    width: 100%;
+    min-width: 0;
+}
+
+.account-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.account-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 25px;
+    border: 1px solid #dfe7e1;
+    border-radius: 16px;
+    background: white;
+}
+
+.account-panel h2 {
+    margin: 0;
+    color: #173f30;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.account-panel p {
+    line-height: 1.75;
+}
+
+.account-panel form {
+    display: grid;
+    gap: 18px;
+}
+
+.account-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.account-field label,
+.account-field > span {
+    font-size: 14px;
+    font-weight: 650;
+    color: #234b37;
+}
+
+.account-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.account-field select,
+.account-field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d2dfd5;
+    border-radius: 10px;
+    background: #f9fbf9;
+    color: #173f30;
+    font: inherit;
+    font-size: 14px;
+}
+
+.account-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.account-field input:focus,
+.account-field select:focus,
+.account-field textarea:focus {
+    outline: 2px solid #83bd9b;
+    outline-offset: 1px;
+    border-color: #40916c;
+}
+
+.account-field input::placeholder,
+.account-field textarea::placeholder {
+    color: #819087;
+}
+
+.account-primary,
+.account-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s;
+}
+
+.account-primary {
+    background: #28664d;
+    color: #ffffff;
+}
+
+.account-primary:hover {
+    background: #1d513b;
+}
+
+.account-secondary {
+    background: #ffffff;
+    border-color: #d5e1d8;
+    color: #28664d;
+}
+
+.account-secondary:hover {
+    background: #edf5ef;
+}
+
+.account-primary:disabled,
+.account-secondary:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.account-shell :focus-visible {
+    outline: 2px solid #40916c;
+    outline-offset: 3px;
+}
+
+.account-shell .account-table-wrapper,
+.account-shell .account-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.account-shell table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.account-shell th,
+.account-shell td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e7ede8;
+    text-align: start;
+}
+
+.account-shell th {
+    background: #f1f6f2;
+    color: #28533c;
+    font-weight: 700;
+}
+
+.account-shell tbody tr:hover {
+    background: #fafcfb;
+}
+
+.account-shell .account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+}
+
+.account-shell .account-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.account-shell .security-page {
+    max-width: none;
+    gap: 18px;
+}
+
+.account-shell .security-hero {
+    padding: 22px 24px;
+    border-radius: 16px;
+}
+
+.account-shell .security-hero-icon {
+    width: 52px;
+    height: 52px;
+}
+
+.account-shell .security-hero h1 {
+    font-size: 25px;
+}
+
+.account-shell .security-card {
+    padding: 24px;
+    gap: 18px;
+}
+
+@media (max-width: 1000px) {
+    .account-layout {
+        grid-template-columns: 215px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .account-shell .security-steps {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .account-header {
+        min-height: 65px;
+        padding: 12px 16px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .account-header > strong {
+        font-size: 17px;
+    }
+
+    .account-container {
+        padding: 20px 14px 40px;
+    }
+
+    .account-heading h1 {
+        font-size: 23px;
+    }
+
+    .account-layout {
+        grid-template-columns: minmax(0,1fr);
+        gap: 16px;
+    }
+
+    .account-sidebar {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 9px;
+        gap: 7px;
+    }
+
+    .account-nav-link {
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-height: 42px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .account-panel {
+        padding: 18px;
+    }
+
+    .account-shell .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-shell .security-card,
+    .account-shell .security-hero {
+        padding: 18px;
+    }
+
+    .account-shell .security-hero h1 {
+        font-size: 21px;
+    }
+}
+
+/* KHADRA ACCOUNT DESIGN SYSTEM END */
+
+/* Two-factor authentication */
+
+.account-danger {
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid #e6b9b9;
+    border-radius: 10px;
+    background: #fff1f0;
+    color: #a52a2a;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.account-danger:hover {
+    background: #ffe2df;
+}
+
+.account-danger:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.account-recovery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    background: #fffaf0;
+    border: 1px solid #e8d9b8;
+    border-radius: 12px;
+}
+
+.account-recovery p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #77613a;
+}
+
+.account-recovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.account-recovery-grid code {
+    display: block;
+    padding: 12px;
+    text-align: center;
+    background: #fff;
+    border: 1px dashed #d8c7a4;
+    border-radius: 8px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+@media (max-width: 540px) {
+    .account-recovery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Shared account navigation */
+
+.account-quick-links {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.account-quick-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #1b4332;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.account-quick-link svg {
+    flex-shrink: 0;
+    color: #2d6a4f;
+}
+
+.account-quick-link:hover {
+    background: #edf7ef;
+    border-color: #95d5b2;
+}
+
+.member-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 200px;
+    white-space: normal;
+}
+
+.member-role-editor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.member-role-editor select {
+    min-height: 36px;
+    padding: 7px 12px;
+    border: 1px solid #e1e8e2;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #1b4332;
+    font: inherit;
+}
+
+.member-role-editor button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.member-confirmation {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e6b9b9;
+    border-radius: 10px;
+    background: #fffafa;
+    box-sizing: border-box;
+}
+
+.member-confirmation strong {
+    display: block;
+    margin-bottom: 8px;
+    color: #a52a2a;
+}
+
+.member-confirmation p {
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 540px) {
+    .account-quick-links {
+        grid-template-columns: 1fr;
+    }
+}

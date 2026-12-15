@@ -1,0 +1,149 @@
+.kw-workspace,
+.wallet-balance-panel {
+    display: grid;
+    gap: 18px;
+    padding: clamp(16px, 3vw, 28px);
+    margin-block: 20px;
+    border: 1px solid #dce7df;
+    border-radius: 20px;
+    background: #fff;
+    color: #20392b;
+    min-width: 0;
+}
+
+.kw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.kw-header h2,
+.kw-workspace h3,
+.wallet-balance-panel h2 {
+    margin: 0;
+}
+
+.kw-eyebrow {
+    display: block;
+    color: #52785f;
+    font-size: .8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.kw-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
+}
+
+.kw-card,
+.wallet-balance-panel article {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    border: 1px solid #e0e9e2;
+    background: #f8fbf8;
+    padding: 18px;
+    border-radius: 14px;
+    overflow-wrap: anywhere;
+}
+
+.kw-card strong {
+    font-size: clamp(1.15rem, 2vw, 1.7rem);
+    font-variant-numeric: tabular-nums;
+}
+
+.kw-card span {
+    font-size: .88rem;
+    color: #52665a;
+}
+
+.kw-notice {
+    border-inline-start: 3px solid #b88a36;
+    background: #fffbef;
+    padding: 14px;
+    border-radius: 8px;
+    color: #6e531e;
+    line-height: 1.6;
+}
+
+.kw-list {
+    display: grid;
+    border: 1px solid #e0e9e2;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.kw-list-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid #e0e9e2;
+}
+
+.kw-list-row:last-child {
+    border-bottom: 0;
+}
+
+.kw-button,
+.wallet-balance-panel button {
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 16px;
+    background: #28643e;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.kw-button:disabled,
+.wallet-balance-panel button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.kw-button:focus-visible,
+.wallet-balance-panel button:focus-visible {
+    outline: 3px solid #80b697;
+    outline-offset: 3px;
+}
+
+.kw-error {
+    color: #a62929 !important;
+}
+
+.kw-status-active {
+    color: #24613c !important;
+    font-weight: 700;
+}
+
+.kw-status-disabled {
+    color: #65716a !important;
+}
+
+.wallet-balance-panel section {
+    display: grid;
+    gap: 12px;
+}
+
+.wallet-balance-panel p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .kw-list-row {
+        align-items: flex-start;
+    }
+
+    .kw-workspace,
+    .wallet-balance-panel {
+        padding: 14px;
+        border-radius: 14px;
+    }
+}

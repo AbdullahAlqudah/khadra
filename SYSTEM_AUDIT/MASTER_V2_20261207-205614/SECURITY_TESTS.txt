@@ -1,0 +1,171 @@
+
+
+
+
+
+   PASS  Tests\Feature\AdministrativeRateLimitIsolationTest
+  ✓ report routes keep security and…  0.22s  
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  ✓ admin routes preserve two factor… 0.04s  
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\LoginTest
+  ✓ successful login creates securit… 0.18s  
+  ✓ failed login creates security ev… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\SessionSecurityTest
+  ✓ guest cannot access me endpoint   0.06s  
+  ✓ authenticated user can access me  0.07s  
+  ✓ login creates security fingerpri… 0.08s  
+  ✓ logout terminates session         0.09s  
+  ✓ security version change invalida… 0.06s  
+  ✓ password change invalidates sess… 0.07s  
+  ✓ suspended account loses session…  0.07s  
+  ✓ sensitive response is not cachea… 0.06s  
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorChallengeTest
+  ✓ security version change invalida… 0.07s  
+
+
+
+   PASS  Tests\Feature\ErpActionCenterTest
+  ✓ routes require full security      0.04s  
+
+
+
+   PASS  Tests\Feature\ErpOperationsTest
+  ✓ operations route security         0.03s  
+
+
+
+   PASS  Tests\Feature\ExternalPaymentRouteTest
+  ✓ payment monitor requires admin s… 0.03s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\IdentityRelationshipsTest
+  ✓ user can have security settings   0.05s  
+  ✓ security secrets are hidden       0.04s  
+  ✓ security attributes are protecte… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\LogisticsCustomerCareSecurityTest
+  ✓ database is isolated              0.04s  
+  ✓ customer care routes require aut… 0.03s  
+  ✓ admin customer care preserves se… 0.03s  
+  ✓ delivery history is read only an… 0.03s  
+  ✓ operations audit is protected     0.03s  
+  ✓ guest cannot read customer ticke… 0.04s  
+  ✓ guest cannot read admin tickets   0.03s  
+  ✓ guest cannot read delivery histo… 0.04s  
+  ✓ guest cannot access operations a… 0.04s  
+  ✓ customer care mutations do not u… 0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\MonetizationIntegrationTest
+  ✓ admin route security              0.03s  
+  ✓ entitlements route security       0.03s  
+
+
+
+   PASS  Tests\Feature\OperationsWorkflowAuditTest
+  ✓ admin routes require two factor…  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Security\AdminRouteProtectionTest
+  ✓ admin api routes are registered   0.03s  
+  ✓ admin api routes require authent… 0.05s  
+  ✓ admin api routes require two fac… 0.03s  
+  ✓ admin api routes require active…  0.03s  
+  ✓ admin api routes require session… 0.03s  
+  ✓ admin api routes disable sensiti… 0.03s  
+  ✓ admin api routes require roles o… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\TransferApiSecurityTest
+  ✓ admin routes require full securi… 0.03s  
+  ✓ customer routes require authenti… 0.03s  
+  ✓ customer response hides internal… 0.04s  
+  ✓ admin response contains review f… 0.03s  
+  ✓ transfer review service is resol… 0.03s  
+
+
+
+   PASS  Tests\Feature\TransferIntegrityTest
+  ✓ audit route requires full admin…  0.03s  
+
+  Tests:    45 passed (1786 assertions)
+  Duration: 2.62s
+

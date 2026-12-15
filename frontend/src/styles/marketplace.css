@@ -1,0 +1,283 @@
+.km-store {
+    min-height: 100vh;
+    background: #f5f7f2;
+    color: #193e30;
+}
+
+.km-container {
+    width: min(1440px, 94%);
+    margin-inline: auto;
+}
+
+.km-header {
+    background: #174735;
+    color: white;
+}
+
+.km-header-inner {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.km-brand,
+.km-nav,
+.km-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.km-brand {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.km-header a {
+    color: white;
+    text-decoration: none;
+}
+
+.km-main {
+    padding-block: 32px 64px;
+}
+
+.km-hero {
+    padding: clamp(28px, 6vw, 76px);
+    border-radius: 28px;
+    background: linear-gradient(120deg, #dcebd4, #eff5e7);
+}
+
+.km-hero h1,
+.km-detail h1 {
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 800;
+    margin-block: 16px;
+}
+
+.km-hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+.km-eyebrow {
+    color: #327858;
+    font-weight: 700;
+}
+
+.km-search {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 740px;
+    background: white;
+    border-radius: 15px;
+    padding: 10px 16px;
+}
+
+.km-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+}
+
+.km-search button,
+.km-card-button {
+    background: #24684b;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.km-section {
+    margin-top: 36px;
+}
+
+.km-section h2 {
+    font-size: 25px;
+    font-weight: 750;
+    margin-bottom: 20px;
+}
+
+.km-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.km-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.km-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #dce7dc;
+    border-radius: 30px;
+    padding: 10px 17px;
+}
+
+.km-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.km-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #dce6dd;
+    border-radius: 20px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.km-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #193e3012;
+}
+
+.km-product-image {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: #e5efe0;
+    color: #75a387;
+}
+
+.km-card-body {
+    padding: 20px;
+}
+
+.km-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.km-card-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.km-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.km-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #dce6dd;
+    border-radius: 24px;
+}
+
+.km-detail .km-product-image {
+    border-radius: 18px;
+}
+
+.km-detail-content {
+    padding: 16px;
+}
+
+.km-detail-content h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin-block: 28px 16px;
+}
+
+.km-variants {
+    display: grid;
+    gap: 10px;
+}
+
+.km-variants > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #dce6dd;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.km-offers {
+    margin-top: 28px;
+}
+
+.km-message {
+    padding: 32px;
+    background: white;
+    border-radius: 16px;
+    margin-block: 24px;
+}
+
+.km-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 32px;
+    background: #174735;
+    color: white;
+}
+
+@media (max-width: 1050px) {
+    .km-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .km-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .km-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .km-detail {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .km-card-body {
+        padding: 14px;
+    }
+
+    .km-header-actions {
+        gap: 12px;
+    }
+
+    .km-brand {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .km-grid {
+        grid-template-columns: 1fr;
+    }
+}

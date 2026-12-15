@@ -1,0 +1,326 @@
+
+========== VERIFICATION ROUTES ==========
+
+
+
+  GET|HEAD   api/v1/admin/verification/requests api.v1.admin.verification.requests.index › App\Modules\Identity\Verification\Http\Controllers\VerificationAdminController@index
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-admin-1
+  GET|HEAD   api/v1/admin/verification/requests/{publicId} api.v1.admin.verification.requests.show › App\Modules\Identity\Verification\Http\Controllers\VerificationAdminController@show
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-admin-2
+  POST       api/v1/admin/verification/requests/{publicId}/claim api.v1.admin.verification.requests.claim › App\Modules\Identity\Verification\Http\Controllers\VerificationAdminController@claim
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:20,1,verification-admin-3
+  POST       api/v1/admin/verification/requests/{publicId}/decision api.v1.admin.verification.requests.decision › App\Modules\Identity\Verification\Http\Controllers\VerificationAdminController@decide
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:20,1,verification-admin-4
+  GET|HEAD   api/v1/admin/verification/requests/{publicId}/documents/{documentPublicId}/download api.v1.admin.verification.documents.download › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentManagementController@reviewerDownload
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:20,1,verification-management-6
+  POST       api/v1/admin/verification/requests/{publicId}/release api.v1.admin.verification.requests.release › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentManagementController@releaseReviewer
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Spatie\Permission\Middleware\RoleMiddleware:admin|super_admin
+             ⇂ App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.view
+             ⇂ Spatie\Permission\Middleware\PermissionMiddleware:verifications.approve
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1,verification-management-7
+  POST       api/v1/qualifications/{publicId}/verification api.v1.qualifications.verification.store › App\Modules\Identity\Verification\Http\Controllers\ProfessionalQualificationController@requestVerification
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:5,1,verification-management-5
+  GET|HEAD   api/v1/verification/requests api.v1.verification.requests.index › App\Modules\Identity\Verification\Http\Controllers\VerificationRequestController@index
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-2
+  POST       api/v1/verification/requests api.v1.verification.requests.store › App\Modules\Identity\Verification\Http\Controllers\VerificationRequestController@store
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1,verification-3
+  GET|HEAD   api/v1/verification/requests/{publicId} api.v1.verification.requests.show › App\Modules\Identity\Verification\Http\Controllers\VerificationRequestController@show
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-4
+  POST       api/v1/verification/requests/{publicId}/cancel api.v1.verification.requests.cancel › App\Modules\Identity\Verification\Http\Controllers\VerificationSubmissionController@cancel
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:5,1,verification-10
+  GET|HEAD   api/v1/verification/requests/{publicId}/documents api.v1.verification.documents.index › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentController@index
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-5
+  POST       api/v1/verification/requests/{publicId}/documents api.v1.verification.documents.store › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentController@store
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1,verification-6
+  DELETE     api/v1/verification/requests/{publicId}/documents/{documentPublicId} api.v1.verification.documents.destroy › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentManagementController@destroy
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:10,1,verification-management-1
+  GET|HEAD   api/v1/verification/requests/{publicId}/documents/{documentPublicId}/download api.v1.verification.documents.download › App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentController@download
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:20,1,verification-8
+  POST       api/v1/verification/requests/{publicId}/submit api.v1.verification.requests.submit › App\Modules\Identity\Verification\Http\Controllers\VerificationSubmissionController@submit
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:5,1,verification-9
+  GET|HEAD   api/v1/verification/types api.v1.verification.types › App\Modules\Identity\Verification\Http\Controllers\VerificationRequestController@types
+             ⇂ api
+             ⇂ App\Shared\Http\Middleware\EnsureStatefulSession
+             ⇂ App\Shared\Http\Middleware\PreventSensitiveResponseCaching
+             ⇂ Illuminate\Auth\Middleware\Authenticate:web
+             ⇂ App\Shared\Http\Middleware\EnsureSessionSecurityVersion
+             ⇂ App\Shared\Http\Middleware\EnsureAccountIsActive
+             ⇂ Illuminate\Routing\Middleware\ThrottleRequests:60,1,verification-1
+
+                        Showing [17] routes
+
+EXIT CODE: 0
+
+========== FAILED QUEUE JOBS ==========
+
+
+
+   INFO  No failed jobs found.  
+
+EXIT CODE: 0
+
+========== SCHEDULED TASKS ==========
+
+
+
+  */5 * * * *  php artisan khadra:expire-approvals  Next Due: 4 دقائق من الآن
+  *   * * * *  php artisan khadra:expire-stock-reservations  Next Due: 52 ثانية من الآن
+  */5 * * * *  php artisan khadra:expire-verifications  Next Due: 4 دقائق من الآن
+  *   * * * *  php artisan khadra:expire-agricultural-appointments  Next Due: 52 ثانية من الآن
+  0   * * * *  php artisan khadra:commerce-monitor  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:inventory-integrity  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:workforce-integrity  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:batch-allocation-integrity  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:monetization-integrity  Next Due: 4 دقائق من الآن
+  *   * * * *  php artisan khadra:subscriptions-expire  Next Due: 52 ثانية من الآن
+  0   * * * *  php artisan khadra:transfer-integrity  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:wallet-integrity  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:financial-readiness  Next Due: 4 دقائق من الآن
+  0   0 * * *  php artisan khadra:wallet-history-audit  Next Due: 11 ساعة من الآن
+  0   * * * *  php artisan khadra:erp-action-center  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:operations-workflow-audit  Next Due: 4 دقائق من الآن
+  0   * * * *  php artisan khadra:business-operations  Next Due: 4 دقائق من الآن
+
+EXIT CODE: 0
+
+========== MIGRATION STATUS ==========
+
+
+
+  Migration name ........... Batch / Status  
+  0001_01_01_000000_create_users_table  [1] Ran  
+  0001_01_01_000001_create_cache_table  [1] Ran  
+  0001_01_01_000002_create_jobs_table  [1] Ran  
+  2026_11_26_184316_upgrade_users_for_khadra_identity  [2] Ran  
+  2026_11_26_184317_create_personal_access_tokens_table  [2] Ran  
+  2026_11_26_195612_create_geography_tables  [2] Ran  
+  2026_11_26_195612_create_measurement_tables  [2] Ran  
+  2026_11_26_195612_create_reference_data_tables  [2] Ran  
+  2026_11_26_195946_create_organization_tables  [2] Ran  
+  2026_11_26_200006_create_user_settings_tables  [2] Ran  
+  2026_11_26_200212_create_permission_tables  [2] Ran  
+  2026_11_26_201238_create_customer_partner_tables  [2] Ran  
+  2026_11_26_201239_create_business_activity_tables  [2] Ran  
+  2026_11_26_201240_create_authorization_scopes_table  [2] Ran  
+  2026_11_26_201241_create_address_tables  [2] Ran  
+  2026_11_26_201242_create_branch_tables  [2] Ran  
+  2026_11_26_201243_create_media_tables  [2] Ran  
+  2026_11_26_201244_add_avatar_foreign_key_to_users_table  [2] Ran  
+  2026_11_26_202312_create_verification_tables  [2] Ran  
+  2026_11_26_202314_create_professional_profile_tables  [2] Ran  
+  2026_11_26_202316_create_partner_profile_tables  [2] Ran  
+  2026_11_26_202621_create_department_position_tables  [2] Ran  
+  2026_11_26_202624_create_employee_tables  [2] Ran  
+  2026_11_26_202626_create_workforce_team_tables  [2] Ran  
+  2026_11_26_202628_create_workforce_attendance_tables  [2] Ran  
+  2026_11_26_203114_create_system_settings_table  [2] Ran  
+  2026_11_26_203116_create_notifications_table  [2] Ran  
+  2026_11_26_203119_create_legal_policy_tables  [2] Ran  
+  2026_11_26_203121_create_approval_workflow_tables  [2] Ran  
+  2026_11_26_203123_create_audit_security_tables  [2] Ran  
+  2026_11_26_203125_create_transaction_infrastructure_tables  [2] Ran  
+  2026_11_27_102511_add_last_used_totp_step_to_user_security_settings_table  [3] Ran  
+  2026_11_27_103954_add_security_lifecycle_fields_to_user_security_settings_table  [4] Ran  
+  2026_11_27_110235_add_membership_role_to_organization_members_table  [5] Ran  
+  2026_11_29_120000_create_catalog_and_inventory_foundation  [6] Ran  
+  2026_11_29_130000_create_marketplace_checkout_tables  [6] Ran  
+  2026_11_29_140000_create_marketplace_payment_tables  [6] Ran  
+  2026_11_29_150000_create_marketplace_shipments  [6] Ran  
+  2026_11_29_160000_create_marketplace_returns  [6] Ran  
+  2026_11_29_170000_create_marketplace_settlements  [6] Ran  
+  2026_11_29_180000_create_marketplace_journal  [7] Ran  
+  2026_11_29_180000_create_stock_transfers_table  [7] Ran  
+  2026_11_29_190000_create_procurement_orders_and_receipts  [8] Ran  
+  2026_11_29_190000_create_procurement_preview_archive  [9] Ran  
+  2026_11_29_190000_create_procurement_tables  [10] Ran  
+  2026_11_29_200000_create_advanced_inventory_tables  [10] Ran  
+  2026_11_29_210000_create_agricultural_knowledge_tables  [10] Ran  
+  2026_11_29_220000_create_growing_advisor_sessions_table  [11] Ran  
+  2026_11_29_230000_create_ai_infrastructure_tables  [11] Ran  
+  2026_11_30_000000_create_garden_management_tables  [12] Ran  
+  2026_11_30_010000_create_services_and_nursery_tables  [13] Ran  
+  2026_11_30_020000_create_agricultural_projects_tables  [13] Ran  
+  2026_11_30_040000_create_partner_commission_policies_table  [14] Ran  
+  2026_11_30_050000_create_marketplace_invoices_table  [15] Ran  
+  2026_11_30_060000_create_subscription_logistics_equipment_tables  [16] Ran  
+  2026_11_30_070000_create_quality_warranty_crm_tables  [17] Ran  
+  2026_11_30_080000_create_corporate_sustainability_content_tables  [18] Ran  
+  2026_12_04_150000_create_product_specification_tables  [19] Ran  
+  2026_12_06_150000_create_agricultural_service_appointments_table  [25] Ran  
+  2026_12_06_160000_create_agricultural_appointment_responses_table  [26] Ran  
+  2026_12_06_170000_create_agricultural_appointment_events_table  [27] Ran  
+  2026_12_06_170100_create_agricultural_appointment_notifications_table  [28] Ran  
+  2026_12_06_190000_create_stock_batch_allocations_table  [29] Ran  
+  2026_12_07_120000_create_external_payment_events_table  [20] Ran  
+  2026_12_07_130000_create_payment_transfer_records_table  [21] Ran  
+  2026_12_07_140000_add_customer_binding_to_payment_transfers  [22] Ran  
+  2026_12_07_150000_create_payment_transfer_reviews_table  [23] Ran  
+  2026_12_07_160000_create_wallet_ledger_tables  [24] Ran  
+
+EXIT CODE: 0
+
+========== QUEUE WORKER PROCESSES ==========
+
+ProcessId Name   
+--------- ----   
+    18276 php.exe
+
+
+
+
+========== VERIFICATION DATABASE STATUS ==========
+
+
+QUEUE CONNECTION: database
+
+TABLE: jobs
+COUNT: 0
+COLUMNS: id, queue, payload, attempts, reserved_at, available_at, created_at
+
+TABLE: failed_jobs
+COUNT: 0
+COLUMNS: id, uuid, connection, queue, payload, exception, failed_at
+
+TABLE: verification_requests
+COUNT: 5
+COLUMNS: id, public_id, request_number, verification_type_id, user_id, organization_id, partner_id, partner_activity_id, submitted_by_user_id, assigned_to_user_id, status, applicant_notes, submitted_at, resolved_at, expires_at, created_at, updated_at
+[
+    {
+        "status": "approved",
+        "total": 2
+    },
+    {
+        "status": "draft",
+        "total": 3
+    }
+]
+
+TABLE: verification_documents
+COUNT: 6
+COLUMNS: id, public_id, verification_request_id, media_file_id, document_type, document_number, issuing_authority, issued_at, expires_at, status, review_notes, created_at, updated_at
+[
+    {
+        "status": "approved",
+        "total": 2
+    },
+    {
+        "status": "pending",
+        "total": 4
+    }
+]
+EXIT CODE: 0

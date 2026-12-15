@@ -1,0 +1,9 @@
+C:\xampp\htdocs\khadra\backend\tests\Feature\Organizations\OrganizationInvitationTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Organizations\OrganizationMembershipTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Organizations\OrganizationModelTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Partners\PartnerActivityTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Partners\PartnerModelTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Partners\PartnerProfileTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\FoundingPartnerEligibilityTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\PartnerCommissionBoundaryTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\PartnerCommissionServiceTest.php

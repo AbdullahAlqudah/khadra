@@ -1,0 +1,245 @@
+
+
+
+
+
+   PASS  Tests\Unit\AdminDashboardAccessTest
+  ✓ admin only sees authorized secti… 0.24s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  ✓ self approval is denied           0.05s  
+  ✓ suspended user is denied          0.04s  
+  ✓ unverified user is denied         0.04s  
+  ✓ request assigned to another user… 0.04s  
+  ✓ organization scope requires orga… 0.03s  
+  ✓ unknown scope is denied           0.03s  
+  ✓ missing role and permission are…  0.04s  
+  ✓ missing scoped permission is den… 0.03s  
+  ✓ correct scoped role can approve   0.03s  
+  ✓ wrong organization permission is… 0.03s  
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  ✓ all appointment routes require a… 0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentAuditRouteTest
+  ✓ audit requires authentication     0.03s  
+  ✓ audit preserves two factor authe… 0.03s  
+
+
+
+   PASS  Tests\Feature\AppointmentExpertDirectoryRouteTest
+  ✓ directory requires authenticatio… 0.03s  
+
+
+
+   PASS  Tests\Feature\AppointmentNotificationRouteTest
+  ✓ notification routes are authenti… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\LoginTest
+  ✓ active user can login             0.15s  
+  ✓ invalid password is rejected      0.06s  
+  ✓ unknown email is rejected         0.06s  
+  ✓ suspended user cannot login       0.06s  
+  ✓ pending user cannot login         0.06s  
+  ✓ login requires email              0.04s  
+  ✓ login requires password           0.05s  
+  ✓ invalid email format is rejected  0.06s  
+  ✓ two factor user requires challen… 0.07s  
+  ✓ successful login updates last lo… 0.08s  
+  ✓ successful login creates securit… 0.06s  
+  ✓ failed login creates security ev… 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\SessionSecurityTest
+  ✓ guest cannot access me endpoint   0.06s  
+  ✓ authenticated user can access me  0.07s  
+  ✓ login creates security fingerpri… 0.07s  
+  ✓ logout terminates session         0.08s  
+  ✓ security version change invalida… 0.07s  
+  ✓ password change invalidates sess… 0.10s  
+  ✓ suspended account loses session…  0.07s  
+  ✓ sensitive response is not cachea… 0.09s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorChallengeTest
+  ✓ valid otp completes login         0.10s  
+  ✓ challenge requires pending login  0.05s  
+  ✓ invalid otp is rejected           0.07s  
+  ✓ expired challenge is rejected     0.08s  
+  ✓ password change invalidates chal… 0.08s  
+  ✓ security version change invalida… 0.08s  
+  ✓ suspended user cannot complete c… 0.07s  
+  ✓ recovery code completes login     0.09s  
+  ✓ recovery code cannot be reused    0.09s  
+  ✓ otp cannot be reused              0.05s  
+  ✓ challenge requires authenticatio… 0.04s  
+  ✓ otp and recovery code cannot be…  0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorManagementTest
+  ✓ guest cannot access two factor s… 0.06s  
+  ✓ two factor is disabled by defaul… 0.09s  
+  ✓ user can start two factor setup   0.08s  
+  ✓ setup requires correct password   0.05s  
+  ✓ user can confirm two factor setu… 0.10s  
+  ✓ expired setup cannot be confirme… 0.07s  
+  ✓ two factor secret is encrypted    0.03s  
+  ✓ user can disable two factor       0.11s  
+  ✓ user can regenerate recovery cod… 0.13s  
+  ✓ setup response cannot be cached   0.07s  
+
+
+
+   PASS  Tests\Feature\CommerceFinancialMonitorTest
+  ✓ monitor requires authentication   0.03s  
+
+
+
+   PASS  Tests\Feature\InventoryIntegrityAuditTest
+  ✓ route requires authentication     0.04s  
+
+
+
+   PASS  Tests\Feature\LogisticsCustomerCareSecurityTest
+  ✓ customer care routes require aut… 0.04s  
+
+
+
+   PASS  Tests\Feature\OperationsWorkflowAuditTest
+  ✓ customer routes require authenti… 0.03s  
+
+
+
+   PASS  Tests\Feature\PaymentAvailabilityTest
+  ✓ payment methods route is authent… 0.03s  
+
+
+
+   PASS  Tests\Feature\Security\AdminRouteProtectionTest
+  ✓ admin api routes require authent… 0.04s  
+
+
+
+   PASS  Tests\Feature\SubscriptionLifecycleIntegrationTest
+  ✓ renewal route is authenticated    0.03s  
+
+
+
+   PASS  Tests\Feature\TransferApiSecurityTest
+  ✓ customer routes require authenti… 0.03s  
+
+
+
+   PASS  Tests\Feature\WalletIntegrationTest
+  ✓ wallet routes are authenticated…  0.03s  
+
+  Tests:    67 passed (530 assertions)
+  Duration: 4.59s
+

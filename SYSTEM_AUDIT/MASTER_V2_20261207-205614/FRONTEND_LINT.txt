@@ -1,0 +1,6 @@
+
+> frontend@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 236ms on 338 files with 104 rules using 12 threads.

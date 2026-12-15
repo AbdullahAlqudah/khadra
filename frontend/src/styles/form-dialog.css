@@ -1,0 +1,115 @@
+.kh-form-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(720px, calc(100% - 32px));
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 48px);
+    border: 1px solid #dce8df;
+    border-radius: 20px;
+    background: #fff;
+    color: #1b4332;
+    box-shadow: 0 24px 80px #102d2033;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.kh-form-dialog::backdrop {
+    background: rgb(15 35 25 / 55%);
+    backdrop-filter: blur(3px);
+}
+
+.kh-form-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 22px 26px;
+    background: #fff;
+    border-bottom: 1px solid #e3ebe5;
+}
+
+.kh-form-dialog-header h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.kh-form-dialog-header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #53665a;
+    line-height: 1.8;
+}
+
+.kh-form-dialog-close {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #dce8df;
+    border-radius: 12px;
+    background: #f6faf7;
+    color: #24523a;
+    cursor: pointer;
+}
+
+.kh-form-dialog-close:hover {
+    background: #e7f2ea;
+}
+
+.kh-form-dialog-close:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.kh-form-dialog-content {
+    padding: 24px 26px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kh-form-dialog-content form {
+    min-width: 0;
+}
+
+.kh-form-dialog :focus-visible {
+    outline: 3px solid #40916c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .kh-form-dialog {
+        width: calc(100% - 16px);
+        max-width: calc(100% - 16px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 16px;
+    }
+
+    .kh-form-dialog-header,
+    .kh-form-dialog-content {
+        padding: 16px;
+    }
+
+    .kh-form-dialog-header h2 {
+        font-size: 18px;
+    }
+
+    .kh-form-dialog-content input,
+    .kh-form-dialog-content select,
+    .kh-form-dialog-content textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .kh-form-dialog .account-primary,
+    .kh-form-dialog .account-secondary {
+        min-height: 44px;
+    }
+}

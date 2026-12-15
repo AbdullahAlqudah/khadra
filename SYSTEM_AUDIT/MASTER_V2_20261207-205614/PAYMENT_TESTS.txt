@@ -1,0 +1,174 @@
+
+
+
+   PASS  Tests\Unit\OperationsPaymentPolicyTest
+  ✓ free pending subscription         0.01s  
+  ✓ paid pending subscription
+  ✓ active paid subscription requires verification
+  ✓ free active subscription
+  ✓ paid rental is not verified
+  ✓ active paid rental requires review
+  ✓ closed rental
+  ✓ negative amount is invalid
+  ✓ fractional minor amount is invalid
+  ✓ unknown resource is invalid
+  ✓ unknown status requires review
+  ✓ large amount is not converted to float
+  ✓ no unverified payment methods
+
+   PASS  Tests\Unit\OrderPaymentReconciliationTest
+  ✓ valid transfer is eligible        0.03s  
+  ✓ paid order is rejected
+  ✓ expired order is rejected
+  ✓ wrong customer is rejected
+  ✓ unmatched transfer is rejected
+  ✓ missing review is rejected
+  ✓ self review is rejected
+  ✓ wrong amount is rejected
+  ✓ wrong currency is rejected
+  ✓ duplicate capture is rejected
+  ✓ pending payment is rejected
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  ✓ available sandbox
+  ✓ disabled sandbox
+  ✓ expired order
+  ✓ closed order
+  ✓ transfer blocks sandbox
+  ✓ pending sandbox can resume
+  ✓ duplicate attempts block payment
+  ✓ sandbox capture is not real revenue
+  ✓ paid without capture requires review
+  ✓ external capture requires verification
+  ✓ captured pending order is blocked
+  ✓ transfer and attempt conflict
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\PaymentFoundationTest
+  ✓ exact amount and currency         0.21s  
+  ✓ invalid amounts are rejected      0.07s  
+  ✓ refund limits                     0.03s  
+  ✓ disabled gateway                  0.03s  
+  ✓ unknown gateway                   0.03s  
+  ✓ stripe requires credentials       0.03s  
+  ✓ unimplemented gateway stays disa… 0.03s  
+  ✓ valid webhook signature           0.04s  
+  ✓ invalid webhook signature         0.04s  
+  ✓ expired webhook                   0.03s  
+  ✓ modified webhook payload          0.03s  
+  ✓ transfer reference normalization  0.03s  
+  ✓ invalid transfer reference        0.04s  
+
+   PASS  Tests\Unit\StripeEventPolicyTest
+  ✓ invalid payment object is reject… 0.01s  
+  ✓ invalid payment id is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\StripePaymentClientTest
+  ✓ create intent uses idempotency k… 0.06s  
+  ✓ retrieve intent                   0.03s  
+  ✓ valid capture                     0.03s  
+  ✓ wrong amount is rejected          0.04s  
+  ✓ test mode cannot confirm live pa… 0.03s  
+  ✓ pending payment is not capture    0.03s  
+  ✓ stripe not exposed to checkout y… 0.03s  
+  ✓ provider failure                  0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\ExternalPaymentRouteTest
+  ✓ stripe webhook route exists       0.04s  
+  ✓ payment monitor requires admin s… 0.03s  
+
+
+
+   PASS  Tests\Feature\FinancialReadinessTest
+  ✓ all payment providers are report… 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentAvailabilityTest
+  ✓ disabled methods are not exposed  0.03s  
+  ✓ sandbox is explicitly simulation  0.03s  
+  ✓ configured stripe is not yet ava… 0.03s  
+  ✓ transfer cannot be started by co… 0.04s  
+  ✓ payment methods route is authent… 0.03s  
+  ✓ unknown provider is unavailable   0.03s  
+  ✓ wallet is unavailable             0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentDatabaseIntegrationTest
+  ✓ external payment table exists     0.04s  
+  ✓ transfer table exists             0.05s  
+  ✓ external event duplicate is prev… 0.06s  
+  ✓ payment monitors are readable     0.05s  
+
+
+
+   PASS  Tests\Feature\PaymentReconciliationRouteTest
+  ✓ reconciliation route is read onl… 0.03s  
+
+  Tests:    74 passed (132 assertions)
+  Duration: 1.92s
+

@@ -1,0 +1,205 @@
+.kh-action-toast {
+    position: fixed;
+    z-index: 2147483000;
+    bottom: 24px;
+    inset-inline-end: 24px;
+    width: min(440px, calc(100vw - 48px));
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    color: #173e32;
+    border: 1px solid #d9e7df;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(20, 55, 40, .18);
+    box-sizing: border-box;
+    animation: kh-feedback-enter .2s ease-out;
+}
+
+.kh-toast-icon,
+.kh-confirm-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #e2f4e9;
+    color: #25634e;
+    border-radius: 50%;
+}
+
+.kh-toast-icon {
+    width: 46px;
+    height: 46px;
+}
+
+.kh-toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.kh-toast-content strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.kh-toast-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.kh-toast-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 9px;
+    background: #f0f5f1;
+    color: #31594a;
+    cursor: pointer;
+}
+
+.kh-action-toast.is-error {
+    border-color: #efb8b8;
+}
+
+.kh-action-toast.is-error .kh-toast-icon,
+.kh-confirm-dialog.is-danger .kh-confirm-icon {
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.kh-confirm-dialog {
+    position: fixed;
+    inset: auto 0 24px;
+    margin: 0 auto;
+    width: min(500px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    overflow: auto;
+    padding: 0;
+    border: 1px solid #dce7df;
+    border-radius: 20px;
+    background: white;
+    color: #173e32;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .22);
+    box-sizing: border-box;
+}
+
+.kh-confirm-dialog::backdrop {
+    background: rgba(13, 39, 30, .58);
+    backdrop-filter: blur(3px);
+}
+
+.kh-confirm-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e5ebe6;
+}
+
+.kh-confirm-header h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.kh-confirm-body {
+    padding: 24px;
+    text-align: center;
+}
+
+.kh-confirm-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 18px;
+}
+
+.kh-confirm-body > p {
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.kh-confirm-body .onboarding-actions,
+.kh-confirm-body .business-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e5ebe6;
+}
+
+.kh-confirm-body .onboarding-actions button,
+.kh-confirm-body .business-actions button {
+    flex: 1;
+    min-height: 46px;
+    justify-content: center;
+}
+
+.kh-confirm-error {
+    padding: 12px;
+    margin-top: 16px;
+    background: #fff1f1;
+    border: 1px solid #efb8b8;
+    border-radius: 10px;
+    color: #b42318;
+    overflow-wrap: anywhere;
+}
+
+.admin-business .kh-verification-notice,
+.business-detail-panel .kh-verification-notice {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 16px;
+    line-height: 1.8;
+    margin-block: 16px;
+}
+
+.business-detail-panel .kh-verification-notice p {
+    margin: 8px 0 0;
+}
+
+.kh-review-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    padding: 14px;
+    background: white;
+    border-top: 1px solid #dce7df;
+    box-shadow: 0 -8px 20px rgba(20, 55, 40, .06);
+}
+
+@keyframes kh-feedback-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .kh-action-toast {
+        bottom: 12px;
+        inset-inline-end: 12px;
+        width: calc(100vw - 24px);
+    }
+
+    .kh-confirm-dialog {
+        bottom: 12px;
+    }
+
+    .kh-confirm-body {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-action-toast {
+        animation: none;
+    }
+}

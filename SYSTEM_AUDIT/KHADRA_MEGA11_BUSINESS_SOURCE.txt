@@ -1,0 +1,5132 @@
+
+========== backend\app\Modules\CRM\Http\Controllers\CustomerCareController.php ==========
+<?php
+
+namespace App\Modules\CRM\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Modules\CRM\Services\CustomerCareService;
+use App\Modules\Quality\Services\QualityService;
+use App\Modules\Quality\Services\WarrantyService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class CustomerCareController extends Controller
+{
+    private const TABLES = [
+        'inspections' => 'quality_inspections',
+        'corrective-actions' => 'quality_corrective_actions',
+        'warranties' => 'product_warranties',
+        'claims' => 'warranty_claims',
+        'interactions' => 'crm_interactions',
+        'tickets' => 'support_tickets',
+        'feedback' => 'customer_feedback',
+    ];
+
+    public function __construct(
+        private QualityService $quality,
+        private WarrantyService $warranty,
+        private CustomerCareService $care
+    ) {}
+
+    private function result($data)
+    {
+        return response()->json(['data' => $data]);
+    }
+
+    public function index(string $resource)
+    {
+        abort_unless(isset(self::TABLES[$resource]), 404);
+
+        return $this->result(
+            DB::table(self::TABLES[$resource])->orderByDesc('id')->paginate(25)
+        );
+    }
+
+    public function store(Request $request, string $resource)
+    {
+        $actor = (int) $request->user()->id;
+
+        return $this->result(match ($resource) {
+            'inspections' => $this->quality->createInspection($request->all()),
+            'corrective-actions' => $this->quality->createAction($request->all()),
+            'warranties' => $this->warranty->issue($actor, $request->all()),
+            'interactions' => $this->care->interaction($actor, $request->all()),
+            default => abort(404),
+        });
+    }
+
+    public function transition(Request $request, string $resource, string $record)
+    {
+        $actor = (int) $request->user()->id;
+
+        return $this->result(match ($resource) {
+            'inspections', 'corrective-actions' =>
+                $this->quality->transition($resource, $record, $actor, $request->all()),
+            'claims' =>
+                $this->warranty->decide($record, $actor, $request->all()),
+            'tickets', 'interactions', 'feedback' =>
+                $this->care->transition($resource, $record, $actor, $request->all()),
+            default => abort(404),
+        });
+    }
+
+    public function mine(Request $request, string $resource)
+    {
+        $user = (int) $request->user()->id;
+
+        if ($resource === 'warranties') {
+            return $this->result($this->warranty->mine($user));
+        }
+
+        abort_unless(in_array($resource, ['tickets', 'claims', 'feedback'], true), 404);
+
+        return $this->result(
+            DB::table(self::TABLES[$resource])
+                ->where('user_id', $user)
+                ->orderByDesc('id')->paginate(25)
+        );
+    }
+
+    public function submit(Request $request, string $resource)
+    {
+        $user = (int) $request->user()->id;
+
+        return $this->result(match ($resource) {
+            'tickets' => $this->care->createTicket($user, $request->all()),
+            'claims' => $this->warranty->claim($user, $request->all()),
+            'feedback' => $this->care->feedback($user, $request->all()),
+            default => abort(404),
+        });
+    }
+
+    public function adminTicket(string $record)
+    {
+        return $this->result($this->care->ticket($record));
+    }
+
+    public function myTicket(Request $request, string $record)
+    {
+        return $this->result(
+            $this->care->ticket($record, $request->user()->id)
+        );
+    }
+
+    public function adminReply(Request $request, string $record)
+    {
+        $this->care->reply(
+            $record, $request->user()->id, $request->all(), true
+        );
+
+        return $this->result(['saved' => true]);
+    }
+
+    public function myReply(Request $request, string $record)
+    {
+        $this->care->reply(
+            $record, $request->user()->id, $request->all()
+        );
+
+        return $this->result(['saved' => true]);
+    }
+}
+========== backend\app\Modules\CRM\Services\CustomerCareService.php ==========
+<?php
+
+namespace App\Modules\CRM\Services;
+
+use App\Modules\Quality\Services\WorkflowRules;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+
+class CustomerCareService
+{
+    public function createTicket(int $user, array $input): object
+    {
+        $data = Validator::make($input, [
+            'category' => 'required|in:technical,order,payment,service,complaint,other',
+            'subject' => 'required|string|max:200',
+            'message' => 'required|string|max:5000',
+            'request_key' => 'required|uuid',
+        ])->validate();
+
+        return DB::transaction(function () use ($user, $data) {
+            DB::table('users')->where('id', $user)
+                ->lockForUpdate()->first();
+
+            $existing = DB::table('support_tickets')
+                ->where('user_id', $user)
+                ->where('request_key', $data['request_key'])->first();
+
+            if ($existing) {
+                $first = DB::table('support_ticket_messages')
+                    ->where('support_ticket_id', $existing->id)
+                    ->orderBy('id')->first();
+
+                abort_unless(
+                    $existing->subject === $data['subject'] &&
+                    $existing->category === $data['category'] &&
+                    $first?->message === $data['message'],
+                    422,
+                    'Request key conflict.'
+                );
+
+                return $existing;
+            }
+
+            $id = DB::table('support_tickets')->insertGetId([
+                'public_id' => (string) Str::ulid(),
+                'user_id' => $user,
+                'category' => $data['category'],
+                'subject' => $data['subject'],
+                'request_key' => $data['request_key'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            DB::table('support_ticket_messages')->insert([
+                'support_ticket_id' => $id,
+                'sender_user_id' => $user,
+                'message' => $data['message'],
+                'is_internal' => false,
+                'created_at' => now(),
+            ]);
+
+            return DB::table('support_tickets')->find($id);
+        }, 3);
+    }
+
+    public function ticket(string $publicId, ?int $user = null): array
+    {
+        $ticket = DB::table('support_tickets')
+            ->where('public_id', $publicId)
+            ->when($user !== null, fn ($q) => $q->where('user_id', $user))
+            ->first();
+
+        abort_unless($ticket, 404);
+
+        return [
+            'ticket' => $ticket,
+            'messages' => DB::table('support_ticket_messages')
+                ->where('support_ticket_id', $ticket->id)
+                ->when($user !== null, fn ($q) => $q->where('is_internal', false))
+                ->orderByDesc('id')->paginate(50),
+        ];
+    }
+
+    public function reply(
+        string $publicId,
+        int $actor,
+        array $input,
+        bool $admin = false
+    ): void {
+        $data = Validator::make($input, [
+            'message' => 'required|string|max:5000',
+            'is_internal' => 'sometimes|boolean',
+        ])->validate();
+
+        DB::transaction(function () use ($publicId, $actor, $data, $admin) {
+            $ticket = DB::table('support_tickets')
+                ->where('public_id', $publicId)
+                ->when(!$admin, fn ($q) => $q->where('user_id', $actor))
+                ->lockForUpdate()->first();
+
+            abort_unless($ticket, 404);
+
+            abort_if($ticket->status === 'closed', 422, 'Ticket is closed.');
+
+            DB::table('support_ticket_messages')->insert([
+                'support_ticket_id' => $ticket->id,
+                'sender_user_id' => $actor,
+                'message' => $data['message'],
+                'is_internal' => $admin && ($data['is_internal'] ?? false),
+                'created_at' => now(),
+            ]);
+
+            DB::table('support_tickets')->where('id', $ticket->id)->update([
+                'status' => !$admin && in_array(
+                    $ticket->status, ['waiting_customer', 'resolved'], true
+                ) ? 'in_progress' : $ticket->status,
+                'updated_at' => now(),
+            ]);
+        }, 3);
+    }
+
+    public function interaction(int $actor, array $input): object
+    {
+        $data = Validator::make($input, [
+            'customer_id' => 'required|integer|exists:customers,id',
+            'channel' => 'required|in:phone,email,meeting,chat,other',
+            'subject' => 'required|string|max:200',
+            'notes' => 'required|string|max:5000',
+            'follow_up_at' => 'nullable|date',
+        ])->validate();
+
+        $id = DB::table('crm_interactions')->insertGetId([
+            ...$data,
+            'public_id' => (string) Str::ulid(),
+            'actor_user_id' => $actor,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return DB::table('crm_interactions')->find($id);
+    }
+
+    public function feedback(int $user, array $input): object
+    {
+        $data = Validator::make($input, [
+            'order' => 'required|ulid',
+            'rating' => 'required|integer|min:1|max:5',
+            'comment' => 'nullable|string|max:3000',
+        ])->validate();
+
+        return DB::transaction(function () use ($user, $data) {
+            $order = DB::table('marketplace_orders as o')
+                ->join('customers as c', 'c.id', '=', 'o.customer_id')
+                ->where('o.public_id', $data['order'])
+                ->where('c.user_id', $user)
+                ->whereNull('c.organization_id')
+                ->where('o.status', 'paid')
+                ->select('o.*')
+                ->lockForUpdate()->first();
+
+            abort_unless($order, 404);
+
+            $shipments = DB::table('marketplace_shipments')
+                ->where('marketplace_order_id', $order->id);
+
+            abort_unless(
+                (clone $shipments)->exists() &&
+                !(clone $shipments)->whereNull('delivered_at')->exists(),
+                422,
+                'Complete delivery is required.'
+            );
+
+            abort_if(
+                DB::table('customer_feedback')
+                    ->where('user_id', $user)
+                    ->where('marketplace_order_id', $order->id)->exists(),
+                422,
+                'Feedback already submitted.'
+            );
+
+            $id = DB::table('customer_feedback')->insertGetId([
+                'public_id' => (string) Str::ulid(),
+                'user_id' => $user,
+                'marketplace_order_id' => $order->id,
+                'rating' => $data['rating'],
+                'comment' => $data['comment'] ?? null,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return DB::table('customer_feedback')->find($id);
+        }, 3);
+    }
+
+    public function transition(
+        string $resource,
+        string $publicId,
+        int $actor,
+        array $input
+    ): object {
+        $data = Validator::make($input, [
+            'status' => 'required|string|max:30',
+            'notes' => 'nullable|string|max:5000',
+        ])->validate();
+
+        $table = match ($resource) {
+            'tickets' => 'support_tickets',
+            'interactions' => 'crm_interactions',
+            'feedback' => 'customer_feedback',
+            default => abort(404),
+        };
+
+        return DB::transaction(function () use (
+            $resource, $table, $publicId, $actor, $data
+        ) {
+            $record = DB::table($table)
+                ->where('public_id', $publicId)
+                ->lockForUpdate()->first();
+
+            abort_unless($record, 404);
+
+            abort_unless(
+                WorkflowRules::allows($resource, $record->status, $data['status']),
+                422,
+                'Invalid transition.'
+            );
+
+            $changes = [
+                'status' => $data['status'],
+                'updated_at' => now(),
+            ];
+
+            if ($resource === 'tickets') {
+                $changes['assigned_to'] = $actor;
+                $changes['closed_at'] = $data['status'] === 'closed'
+                    ? now() : null;
+            }
+
+            if ($resource === 'interactions') {
+                $changes['completed_at'] = now();
+            }
+
+            if ($resource === 'feedback') {
+                abort_unless(filled($data['notes'] ?? null), 422);
+
+                $changes['moderated_by'] = $actor;
+                $changes['moderation_note'] = $data['notes'];
+            }
+
+            DB::table($table)->where('id', $record->id)->update($changes);
+
+            return DB::table($table)->find($record->id);
+        }, 3);
+    }
+}
+========== backend\app\Modules\Equipment\Http\Controllers\EquipmentWorkflowController.php ==========
+<?php
+
+namespace App\Modules\Equipment\Http\Controllers;
+
+use App\Modules\Equipment\Services\EquipmentAvailabilityService;
+use App\Modules\Equipment\Services\CustomerRentalService;
+use App\Modules\Equipment\Services\RentalRules;
+use Illuminate\Http\Request;
+use Illuminate\Http\JsonResponse;
+
+final class EquipmentWorkflowController
+{
+    public function availability(
+        Request $request,
+        string $equipment,
+        EquipmentAvailabilityService $service
+    ): JsonResponse {
+        $data = $request->validate([
+            'starts_on' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'ends_on' => 'required|date_format:Y-m-d|after_or_equal:starts_on',
+        ]);
+
+        abort_if(
+            RentalRules::days(
+                $data['starts_on'],
+                $data['ends_on']
+            ) > 365,
+            422,
+            'Rental period is too long.'
+        );
+
+        return response()->json([
+            'data' => $service->inspect(
+                $equipment,
+                $data['starts_on'],
+                $data['ends_on']
+            ),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
+    public function cancel(
+        Request $request,
+        string $rental,
+        CustomerRentalService $service
+    ): JsonResponse {
+        return response()->json([
+            'data' => $service->cancel(
+                (int) $request->user()->id,
+                $rental
+            ),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+}
+========== backend\app\Modules\Equipment\Services\EquipmentAvailabilityService.php ==========
+<?php
+
+namespace App\Modules\Equipment\Services;
+
+use Illuminate\Support\Facades\DB;
+
+final class EquipmentAvailabilityService
+{
+    public function hasMaintenanceConflict(
+        int $equipmentId,
+        string $startsOn,
+        string $endsOn
+    ): bool {
+        return DB::table('equipment_maintenance')
+            ->where('equipment_id', $equipmentId)
+            ->where(function ($query) use ($startsOn, $endsOn) {
+                $query->where('status', 'in_progress')
+                    ->orWhere(function ($scheduled) use (
+                        $startsOn,
+                        $endsOn
+                    ) {
+                        $scheduled->where('status', 'scheduled')
+                            ->whereDate('scheduled_at', '>=', $startsOn)
+                            ->whereDate('scheduled_at', '<=', $endsOn);
+                    });
+            })
+            ->exists();
+    }
+
+    public function hasRentalConflict(
+        int $equipmentId,
+        string $date
+    ): bool {
+        return DB::table('equipment_rentals')
+            ->where('equipment_id', $equipmentId)
+            ->where(function ($query) use ($date) {
+                $query->where('status', 'active')
+                    ->orWhere(function ($confirmed) use ($date) {
+                        $confirmed->where('status', 'confirmed')
+                            ->where('starts_on', '<=', $date)
+                            ->where('ends_on', '>=', $date);
+                    });
+            })
+            ->exists();
+    }
+
+    public function assertAvailable(
+        int $equipmentId,
+        string $startsOn,
+        string $endsOn
+    ): void {
+        abort_if(
+            $this->hasMaintenanceConflict(
+                $equipmentId,
+                $startsOn,
+                $endsOn
+            ),
+            422,
+            'Equipment has scheduled or ongoing maintenance.'
+        );
+    }
+
+    public function inspect(
+        string $publicId,
+        string $startsOn,
+        string $endsOn
+    ): array {
+        $equipment = DB::table('agricultural_equipment as e')
+            ->join('currencies as c', 'c.id', '=', 'e.currency_id')
+            ->where('e.public_id', $publicId)
+            ->where('e.is_rentable', true)
+            ->where('c.is_active', true)
+            ->first([
+                'e.id',
+                'e.public_id',
+                'e.status',
+            ]);
+
+        abort_unless($equipment, 404);
+
+        $rentalConflict = DB::table('equipment_rentals')
+            ->where('equipment_id', $equipment->id)
+            ->where(function ($query) use ($startsOn, $endsOn) {
+                $query->where('status', 'active')
+                    ->orWhere(function ($confirmed) use (
+                        $startsOn,
+                        $endsOn
+                    ) {
+                        $confirmed->where('status', 'confirmed')
+                            ->where('starts_on', '<=', $endsOn)
+                            ->where('ends_on', '>=', $startsOn);
+                    });
+            })->exists();
+
+        $maintenanceConflict = $this->hasMaintenanceConflict(
+            (int) $equipment->id,
+            $startsOn,
+            $endsOn
+        );
+
+        $available = $equipment->status === 'available'
+            && !$rentalConflict
+            && !$maintenanceConflict;
+
+        return [
+            'public_id' => $equipment->public_id,
+            'starts_on' => $startsOn,
+            'ends_on' => $endsOn,
+            'available' => $available,
+            'rental_conflict' => $rentalConflict,
+            'maintenance_conflict' => $maintenanceConflict,
+            'reservation_guaranteed' => false,
+        ];
+    }
+}
+========== backend\app\Modules\Equipment\Services\EquipmentService.php ==========
+<?php
+
+namespace App\Modules\Equipment\Services;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+
+class EquipmentService
+{
+    public function index(bool $public = false)
+    {
+        return DB::table('agricultural_equipment as e')
+            ->join('currencies as c', 'c.id', '=', 'e.currency_id')
+            ->when($public, fn ($q) => $q
+                ->where('e.is_rentable', true)
+                ->where('e.status', 'available')
+                ->where('c.is_active', true))
+            ->orderByDesc('e.id')->paginate(25, [
+                'e.*',
+                'c.code as currency',
+                'c.decimal_places as currency_decimals',
+            ]);
+    }
+
+    public function create(array $input): object
+    {
+        $data = Validator::make($input, [
+            'organization_id' => 'required|integer|exists:organizations,id',
+            'currency_id' => 'required|integer',
+            'code' => 'required|alpha_dash|max:50',
+            'name_ar' => 'required|string|max:150',
+            'name_en' => 'required|string|max:150',
+            'equipment_type' => 'required|string|max:50',
+            'daily_rate_minor' => 'required|integer|min:0|max:1000000000000',
+            'is_rentable' => 'required|boolean',
+        ])->validate();
+
+        return DB::transaction(function () use ($data) {
+            DB::table('organizations')
+                ->where('id', $data['organization_id'])
+                ->lockForUpdate()->first();
+
+            abort_unless(
+                DB::table('currencies')->where('id', $data['currency_id'])
+                    ->where('is_active', true)->exists(),
+                422,
+                'Invalid currency.'
+            );
+
+            abort_if(
+                DB::table('agricultural_equipment')
+                    ->where('organization_id', $data['organization_id'])
+                    ->where('code', $data['code'])->exists(),
+                422,
+                'Duplicate equipment code.'
+            );
+
+            $id = DB::table('agricultural_equipment')->insertGetId([
+                ...$data,
+                'public_id' => (string) Str::ulid(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return DB::table('agricultural_equipment')->find($id);
+        }, 3);
+    }
+
+    public function rent(int $user, array $input): object
+    {
+        $data = Validator::make($input, [
+            'equipment' => 'required|ulid',
+            'starts_on' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'ends_on' => 'required|date_format:Y-m-d|after_or_equal:starts_on',
+            'request_key' => 'required|uuid',
+        ])->validate();
+
+        return DB::transaction(function () use ($user, $data) {
+            DB::table('users')->where('id', $user)
+                ->lockForUpdate()->first();
+
+            $equipment = DB::table('agricultural_equipment')
+                ->where('public_id', $data['equipment'])
+                ->lockForUpdate()->first();
+
+            abort_unless($equipment, 404);
+
+            $existing = DB::table('equipment_rentals')
+                ->where('user_id', $user)
+                ->where('request_key', $data['request_key'])->first();
+
+            if ($existing) {
+                abort_unless(
+                    (int) $existing->equipment_id === (int) $equipment->id &&
+                    $existing->starts_on === $data['starts_on'] &&
+                    $existing->ends_on === $data['ends_on'],
+                    422,
+                    'Request key conflict.'
+                );
+
+                return $existing;
+            }
+
+            abort_unless(
+                $equipment->is_rentable && $equipment->status === 'available',
+                422,
+                'Equipment is unavailable.'
+            );
+
+            app(EquipmentAvailabilityService::class)->assertAvailable(
+                (int) $equipment->id,
+                $data['starts_on'],
+                $data['ends_on']
+            );
+
+            $days = RentalRules::days($data['starts_on'], $data['ends_on']);
+
+            abort_if($days > 365, 422, 'Rental period is too long.');
+
+            $currency = DB::table('currencies')
+                ->where('id', $equipment->currency_id)
+                ->where('is_active', true)->first();
+
+            abort_unless($currency, 422, 'Inactive currency.');
+
+            $id = DB::table('equipment_rentals')->insertGetId([
+                'public_id' => (string) Str::ulid(),
+                'equipment_id' => $equipment->id,
+                'user_id' => $user,
+                'starts_on' => $data['starts_on'],
+                'ends_on' => $data['ends_on'],
+                'rental_days' => $days,
+                'daily_rate_minor' => $equipment->daily_rate_minor,
+                'total_minor' => RentalRules::total(
+                    (int) $equipment->daily_rate_minor,
+                    $days
+                ),
+                'currency' => $currency->code,
+                'currency_decimals' => $currency->decimal_places,
+                'request_key' => $data['request_key'],
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return DB::table('equipment_rentals')->find($id);
+        }, 3);
+    }
+
+    public function rentals(?int $user = null)
+    {
+        return DB::table('equipment_rentals')
+            ->when($user !== null, fn ($q) => $q->where('user_id', $user))
+            ->orderByDesc('id')->paginate(25);
+    }
+
+    public function rentalTransition(string $publicId, string $status): object
+    {
+        return DB::transaction(function () use ($publicId, $status) {
+            $reference = DB::table('equipment_rentals')
+                ->where('public_id', $publicId)->first();
+
+            abort_unless($reference, 404);
+
+            $equipment = DB::table('agricultural_equipment')
+                ->where('id', $reference->equipment_id)
+                ->lockForUpdate()->first();
+
+            $rental = DB::table('equipment_rentals')
+                ->where('id', $reference->id)
+                ->lockForUpdate()->first();
+
+            if ($rental->status === $status) {
+                return $rental;
+            }
+
+            $allowed = [
+                'requested' => ['confirmed', 'cancelled'],
+                'confirmed' => ['active', 'cancelled'],
+                'active' => ['returned'],
+            ];
+
+            abort_unless(
+                in_array($status, $allowed[$rental->status] ?? [], true),
+                422,
+                'Invalid rental transition.'
+            );
+
+            if ($status === 'confirmed') {
+                abort_unless(
+                    (int) $rental->total_minor === 0,
+                    422,
+                    'Paid rentals require a verified payment integration.'
+                );
+
+                abort_unless(
+                    $equipment->is_rentable &&
+                    $equipment->status === 'available' &&
+                    $rental->starts_on >= today()->toDateString(),
+                    422,
+                    'Equipment or rental period is unavailable.'
+                );
+
+                app(EquipmentAvailabilityService::class)->assertAvailable(
+                    (int) $equipment->id,
+                    $rental->starts_on,
+                    $rental->ends_on
+                );
+
+                $overlap = DB::table('equipment_rentals')
+                    ->where('equipment_id', $equipment->id)
+                    ->where('id', '!=', $rental->id)
+                    ->whereIn('status', ['confirmed', 'active'])
+                    ->where('starts_on', '<=', $rental->ends_on)
+                    ->where('ends_on', '>=', $rental->starts_on)
+                    ->exists();
+
+                abort_if($overlap, 422, 'Rental period overlaps an existing booking.');
+            }
+
+            if ($status === 'active') {
+                app(EquipmentAvailabilityService::class)->assertAvailable(
+                    (int) $equipment->id,
+                    today()->toDateString(),
+                    $rental->ends_on
+                );
+
+                abort_unless(
+                    (int) $rental->total_minor === 0,
+                    422,
+                    'Verified rental payment is required.'
+                );
+
+                abort_unless(
+                    $equipment->is_rentable,
+                    422,
+                    'Equipment is not rentable.'
+                );
+
+                abort_unless(
+                    $equipment->status === 'available' &&
+                    today()->toDateString() >= $rental->starts_on &&
+                    today()->toDateString() <= $rental->ends_on,
+                    422,
+                    'Equipment cannot be handed over.'
+                );
+
+                $active = DB::table('equipment_rentals')
+                    ->where('equipment_id', $equipment->id)
+                    ->where('id', '!=', $rental->id)
+                    ->where('status', 'active')->exists();
+
+                abort_if($active, 422, 'Equipment has not been returned.');
+            }
+
+            DB::table('equipment_rentals')
+                ->where('id', $rental->id)->update([
+                    'status' => $status,
+                    'returned_at' => $status === 'returned' ? now() : null,
+                    'updated_at' => now(),
+                ]);
+
+            return DB::table('equipment_rentals')->find($rental->id);
+        }, 3);
+    }
+
+    public function maintenance()
+    {
+        return DB::table('equipment_maintenance')
+            ->orderByDesc('id')->paginate(25);
+    }
+
+    public function scheduleMaintenance(int $actor, array $input): object
+    {
+        $data = Validator::make($input, [
+            'equipment_id' => 'required|integer|exists:agricultural_equipment,id',
+            'maintenance_type' => 'required|in:preventive,corrective,inspection',
+            'description' => 'required|string|max:2000',
+            'scheduled_at' => 'required|date|after:now',
+        ])->validate();
+
+        return DB::transaction(function () use ($actor, $data) {
+            $equipment = DB::table('agricultural_equipment')
+                ->where('id', $data['equipment_id'])
+                ->lockForUpdate()->first();
+
+            abort_unless($equipment, 404);
+
+            abort_unless(
+                $equipment->status === 'available',
+                422,
+                'Equipment is unavailable for scheduling.'
+            );
+
+            $date = \Carbon\CarbonImmutable::parse(
+                $data['scheduled_at']
+            )->toDateString();
+
+            abort_if(
+                app(EquipmentAvailabilityService::class)
+                    ->hasRentalConflict((int) $equipment->id, $date),
+                422,
+                'Maintenance conflicts with an existing rental.'
+            );
+
+            $duplicate = DB::table('equipment_maintenance')
+                ->where('equipment_id', $equipment->id)
+                ->whereIn('status', ['scheduled', 'in_progress'])
+                ->whereDate('scheduled_at', $date)
+                ->exists();
+
+            abort_if(
+                $duplicate,
+                422,
+                'Maintenance already exists for this date.'
+            );
+
+            $id = DB::table('equipment_maintenance')->insertGetId([
+                ...$data,
+                'public_id' => (string) Str::ulid(),
+                'created_by' => $actor,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return DB::table('equipment_maintenance')->find($id);
+        }, 3);
+    }
+
+    public function maintenanceTransition(string $publicId, string $status): object
+    {
+        return DB::transaction(function () use ($publicId, $status) {
+            $reference = DB::table('equipment_maintenance')
+                ->where('public_id', $publicId)->first();
+
+            abort_unless($reference, 404);
+
+            $equipment = DB::table('agricultural_equipment')
+                ->where('id', $reference->equipment_id)
+                ->lockForUpdate()->first();
+
+            $record = DB::table('equipment_maintenance')
+                ->where('id', $reference->id)
+                ->lockForUpdate()->first();
+
+            if ($record->status === $status) {
+                return $record;
+            }
+
+            $allowed = [
+                'scheduled' => ['in_progress', 'cancelled'],
+                'in_progress' => ['completed'],
+            ];
+
+            abort_unless(
+                in_array($status, $allowed[$record->status] ?? [], true),
+                422,
+                'Invalid maintenance transition.'
+            );
+
+            if ($status === 'in_progress') {
+                abort_unless($equipment->status === 'available', 422);
+
+                $busy = DB::table('equipment_rentals')
+                    ->where('equipment_id', $equipment->id)
+                    ->whereIn('status', ['confirmed', 'active'])->exists();
+
+                abort_if($busy, 422, 'Equipment has existing reservations.');
+
+                DB::table('agricultural_equipment')
+                    ->where('id', $equipment->id)->update([
+                        'status' => 'maintenance',
+                        'updated_at' => now(),
+                    ]);
+            }
+
+            if ($status === 'completed') {
+                abort_unless(
+                    $equipment->status === 'maintenance',
+                    422,
+                    'Equipment maintenance state is inconsistent.'
+                );
+
+                $otherMaintenance = DB::table('equipment_maintenance')
+                    ->where('equipment_id', $equipment->id)
+                    ->where('id', '!=', $record->id)
+                    ->where('status', 'in_progress')
+                    ->exists();
+
+                abort_if(
+                    $otherMaintenance,
+                    422,
+                    'Another maintenance operation is in progress.'
+                );
+
+                DB::table('agricultural_equipment')
+                    ->where('id', $equipment->id)->update([
+                        'status' => 'available',
+                        'updated_at' => now(),
+                    ]);
+            }
+
+            DB::table('equipment_maintenance')
+                ->where('id', $record->id)->update([
+                    'status' => $status,
+                    'completed_at' => $status === 'completed' ? now() : null,
+                    'updated_at' => now(),
+                ]);
+
+            return DB::table('equipment_maintenance')->find($record->id);
+        }, 3);
+    }
+}
+========== backend\app\Modules\Logistics\Http\Controllers\DeliveryHistoryController.php ==========
+<?php
+
+namespace App\Modules\Logistics\Http\Controllers;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+
+final class DeliveryHistoryController
+{
+    public function __invoke(string $delivery): JsonResponse
+    {
+        $record = DB::table('logistics_deliveries')
+            ->where('public_id', $delivery)
+            ->first();
+
+        abort_unless($record, 404);
+
+        $events = DB::table('delivery_events')
+            ->where('logistics_delivery_id', $record->id)
+            ->orderByDesc('occurred_at')
+            ->orderByDesc('id')
+            ->paginate(25, [
+                'id',
+                'status',
+                'notes',
+                'occurred_at',
+            ]);
+
+        return response()->json([
+            'data' => $events->items(),
+            'meta' => [
+                'current_page' => $events->currentPage(),
+                'last_page' => $events->lastPage(),
+                'total' => $events->total(),
+            ],
+        ])->header('Cache-Control', 'private, no-store');
+    }
+}
+========== backend\app\Modules\Logistics\Http\Controllers\OperationsController.php ==========
+<?php
+
+namespace App\Modules\Logistics\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Modules\Subscriptions\Services\SubscriptionService;
+use App\Modules\Logistics\Services\LogisticsService;
+use App\Modules\Equipment\Services\EquipmentService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class OperationsController extends Controller
+{
+    public function __construct(
+        private SubscriptionService $subscriptions,
+        private LogisticsService $logistics,
+        private EquipmentService $equipment
+    ) {}
+
+    private function result($data)
+    {
+        return response()->json(['data' => $data]);
+    }
+
+    public function currencies()
+    {
+        return $this->result(
+            DB::table('currencies')->where('is_active', true)
+                ->get(['id', 'code', 'decimal_places'])
+        );
+    }
+
+    public function plans()
+    {
+        return $this->result($this->subscriptions->plans(true));
+    }
+
+    public function catalog()
+    {
+        return $this->result($this->equipment->index(true));
+    }
+
+    public function mySubscriptions(Request $request)
+    {
+        return $this->result(
+            $this->subscriptions->subscriptions($request->user()->id)
+        );
+    }
+
+    public function subscribe(Request $request)
+    {
+        return $this->result(
+            $this->subscriptions->requestPlan(
+                $request->user()->id, $request->all()
+            )
+        );
+    }
+
+    public function cancelSubscription(Request $request, string $record)
+    {
+        $this->subscriptions->cancel($request->user()->id, $record);
+
+        return $this->result(['cancelled' => true]);
+    }
+
+    public function myRentals(Request $request)
+    {
+        return $this->result(
+            $this->equipment->rentals($request->user()->id)
+        );
+    }
+
+    public function rent(Request $request)
+    {
+        return $this->result(
+            $this->equipment->rent($request->user()->id, $request->all())
+        );
+    }
+
+    public function index(string $resource)
+    {
+        return $this->result(match ($resource) {
+            'plans' => $this->subscriptions->plans(),
+            'subscriptions' => $this->subscriptions->subscriptions(),
+            'equipment' => $this->equipment->index(),
+            'maintenance' => $this->equipment->maintenance(),
+            'rentals' => $this->equipment->rentals(),
+            'vehicles', 'drivers', 'deliveries' => $this->logistics->index($resource),
+            default => abort(404),
+        });
+    }
+
+    public function store(Request $request, string $resource)
+    {
+        $actor = (int) $request->user()->id;
+
+        return $this->result(match ($resource) {
+            'plans' => $this->subscriptions->createPlan($request->all()),
+            'equipment' => $this->equipment->create($request->all()),
+            'maintenance' => $this->equipment->scheduleMaintenance($actor, $request->all()),
+            'vehicles', 'drivers', 'deliveries' => $this->logistics->create(
+                $resource, $request->all(), $actor
+            ),
+            default => abort(404),
+        });
+    }
+
+    public function transition(Request $request, string $resource, string $record)
+    {
+        $data = $request->validate(['status' => 'required|string|max:30']);
+
+        return $this->result(match ($resource) {
+            'subscriptions' => $data['status'] === 'active'
+                ? $this->subscriptions->activateFree($record, $request->user()->id)
+                : abort(422),
+            'rentals' => $this->equipment->rentalTransition($record, $data['status']),
+            'maintenance' => $this->equipment->maintenanceTransition($record, $data['status']),
+            'deliveries' => $this->logistics->transition(
+                $record, $request->user()->id, $request->all()
+            ),
+            default => abort(404),
+        });
+    }
+
+    public function feature(Request $request, string $record)
+    {
+        $this->subscriptions->setFeature($record, $request->all());
+
+        return $this->result(['saved' => true]);
+    }
+}
+========== backend\app\Modules\Logistics\Http\Controllers\OperationsWorkflowAuditController.php ==========
+<?php
+
+namespace App\Modules\Logistics\Http\Controllers;
+
+use App\Modules\Logistics\Services\OperationsWorkflowAudit;
+use Illuminate\Http\JsonResponse;
+
+final class OperationsWorkflowAuditController
+{
+    public function __invoke(
+        OperationsWorkflowAudit $audit
+    ): JsonResponse {
+        return response()->json([
+            'data' => $audit->inspect(),
+        ])->header('Cache-Control', 'private, no-store');
+    }
+}
+========== backend\app\Modules\Logistics\Services\LogisticsService.php ==========
+<?php
+
+namespace App\Modules\Logistics\Services;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+
+class LogisticsService
+{
+    private const TABLES = [
+        'vehicles' => 'fleet_vehicles',
+        'drivers' => 'fleet_drivers',
+        'deliveries' => 'logistics_deliveries',
+    ];
+
+    public function index(string $resource)
+    {
+        abort_unless(isset(self::TABLES[$resource]), 404);
+
+        return DB::table(self::TABLES[$resource])
+            ->orderByDesc('id')->paginate(25);
+    }
+
+    public function create(string $resource, array $input, int $actor): object
+    {
+        abort_unless(isset(self::TABLES[$resource]), 404);
+
+        $rules = match ($resource) {
+            'vehicles' => [
+                'registration_number' => 'required|string|max:50',
+                'vehicle_type' => 'required|string|max:50',
+                'capacity_kg' => 'nullable|numeric|min:0|max:1000000',
+            ],
+            'drivers' => [
+                'user_id' => 'required|integer|exists:users,id',
+                'license_expires_on' => 'required|date_format:Y-m-d|after_or_equal:today',
+            ],
+            'deliveries' => [
+                'fleet_vehicle_id' => 'required|integer',
+                'fleet_driver_id' => 'required|integer',
+                'origin' => 'required|string|max:255',
+                'destination' => 'required|string|max:255',
+                'scheduled_at' => 'required|date|after:now',
+            ],
+        };
+
+        $data = Validator::make($input, [
+            'organization_id' => 'required|integer|exists:organizations,id',
+            ...$rules,
+        ])->validate();
+
+        return DB::transaction(function () use ($resource, $data, $actor) {
+            DB::table('organizations')
+                ->where('id', $data['organization_id'])
+                ->lockForUpdate()->first();
+
+            if ($resource === 'vehicles') {
+                abort_if(
+                    DB::table('fleet_vehicles')
+                        ->where('organization_id', $data['organization_id'])
+                        ->where('registration_number', $data['registration_number'])
+                        ->exists(),
+                    422,
+                    'Duplicate vehicle.'
+                );
+            }
+
+            if ($resource === 'drivers') {
+                abort_if(
+                    DB::table('fleet_drivers')
+                        ->where('organization_id', $data['organization_id'])
+                        ->where('user_id', $data['user_id'])->exists(),
+                    422,
+                    'Duplicate driver.'
+                );
+            }
+
+            if ($resource === 'deliveries') {
+                $vehicle = DB::table('fleet_vehicles')
+                    ->where('organization_id', $data['organization_id'])
+                    ->where('id', $data['fleet_vehicle_id'])
+                    ->where('status', 'available')
+                    ->lockForUpdate()->first();
+
+                $driver = DB::table('fleet_drivers')
+                    ->where('organization_id', $data['organization_id'])
+                    ->where('id', $data['fleet_driver_id'])
+                    ->where('is_active', true)
+                    ->whereDate('license_expires_on', '>=', $data['scheduled_at'])
+                    ->lockForUpdate()->first();
+
+                abort_unless($vehicle && $driver, 422, 'Invalid vehicle or driver.');
+
+                abort_unless(
+                    DB::table('users')
+                        ->where('id', $driver->user_id)
+                        ->where('status', 'active')
+                        ->exists(),
+                    422,
+                    'Driver account is inactive.'
+                );
+
+                $busy = DB::table('logistics_deliveries')
+                    ->whereIn('status', ['scheduled', 'in_transit'])
+                    ->where(function ($q) use ($vehicle, $driver) {
+                        $q->where('fleet_vehicle_id', $vehicle->id)
+                            ->orWhere('fleet_driver_id', $driver->id);
+                    })->exists();
+
+                abort_if($busy, 422, 'Vehicle or driver already assigned.');
+
+                $data['created_by'] = $actor;
+            }
+
+            $table = self::TABLES[$resource];
+
+            $id = DB::table($table)->insertGetId([
+                ...$data,
+                'public_id' => (string) Str::ulid(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            if ($resource === 'deliveries') {
+                DB::table('delivery_events')->insert([
+                    'logistics_delivery_id' => $id,
+                    'actor_user_id' => $actor,
+                    'status' => 'scheduled',
+                    'occurred_at' => now(),
+                ]);
+            }
+
+            return DB::table($table)->find($id);
+        }, 3);
+    }
+
+    public function transition(string $publicId, int $actor, array $input): object
+    {
+        $data = Validator::make($input, [
+            'status' => 'required|in:in_transit,delivered,cancelled',
+            'notes' => 'nullable|string|max:2000',
+        ])->validate();
+
+        return DB::transaction(function () use ($publicId, $actor, $data) {
+            $delivery = DB::table('logistics_deliveries')
+                ->where('public_id', $publicId)
+                ->lockForUpdate()->first();
+
+            abort_unless($delivery, 404);
+
+            if ($delivery->status === $data['status']) {
+                return $delivery;
+            }
+
+            $allowed = [
+                'scheduled' => ['in_transit', 'cancelled'],
+                'in_transit' => ['delivered'],
+            ];
+
+            abort_unless(
+                in_array($data['status'], $allowed[$delivery->status] ?? [], true),
+                422,
+                'Invalid delivery transition.'
+            );
+
+            if ($data['status'] === 'in_transit') {
+                $vehicle = DB::table('fleet_vehicles')
+                    ->where('id', $delivery->fleet_vehicle_id)
+                    ->where('organization_id', $delivery->organization_id)
+                    ->where('status', 'available')
+                    ->lockForUpdate()->first();
+
+                $driver = DB::table('fleet_drivers')
+                    ->where('id', $delivery->fleet_driver_id)
+                    ->where('organization_id', $delivery->organization_id)
+                    ->where('is_active', true)
+                    ->whereDate('license_expires_on', '>=', today())
+                    ->lockForUpdate()->first();
+
+                abort_unless(
+                    $vehicle && $driver,
+                    422,
+                    'Vehicle or driver is not eligible.'
+                );
+
+                $activeDriver = DB::table('users')
+                    ->where('id', $driver->user_id)
+                    ->where('status', 'active')
+                    ->exists();
+
+                abort_unless(
+                    $activeDriver,
+                    422,
+                    'Driver account is inactive.'
+                );
+
+                $busy = DB::table('logistics_deliveries')
+                    ->where('id', '!=', $delivery->id)
+                    ->where('status', 'in_transit')
+                    ->where(function ($query) use ($delivery) {
+                        $query->where(
+                            'fleet_vehicle_id',
+                            $delivery->fleet_vehicle_id
+                        )->orWhere(
+                            'fleet_driver_id',
+                            $delivery->fleet_driver_id
+                        );
+                    })
+                    ->exists();
+
+                abort_if(
+                    $busy,
+                    422,
+                    'Vehicle or driver has an active delivery.'
+                );
+            }
+
+            DB::table('logistics_deliveries')
+                ->where('id', $delivery->id)->update([
+                    'status' => $data['status'],
+                    'completed_at' => $data['status'] === 'delivered' ? now() : null,
+                    'updated_at' => now(),
+                ]);
+
+            DB::table('delivery_events')->insert([
+                'logistics_delivery_id' => $delivery->id,
+                'actor_user_id' => $actor,
+                'status' => $data['status'],
+                'notes' => $data['notes'] ?? null,
+                'occurred_at' => now(),
+            ]);
+
+            return DB::table('logistics_deliveries')->find($delivery->id);
+        }, 3);
+    }
+}
+========== backend\app\Modules\Logistics\Services\OperationsWorkflowAudit.php ==========
+<?php
+
+namespace App\Modules\Logistics\Services;
+
+use Illuminate\Support\Facades\DB;
+
+final class OperationsWorkflowAudit
+{
+    public function inspect(): array
+    {
+        $today = today()->toDateString();
+
+        $overlappingRentals = DB::table('equipment_rentals as a')
+            ->join('equipment_rentals as b', function ($join) {
+                $join->on('a.equipment_id', '=', 'b.equipment_id')
+                    ->on('a.id', '<', 'b.id')
+                    ->on('a.starts_on', '<=', 'b.ends_on')
+                    ->on('a.ends_on', '>=', 'b.starts_on');
+            })
+            ->whereIn('a.status', ['confirmed', 'active'])
+            ->whereIn('b.status', ['confirmed', 'active'])
+            ->count();
+
+        $multipleActiveRentals = DB::query()
+            ->fromSub(
+                DB::table('equipment_rentals')
+                    ->select('equipment_id')
+                    ->where('status', 'active')
+                    ->groupBy('equipment_id')
+                    ->havingRaw('COUNT(*) > 1'),
+                'duplicate_rentals'
+            )->count();
+
+        $maintenanceConflicts = DB::table('equipment_rentals as r')
+            ->join(
+                'equipment_maintenance as m',
+                'm.equipment_id',
+                '=',
+                'r.equipment_id'
+            )
+            ->whereIn('r.status', ['confirmed', 'active'])
+            ->where(function ($query) {
+                $query->where('m.status', 'in_progress')
+                    ->orWhere(function ($scheduled) {
+                        $scheduled->where('m.status', 'scheduled')
+                            ->whereRaw('DATE(m.scheduled_at) >= r.starts_on')
+                            ->whereRaw('DATE(m.scheduled_at) <= r.ends_on');
+                    });
+            })->count();
+
+        $invalidDeliveryAssignments = DB::table('logistics_deliveries as d')
+            ->join('fleet_vehicles as v', 'v.id', '=', 'd.fleet_vehicle_id')
+            ->join('fleet_drivers as f', 'f.id', '=', 'd.fleet_driver_id')
+            ->whereIn('d.status', ['scheduled', 'in_transit'])
+            ->where(function ($query) {
+                $query->whereColumn(
+                    'd.organization_id',
+                    '!=',
+                    'v.organization_id'
+                )->orWhereColumn(
+                    'd.organization_id',
+                    '!=',
+                    'f.organization_id'
+                );
+            })->count();
+
+        $duplicateVehicleAssignments = $this->duplicates(
+            'fleet_vehicle_id'
+        );
+
+        $duplicateDriverAssignments = $this->duplicates(
+            'fleet_driver_id'
+        );
+
+        $violations = [
+            'overlapping_rental_pairs' => $overlappingRentals,
+            'multiple_active_rentals' => $multipleActiveRentals,
+            'maintenance_rental_conflicts' => $maintenanceConflicts,
+            'invalid_delivery_assignments' => $invalidDeliveryAssignments,
+            'duplicate_vehicle_assignments' => $duplicateVehicleAssignments,
+            'duplicate_driver_assignments' => $duplicateDriverAssignments,
+        ];
+
+        return [
+            'healthy' => array_sum($violations) === 0,
+            'violations' => $violations,
+
+            'attention' => [
+                'overdue_rentals' => DB::table('equipment_rentals')
+                    ->where('status', 'active')
+                    ->where('ends_on', '<', $today)
+                    ->count(),
+
+                'expired_uncollected_rentals' =>
+                    DB::table('equipment_rentals')
+                        ->whereIn('status', ['requested', 'confirmed'])
+                        ->where('ends_on', '<', $today)
+                        ->count(),
+
+                'overdue_maintenance' =>
+                    DB::table('equipment_maintenance')
+                        ->where('status', 'scheduled')
+                        ->where('scheduled_at', '<', now())
+                        ->count(),
+
+                'overdue_deliveries' =>
+                    DB::table('logistics_deliveries')
+                        ->where('status', 'scheduled')
+                        ->where('scheduled_at', '<', now())
+                        ->count(),
+
+                'expired_driver_licenses' =>
+                    DB::table('fleet_drivers')
+                        ->where('is_active', true)
+                        ->where('license_expires_on', '<', $today)
+                        ->count(),
+            ],
+
+            'read_only' => true,
+            'checked_at' => now()->toISOString(),
+        ];
+    }
+
+    private function duplicates(string $column): int
+    {
+        return DB::query()
+            ->fromSub(
+                DB::table('logistics_deliveries')
+                    ->select($column)
+                    ->whereIn('status', ['scheduled', 'in_transit'])
+                    ->groupBy($column)
+                    ->havingRaw('COUNT(*) > 1'),
+                'duplicate_assignments'
+            )->count();
+    }
+}
+========== backend\app\Modules\Organizations\Http\Controllers\OrganizationActivationController.php ==========
+<?php
+
+namespace App\Modules\Organizations\Http\Controllers;
+
+use App\Modules\Organizations\Services\OrganizationActivationService;
+use App\Shared\Http\Responses\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class OrganizationActivationController
+{
+    public function __construct(
+        private readonly OrganizationActivationService $activation
+    ) {}
+
+    public function activate(
+        Request $request,
+        string $publicId
+    ): JsonResponse {
+        return ApiResponse::success(
+            $this->activation->activate(
+                $request,
+                $request->user(),
+                $publicId
+            ),
+            'Organization activated successfully.'
+        );
+    }
+}
+========== backend\app\Modules\Organizations\Services\OrganizationActivationService.php ==========
+<?php
+
+namespace App\Modules\Organizations\Services;
+
+use App\Models\User;
+use App\Modules\Identity\Services\SessionSecurityService;
+use App\Shared\Services\Security\SecurityEventService;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class OrganizationActivationService
+{
+    public function __construct(
+        private readonly SessionSecurityService $sessionSecurity,
+        private readonly SecurityEventService $securityEvents
+    ) {}
+
+    public function activate(
+        Request $request,
+        User $actor,
+        string $publicId
+    ): array {
+        return DB::transaction(function () use (
+            $request,
+            $actor,
+            $publicId
+        ): array {
+            $actor = User::query()
+                ->whereKey($actor->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless(
+                $actor->isActive()
+                    && $actor->email_verified_at !== null
+                    && $actor->hasAnyRole(['admin', 'super_admin'])
+                    && $actor->can('organizations.approve')
+                    && $this->sessionSecurity->isValid(
+                        $request,
+                        $actor
+                    ),
+                403
+            );
+
+            $organization = DB::table('organizations')
+                ->where('public_id', $publicId)
+                ->whereNull('deleted_at')
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($organization, 404);
+
+            $isMember = DB::table('organization_members')
+                ->where(
+                    'organization_id',
+                    $organization->id
+                )
+                ->where('user_id', $actor->id)
+                ->where('status', 'active')
+                ->whereNull('left_at')
+                ->exists();
+
+            abort_if(
+                $isMember,
+                403,
+                'Organization conflict of interest.'
+            );
+
+            if (!in_array(
+                $organization->status,
+                ['pending', 'active'],
+                true
+            )) {
+                throw ValidationException::withMessages([
+                    'organization' =>
+                    'Organization cannot be activated.',
+                ]);
+            }
+
+            $hasVerification = DB::table(
+                'verification_requests as requests'
+            )
+                ->join(
+                    'verification_types as types',
+                    'types.id',
+                    '=',
+                    'requests.verification_type_id'
+                )
+                ->where(
+                    'requests.organization_id',
+                    $organization->id
+                )
+                ->where(
+                    'types.code',
+                    'organization_registration'
+                )
+                ->where('types.is_active', true)
+                ->where('requests.status', 'approved')
+                ->where(function (Builder $query): void {
+                    $query->whereNull('requests.expires_at')
+                        ->orWhere(
+                            'requests.expires_at',
+                            '>',
+                            now()
+                        );
+                })
+                ->exists();
+
+            if (
+                $organization->verification_status !== 'verified'
+                || !$hasVerification
+            ) {
+                throw ValidationException::withMessages([
+                    'verification' =>
+                    'Valid organization verification is required.',
+                ]);
+            }
+
+            $hasActiveOwner = DB::table(
+                'organization_members as members'
+            )
+                ->join(
+                    'users',
+                    'users.id',
+                    '=',
+                    'members.user_id'
+                )
+                ->where(
+                    'members.organization_id',
+                    $organization->id
+                )
+                ->where('members.membership_role', 'owner')
+                ->where('members.status', 'active')
+                ->whereNull('members.left_at')
+                ->where('users.status', 'active')
+                ->whereNotNull('users.email_verified_at')
+                ->whereNull('users.deleted_at')
+                ->exists();
+
+            if (!$hasActiveOwner) {
+                throw ValidationException::withMessages([
+                    'owner' =>
+                    'An active verified owner is required.',
+                ]);
+            }
+
+            if ($organization->status !== 'active') {
+                DB::table('organizations')
+                    ->where('id', $organization->id)
+                    ->update([
+                        'status' => 'active',
+                        'updated_at' => now(),
+                    ]);
+
+                $this->securityEvents->record(
+                    $request,
+                    'organization.activated',
+                    'high',
+                    'success',
+                    $actor
+                );
+            }
+
+            return [
+                'public_id' => $organization->public_id,
+                'legal_name' => $organization->legal_name,
+                'status' => 'active',
+                'verification_status' => 'verified',
+            ];
+        }, 3);
+    }
+}
+
+========== backend\app\Modules\Partners\Services\PartnerAccessService.php ==========
+<?php
+
+namespace App\Modules\Partners\Services;
+
+use App\Models\User;
+use App\Modules\Partners\Models\Partner;
+use App\Modules\Partners\Models\PartnerActivity;
+use App\Modules\Organizations\Models\Organization;
+use App\Modules\Organizations\Services\OrganizationAccessService;
+
+class PartnerAccessService
+{
+    public function __construct(
+        private readonly OrganizationAccessService $organizations
+    ) {}
+
+    public function canAccess(
+        User $user,
+        Partner $partner
+    ): bool {
+        if (
+            !$user->isActive()
+            || !$user->email_verified_at
+            || !in_array(
+                $partner->status,
+                ['pending', 'active'],
+                true
+            )
+        ) {
+            return false;
+        }
+
+        if ($partner->partner_type === 'individual') {
+            return (int) $partner->user_id === (int) $user->id;
+        }
+
+        if ($partner->partner_type === 'organization') {
+            $organization = Organization::query()
+                ->find($partner->organization_id);
+
+            return $organization !== null
+                && $this->organizations->canAccess(
+                    $user,
+                    $organization
+                );
+        }
+
+        return false;
+    }
+
+    public function canManage(
+        User $user,
+        Partner $partner
+    ): bool {
+        if (!$this->canAccess($user, $partner)) {
+            return false;
+        }
+
+        if ($partner->partner_type === 'individual') {
+            return true;
+        }
+
+        $organization = Organization::query()
+            ->find($partner->organization_id);
+
+        return $organization !== null
+            && $this->organizations->canManage(
+                $user,
+                $organization
+            );
+    }
+
+    public function canManageActivity(
+        User $user,
+        Partner $partner,
+        PartnerActivity $activity
+    ): bool {
+        return (int) $activity->partner_id === (int) $partner->id
+            && $this->canManage($user, $partner);
+    }
+
+    public function canOperateActivity(
+        User $user,
+        Partner $partner,
+        PartnerActivity $activity
+    ): bool {
+        if (
+            !$this->canManageActivity(
+                $user,
+                $partner,
+                $activity
+            )
+            || $partner->status !== 'active'
+            || $partner->verification_status !== 'verified'
+            || $activity->status !== 'active'
+            || $activity->approval_status !== 'approved'
+            || $activity->verification_status !== 'verified'
+            || $activity->suspended_at !== null
+        ) {
+            return false;
+        }
+
+        if (
+            $activity->license_expires_at !== null
+            && now()->greaterThanOrEqualTo(
+                $activity->license_expires_at
+            )
+        ) {
+            return false;
+        }
+
+        if ($partner->partner_type === 'organization') {
+            $organization = Organization::query()
+                ->find($partner->organization_id);
+
+            return $organization !== null
+                && $this->organizations->canOperate(
+                    $user,
+                    $organization
+                );
+        }
+
+        return true;
+    }
+}
+========== backend\database\migrations\2026_11_30_060000_create_subscription_logistics_equipment_tables.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        $tables = [
+            'subscription_plans',
+            'subscription_plan_features',
+            'user_subscriptions',
+            'fleet_vehicles',
+            'fleet_drivers',
+            'logistics_deliveries',
+            'delivery_events',
+            'agricultural_equipment',
+            'equipment_maintenance',
+            'equipment_rentals',
+        ];
+
+        foreach ($tables as $table) {
+            if (Schema::hasTable($table)) {
+                throw new RuntimeException("Unexpected existing table: {$table}");
+            }
+        }
+
+        Schema::create('subscription_plans', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->string('code', 50)->unique();
+            $table->string('name_ar', 150);
+            $table->string('name_en', 150);
+            $table->foreignId('currency_id')->constrained()->restrictOnDelete();
+            $table->unsignedBigInteger('price_minor');
+            $table->string('billing_interval', 20);
+            $table->boolean('is_active')->default(false);
+            $table->timestamps();
+        });
+
+        Schema::create('subscription_plan_features', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('subscription_plan_id')
+                ->constrained()->restrictOnDelete();
+            $table->string('feature_code', 80);
+            $table->unsignedInteger('feature_limit')->nullable();
+            $table->timestamps();
+
+            $table->unique(
+                ['subscription_plan_id', 'feature_code'],
+                'subscription_feature_unique'
+            );
+        });
+
+        Schema::create('user_subscriptions', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->foreignId('subscription_plan_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('activated_by')->nullable()
+                ->constrained('users')->restrictOnDelete();
+            $table->unsignedBigInteger('price_minor');
+            $table->char('currency', 3);
+            $table->unsignedTinyInteger('currency_decimals');
+            $table->string('billing_interval', 20);
+            $table->json('features_snapshot');
+            $table->string('status', 30)->default('pending');
+            $table->string('request_key', 80);
+            $table->dateTime('starts_at')->nullable();
+            $table->dateTime('ends_at')->nullable();
+            $table->dateTime('cancelled_at')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'request_key']);
+            $table->index(['user_id', 'status', 'ends_at']);
+        });
+
+        Schema::create('fleet_vehicles', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('organization_id')
+                ->constrained()->restrictOnDelete();
+            $table->string('registration_number', 50);
+            $table->string('vehicle_type', 50);
+            $table->decimal('capacity_kg', 12, 3)->nullable();
+            $table->string('status', 30)->default('available');
+            $table->timestamps();
+
+            $table->unique(
+                ['organization_id', 'registration_number'],
+                'fleet_registration_unique'
+            );
+        });
+
+        Schema::create('fleet_drivers', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('organization_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('user_id')->constrained()->restrictOnDelete();
+            $table->date('license_expires_on');
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+
+            $table->unique(['organization_id', 'user_id']);
+        });
+
+        Schema::create('logistics_deliveries', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('organization_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('marketplace_shipment_id')->nullable()
+                ->unique()->constrained()->restrictOnDelete();
+            $table->foreignId('fleet_vehicle_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('fleet_driver_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('created_by')
+                ->constrained('users')->restrictOnDelete();
+            $table->string('origin', 255);
+            $table->string('destination', 255);
+            $table->dateTime('scheduled_at');
+            $table->dateTime('completed_at')->nullable();
+            $table->string('status', 30)->default('scheduled');
+            $table->timestamps();
+        });
+
+        Schema::create('delivery_events', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('logistics_delivery_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('actor_user_id')
+                ->constrained('users')->restrictOnDelete();
+            $table->string('status', 30);
+            $table->text('notes')->nullable();
+            $table->dateTime('occurred_at');
+        });
+
+        Schema::create('agricultural_equipment', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('organization_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('currency_id')
+                ->constrained()->restrictOnDelete();
+            $table->string('code', 50);
+            $table->string('name_ar', 150);
+            $table->string('name_en', 150);
+            $table->string('equipment_type', 50);
+            $table->unsignedBigInteger('daily_rate_minor');
+            $table->string('status', 30)->default('available');
+            $table->boolean('is_rentable')->default(false);
+            $table->timestamps();
+
+            $table->unique(['organization_id', 'code']);
+        });
+
+        Schema::create('equipment_maintenance', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('equipment_id')
+                ->constrained('agricultural_equipment')->restrictOnDelete();
+            $table->foreignId('created_by')
+                ->constrained('users')->restrictOnDelete();
+            $table->string('maintenance_type', 30);
+            $table->text('description');
+            $table->dateTime('scheduled_at');
+            $table->dateTime('completed_at')->nullable();
+            $table->string('status', 30)->default('scheduled');
+            $table->timestamps();
+        });
+
+        Schema::create('equipment_rentals', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('equipment_id')
+                ->constrained('agricultural_equipment')->restrictOnDelete();
+            $table->foreignId('user_id')
+                ->constrained()->restrictOnDelete();
+            $table->date('starts_on');
+            $table->date('ends_on');
+            $table->unsignedInteger('rental_days');
+            $table->unsignedBigInteger('daily_rate_minor');
+            $table->unsignedBigInteger('total_minor');
+            $table->char('currency', 3);
+            $table->unsignedTinyInteger('currency_decimals');
+            $table->string('request_key', 80);
+            $table->string('status', 30)->default('requested');
+            $table->dateTime('returned_at')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'request_key']);
+            $table->index(['equipment_id', 'status', 'starts_on', 'ends_on']);
+        });
+    }
+
+    public function down(): void
+    {
+        foreach ([
+            'equipment_rentals',
+            'equipment_maintenance',
+            'agricultural_equipment',
+            'delivery_events',
+            'logistics_deliveries',
+            'fleet_drivers',
+            'fleet_vehicles',
+            'user_subscriptions',
+            'subscription_plan_features',
+            'subscription_plans',
+        ] as $table) {
+            Schema::dropIfExists($table);
+        }
+    }
+};
+========== backend\database\migrations\2026_11_30_070000_create_quality_warranty_crm_tables.php ==========
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        foreach ([
+            'quality_inspections',
+            'quality_corrective_actions',
+            'product_warranties',
+            'warranty_claims',
+            'crm_interactions',
+            'support_tickets',
+            'support_ticket_messages',
+            'customer_feedback',
+        ] as $table) {
+            if (Schema::hasTable($table)) {
+                throw new RuntimeException("Unexpected existing table: {$table}");
+            }
+        }
+
+        Schema::create('quality_inspections', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('organization_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('inspector_user_id')
+                ->constrained('users')->restrictOnDelete();
+            $table->string('inspection_type', 40);
+            $table->string('subject', 200);
+            $table->text('findings')->nullable();
+            $table->unsignedTinyInteger('score')->nullable();
+            $table->string('status', 30)->default('scheduled');
+            $table->dateTime('scheduled_at');
+            $table->dateTime('completed_at')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create('quality_corrective_actions', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('quality_inspection_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('assigned_to')
+                ->constrained('users')->restrictOnDelete();
+            $table->foreignId('verified_by')->nullable()
+                ->constrained('users')->restrictOnDelete();
+            $table->text('description');
+            $table->text('resolution')->nullable();
+            $table->date('due_on');
+            $table->string('status', 30)->default('open');
+            $table->dateTime('verified_at')->nullable();
+            $table->timestamps();
+        });
+
+        Schema::create('product_warranties', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('marketplace_order_line_id')
+                ->unique()->constrained()->restrictOnDelete();
+            $table->foreignId('issued_by')
+                ->constrained('users')->restrictOnDelete();
+            $table->text('terms');
+            $table->date('starts_on');
+            $table->date('ends_on');
+            $table->string('status', 30)->default('active');
+            $table->timestamps();
+        });
+
+        Schema::create('warranty_claims', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('product_warranty_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('user_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('decided_by')->nullable()
+                ->constrained('users')->restrictOnDelete();
+            $table->text('description');
+            $table->text('decision_note')->nullable();
+            $table->string('status', 30)->default('submitted');
+            $table->string('request_key', 80);
+            $table->dateTime('decided_at')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'request_key']);
+        });
+
+        Schema::create('crm_interactions', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('customer_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('actor_user_id')
+                ->constrained('users')->restrictOnDelete();
+            $table->string('channel', 30);
+            $table->string('subject', 200);
+            $table->text('notes');
+            $table->dateTime('follow_up_at')->nullable();
+            $table->dateTime('completed_at')->nullable();
+            $table->string('status', 30)->default('open');
+            $table->timestamps();
+        });
+
+        Schema::create('support_tickets', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('user_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('assigned_to')->nullable()
+                ->constrained('users')->restrictOnDelete();
+            $table->string('category', 40);
+            $table->string('subject', 200);
+            $table->string('priority', 20)->default('normal');
+            $table->string('status', 30)->default('open');
+            $table->string('request_key', 80);
+            $table->dateTime('closed_at')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'request_key']);
+            $table->index(['status', 'priority']);
+        });
+
+        Schema::create('support_ticket_messages', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('support_ticket_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('sender_user_id')
+                ->constrained('users')->restrictOnDelete();
+            $table->text('message');
+            $table->boolean('is_internal')->default(false);
+            $table->dateTime('created_at');
+        });
+
+        Schema::create('customer_feedback', function (Blueprint $table) {
+            $table->id();
+            $table->ulid('public_id')->unique();
+            $table->foreignId('user_id')
+                ->constrained()->restrictOnDelete();
+            $table->foreignId('marketplace_order_id')
+                ->constrained()->restrictOnDelete();
+            $table->unsignedTinyInteger('rating');
+            $table->text('comment')->nullable();
+            $table->string('status', 30)->default('pending');
+            $table->foreignId('moderated_by')->nullable()
+                ->constrained('users')->restrictOnDelete();
+            $table->text('moderation_note')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'marketplace_order_id']);
+        });
+    }
+
+    public function down(): void
+    {
+        foreach ([
+            'customer_feedback',
+            'support_ticket_messages',
+            'support_tickets',
+            'crm_interactions',
+            'warranty_claims',
+            'product_warranties',
+            'quality_corrective_actions',
+            'quality_inspections',
+        ] as $table) {
+            Schema::dropIfExists($table);
+        }
+    }
+};
+========== backend\tests\TestCase.php ==========
+<?php
+
+namespace Tests;
+
+use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use RuntimeException;
+
+abstract class TestCase extends BaseTestCase
+{
+    public function createApplication()
+    {
+        $app = parent::createApplication();
+
+        $connection = $app['config']->get(
+            'database.default'
+        );
+
+        $database = $app['config']->get(
+            "database.connections.{$connection}.database"
+        );
+
+        if (
+            !$app->environment('testing')
+            || $connection !== 'mysql'
+            || $database !== 'khadra_testing'
+        ) {
+            throw new RuntimeException(
+                'Unsafe testing environment. '
+                . 'KHADRA tests must use khadra_testing.'
+            );
+        }
+
+        return $app;
+    }
+}
+========== backend\tests\Feature\BusinessOperationsReportTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use App\Modules\Inventory\Services\BusinessOperationsReport;
+use App\Modules\Procurement\Services\ReceiptQualityReport;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use Tests\TestCase;
+
+final class BusinessOperationsReportTest extends TestCase
+{
+    public function test_quality_uses_receipt_line_counts(): void
+    {
+        $report = app(ReceiptQualityReport::class)->inspect();
+
+        $this->assertSame(
+            'receipt_line_count',
+            $report['basis']
+        );
+
+        $this->assertFalse(
+            $report['quantity_weighted_rate_available']
+        );
+
+        $this->assertSame(
+            array_sum($report['counts']),
+            $report['total_lines']
+        );
+    }
+
+    public function test_report_matches_posted_receipts(): void
+    {
+        $report = app(ReceiptQualityReport::class)->inspect();
+
+        $expected = DB::table('goods_receipt_lines as l')
+            ->join(
+                'goods_receipts as r',
+                'r.id',
+                '=',
+                'l.goods_receipt_id'
+            )
+            ->where('r.status', 'posted')
+            ->count();
+
+        $this->assertSame($expected, $report['total_lines']);
+    }
+
+    public function test_business_report_structure(): void
+    {
+        $report = app(BusinessOperationsReport::class)->inspect();
+
+        $this->assertArrayHasKey('procurement', $report);
+        $this->assertArrayHasKey('workforce', $report);
+        $this->assertTrue($report['read_only']);
+    }
+
+    public function test_admin_report_requires_two_factor(): void
+    {
+        $route = collect(Route::getRoutes()->getRoutes())
+            ->first(fn ($route) => str_ends_with(
+                (string) $route->getName(),
+                'admin.erp.business-operations'
+            ));
+
+        $this->assertNotNull($route);
+
+        foreach ([
+            'auth:web',
+            'admin.2fa',
+            'role:super_admin',
+            'session.security',
+            'account.active',
+        ] as $middleware) {
+            $this->assertContains(
+                $middleware,
+                $route->gatherMiddleware()
+            );
+        }
+    }
+}
+========== backend\tests\Feature\ErpOperationsTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use App\Modules\Inventory\Services\ErpOperationsService;
+use App\Modules\Inventory\Services\StockTrackingAudit;
+use App\Modules\Procurement\Services\ProcurementQualityService;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Artisan;
+use Tests\TestCase;
+
+final class ErpOperationsTest extends TestCase
+{
+    public function test_safe_database(): void
+    {
+        $this->assertSame(
+            'khadra_testing',
+            DB::connection()->getDatabaseName()
+        );
+    }
+
+    public function test_operations_report_structure(): void
+    {
+        $report = app(ErpOperationsService::class)->inspect();
+
+        foreach ([
+            'healthy',
+            'tracking',
+            'procurement',
+            'workforce',
+            'checked_at',
+        ] as $key) {
+            $this->assertArrayHasKey($key, $report);
+        }
+    }
+
+    public function test_procurement_quantities_reconcile(): void
+    {
+        $report = app(
+            ProcurementQualityService::class
+        )->inspect();
+
+        $this->assertSame(
+            $report['received_milli'],
+            $report['accepted_milli']
+                + $report['rejected_milli']
+        );
+    }
+
+    public function test_quality_rates(): void
+    {
+        $report = app(
+            ProcurementQualityService::class
+        )->inspect();
+
+        if ($report['received_milli'] === 0) {
+            $this->assertNull($report['acceptance_rate']);
+            $this->assertNull($report['rejection_rate']);
+        } else {
+            $this->assertEqualsWithDelta(
+                100,
+                $report['acceptance_rate']
+                    + $report['rejection_rate'],
+                0.02
+            );
+        }
+    }
+
+    public function test_tracking_health_matches_violations(): void
+    {
+        $report = app(StockTrackingAudit::class)->inspect();
+
+        $this->assertSame(
+            $report['violations'] === [],
+            $report['healthy']
+        );
+    }
+
+    public function test_operations_is_read_only(): void
+    {
+        $before = DB::table('stock_balances')
+            ->orderBy('id')
+            ->get()
+            ->toJson();
+
+        app(ErpOperationsService::class)->inspect();
+
+        $this->assertSame(
+            $before,
+            DB::table('stock_balances')
+                ->orderBy('id')
+                ->get()
+                ->toJson()
+        );
+    }
+
+    public function test_operations_route_security(): void
+    {
+        $route = collect(Route::getRoutes())->first(
+            fn ($route) => str_ends_with(
+                $route->uri(),
+                'admin/erp/operations'
+            )
+        );
+
+        $this->assertNotNull($route);
+
+        foreach ([
+            'auth:web',
+            'admin.2fa',
+            'role:super_admin',
+            'account.active',
+            'session.security',
+        ] as $middleware) {
+            $this->assertContains(
+                $middleware,
+                $route->gatherMiddleware()
+            );
+        }
+    }
+
+    public function test_operations_command_registered(): void
+    {
+        $this->assertArrayHasKey(
+            'khadra:erp-operations',
+            Artisan::all()
+        );
+    }
+}
+========== backend\tests\Feature\LogisticsCustomerCareSecurityTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use Tests\TestCase;
+
+class LogisticsCustomerCareSecurityTest extends TestCase
+{
+    private function matchingRoutes(string $prefix): array
+    {
+        return array_values(array_filter(
+            Route::getRoutes()->getRoutes(),
+            static fn ($route) => str_starts_with(
+                $route->uri(),
+                $prefix
+            )
+        ));
+    }
+
+    private function assertProtectedRoutes(
+        array $routes,
+        array $required
+    ): void {
+        $this->assertNotEmpty($routes);
+
+        foreach ($routes as $route) {
+            $middleware = $route->gatherMiddleware();
+
+            foreach ($required as $name) {
+                $this->assertContains(
+                    $name,
+                    $middleware,
+                    $route->uri().' missing '.$name
+                );
+            }
+        }
+    }
+
+    public function test_database_is_isolated(): void
+    {
+        $this->assertTrue(app()->environment('testing'));
+
+        $this->assertSame(
+            'khadra_testing',
+            DB::selectOne('SELECT DATABASE() AS name')->name
+        );
+    }
+
+    public function test_customer_care_routes_require_authentication(): void
+    {
+        $this->assertProtectedRoutes(
+            $this->matchingRoutes('api/v1/my-customer-care'),
+            [
+                'auth:web',
+                'session.security',
+                'account.active',
+                'sensitive.no-cache',
+            ]
+        );
+    }
+
+    public function test_admin_customer_care_preserves_security(): void
+    {
+        $this->assertProtectedRoutes(
+            $this->matchingRoutes('api/v1/admin/customer-care'),
+            [
+                'auth:web',
+                'session.security',
+                'account.active',
+                'admin.2fa',
+                'role:super_admin',
+                'sensitive.no-cache',
+            ]
+        );
+    }
+
+    public function test_delivery_history_is_read_only_and_protected(): void
+    {
+        $routes = $this->matchingRoutes(
+            'api/v1/admin/operations/deliveries/{delivery}/history'
+        );
+
+        $this->assertProtectedRoutes($routes, [
+            'auth:web',
+            'session.security',
+            'account.active',
+            'admin.2fa',
+            'role:super_admin',
+            'sensitive.no-cache',
+        ]);
+
+        foreach ($routes as $route) {
+            $this->assertContains('GET', $route->methods());
+
+            $this->assertEmpty(array_diff(
+                $route->methods(),
+                ['GET', 'HEAD']
+            ));
+        }
+    }
+
+    public function test_operations_audit_is_protected(): void
+    {
+        $this->assertProtectedRoutes(
+            $this->matchingRoutes('api/v1/admin/erp/workflow-audit'),
+            [
+                'auth:web',
+                'session.security',
+                'account.active',
+                'admin.2fa',
+                'role:super_admin',
+            ]
+        );
+    }
+
+    public function test_guest_cannot_read_customer_tickets(): void
+    {
+        $this->getJson(
+            '/api/v1/my-customer-care/tickets'
+        )->assertUnauthorized();
+    }
+
+    public function test_guest_cannot_read_admin_tickets(): void
+    {
+        $this->getJson(
+            '/api/v1/admin/customer-care/tickets'
+        )->assertUnauthorized();
+    }
+
+    public function test_guest_cannot_read_delivery_history(): void
+    {
+        $this->getJson(
+            '/api/v1/admin/operations/deliveries/'
+            .'01ARZ3NDEKTSV4RRFFQ69G5FAV/history'
+        )->assertUnauthorized();
+    }
+
+    public function test_guest_cannot_access_operations_audit(): void
+    {
+        $this->getJson(
+            '/api/v1/admin/erp/workflow-audit'
+        )->assertUnauthorized();
+    }
+
+    public function test_customer_care_mutations_do_not_use_get(): void
+    {
+        $routes = array_merge(
+            $this->matchingRoutes('api/v1/admin/customer-care'),
+            $this->matchingRoutes('api/v1/my-customer-care')
+        );
+
+        $this->assertNotEmpty($routes);
+
+        foreach ($routes as $route) {
+            $action = $route->getActionMethod();
+
+            if (in_array($action, [
+                'store',
+                'transition',
+                'adminReply',
+                'reply',
+                'createTicket',
+                'submitClaim',
+                'submitFeedback',
+            ], true)) {
+                $this->assertNotContains(
+                    'GET',
+                    $route->methods(),
+                    $route->uri()
+                );
+            }
+        }
+    }
+}
+========== backend\tests\Feature\OperationsWorkflowAuditTest.php ==========
+<?php
+
+namespace Tests\Feature;
+
+use App\Modules\Equipment\Services\CustomerRentalService;
+use App\Modules\Equipment\Services\EquipmentAvailabilityService;
+use App\Modules\Logistics\Services\OperationsWorkflowAudit;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Tests\TestCase;
+
+final class OperationsWorkflowAuditTest extends TestCase
+{
+    public function test_audit_structure(): void
+    {
+        $report = app(OperationsWorkflowAudit::class)->inspect();
+
+        $this->assertCount(6, $report['violations']);
+        $this->assertCount(5, $report['attention']);
+        $this->assertTrue($report['read_only']);
+
+        $this->assertSame(
+            array_sum($report['violations']) === 0,
+            $report['healthy']
+        );
+    }
+
+    public function test_overdue_rentals_match_database(): void
+    {
+        $report = app(OperationsWorkflowAudit::class)->inspect();
+
+        $expected = DB::table('equipment_rentals')
+            ->where('status', 'active')
+            ->where('ends_on', '<', today()->toDateString())
+            ->count();
+
+        $this->assertSame(
+            $expected,
+            $report['attention']['overdue_rentals']
+        );
+    }
+
+    public function test_audit_does_not_modify_deliveries(): void
+    {
+        $before = DB::table('logistics_deliveries')
+            ->orderBy('id')->get()->toJson();
+
+        app(OperationsWorkflowAudit::class)->inspect();
+
+        $this->assertSame(
+            $before,
+            DB::table('logistics_deliveries')
+                ->orderBy('id')->get()->toJson()
+        );
+    }
+
+    public function test_missing_equipment_returns_not_found(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        app(EquipmentAvailabilityService::class)->inspect(
+            (string) Str::ulid(),
+            today()->toDateString(),
+            today()->addDay()->toDateString()
+        );
+    }
+
+    public function test_missing_rental_cannot_be_cancelled(): void
+    {
+        $this->expectException(NotFoundHttpException::class);
+
+        app(CustomerRentalService::class)->cancel(
+            0,
+            (string) Str::ulid()
+        );
+    }
+
+    public function test_customer_routes_require_authentication(): void
+    {
+        foreach ([
+            'operations.equipment.availability',
+            'operations.rentals.cancel',
+        ] as $name) {
+            $route = Route::getRoutes()->getByName($name);
+
+            if (!$route) {
+                $route = collect(Route::getRoutes()->getRoutes())
+                    ->first(fn ($route) => str_ends_with(
+                        (string) $route->getName(),
+                        $name
+                    ));
+            }
+
+            $this->assertNotNull($route);
+
+            foreach ([
+                'auth:web',
+                'stateful.session',
+                'session.security',
+                'account.active',
+                'sensitive.no-cache',
+            ] as $middleware) {
+                $this->assertContains(
+                    $middleware,
+                    $route->gatherMiddleware()
+                );
+            }
+        }
+    }
+
+    public function test_admin_routes_require_two_factor_security(): void
+    {
+        foreach ([
+            'admin.erp.workflow-audit',
+            'admin.operations.deliveries.history',
+        ] as $name) {
+            $route = collect(Route::getRoutes()->getRoutes())
+                ->first(fn ($route) => str_ends_with(
+                    (string) $route->getName(),
+                    $name
+                ));
+
+            $this->assertNotNull($route);
+
+            foreach ([
+                'auth:web',
+                'admin.2fa',
+                'role:super_admin',
+                'account.active',
+                'session.security',
+            ] as $middleware) {
+                $this->assertContains(
+                    $middleware,
+                    $route->gatherMiddleware()
+                );
+            }
+        }
+    }
+}
+========== backend\tests\Unit\ApprovalAuthorizationTest.php ==========
+<?php
+
+namespace Tests\Unit;
+
+use App\Models\User;
+use App\Shared\Services\Approvals\ApprovalAuthorizationService;
+use App\Shared\Services\Authorization\OrganizationRoleService;
+use Mockery;
+use Tests\TestCase;
+
+class ApprovalAuthorizationTest extends TestCase
+{
+    private function actor(): User
+    {
+        $user = new User();
+
+        $user->forceFill([
+            'id' => 10,
+            'status' => 'active',
+            'email_verified_at' => now(),
+        ]);
+
+        return $user;
+    }
+
+    private function approval(array $overrides = []): object
+    {
+        return (object) array_merge([
+            'requested_by_user_id' => 20,
+            'organization_id' => 100,
+        ], $overrides);
+    }
+
+    private function step(array $overrides = []): object
+    {
+        return (object) array_merge([
+            'assigned_to_user_id' => null,
+            'required_role_id' => 5,
+            'required_permission_id' => null,
+            'scope_type' => 'organization',
+        ], $overrides);
+    }
+
+    public function test_self_approval_is_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $this->actor(),
+                $this->approval([
+                    'requested_by_user_id' => 10,
+                ]),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_suspended_user_is_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $actor = $this->actor();
+        $actor->status = 'suspended';
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $actor,
+                $this->approval(),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_unverified_user_is_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $actor = $this->actor();
+        $actor->email_verified_at = null;
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $actor,
+                $this->approval(),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_request_assigned_to_another_user_is_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $this->actor(),
+                $this->approval(),
+                $this->step([
+                    'assigned_to_user_id' => 30,
+                ])
+            )
+        );
+    }
+
+    public function test_organization_scope_requires_organization(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $this->actor(),
+                $this->approval([
+                    'organization_id' => null,
+                ]),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_unknown_scope_is_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $this->actor(),
+                $this->approval(),
+                $this->step([
+                    'scope_type' => 'unknown',
+                ])
+            )
+        );
+    }
+
+    public function test_missing_role_and_permission_are_denied(): void
+    {
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $this->actor(),
+                $this->approval(),
+                $this->step([
+                    'required_role_id' => null,
+                    'required_permission_id' => null,
+                ])
+            )
+        );
+    }
+
+    public function test_missing_scoped_permission_is_denied(): void
+    {
+        $actor = $this->actor();
+
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $roles->shouldReceive('hasPermission')
+            ->once()
+            ->with($actor, 100, 'approvals.view')
+            ->andReturn(false);
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $actor,
+                $this->approval(),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_correct_scoped_role_can_approve(): void
+    {
+        $actor = $this->actor();
+
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $roles->shouldReceive('hasPermission')
+            ->once()
+            ->with($actor, 100, 'approvals.view')
+            ->andReturn(true);
+
+        $roles->shouldReceive('hasPermission')
+            ->once()
+            ->with($actor, 100, 'approvals.approve')
+            ->andReturn(true);
+
+        $roles->shouldReceive('hasRole')
+            ->once()
+            ->with($actor, 100, 5)
+            ->andReturn(true);
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertTrue(
+            $service->canDecide(
+                $actor,
+                $this->approval(),
+                $this->step()
+            )
+        );
+    }
+
+    public function test_wrong_organization_permission_is_denied(): void
+    {
+        $actor = $this->actor();
+
+        $roles = Mockery::mock(
+            OrganizationRoleService::class
+        );
+
+        $roles->shouldReceive('hasPermission')
+            ->once()
+            ->with($actor, 200, 'approvals.view')
+            ->andReturn(false);
+
+        $service = new ApprovalAuthorizationService($roles);
+
+        $this->assertFalse(
+            $service->canDecide(
+                $actor,
+                $this->approval([
+                    'organization_id' => 200,
+                ]),
+                $this->step()
+            )
+        );
+    }
+}
+========== backend\tests\Unit\OperationsPaymentPolicyTest.php ==========
+<?php
+
+namespace Tests\Unit;
+
+use App\Modules\Finance\Services\OperationsPaymentPolicy;
+use PHPUnit\Framework\TestCase;
+
+final class OperationsPaymentPolicyTest extends TestCase
+{
+    private function state(
+        string $resource,
+        string $status,
+        string $amount
+    ): array {
+        return (new OperationsPaymentPolicy())
+            ->evaluate($resource, $status, $amount);
+    }
+
+    public function test_free_pending_subscription(): void
+    {
+        $result = $this->state('subscription', 'pending', '0');
+
+        $this->assertSame('free_workflow', $result['state']);
+        $this->assertFalse($result['requires_payment']);
+    }
+
+    public function test_paid_pending_subscription(): void
+    {
+        $result = $this->state('subscription', 'pending', '5000');
+
+        $this->assertTrue($result['requires_payment']);
+        $this->assertFalse($result['payment_available']);
+        $this->assertSame(
+            'verified_payment_unavailable',
+            $result['state']
+        );
+    }
+
+    public function test_active_paid_subscription_requires_verification(): void
+    {
+        $this->assertSame(
+            'verification_required',
+            $this->state('subscription', 'active', '5000')['state']
+        );
+    }
+
+    public function test_free_active_subscription(): void
+    {
+        $this->assertSame(
+            'free_active',
+            $this->state('subscription', 'active', '0')['state']
+        );
+    }
+
+    public function test_paid_rental_is_not_verified(): void
+    {
+        $result = $this->state('rental', 'confirmed', '10000');
+
+        $this->assertFalse($result['verified_payment']);
+        $this->assertFalse($result['wallet_payment_available']);
+    }
+
+    public function test_active_paid_rental_requires_review(): void
+    {
+        $this->assertSame(
+            'verification_required',
+            $this->state('rental', 'active', '10000')['state']
+        );
+    }
+
+    public function test_closed_rental(): void
+    {
+        $this->assertSame(
+            'closed',
+            $this->state('rental', 'returned', '10000')['state']
+        );
+    }
+
+    public function test_negative_amount_is_invalid(): void
+    {
+        $this->assertSame(
+            'invalid_record',
+            $this->state('subscription', 'pending', '-100')['state']
+        );
+    }
+
+    public function test_fractional_minor_amount_is_invalid(): void
+    {
+        $this->assertSame(
+            'invalid_record',
+            $this->state('subscription', 'pending', '10.5')['state']
+        );
+    }
+
+    public function test_unknown_resource_is_invalid(): void
+    {
+        $this->assertSame(
+            'invalid_record',
+            $this->state('unknown', 'pending', '0')['state']
+        );
+    }
+
+    public function test_unknown_status_requires_review(): void
+    {
+        $this->assertSame(
+            'verification_required',
+            $this->state('rental', 'unknown', '0')['state']
+        );
+    }
+
+    public function test_large_amount_is_not_converted_to_float(): void
+    {
+        $result = $this->state(
+            'subscription',
+            'pending',
+            '18446744073709551615'
+        );
+
+        $this->assertTrue($result['requires_payment']);
+        $this->assertFalse($result['payment_available']);
+    }
+
+    public function test_no_unverified_payment_methods(): void
+    {
+        $result = $this->state('rental', 'requested', '1000');
+
+        $this->assertSame([], $result['available_methods']);
+        $this->assertFalse($result['verified_payment']);
+    }
+}
+========== frontend\src\components\CustomerEquipmentWorkspace.jsx ==========
+import { useState } from "react";
+import {
+    useQuery,
+    useMutation,
+    useQueryClient,
+} from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import api from "../services/api";
+import operationsWorkflowService from "../services/operationsWorkflowService";
+import EquipmentAvailabilityPanel from "./EquipmentAvailabilityPanel";
+import { canCancelRental } from "../utils/operationsWorkflow";
+import { formatWalletMoney } from "../utils/walletMoney";
+
+const statuses = {
+    requested: ["Requested", "Ù‚ÙŠØ¯ Ø§Ù„Ø·Ù„Ø¨"],
+    confirmed: ["Confirmed", "Ù…Ø¤ÙƒØ¯"],
+    active: ["Active", "Ù†Ø´Ø·"],
+    returned: ["Returned", "ØªÙ… Ø§Ù„Ø¥Ø±Ø¬Ø§Ø¹"],
+    cancelled: ["Cancelled", "Ù…Ù„ØºÙ‰"],
+};
+
+export default function CustomerEquipmentWorkspace({
+    userId,
+    selectedEquipment,
+}) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith("ar");
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const client = useQueryClient();
+    const [page, setPage] = useState(1);
+    const [confirmId, setConfirmId] = useState(null);
+
+    const rentals = useQuery({
+        queryKey: ["my-operations", "equipment-workspace", userId, page],
+        queryFn: async () => {
+            const response = await api.get(
+                "/my-operations/rentals",
+                { params: { page } }
+            );
+
+            return response.data.data;
+        },
+        enabled: Boolean(userId),
+        retry: false,
+        gcTime: 0,
+    });
+
+    const cancel = useMutation({
+        mutationFn: operationsWorkflowService.cancelRental,
+        onSuccess: async () => {
+            setConfirmId(null);
+
+            await client.invalidateQueries({
+                queryKey: ["my-operations"],
+            });
+
+            await client.invalidateQueries({
+                queryKey: ["operations-catalog", "equipment"],
+            });
+        },
+    });
+
+    if (!userId) {
+        return null;
+    }
+
+    const rows = rentals.data?.data ?? [];
+
+    return (
+        <section className="account-panel account-stack">
+            {selectedEquipment && (
+                <EquipmentAvailabilityPanel
+                    key={selectedEquipment}
+                    equipmentPublicId={selectedEquipment}
+                />
+            )}
+
+            <header className="flex flex-wrap justify-between gap-3">
+                <div>
+                    <h2 className="text-xl font-bold">
+                        {t("My equipment rentals", "Ø­Ø¬ÙˆØ²Ø§Øª Ø§Ù„Ù…Ø¹Ø¯Ø§Øª Ø§Ù„Ø®Ø§ØµØ© Ø¨ÙŠ")}
+                    </h2>
+
+                    <p className="text-sm opacity-70">
+                        {t(
+                            "Manage rental requests and track equipment returns.",
+                            "Ø¥Ø¯Ø§Ø±Ø© Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ£Ø¬ÙŠØ± ÙˆÙ…ØªØ§Ø¨Ø¹Ø© Ø¥Ø±Ø¬Ø§Ø¹ Ø§Ù„Ù…Ø¹Ø¯Ø§Øª."
+                        )}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    className="account-secondary"
+                    disabled={rentals.isFetching}
+                    onClick={() => rentals.refetch()}
+                >
+                    {t("Refresh", "ØªØ­Ø¯ÙŠØ«")}
+                </button>
+            </header>
+
+            {rentals.isPending && (
+                <p role="status">{t("Loading...", "Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...")}</p>
+            )}
+
+            {rentals.isError && (
+                <p role="alert">
+                    {t("Unable to load rentals.", "ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø­Ø¬ÙˆØ²Ø§Øª.")}
+                </p>
+            )}
+
+            {rentals.isSuccess && rows.length === 0 && (
+                <p>{t("No rentals yet.", "Ù„Ø§ ØªÙˆØ¬Ø¯ Ø­Ø¬ÙˆØ²Ø§Øª Ø­ØªÙ‰ Ø§Ù„Ø¢Ù†.")}</p>
+            )}
+
+            {cancel.isError && (
+                <p role="alert">
+                    {t(
+                        "Cancellation failed. Refresh and try again.",
+                        "ØªØ¹Ø°Ø± Ø§Ù„Ø¥Ù„ØºØ§Ø¡. Ø­Ø¯Ø« Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆØ­Ø§ÙˆÙ„ Ù…Ø±Ø© Ø£Ø®Ø±Ù‰."
+                    )}
+                </p>
+            )}
+
+            {cancel.isSuccess && (
+                <p role="status">
+                    {t("Rental cancelled.", "ØªÙ… Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø­Ø¬Ø².")}
+                </p>
+            )}
+
+            <div className="grid gap-4 md:grid-cols-2">
+                {rows.map((record) => (
+                    <article
+                        key={record.public_id}
+                        className="rounded-xl border p-4 space-y-3"
+                    >
+                        <div className="flex flex-wrap justify-between gap-2">
+                            <strong>
+                                {statuses[record.status]?.[ar ? 1 : 0]
+                                    ?? record.status}
+                            </strong>
+
+                            <bdi>
+                                {formatWalletMoney(
+                                    record.total_minor,
+                                    record.currency_decimals,
+                                    record.currency
+                                )}
+                            </bdi>
+                        </div>
+
+                        <p className="text-xs break-all opacity-70">
+                            {record.public_id}
+                        </p>
+
+                        <p>
+                            {t("Start", "Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©")}:{" "}
+                            <bdi>{record.starts_on}</bdi>
+                        </p>
+
+                        <p>
+                            {t("End", "Ø§Ù„Ù†Ù‡Ø§ÙŠØ©")}:{" "}
+                            <bdi>{record.ends_on}</bdi>
+                        </p>
+
+                        <p>
+                            {t("Rental days", "Ù…Ø¯Ø© Ø§Ù„ØªØ£Ø¬ÙŠØ±")}:{" "}
+                            {record.rental_days}
+                        </p>
+
+                        {canCancelRental(record) && (
+                            confirmId === record.public_id ? (
+                                <div className="flex flex-wrap gap-2">
+                                    <button
+                                        type="button"
+                                        className="account-primary"
+                                        disabled={cancel.isPending}
+                                        onClick={() => cancel.mutate(
+                                            record.public_id
+                                        )}
+                                    >
+                                        {t("Confirm cancellation", "ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø¥Ù„ØºØ§Ø¡")}
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="account-secondary"
+                                        disabled={cancel.isPending}
+                                        onClick={() => setConfirmId(null)}
+                                    >
+                                        {t("Keep rental", "Ø§Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ø§Ù„Ø­Ø¬Ø²")}
+                                    </button>
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="account-secondary"
+                                    disabled={cancel.isPending}
+                                    onClick={() => {
+                                        cancel.reset();
+                                        setConfirmId(record.public_id);
+                                    }}
+                                >
+                                    {t("Cancel rental", "Ø¥Ù„ØºØ§Ø¡ Ø§Ù„Ø­Ø¬Ø²")}
+                                </button>
+                            )
+                        )}
+                    </article>
+                ))}
+            </div>
+
+            <div className="flex justify-between items-center">
+                <button
+                    type="button"
+                    className="account-secondary"
+                    disabled={page <= 1 || rentals.isFetching}
+                    onClick={() => setPage(p => p - 1)}
+                >
+                    {t("Previous", "Ø§Ù„Ø³Ø§Ø¨Ù‚")}
+                </button>
+
+                <span>{page} / {rentals.data?.last_page ?? 1}</span>
+
+                <button
+                    type="button"
+                    className="account-secondary"
+                    disabled={
+                        rentals.isFetching ||
+                        page >= (rentals.data?.last_page ?? 1)
+                    }
+                    onClick={() => setPage(p => p + 1)}
+                >
+                    {t("Next", "Ø§Ù„ØªØ§Ù„ÙŠ")}
+                </button>
+            </div>
+        </section>
+    );
+}
+========== frontend\src\components\customerCare\careConfig.js ==========
+const field = (key, label, type = 'text', extra = {}) => ({
+    key, label, type, ...extra,
+});
+
+const select = (key, label, values) =>
+    field(key, label, 'select', {
+        options: values.map(value => ({ value, label: value })),
+    });
+
+export const resources = [
+    ['inspections', 'Quality inspections', 'ÙØ­Øµ Ø§Ù„Ø¬ÙˆØ¯Ø©'],
+    ['corrective-actions', 'Corrective actions', 'Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„ØªØµØ­ÙŠØ­ÙŠØ©'],
+    ['warranties', 'Warranties', 'Ø§Ù„Ø¶Ù…Ø§Ù†Ø§Øª'],
+    ['claims', 'Warranty claims', 'Ù…Ø·Ø§Ù„Ø¨Ø§Øª Ø§Ù„Ø¶Ù…Ø§Ù†'],
+    ['interactions', 'CRM interactions', 'Ù…ØªØ§Ø¨Ø¹Ø© Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡'],
+    ['tickets', 'Support & complaints', 'Ø§Ù„Ø¯Ø¹Ù… ÙˆØ§Ù„Ø´ÙƒØ§ÙˆÙ‰'],
+    ['feedback', 'Customer feedback', 'ØªÙ‚ÙŠÙŠÙ…Ø§Øª Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡'],
+];
+
+export const customerResources = [
+    'tickets', 'warranties', 'claims', 'feedback',
+];
+
+export function fieldsFor(resource, admin, ar) {
+    const t = (en, arabic) => ar ? arabic : en;
+    const subject = field('subject', t('Subject', 'Ø§Ù„Ù…ÙˆØ¶ÙˆØ¹'));
+    const description = field('description', t('Description', 'Ø§Ù„ÙˆØµÙ'), 'textarea');
+
+    if (!admin) {
+        return {
+            tickets: [
+                select('category', t('Category', 'Ø§Ù„ØªØµÙ†ÙŠÙ'), [
+                    'technical', 'order', 'payment',
+                    'service', 'complaint', 'other',
+                ]),
+                subject,
+                field('message', t('Message', 'Ø§Ù„Ø±Ø³Ø§Ù„Ø©'), 'textarea'),
+            ],
+            claims: [
+                field('warranty', t('Warranty reference', 'Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¶Ù…Ø§Ù†')),
+                description,
+            ],
+            feedback: [
+                field('order', t('Order reference', 'Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø·Ù„Ø¨')),
+                field('rating', t('Rating', 'Ø§Ù„ØªÙ‚ÙŠÙŠÙ…'), 'number', { min: 1, max: 5 }),
+                field('comment', t('Comment', 'Ø§Ù„ØªØ¹Ù„ÙŠÙ‚'), 'textarea'),
+            ],
+        }[resource] || [];
+    }
+
+    return {
+        inspections: [
+            field('organization_id', t('Organization ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø¤Ø³Ø³Ø©'), 'number'),
+            field('inspector_user_id', t('Inspector ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…ÙØªØ´'), 'number'),
+            select('inspection_type', t('Type', 'Ø§Ù„Ù†ÙˆØ¹'), [
+                'product', 'warehouse', 'service', 'equipment', 'project',
+            ]),
+            subject,
+            field('scheduled_at', t('Scheduled time', 'Ø§Ù„Ù…ÙˆØ¹Ø¯'), 'datetime-local'),
+        ],
+        'corrective-actions': [
+            field('quality_inspection_id', t('Inspection ID', 'Ù…Ø¹Ø±Ù Ø§Ù„ÙØ­Øµ'), 'number'),
+            field('assigned_to', t('Assigned user ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø³Ø¤ÙˆÙ„'), 'number'),
+            description,
+            field('due_on', t('Due date', 'Ø§Ù„Ù…ÙˆØ¹Ø¯ Ø§Ù„Ù†Ù‡Ø§Ø¦ÙŠ'), 'date'),
+        ],
+        warranties: [
+            field('marketplace_order_line_id', t('Order line ID', 'Ù…Ø¹Ø±Ù Ø¨Ù†Ø¯ Ø§Ù„Ø·Ù„Ø¨'), 'number'),
+            field('terms', t('Warranty terms', 'Ø´Ø±ÙˆØ· Ø§Ù„Ø¶Ù…Ø§Ù†'), 'textarea'),
+            field('starts_on', t('Start date', 'Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©'), 'date'),
+            field('ends_on', t('End date', 'Ø§Ù„Ù†Ù‡Ø§ÙŠØ©'), 'date'),
+        ],
+        interactions: [
+            field('customer_id', t('Customer ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ø¹Ù…ÙŠÙ„'), 'number'),
+            select('channel', t('Channel', 'Ù‚Ù†Ø§Ø© Ø§Ù„ØªÙˆØ§ØµÙ„'), [
+                'phone', 'email', 'meeting', 'chat', 'other',
+            ]),
+            subject,
+            field('notes', t('Notes', 'Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª'), 'textarea'),
+            field('follow_up_at', t('Follow-up time', 'Ù…ÙˆØ¹Ø¯ Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø©'), 'datetime-local'),
+        ],
+    }[resource] || [];
+}
+
+export function actionsFor(resource, status) {
+    return {
+        inspections: {
+            scheduled: ['in_progress', 'cancelled'],
+            in_progress: ['passed', 'failed'],
+        },
+        'corrective-actions': {
+            open: ['in_progress'],
+            in_progress: ['resolved'],
+            resolved: ['verified', 'in_progress'],
+        },
+        claims: {
+            submitted: ['under_review', 'rejected'],
+            under_review: ['approved', 'rejected'],
+            approved: ['resolved'],
+        },
+        interactions: {
+            open: ['completed', 'cancelled'],
+        },
+        tickets: {
+            open: ['in_progress', 'resolved'],
+            in_progress: ['waiting_customer', 'resolved'],
+            waiting_customer: ['in_progress', 'resolved'],
+            resolved: ['closed', 'in_progress'],
+        },
+        feedback: {
+            pending: ['approved', 'rejected'],
+            approved: ['rejected'],
+            rejected: ['approved'],
+        },
+    }[resource]?.[status] || [];
+}
+========== frontend\src\components\customerCare\careConfig.test.js ==========
+import { describe, it, expect } from 'vitest';
+import { actionsFor, fieldsFor, customerResources } from './careConfig';
+
+describe('Customer care configuration', () => {
+    it('does not allow customers to create inspections', () => {
+        expect(fieldsFor('inspections', false, false)).toEqual([]);
+    });
+
+    it('allows customer complaints', () => {
+        expect(
+            fieldsFor('tickets', false, false)
+                .find(field => field.key === 'category')
+                .options.some(option => option.value === 'complaint')
+        ).toBe(true);
+    });
+
+    it('does not expose CRM to customers', () => {
+        expect(customerResources).not.toContain('interactions');
+    });
+
+    it('requires inspection to start', () => {
+        expect(actionsFor('inspections', 'scheduled'))
+            .not.toContain('passed');
+    });
+
+    it('requires claim review before approval', () => {
+        expect(actionsFor('claims', 'submitted'))
+            .not.toContain('approved');
+    });
+
+    it('does not reopen closed tickets', () => {
+        expect(actionsFor('tickets', 'closed')).toEqual([]);
+    });
+});
+========== frontend\src\components\operations\operationsConfig.js ==========
+const field = (key, label, type = 'text', extra = {}) => ({
+    key, label, type, ...extra,
+});
+
+const select = (key, label, values) =>
+    field(key, label, 'select', {
+        options: values.map(value => ({ value, label: value })),
+    });
+
+export const resources = [
+    ['plans', 'Subscription plans', 'Ø®Ø·Ø· Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ'],
+    ['subscriptions', 'Subscriptions', 'Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª'],
+    ['vehicles', 'Vehicles', 'Ø§Ù„Ù…Ø±ÙƒØ¨Ø§Øª'],
+    ['drivers', 'Drivers', 'Ø§Ù„Ø³Ø§Ø¦Ù‚ÙˆÙ†'],
+    ['deliveries', 'Deliveries', 'Ø¹Ù…Ù„ÙŠØ§Øª Ø§Ù„Ù†Ù‚Ù„'],
+    ['equipment', 'Equipment', 'Ø§Ù„Ù…Ø¹Ø¯Ø§Øª'],
+    ['maintenance', 'Maintenance', 'Ø§Ù„ØµÙŠØ§Ù†Ø©'],
+    ['rentals', 'Rentals', 'Ø§Ù„ØªØ£Ø¬ÙŠØ±'],
+];
+
+export function resourceFields(resource, ar, currencies = []) {
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const organization = field(
+        'organization_id', t('Organization ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø¤Ø³Ø³Ø©'), 'number'
+    );
+
+    const currency = field(
+        'currency_id', t('Currency', 'Ø§Ù„Ø¹Ù…Ù„Ø©'), 'select', {
+            options: currencies.map(c => ({
+                value: c.id,
+                label: c.code,
+            })),
+        }
+    );
+
+    const names = [
+        field('name_ar', 'Ø§Ù„Ø§Ø³Ù… Ø¨Ø§Ù„Ø¹Ø±Ø¨ÙŠØ©'),
+        field('name_en', 'English name'),
+    ];
+
+    const config = {
+        plans: [
+            field('code', t('Code', 'Ø§Ù„Ø±Ù…Ø²')),
+            ...names,
+            currency,
+            field('price_minor', t('Price in minor units', 'Ø§Ù„Ø³Ø¹Ø± Ø¨Ø£ØµØºØ± ÙˆØ­Ø¯Ø© Ù†Ù‚Ø¯ÙŠØ©'), 'number'),
+            select('billing_interval', t('Billing interval', 'Ù…Ø¯Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ'), ['monthly', 'yearly']),
+            field('is_active', t('Active', 'Ù†Ø´Ø·'), 'checkbox'),
+        ],
+
+        vehicles: [
+            organization,
+            field('registration_number', t('Registration number', 'Ø±Ù‚Ù… Ø§Ù„Ù…Ø±ÙƒØ¨Ø©')),
+            field('vehicle_type', t('Vehicle type', 'Ù†ÙˆØ¹ Ø§Ù„Ù…Ø±ÙƒØ¨Ø©')),
+            field('capacity_kg', t('Capacity KG', 'Ø§Ù„Ø­Ù…ÙˆÙ„Ø© Ø¨Ø§Ù„ÙƒÙŠÙ„ÙˆØºØ±Ø§Ù…'), 'number'),
+        ],
+
+        drivers: [
+            organization,
+            field('user_id', t('User ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù…'), 'number'),
+            field('license_expires_on', t('License expiry', 'Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ø±Ø®ØµØ©'), 'date'),
+        ],
+
+        deliveries: [
+            organization,
+            field('fleet_vehicle_id', t('Vehicle ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø±ÙƒØ¨Ø©'), 'number'),
+            field('fleet_driver_id', t('Driver ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ø³Ø§Ø¦Ù‚'), 'number'),
+            field('origin', t('Origin', 'Ù†Ù‚Ø·Ø© Ø§Ù„Ø§Ù†Ø·Ù„Ø§Ù‚')),
+            field('destination', t('Destination', 'Ø§Ù„ÙˆØ¬Ù‡Ø©')),
+            field('scheduled_at', t('Scheduled time', 'Ù…ÙˆØ¹Ø¯ Ø§Ù„Ù†Ù‚Ù„'), 'datetime-local'),
+        ],
+
+        equipment: [
+            organization,
+            currency,
+            field('code', t('Equipment code', 'Ø±Ù…Ø² Ø§Ù„Ù…Ø¹Ø¯Ø©')),
+            ...names,
+            field('equipment_type', t('Equipment type', 'Ù†ÙˆØ¹ Ø§Ù„Ù…Ø¹Ø¯Ø©')),
+            field('daily_rate_minor', t('Daily rate in minor units', 'Ø§Ù„Ø³Ø¹Ø± Ø§Ù„ÙŠÙˆÙ…ÙŠ Ø¨Ø£ØµØºØ± ÙˆØ­Ø¯Ø© Ù†Ù‚Ø¯ÙŠØ©'), 'number'),
+            field('is_rentable', t('Available for rent', 'Ù…ØªØ§Ø­Ø© Ù„Ù„ØªØ£Ø¬ÙŠØ±'), 'checkbox'),
+        ],
+
+        maintenance: [
+            field('equipment_id', t('Equipment ID', 'Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø¹Ø¯Ø©'), 'number'),
+            select('maintenance_type', t('Maintenance type', 'Ù†ÙˆØ¹ Ø§Ù„ØµÙŠØ§Ù†Ø©'), [
+                'preventive', 'corrective', 'inspection',
+            ]),
+            field('description', t('Description', 'Ø§Ù„ÙˆØµÙ'), 'textarea'),
+            field('scheduled_at', t('Scheduled time', 'Ø§Ù„Ù…ÙˆØ¹Ø¯'), 'datetime-local'),
+        ],
+    };
+
+    return config[resource] || [];
+}
+
+export function availableActions(resource, record) {
+    const transitions = {
+        subscriptions: {
+            pending: Number(record.price_minor) === 0 ? ['active'] : [],
+        },
+
+        deliveries: {
+            scheduled: ['in_transit', 'cancelled'],
+            in_transit: ['delivered'],
+        },
+
+        maintenance: {
+            scheduled: ['in_progress', 'cancelled'],
+            in_progress: ['completed'],
+        },
+
+        rentals: {
+            requested: Number(record.total_minor) === 0
+                ? ['confirmed', 'cancelled']
+                : ['cancelled'],
+            confirmed: ['active', 'cancelled'],
+            active: ['returned'],
+        },
+    };
+
+    return transitions[resource]?.[record.status] || [];
+}
+========== frontend\src\components\operations\operationsConfig.test.js ==========
+import { describe, it, expect } from 'vitest';
+import { availableActions, resourceFields } from './operationsConfig';
+
+describe('Operations configuration', () => {
+    it('allows activation of a free subscription', () => {
+        expect(availableActions('subscriptions', {
+            status: 'pending',
+            price_minor: 0,
+        })).toEqual(['active']);
+    });
+
+    it('blocks activation of a paid subscription', () => {
+        expect(availableActions('subscriptions', {
+            status: 'pending',
+            price_minor: 1000,
+        })).toEqual([]);
+    });
+
+    it('blocks confirmation of unpaid paid rentals', () => {
+        expect(availableActions('rentals', {
+            status: 'requested',
+            total_minor: 5000,
+        })).toEqual(['cancelled']);
+    });
+
+    it('allows return of active rentals', () => {
+        expect(availableActions('rentals', {
+            status: 'active',
+        })).toEqual(['returned']);
+    });
+
+    it('prevents transitions from completed maintenance', () => {
+        expect(availableActions('maintenance', {
+            status: 'completed',
+        })).toEqual([]);
+    });
+
+    it('provides currency choices from the API', () => {
+        const fields = resourceFields('plans', false, [
+            { id: 1, code: 'JOD' },
+        ]);
+
+        expect(fields.find(f => f.key === 'currency_id').options)
+            .toEqual([{ value: 1, label: 'JOD' }]);
+    });
+});
+========== frontend\src\pages\admin\AdminOperationsPage.jsx ==========
+import DeliveryHistoryPanel from "../../components/admin/DeliveryHistoryPanel";
+import { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { Settings, Plus, RefreshCw } from 'lucide-react';
+import { operationsService } from '../../services/operationsService';
+import ResourceForm from '../../components/agriculture/ResourceForm';
+import {
+    resources,
+    resourceFields,
+    availableActions,
+} from '../../components/operations/operationsConfig';
+
+export default function AdminOperationsPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const client = useQueryClient();
+    const [resource, setResource] = useState('plans');
+    const [page, setPage] = useState(1);
+    const [creating, setCreating] = useState(false);
+    const [selectedPlan, setSelectedPlan] = useState(null);
+
+    const currencies = useQuery({
+        queryKey: ['operations-currencies'],
+        queryFn: operationsService.currencies,
+    });
+
+    const records = useQuery({
+        queryKey: ['admin-operations', resource, page],
+        queryFn: () => operationsService.adminList(resource, page),
+        retry: false,
+        gcTime: 0,
+    });
+
+    const mutation = useMutation({
+        mutationFn: ({ action, payload, id, status }) => {
+            if (action === 'feature') {
+                return operationsService.feature(id, payload);
+            }
+
+            if (action === 'transition') {
+                return operationsService.transition(resource, id, status);
+            }
+
+            return operationsService.create(resource, payload);
+        },
+
+        onSuccess: () => {
+            client.invalidateQueries({
+                queryKey: ['admin-operations'],
+            });
+
+            setCreating(false);
+            setSelectedPlan(null);
+        },
+    });
+
+    const fields = resourceFields(resource, ar, currencies.data || []);
+
+    function changeResource(next) {
+        setResource(next);
+        setPage(1);
+        setCreating(false);
+        setSelectedPlan(null);
+        mutation.reset();
+    }
+
+    function transition(record, status) {
+        if (!window.confirm(t(
+            `Change status to ${status}?`,
+            `ØªØºÙŠÙŠØ± Ø§Ù„Ø­Ø§Ù„Ø© Ø¥Ù„Ù‰ ${status}ØŸ`
+        ))) return;
+
+        mutation.mutate({
+            action: 'transition',
+            id: record.public_id,
+            status,
+        });
+    }
+
+    const current = resources.find(item => item[0] === resource);
+
+    return (
+        <main className="account-stack" dir={ar ? 'rtl' : 'ltr'}>
+            <header className="rounded-3xl bg-green-950 p-8 text-white">
+                <Settings size={38} />
+
+                <h1 className="mt-4 text-3xl font-bold">
+                    {t('Operations Center', 'Ù…Ø±ÙƒØ² Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¹Ù…Ù„ÙŠØ§Øª')}
+                </h1>
+
+                <p className="mt-2 text-green-100">
+                    {t(
+                        'Subscriptions, logistics and agricultural equipment.',
+                        'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§ÙƒØ§Øª ÙˆØ§Ù„Ù†Ù‚Ù„ ÙˆØ§Ù„Ù…Ø¹Ø¯Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©.'
+                    )}
+                </p>
+            </header>
+
+            <section className="account-panel flex flex-wrap gap-2">
+                {resources.map(([key, en, arabic]) => (
+                    <button
+                        key={key}
+                        disabled={mutation.isPending}
+                        className={resource === key
+                            ? 'account-primary'
+                            : 'account-secondary'}
+                        onClick={() => changeResource(key)}
+                    >
+                        {t(en, arabic)}
+                    </button>
+                ))}
+            </section>
+
+            <section className="account-panel account-stack">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="text-xl font-bold">
+                        {t(current[1], current[2])}
+                    </h2>
+
+                    <div className="flex gap-2">
+                        <button
+                            className="account-secondary"
+                            aria-label={t('Refresh records', 'ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø³Ø¬Ù„Ø§Øª')}
+                            onClick={() => records.refetch()}
+                        >
+                            <RefreshCw size={16} />
+                        </button>
+
+                        {fields.length > 0 && (
+                            <button
+                                className="account-primary"
+                                disabled={mutation.isPending}
+                                onClick={() => setCreating(!creating)}
+                            >
+                                <Plus size={16} />
+                                {t('Create', 'Ø¥Ø¶Ø§ÙØ©')}
+                            </button>
+                        )}
+                    </div>
+                </div>
+
+                {mutation.isError && (
+                    <div role="alert" className="rounded border border-red-300 p-3 text-red-700">
+                        {mutation.error?.response?.data?.message ||
+                            t('Operation failed.', 'ÙØ´Ù„Øª Ø§Ù„Ø¹Ù…Ù„ÙŠØ©.')}
+
+                        {Object.values(
+                            mutation.error?.response?.data?.errors || {}
+                        ).flat().map((message, index) => (
+                            <p key={index}>{message}</p>
+                        ))}
+                    </div>
+                )}
+
+                {mutation.isSuccess && (
+                    <p role="status" className="text-green-700">
+                        {t('Operation completed.', 'ØªÙ…Øª Ø§Ù„Ø¹Ù…Ù„ÙŠØ© Ø¨Ù†Ø¬Ø§Ø­.')}
+                    </p>
+                )}
+
+                {creating && (
+                    <ResourceForm
+                        key={resource}
+                        fields={fields}
+                        pending={mutation.isPending}
+                        label={t('Save', 'Ø­ÙØ¸')}
+                        onSubmit={payload => mutation.mutate({
+                            action: 'create',
+                            payload,
+                        })}
+                    />
+                )}
+
+                {selectedPlan && (
+                    <div className="rounded-xl border p-4">
+                        <h3 className="mb-4 font-bold">
+                            {t('Add or update plan feature', 'Ø¥Ø¶Ø§ÙØ© Ø£Ùˆ ØªØ¹Ø¯ÙŠÙ„ Ù…ÙŠØ²Ø© Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ')}
+                        </h3>
+
+                        <ResourceForm
+                            key={selectedPlan}
+                            fields={[
+                                {
+                                    key: 'feature_code',
+                                    label: t('Feature code', 'Ø±Ù…Ø² Ø§Ù„Ù…ÙŠØ²Ø©'),
+                                    type: 'text',
+                                },
+                                {
+                                    key: 'feature_limit',
+                                    label: t('Feature limit', 'Ø­Ø¯ Ø§Ù„Ø§Ø³ØªØ®Ø¯Ø§Ù…'),
+                                    type: 'number',
+                                },
+                            ]}
+                            pending={mutation.isPending}
+                            label={t('Save feature', 'Ø­ÙØ¸ Ø§Ù„Ù…ÙŠØ²Ø©')}
+                            onSubmit={payload => mutation.mutate({
+                                action: 'feature',
+                                id: selectedPlan,
+                                payload,
+                            })}
+                        />
+                    </div>
+                )}
+
+                {records.isPending && (
+                    <p>{t('Loading...', 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...')}</p>
+                )}
+
+                {records.isError && (
+                    <p role="alert">
+                        {t('Unable to load records.', 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø³Ø¬Ù„Ø§Øª.')}
+                    </p>
+                )}
+
+                {(records.data?.data || []).map(record => (
+                    <article key={record.public_id} className="rounded-xl border p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 className="font-bold">
+                                    {(ar ? record.name_ar : record.name_en) ||
+                                        record.registration_number ||
+                                        record.public_id}
+                                </h3>
+
+                                <p className="text-sm opacity-70">
+                                    ID: {record.id}
+                                </p>
+                            </div>
+
+                            <span className="rounded-full border px-3 py-1 text-sm">
+                                {record.status ||
+                                    (record.is_active ? 'active' : 'inactive')}
+                            </span>
+                        </div>
+
+                        <dl className="mt-4 grid gap-3 text-sm md:grid-cols-3">
+                            {Object.entries(record)
+                                .filter(([key, value]) =>
+                                    ![
+                                        'id', 'public_id', 'name_ar', 'name_en',
+                                        'status', 'request_key', 'features_snapshot',
+                                        'created_at', 'updated_at',
+                                    ].includes(key) &&
+                                    value !== null &&
+                                    typeof value !== 'object'
+                                )
+                                .map(([key, value]) => (
+                                    <div key={key}>
+                                        <dt className="opacity-60">
+                                            {key.replaceAll('_', ' ')}
+                                        </dt>
+                                        <dd className="break-words font-medium">
+                                            {String(value)}
+                                        </dd>
+                                    </div>
+                                ))}
+                        </dl>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                            {availableActions(resource, record).map(status => (
+                                <button
+                                    key={status}
+                                    className="account-secondary"
+                                    disabled={mutation.isPending}
+                                    onClick={() => transition(record, status)}
+                                >
+                                    {status.replaceAll('_', ' ')}
+                                </button>
+                            ))}
+
+                            {resource === 'plans' && (
+                                <button
+                                    className="account-secondary"
+                                    disabled={mutation.isPending}
+                                    onClick={() => setSelectedPlan(record.public_id)}
+                                >
+                                    {t('Manage features', 'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø²Ø§ÙŠØ§')}
+                                </button>
+                            )}
+                        </div>
+                    </article>
+                ))}
+
+                {records.isSuccess && !records.data?.data?.length && (
+                    <p>{t('No records yet.', 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø³Ø¬Ù„Ø§Øª Ø¨Ø¹Ø¯.')}</p>
+                )}
+
+                <div className="flex items-center justify-between">
+                    <button
+                        className="account-secondary"
+                        disabled={page <= 1}
+                        onClick={() => setPage(page - 1)}
+                    >
+                        {t('Previous', 'Ø§Ù„Ø³Ø§Ø¨Ù‚')}
+                    </button>
+
+                    <span>{page} / {records.data?.last_page || 1}</span>
+
+                    <button
+                        className="account-secondary"
+                        disabled={page >= (records.data?.last_page || 1)}
+                        onClick={() => setPage(page + 1)}
+                    >
+                        {t('Next', 'Ø§Ù„ØªØ§Ù„ÙŠ')}
+                    </button>
+                </div>
+            </section>
+        
+            {resource === 'deliveries' && (
+                <DeliveryHistoryPanel />
+            )}
+</main>
+    );
+}
+========== frontend\src\pages\admin\CustomerCarePage.jsx ==========
+import { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { ShieldCheck, Headphones, Plus } from 'lucide-react';
+import { customerCareService } from '../../services/customerCareService';
+import ResourceForm from '../../components/agriculture/ResourceForm';
+import {
+    resources,
+    customerResources,
+    fieldsFor,
+    actionsFor,
+} from '../../components/customerCare/careConfig';
+
+export default function CustomerCarePage({ admin = false }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const t = (en, arabic) => ar ? arabic : en;
+    const client = useQueryClient();
+
+    const [resource, setResource] = useState(admin ? 'inspections' : 'tickets');
+    const [page, setPage] = useState(1);
+    const [creating, setCreating] = useState(false);
+    const [requestKey, setRequestKey] = useState(null);
+    const [decision, setDecision] = useState(null);
+    const [ticketId, setTicketId] = useState(null);
+    const [messagePage, setMessagePage] = useState(1);
+    const [message, setMessage] = useState('');
+    const [internal, setInternal] = useState(false);
+
+    const records = useQuery({
+        queryKey: ['customer-care', admin, resource, page],
+        queryFn: () => customerCareService.list(admin, resource, page),
+        retry: false,
+        gcTime: 0,
+    });
+
+    const ticket = useQuery({
+        queryKey: ['customer-care-ticket', admin, ticketId, messagePage],
+        queryFn: () => customerCareService.ticket(admin, ticketId, messagePage),
+        enabled: Boolean(ticketId),
+        retry: false,
+        gcTime: 0,
+    });
+
+    const mutation = useMutation({
+        mutationFn: ({ action, payload, id }) => {
+            if (action === 'transition') {
+                return customerCareService.transition(resource, id, payload);
+            }
+
+            if (action === 'reply') {
+                return customerCareService.reply(admin, id, payload);
+            }
+
+            return customerCareService.create(admin, resource, payload);
+        },
+
+        onSuccess: (_, variables) => {
+            client.invalidateQueries({ queryKey: ['customer-care'] });
+            client.invalidateQueries({ queryKey: ['customer-care-ticket'] });
+
+            if (variables.action === 'reply') {
+                setMessage('');
+                setInternal(false);
+            } else {
+                setCreating(false);
+                setDecision(null);
+                setRequestKey(null);
+            }
+        },
+    });
+
+    const visibleResources = resources.filter(([key]) =>
+        admin || customerResources.includes(key)
+    );
+
+    const fields = fieldsFor(resource, admin, ar);
+    const current = resources.find(([key]) => key === resource);
+    const Icon = admin ? ShieldCheck : Headphones;
+
+    function changeResource(next) {
+        setResource(next);
+        setPage(1);
+        setCreating(false);
+        setDecision(null);
+        setTicketId(null);
+        setMessagePage(1);
+        setMessage('');
+        setInternal(false);
+        mutation.reset();
+    }
+
+    function submit(payload) {
+        mutation.mutate({
+            action: 'create',
+            payload: !admin && ['tickets', 'claims'].includes(resource)
+                ? { ...payload, request_key: requestKey }
+                : payload,
+        });
+    }
+
+    return (
+        <main
+            className={`account-stack ${admin ? '' : 'mx-auto max-w-7xl p-6'}`}
+            dir={ar ? 'rtl' : 'ltr'}
+        >
+            <header className="rounded-3xl bg-green-950 p-8 text-white">
+                <Icon size={40} />
+                <h1 className="mt-4 text-3xl font-bold">
+                    {admin
+                        ? t('Quality & Customer Care', 'Ø§Ù„Ø¬ÙˆØ¯Ø© ÙˆØ¹Ù„Ø§Ù‚Ø§Øª Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡')
+                        : t('Customer Support Center', 'Ù…Ø±ÙƒØ² Ø¯Ø¹Ù… Ø§Ù„Ø¹Ù…Ù„Ø§Ø¡')}
+                </h1>
+
+                <p className="mt-2 text-green-100">
+                    {t(
+                        'Manage quality, warranties, support and feedback.',
+                        'Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø¬ÙˆØ¯Ø© ÙˆØ§Ù„Ø¶Ù…Ø§Ù†Ø§Øª ÙˆØ§Ù„Ø¯Ø¹Ù… ÙˆØ§Ù„ØªÙ‚ÙŠÙŠÙ…Ø§Øª.'
+                    )}
+                </p>
+            </header>
+
+            <nav className="account-panel flex flex-wrap gap-2">
+                {visibleResources.map(([key, en, arabic]) => (
+                    <button
+                        key={key}
+                        disabled={mutation.isPending}
+                        className={resource === key
+                            ? 'account-primary'
+                            : 'account-secondary'}
+                        onClick={() => changeResource(key)}
+                    >
+                        {t(en, arabic)}
+                    </button>
+                ))}
+            </nav>
+
+            <section className="account-panel account-stack">
+                <div className="flex items-center justify-between gap-3">
+                    <h2 className="text-xl font-bold">
+                        {t(current[1], current[2])}
+                    </h2>
+
+                    {fields.length > 0 && (
+                        <button
+                            className="account-primary"
+                            disabled={mutation.isPending}
+                            onClick={() => {
+                                setCreating(!creating);
+                                setRequestKey(crypto.randomUUID());
+                                setDecision(null);
+                                mutation.reset();
+                            }}
+                        >
+                            <Plus size={16} />
+                            {t('New', 'Ø¥Ø¶Ø§ÙØ©')}
+                        </button>
+                    )}
+                </div>
+
+                {mutation.isError && (
+                    <div role="alert" className="rounded-xl border border-red-300 p-3 text-red-700">
+                        {mutation.error?.response?.data?.message ||
+                            t('Operation failed.', 'ØªØ¹Ø°Ø± ØªÙ†ÙÙŠØ° Ø§Ù„Ø¹Ù…Ù„ÙŠØ©.')}
+
+                        {Object.values(
+                            mutation.error?.response?.data?.errors || {}
+                        ).flat().map((error, index) => (
+                            <p key={index}>{error}</p>
+                        ))}
+                    </div>
+                )}
+
+                {mutation.isSuccess && (
+                    <p role="status" className="text-green-700">
+                        {t('Saved successfully.', 'ØªÙ… Ø§Ù„Ø­ÙØ¸ Ø¨Ù†Ø¬Ø§Ø­.')}
+                    </p>
+                )}
+
+                {creating && (
+                    <ResourceForm
+                        key={`${resource}-${requestKey}`}
+                        fields={fields}
+                        pending={mutation.isPending}
+                        label={t('Submit', 'Ø¥Ø±Ø³Ø§Ù„')}
+                        onSubmit={submit}
+                    />
+                )}
+
+                {decision && (
+                    <section className="rounded-xl border p-4">
+                        <h3 className="mb-3 font-bold">
+                            {t('New status', 'Ø§Ù„Ø­Ø§Ù„Ø© Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©')}: {decision.status}
+                        </h3>
+
+                        <ResourceForm
+                            key={`${decision.id}-${decision.status}`}
+                            fields={[
+                                {
+                                    key: 'notes',
+                                    label: t('Notes / findings', 'Ø§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª ÙˆØ§Ù„Ù†ØªØ§Ø¦Ø¬'),
+                                    type: 'textarea',
+                                },
+                                ...(resource === 'inspections' &&
+                                    ['passed', 'failed'].includes(decision.status)
+                                    ? [{
+                                        key: 'score',
+                                        label: t('Score out of 100', 'Ø§Ù„Ù†ØªÙŠØ¬Ø© Ù…Ù† 100'),
+                                        type: 'number',
+                                        min: 0,
+                                        max: 100,
+                                    }] : []),
+                            ]}
+                            pending={mutation.isPending}
+                            label={t('Confirm', 'ØªØ£ÙƒÙŠØ¯')}
+                            onSubmit={payload => mutation.mutate({
+                                action: 'transition',
+                                id: decision.id,
+                                payload: {
+                                    ...payload,
+                                    status: decision.status,
+                                },
+                            })}
+                        />
+                    </section>
+                )}
+
+                {records.isPending && <p>{t('Loading...', 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...')}</p>}
+
+                {records.isError && (
+                    <p role="alert">
+                        {records.error?.response?.status === 401
+                            ? t('Please sign in.', 'ÙŠØ±Ø¬Ù‰ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„.')
+                            : t('Unable to load records.', 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø³Ø¬Ù„Ø§Øª.')}
+                    </p>
+                )}
+
+                {(records.data?.data || []).map(record => (
+                    <article key={record.public_id} className="rounded-xl border p-4">
+                        <div className="flex flex-wrap justify-between gap-3">
+                            <h3 className="font-bold">
+                                {record.subject ||
+                                    (ar ? record.name_ar : record.name_en) ||
+                                    record.public_id}
+                            </h3>
+
+                            <span className="rounded-full border px-3 py-1 text-sm">
+                                {record.status}
+                            </span>
+                        </div>
+
+                        <dl className="mt-4 grid gap-3 text-sm md:grid-cols-2">
+                            {Object.entries(record)
+                                .filter(([key, value]) =>
+                                    !['request_key', 'created_at', 'updated_at'].includes(key) &&
+                                    (admin || ![
+                                        'id', 'user_id', 'issued_by',
+                                        'decided_by', 'assigned_to',
+                                        'moderated_by', 'moderation_note',
+                                    ].includes(key)) &&
+                                    value !== null &&
+                                    typeof value !== 'object'
+                                )
+                                .map(([key, value]) => (
+                                    <div key={key}>
+                                        <dt className="opacity-60">
+                                            {key.replaceAll('_', ' ')}
+                                        </dt>
+                                        <dd className="break-words">{String(value)}</dd>
+                                    </div>
+                                ))}
+                        </dl>
+
+                        <div className="mt-4 flex flex-wrap gap-2">
+                            {admin && actionsFor(resource, record.status).map(status => (
+                                <button
+                                    key={status}
+                                    className="account-secondary"
+                                    disabled={mutation.isPending}
+                                    onClick={() => {
+                                        setCreating(false);
+                                        setDecision({
+                                            id: record.public_id,
+                                            status,
+                                        });
+                                    }}
+                                >
+                                    {status.replaceAll('_', ' ')}
+                                </button>
+                            ))}
+
+                            {resource === 'tickets' && (
+                                <button
+                                    className="account-primary"
+                                    onClick={() => {
+                                        setTicketId(record.public_id);
+                                        setMessagePage(1);
+                                        setMessage('');
+                                        setInternal(false);
+                                    }}
+                                >
+                                    {t('Conversation', 'Ø§Ù„Ù…Ø­Ø§Ø¯Ø«Ø©')}
+                                </button>
+                            )}
+
+                            {!admin && resource === 'warranties' && (
+                                <button
+                                    className="account-secondary"
+                                    onClick={() => navigator.clipboard.writeText(record.public_id)}
+                                >
+                                    {t('Copy warranty reference', 'Ù†Ø³Ø® Ù…Ø±Ø¬Ø¹ Ø§Ù„Ø¶Ù…Ø§Ù†')}
+                                </button>
+                            )}
+                        </div>
+                    </article>
+                ))}
+
+                {records.isSuccess && !records.data?.data?.length && (
+                    <p>{t('No records yet.', 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø³Ø¬Ù„Ø§Øª Ø¨Ø¹Ø¯.')}</p>
+                )}
+
+                <div className="flex justify-between">
+                    <button
+                        className="account-secondary"
+                        disabled={page <= 1}
+                        onClick={() => setPage(page - 1)}
+                    >
+                        {t('Previous', 'Ø§Ù„Ø³Ø§Ø¨Ù‚')}
+                    </button>
+
+                    <span>{page} / {records.data?.last_page || 1}</span>
+
+                    <button
+                        className="account-secondary"
+                        disabled={page >= (records.data?.last_page || 1)}
+                        onClick={() => setPage(page + 1)}
+                    >
+                        {t('Next', 'Ø§Ù„ØªØ§Ù„ÙŠ')}
+                    </button>
+                </div>
+            </section>
+
+            {ticketId && (
+                <section className="account-panel account-stack">
+                    <div className="flex justify-between">
+                        <h2 className="text-xl font-bold">
+                            {ticket.data?.ticket?.subject ||
+                                t('Ticket conversation', 'Ù…Ø­Ø§Ø¯Ø«Ø© Ø§Ù„ØªØ°ÙƒØ±Ø©')}
+                        </h2>
+
+                        <button
+                            className="account-secondary"
+                            onClick={() => setTicketId(null)}
+                        >
+                            {t('Close panel', 'Ø¥ØºÙ„Ø§Ù‚ Ø§Ù„Ù†Ø§ÙØ°Ø©')}
+                        </button>
+                    </div>
+
+                    {ticket.isPending && <p>{t('Loading...', 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...')}</p>}
+                    {ticket.isError && <p>{t('Unable to load.', 'ØªØ¹Ø°Ø± Ø§Ù„ØªØ­Ù…ÙŠÙ„.')}</p>}
+
+                    {[...(ticket.data?.messages?.data || [])].reverse().map(item => (
+                        <article
+                            key={item.id}
+                            className={`rounded-xl border p-4 ${
+                                item.is_internal ? 'bg-amber-50 text-amber-950' : ''
+                            }`}
+                        >
+                            <p className="text-xs opacity-60">
+                                {item.created_at}
+                                {item.is_internal
+                                    ? ` - ${t('Internal note', 'Ù…Ù„Ø§Ø­Ø¸Ø© Ø¯Ø§Ø®Ù„ÙŠØ©')}`
+                                    : ''}
+                            </p>
+
+                            <p className="mt-2 whitespace-pre-wrap break-words">
+                                {item.message}
+                            </p>
+                        </article>
+                    ))}
+
+                    <div className="flex justify-between">
+                        <button
+                            className="account-secondary"
+                            disabled={messagePage <= 1}
+                            onClick={() => setMessagePage(messagePage - 1)}
+                        >
+                            {t('Newer', 'Ø§Ù„Ø£Ø­Ø¯Ø«')}
+                        </button>
+
+                        <button
+                            className="account-secondary"
+                            disabled={messagePage >= (ticket.data?.messages?.last_page || 1)}
+                            onClick={() => setMessagePage(messagePage + 1)}
+                        >
+                            {t('Older', 'Ø§Ù„Ø£Ù‚Ø¯Ù…')}
+                        </button>
+                    </div>
+
+                    {ticket.isSuccess && ticket.data.ticket.status !== 'closed' && (
+                        <form
+                            className="account-stack"
+                            onSubmit={event => {
+                                event.preventDefault();
+
+                                mutation.mutate({
+                                    action: 'reply',
+                                    id: ticketId,
+                                    payload: {
+                                        message,
+                                        is_internal: admin && internal,
+                                    },
+                                });
+                            }}
+                        >
+                            <textarea
+                                className="account-field"
+                                required
+                                maxLength={5000}
+                                value={message}
+                                onChange={event => setMessage(event.target.value)}
+                            />
+
+                            {admin && (
+                                <label className="flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        checked={internal}
+                                        onChange={event => setInternal(event.target.checked)}
+                                    />
+                                    {t('Internal note', 'Ù…Ù„Ø§Ø­Ø¸Ø© Ø¯Ø§Ø®Ù„ÙŠØ©')}
+                                </label>
+                            )}
+
+                            <button
+                                className="account-primary"
+                                disabled={mutation.isPending || !message.trim()}
+                                type="submit"
+                            >
+                                {t('Send reply', 'Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø±Ø¯')}
+                            </button>
+                        </form>
+                    )}
+                </section>
+            )}
+        </main>
+    );
+}
+========== frontend\src\pages\public\OperationsCatalogPage.jsx ==========
+import OperationsPaymentWorkspace from "../../components/OperationsPaymentWorkspace";
+import CustomerEquipmentWorkspace from "../../components/CustomerEquipmentWorkspace";
+import WalletBalancePanel from "../../components/WalletBalancePanel";
+import { useState } from 'react';
+import { useAuthStore } from '../../stores/authStore';
+import SubscriptionHistoryPanel from '../../components/SubscriptionHistoryPanel';
+import SubscriptionEntitlementsPanel from '../../components/SubscriptionEntitlementsPanel';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { Tractor, CreditCard } from 'lucide-react';
+import { operationsService } from '../../services/operationsService';
+import { formatMinor } from '../../utils/invoiceMoney.js';
+
+export default function OperationsCatalogPage({ equipment = false }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const client = useQueryClient();
+    const user = useAuthStore(state => state.user);
+    const authStatus = useAuthStore(state => state.status);
+    const userId = authStatus === 'authenticated'
+        ? user?.id
+        : null;
+    const [page, setPage] = useState(1);
+    const [selected, setSelected] = useState(null);
+    const [start, setStart] = useState('');
+    const [end, setEnd] = useState('');
+    const [requestKey, setRequestKey] = useState(null);
+
+    const resource = equipment ? 'equipment' : 'plans';
+    const Icon = equipment ? Tractor : CreditCard;
+
+    const catalog = useQuery({
+        queryKey: ['operations-catalog', resource, page],
+        queryFn: () => operationsService.catalog(resource, page),
+    });
+
+    const mutation = useMutation({
+        mutationFn: payload => equipment
+            ? operationsService.rent(payload)
+            : operationsService.subscribe(payload),
+
+        onSuccess: () => {
+            client.invalidateQueries({
+                queryKey: ['my-operations'],
+            });
+
+            if (!equipment && userId) {
+                client.invalidateQueries({
+                    queryKey: ['subscription-history', userId],
+                });
+
+                client.invalidateQueries({
+                    queryKey: ['subscription-entitlements', userId],
+                });
+            }
+            setSelected(null);
+            setRequestKey(null);
+        },
+    });
+
+    function select(record) {
+        mutation.reset();
+        setSelected(record);
+        setRequestKey(crypto.randomUUID());
+        setStart('');
+        setEnd('');
+    }
+
+    function submit(event) {
+        event.preventDefault();
+
+        mutation.mutate(equipment ? {
+            equipment: selected.public_id,
+            starts_on: start,
+            ends_on: end,
+            request_key: requestKey,
+        } : {
+            plan: selected.public_id,
+            request_key: requestKey,
+        });
+    }
+
+    return (
+        <main className="mx-auto max-w-7xl space-y-8 p-6" dir={ar ? 'rtl' : 'ltr'}>
+            <header className="rounded-3xl bg-green-950 p-10 text-white">
+                <Icon size={48} />
+
+                <h1 className="mt-5 text-4xl font-bold">
+                    {equipment
+                        ? t('Agricultural equipment', 'Ø§Ù„Ù…Ø¹Ø¯Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©')
+                        : t('Membership plans', 'Ø®Ø·Ø· Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ')}
+                </h1>
+
+                <p className="mt-3 text-green-100">
+                    {t(
+                        'Explore available options and submit your request.',
+                        'Ø§Ø³ØªØ¹Ø±Ø¶ Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ù…ØªØ§Ø­Ø© ÙˆØ£Ø±Ø³Ù„ Ø·Ù„Ø¨Ùƒ.'
+                    )}
+                </p>
+            </header>
+
+            {catalog.isPending && <p>{t('Loading...', 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...')}</p>}
+
+            {catalog.isError && (
+                <p role="alert">{t('Catalog unavailable.', 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª.')}</p>
+            )}
+
+            {mutation.isSuccess && (
+                <p role="status" className="rounded-xl border p-4 text-green-700">
+                    {t(
+                        'Request submitted. Activation or confirmation is pending.',
+                        'ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨ØŒ ÙˆØ¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„ØªÙØ¹ÙŠÙ„ Ø£Ùˆ Ø§Ù„ØªØ£ÙƒÙŠØ¯.'
+                    )}
+                </p>
+            )}
+
+            <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {(catalog.data?.data || []).map(record => (
+                    <article key={record.public_id} className="account-panel account-stack">
+                        <Icon size={30} className="text-green-700" />
+
+                        <h2 className="text-xl font-bold">
+                            {ar ? record.name_ar : record.name_en}
+                        </h2>
+
+                        <p className="text-2xl font-bold text-green-700">
+                            {formatMinor(
+                                equipment ? record.daily_rate_minor : record.price_minor,
+                                record.currency,
+                                record.currency_decimals
+                            )}
+                        </p>
+
+                        <p>
+                            {equipment
+                                ? t('Per day', 'Ù„ÙƒÙ„ ÙŠÙˆÙ…')
+                                : record.billing_interval}
+                        </p>
+
+                        <button
+                            className="account-primary"
+                            disabled={mutation.isPending}
+                            onClick={() => select(record)}
+                        >
+                            {equipment
+                                ? t('Request rental', 'Ø·Ù„Ø¨ Ø§Ø³ØªØ¦Ø¬Ø§Ø±')
+                                : t('Request subscription', 'Ø·Ù„Ø¨ Ø§Ø´ØªØ±Ø§Ùƒ')}
+                        </button>
+                    </article>
+                ))}
+            </section>
+
+            {catalog.isSuccess && !catalog.data?.data?.length && (
+                <p>{t('No options available yet.', 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø®ÙŠØ§Ø±Ø§Øª Ù…ØªØ§Ø­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹.')}</p>
+            )}
+
+            {selected && (
+                <form className="account-panel account-stack" onSubmit={submit}>
+                    <h2 className="text-xl font-bold">
+                        {ar ? selected.name_ar : selected.name_en}
+                    </h2>
+
+                    {equipment && (
+                        <>
+                            <label>
+                                {t('Start date', 'ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    value={start}
+                                    onChange={event => {
+                                        setStart(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+
+                            <label>
+                                {t('End date', 'ØªØ§Ø±ÙŠØ® Ø§Ù„Ù†Ù‡Ø§ÙŠØ©')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    min={start}
+                                    value={end}
+                                    onChange={event => {
+                                        setEnd(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+                        </>
+                    )}
+
+                    <p className="text-sm opacity-70">
+                        {t(
+                            'Paid requests cannot be activated until payment integration is available.',
+                            'Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ù…Ø¯ÙÙˆØ¹Ø© Ù„Ø§ ÙŠÙ…ÙƒÙ† ØªÙØ¹ÙŠÙ„Ù‡Ø§ Ù‚Ø¨Ù„ Ø§Ø³ØªÙƒÙ…Ø§Ù„ Ø±Ø¨Ø· Ø§Ù„Ø¯ÙØ¹.'
+                        )}
+                    </p>
+
+                    {mutation.isError && (
+                        <p role="alert" className="text-red-700">
+                            {mutation.error?.response?.status === 401
+                                ? t('Please sign in first.', 'Ø³Ø¬Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø£ÙˆÙ„Ø§Ù‹.')
+                                : mutation.error?.response?.data?.message ||
+                                    t('Request failed.', 'ØªØ¹Ø°Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨.')}
+                        </p>
+                    )}
+
+                    <button
+                        className="account-primary"
+                        disabled={mutation.isPending}
+                        type="submit"
+                    >
+                        {t('Submit request', 'Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨')}
+                    </button>
+                </form>
+            )}
+
+            <div className="flex justify-between">
+                <button
+                    className="account-secondary"
+                    disabled={page <= 1}
+                    onClick={() => setPage(page - 1)}
+                >
+                    {t('Previous', 'Ø§Ù„Ø³Ø§Ø¨Ù‚')}
+                </button>
+
+                <span>{page} / {catalog.data?.last_page || 1}</span>
+
+                <button
+                    className="account-secondary"
+                    disabled={page >= (catalog.data?.last_page || 1)}
+                    onClick={() => setPage(page + 1)}
+                >
+                    {t('Next', 'Ø§Ù„ØªØ§Ù„ÙŠ')}
+                </button>
+            </div>
+            {!equipment && userId && (
+                <div
+                    key={userId}
+                    className="space-y-6"
+                >
+                    <SubscriptionEntitlementsPanel
+                        userId={userId}
+                    />
+<WalletBalancePanel
+    key={userId}
+    userId={userId}
+    language={i18n.language}
+/>
+
+                    <SubscriptionHistoryPanel
+                        userId={userId}
+                    />
+                </div>
+            )}
+        
+            {equipment && userId && (
+                <CustomerEquipmentWorkspace
+                    key={userId}
+                    userId={userId}
+                    selectedEquipment={selected?.public_id}
+                />
+            )}
+
+            {userId && !equipment && (
+                <OperationsPaymentWorkspace
+                    key={`${userId}:subscriptions`}
+                    userId={userId}
+                    equipment={false}
+                    language={i18n.language}
+                />
+            )}
+</main>
+    );
+}
+========== frontend\src\services\customerCareService.js ==========
+import api from './api';
+import { initializeCsrf } from './csrfService';
+
+const prefix = admin =>
+    admin ? '/admin/customer-care' : '/my-customer-care';
+
+async function get(path, params = {}) {
+    return (await api.get(path, { params })).data.data;
+}
+
+async function post(path, payload) {
+    await initializeCsrf();
+    return (await api.post(path, payload)).data.data;
+}
+
+export const customerCareService = {
+    list: (admin, resource, page = 1) =>
+        get(`${prefix(admin)}/${resource}`, { page }),
+
+    create: (admin, resource, payload) =>
+        post(`${prefix(admin)}/${resource}`, payload),
+
+    transition: (resource, id, payload) =>
+        post(`/admin/customer-care/${resource}/${id}/transition`, payload),
+
+    ticket: (admin, id, page = 1) =>
+        get(`${prefix(admin)}/tickets/${id}`, { page }),
+
+    reply: (admin, id, payload) =>
+        post(`${prefix(admin)}/tickets/${id}/messages`, payload),
+};
+========== frontend\src\services\erpOperationsService.js ==========
+import api from "./api";
+
+export const erpOperationsService = {
+  async inspect() {
+    const response = await api.get("/admin/erp/operations");
+    return response.data.data;
+  },
+};
+========== frontend\src\services\operationsService.js ==========
+import api from './api';
+import { initializeCsrf } from './csrfService';
+
+async function get(path, params = {}) {
+    return (await api.get(path, { params })).data.data;
+}
+
+async function post(path, payload = {}) {
+    await initializeCsrf();
+
+    return (await api.post(path, payload)).data.data;
+}
+
+export const operationsService = {
+    currencies: () => get('/admin/operations/currencies'),
+
+    adminList: (resource, page = 1) =>
+        get(`/admin/operations/${resource}`, { page }),
+
+    create: (resource, payload) =>
+        post(`/admin/operations/${resource}`, payload),
+
+    transition: (resource, id, status) =>
+        post(`/admin/operations/${resource}/${id}/transition`, { status }),
+
+    feature: (id, payload) =>
+        post(`/admin/operations/plans/${id}/features`, payload),
+
+    catalog: (resource, page = 1) =>
+        get(`/operations/${resource}`, { page }),
+
+    myRecords: (resource, page = 1) =>
+        get(`/my-operations/${resource}`, { page }),
+
+    subscribe: (payload) =>
+        post('/my-operations/subscriptions', payload),
+
+    rent: (payload) =>
+        post('/my-operations/rentals', payload),
+
+    cancelSubscription: (id) =>
+        post(`/my-operations/subscriptions/${id}/cancel`),
+};
+========== backend\routes\operations.php ==========
+<?php
+
+use App\Modules\Logistics\Http\Controllers\OperationsController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('operations')->middleware('throttle:60,1')
+    ->group(function (): void {
+        Route::get('/plans', [OperationsController::class, 'plans'])->name('operations.plans');
+        Route::get('/equipment', [OperationsController::class, 'catalog'])->name('operations.catalog');
+    });
+
+Route::prefix('my-operations')->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'throttle:30,1',
+])->group(function (): void {
+    Route::get('/subscriptions', [OperationsController::class, 'mySubscriptions'])->name('operations.mySubscriptions');
+    Route::post('/subscriptions', [OperationsController::class, 'subscribe'])->name('operations.subscribe');
+    Route::post('/subscriptions/{record}/cancel', [OperationsController::class, 'cancelSubscription'])
+        ->whereUlid('record')->name('operations.cancelSubscription');
+    Route::get('/rentals', [OperationsController::class, 'myRentals'])->name('operations.myRentals');
+    Route::post('/rentals', [OperationsController::class, 'rent'])->name('operations.rent');
+});
+
+Route::prefix('admin/operations')->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:30,1',
+])->group(function (): void {
+    Route::get('/currencies', [OperationsController::class, 'currencies'])->name('operations.currencies');
+
+    Route::get('/{resource}', [OperationsController::class, 'index'])
+        ->where('resource', 'plans|subscriptions|equipment|maintenance|rentals|vehicles|drivers|deliveries')->name('operations.index');
+
+    Route::post('/{resource}', [OperationsController::class, 'store'])
+        ->where('resource', 'plans|equipment|maintenance|vehicles|drivers|deliveries')->name('operations.store');
+
+    Route::post('/{resource}/{record}/transition', [OperationsController::class, 'transition'])
+        ->where('resource', 'subscriptions|maintenance|rentals|deliveries')
+        ->whereUlid('record')->name('operations.transition');
+
+    Route::post('/plans/{record}/features', [OperationsController::class, 'feature'])
+        ->whereUlid('record')->name('operations.feature');
+});
+
+\Illuminate\Support\Facades\Route::get(
+    'my-operations/entitlements',
+    \App\Modules\Subscriptions\Http\Controllers\SubscriptionEntitlementController::class
+)->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'throttle:30,1',
+])->name('operations.entitlements');
+
+\Illuminate\Support\Facades\Route::get(
+    'admin/finance/monetization-integrity',
+    \App\Modules\Finance\Http\Controllers\MonetizationIntegrityController::class
+)->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:5,1,khadra-admin.finance.monetization-integrity:',
+])->name('admin.finance.monetization-integrity');
+
+\Illuminate\Support\Facades\Route::middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+])->group(function () {
+    \Illuminate\Support\Facades\Route::get(
+        'my-operations/subscription-history',
+        \App\Modules\Subscriptions\Http\Controllers\SubscriptionHistoryController::class
+    )->middleware('throttle:30,1')
+        ->name('operations.subscription-history');
+
+    \Illuminate\Support\Facades\Route::post(
+        'my-operations/subscriptions/{subscription}/renew',
+        \App\Modules\Subscriptions\Http\Controllers\SubscriptionRenewalController::class
+    )->where(
+        'subscription',
+        '[0-9A-HJKMNP-TV-Z]{26}'
+    )->middleware('throttle:10,1')
+        ->name('operations.subscription-renewal');
+});
+
+\Illuminate\Support\Facades\Route::get(
+    'admin/finance/subscription-report',
+    \App\Modules\Subscriptions\Http\Controllers\SubscriptionFinancialController::class
+)->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:5,1,khadra-admin.finance.subscription-report:',
+])->name('admin.finance.subscription-report');
+
+
+\Illuminate\Support\Facades\Route::get(
+    'my-operations/subscriptions/{subscription}/payment-readiness',
+    \App\Modules\Subscriptions\Http\Controllers\SubscriptionPaymentReadinessController::class
+)->whereUlid('subscription')
+    ->middleware([
+        'stateful.session',
+        'sensitive.no-cache',
+        'auth:web',
+        'session.security',
+        'account.active',
+        'throttle:30,1',
+    ])->name('operations.subscriptions.payment-readiness');
+
+\Illuminate\Support\Facades\Route::get(
+    'admin/finance/financial-readiness',
+    \App\Modules\Finance\Http\Controllers\FinancialReadinessController::class
+)->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:10,1,khadra-admin.finance.financial-readiness:',
+])->name('admin.finance.financial-readiness');
+
+
+\Illuminate\Support\Facades\Route::middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'throttle:20,1',
+])->group(function () {
+    \Illuminate\Support\Facades\Route::get(
+        'my-operations/equipment/{equipment}/availability',
+        [
+            \App\Modules\Equipment\Http\Controllers\EquipmentWorkflowController::class,
+            'availability',
+        ]
+    )->whereUlid('equipment')
+        ->name('operations.equipment.availability');
+
+    \Illuminate\Support\Facades\Route::post(
+        'my-operations/rentals/{rental}/cancel',
+        [
+            \App\Modules\Equipment\Http\Controllers\EquipmentWorkflowController::class,
+            'cancel',
+        ]
+    )->whereUlid('rental')
+        ->middleware('throttle:5,1')
+        ->name('operations.rentals.cancel');
+});
+
+\Illuminate\Support\Facades\Route::middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:20,1',
+])->group(function () {
+    \Illuminate\Support\Facades\Route::get(
+        'admin/erp/workflow-audit',
+        \App\Modules\Logistics\Http\Controllers\OperationsWorkflowAuditController::class
+    )->name('admin.erp.workflow-audit');
+
+    \Illuminate\Support\Facades\Route::get(
+        'admin/operations/deliveries/{delivery}/history',
+        \App\Modules\Logistics\Http\Controllers\DeliveryHistoryController::class
+    )->whereUlid('delivery')
+        ->name('admin.operations.deliveries.history');
+});
+
+
+\Illuminate\Support\Facades\Route::get(
+    'admin/erp/business-operations',
+    \App\Modules\Inventory\Http\Controllers\BusinessOperationsReportController::class
+)->middleware([
+    'stateful.session',
+    'sensitive.no-cache',
+    'auth:web',
+    'session.security',
+    'account.active',
+    'admin.2fa',
+    'role:super_admin',
+    'throttle:10,1,khadra-admin.erp.business-operations:',
+])->name('admin.erp.business-operations');

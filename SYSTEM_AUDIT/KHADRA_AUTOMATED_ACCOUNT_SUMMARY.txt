@@ -1,0 +1,111 @@
+KHADRA AUTOMATED ACCOUNT AUDIT
+Verified accounts: 3/4
+Pages inspected: 76
+Controls discovered: 653
+Links discovered: 431
+Issues: 88
+Blocked mutations: 0
+
+ACCOUNTS:
+{"email":"customer@khadra.test","requestedRole":"customer","actualRoles":["customer"],"dashboard":"/customer/dashboard"}
+{"email":"demo.partner001@khadra.test","requestedRole":"partner","actualRoles":["partner","agricultural_expert"],"dashboard":"/partner/dashboard"}
+{"email":"demo.partner004@khadra.test","requestedRole":"partner","actualRoles":["partner"],"dashboard":"/partner/dashboard"}
+
+INCOMPLETE ACCOUNTS:
+{"email":"admin@khadra.test","reason":"Expected /admin/dashboard, reached /auth/two-factor"}
+
+ISSUES:
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/workspaces","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-agave","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-aglaonema","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-almond-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-aloe-vera","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-amaryllis-bulbs","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-apple-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-apricot-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-barrel-cactus","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-basil","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-bougainvillea","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cactus-mix","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-calathea","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-carnation","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-carrot-seeds","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cherry-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-chrysanthemum","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-coco-peat","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-compost","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-coriander","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cucumber-seeds","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/agricultural-ai","type":"API error","detail":{"status":429,"path":"/api/v1/ai/status"}}
+{"account":"customer@khadra.test","role":"customer","route":"/customer-support","type":"API error","detail":{"status":429,"path":"/api/v1/my-customer-care/tickets"}}
+{"account":"customer@khadra.test","role":"customer","route":"/equipment-rentals","type":"API error","detail":{"status":429,"path":"/api/v1/my-operations/rentals"}}
+{"account":"customer@khadra.test","role":"customer","route":"/account/security","type":"Unnamed control","detail":{"tag":"BUTTON","name":"","href":null,"disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/customer/cart","type":"API error","detail":{"status":429,"path":"/api/v1/workspaces"}}
+{"account":"customer@khadra.test","role":"customer","route":"/customer/cart","type":"API error","detail":{"status":429,"path":"/api/v1/workspaces"}}
+{"account":"customer@khadra.test","role":"customer","route":"/customer/cart","type":"Redirect review","detail":"/workspaces"}
+{"account":"customer@khadra.test","role":"customer","route":"/customer/orders","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/workspaces","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-agave","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-aglaonema","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-almond-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-aloe-vera","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-amaryllis-bulbs","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-apple-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-apricot-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-barrel-cactus","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-basil","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-bougainvillea","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cactus-mix","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-calathea","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-carnation","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-carrot-seeds","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cherry-tree","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-chrysanthemum","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-coco-peat","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-compost","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-coriander","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/catalog","type":"Unnamed control","detail":{"tag":"A","name":"","href":"/catalog/demo-cucumber-seeds","disabled":false}}
+{"account":"customer@khadra.test","role":"customer","route":"/account/security","type":"Unnamed control","detail":{"tag":"BUTTON","name":"","href":null,"disabled":false}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/dashboard","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/listings","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/fulfillment","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/returns","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/settlements","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/security","type":"Unnamed control","detail":{"tag":"BUTTON","name":"","href":null,"disabled":false}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/dashboard","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/listings","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/fulfillment","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/returns","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/partner/settlements","type":"API error","detail":{"status":429,"path":"/api/v1/legal/consents/pending"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/organizations","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/verification","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/partner","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/profile","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/security","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/account/preferences","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner001@khadra.test","role":"partner","route":"/admin/dashboard","type":"Cross-role access review","detail":"Requested route remained active."}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/dashboard","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/listings","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/fulfillment","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/returns","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/settlements","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/security","type":"Unnamed control","detail":{"tag":"BUTTON","name":"","href":null,"disabled":false}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/dashboard","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/listings","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/fulfillment","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/returns","type":"Redirect review","detail":"/workspaces"}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/partner/settlements","type":"API error","detail":{"status":429,"path":"/api/v1/legal/consents/pending"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/organizations","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/verification","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/partner","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/profile","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/security","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/account/preferences","type":"API error","detail":{"status":429,"path":"/api/v1/auth/me"}}
+{"account":"demo.partner004@khadra.test","role":"partner","route":"/admin/dashboard","type":"Cross-role access review","detail":"Requested route remained active."}
+{"account":"admin@khadra.test","role":"admin","route":"/auth/login","type":"Account audit incomplete","detail":"Expected /admin/dashboard, reached /auth/two-factor"}
+
+LIMITATIONS:
+Read-only navigation after authentication.
+Business mutations were not tested.
+Cross-organization data isolation not fully verified.
+Mobile viewport simulation only.

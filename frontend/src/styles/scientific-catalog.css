@@ -1,0 +1,93 @@
+.kh-scientific-identity {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    margin-block: 18px;
+    border: 1px solid #d4e5d9;
+    border-radius: 14px;
+    background: #f7fbf8;
+    color: #203b2c;
+    overflow-wrap: anywhere;
+}
+
+.kh-scientific-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    color: #216b45;
+}
+
+.kh-scientific-heading > svg {
+    flex-shrink: 0;
+}
+
+.kh-scientific-identity dl {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) 2fr;
+    gap: 10px;
+    margin: 0;
+}
+
+.kh-scientific-identity dt {
+    color: #52685a;
+    font-weight: 600;
+}
+
+.kh-scientific-identity dd,
+.kh-scientific-identity p {
+    margin: 0;
+}
+
+.kh-scientific-identity a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    color: #216b45;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.kh-scientific-identity small {
+    line-height: 1.7;
+    color: #52685a;
+}
+
+.kh-scientific-clear {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline-start: auto;
+    padding: 8px 12px;
+    border: 1px solid #b7cbbd;
+    border-radius: 8px;
+    background: white;
+    color: #203b2c;
+    cursor: pointer;
+}
+
+.kh-scientific-identity :focus-visible {
+    outline: 3px solid #216b45;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    .kh-scientific-identity {
+        padding: 14px;
+    }
+
+    .kh-scientific-identity dl {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .kh-scientific-identity dd {
+        margin-block-end: 8px;
+    }
+
+    .kh-scientific-clear {
+        margin-inline-start: 0;
+    }
+}

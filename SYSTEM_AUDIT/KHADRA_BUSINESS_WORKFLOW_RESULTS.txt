@@ -1,0 +1,1931 @@
+﻿KHADRA BUSINESS WORKFLOW AUDIT
+Generated: 12/07/2026 15:17:32
+TEST DATABASE VERIFIED
+
+========== Agricultural Services ==========
+
+TEST FILE: tests\Feature\AgriculturalAppointmentRouteTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  Γ£ô all appointment routes are regisΓÇª 0.11s  
+  Γ£ô all appointment routes require aΓÇª 0.02s  
+  Γ£ô admin routes preserve two factorΓÇª 0.02s  
+  Γ£ô no appointment mutation uses get  0.02s  
+  Γ£ô customer consent route is registΓÇª 0.02s  
+  Γ£ô expert consent route is preserveΓÇª 0.02s  
+  Γ£ô appointment route names are uniqΓÇª 0.02s  
+
+  Tests:    7 passed (66 assertions)
+  Duration: 0.29s
+
+
+TEST FILE: tests\Feature\AgriculturalAppointmentSchemaTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentSchemaTest
+  Γ£ô appointment table exists          0.11s  
+  Γ£ô required columns exist            0.05s  
+  Γ£ô foreign keys exist                0.06s  
+  Γ£ô schedule index exists             0.04s  
+  Γ£ô internal identifiers are hidden   0.02s  
+
+  Tests:    5 passed (10 assertions)
+  Duration: 0.36s
+
+
+TEST FILE: tests\Unit\AgriculturalServiceWorkflowTest.php
+
+
+
+   PASS  Tests\Unit\AgriculturalServiceWorkflowTest
+  Γ£ô requested service can receive quote
+  Γ£ô quoted service can receive revised quote
+  Γ£ô accepted service cannot receive new quote
+  Γ£ô customer can cancel requested service
+  Γ£ô customer can cancel quoted service
+  Γ£ô completed service cannot be cancelled
+  Γ£ô only offered quote can be accepted
+  Γ£ô cancelled request cannot accept quote
+  Γ£ô accepted request can be scheduled
+  Γ£ô scheduled request can start
+  Γ£ô in progress request can complete
+  Γ£ô workflow cannot skip states
+  Γ£ô unknown action is rejected
+  Γ£ô terminal states are recognized
+  Γ£ô service cannot start early
+  Γ£ô service can start on scheduled date
+  Γ£ô missing schedule is rejected
+
+  Tests:    17 passed (21 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\PlantCompatibilityEngineTest.php
+
+
+
+   PASS  Tests\Unit\PlantCompatibilityEngineTest
+  Γ£ô matching conditions
+  Γ£ô outside range reduces score
+  Γ£ô missing information reduces coverage
+  Γ£ô no measurements have no score
+  Γ£ô season crossing calendar year
+  Γ£ô normal season
+
+  Tests:    6 passed (15 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\PlantCompatibilityIntegrityTest.php
+
+
+
+   PASS  Tests\Unit\PlantCompatibilityIntegrityTest
+  Γ£ô all matching conditions
+  Γ£ô missing conditions are not assumed
+  Γ£ô missing profile reduces coverage
+  Γ£ô reversed range is unknown
+  Γ£ô invalid values are not coerced to zero
+  Γ£ô invalid ph is rejected
+  Γ£ô outside range is not unknown
+  Γ£ô numeric database strings are supported
+  Γ£ô normal season boundaries
+  Γ£ô cross year season
+  Γ£ô invalid months are rejected
+
+  Tests:    11 passed (38 assertions)
+  Duration: 0.06s
+
+
+========== Experts and Appointments ==========
+ALREADY EXECUTED: AgriculturalAppointmentRouteTest.php
+ALREADY EXECUTED: AgriculturalAppointmentSchemaTest.php
+
+TEST FILE: tests\Feature\AppointmentAuditRouteTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentAuditRouteTest
+  Γ£ô audit route exists                0.11s  
+  Γ£ô audit requires authentication     0.02s  
+  Γ£ô audit requires super admin        0.02s  
+  Γ£ô audit preserves two factor autheΓÇª 0.02s  
+  Γ£ô audit is read only                0.02s  
+  Γ£ô audit uses sensitive no cache     0.02s  
+  Γ£ô audit service is resolvable       0.02s  
+  Γ£ô observer is resolvable            0.02s  
+
+  Tests:    8 passed (14 assertions)
+  Duration: 0.30s
+
+
+TEST FILE: tests\Feature\AppointmentExpertDirectoryRouteTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpertDirectoryRouteTest
+  Γ£ô directory route exists            0.11s  
+  Γ£ô directory is read only            0.02s  
+  Γ£ô directory requires authenticatioΓÇª 0.02s  
+  Γ£ô directory requires active accounΓÇª 0.02s  
+  Γ£ô directory requires super admin    0.02s  
+  Γ£ô directory preserves admin 2fa     0.02s  
+  Γ£ô directory requires secure sessioΓÇª 0.02s  
+  Γ£ô directory disables sensitive cacΓÇª 0.02s  
+  Γ£ô directory service is resolvable   0.02s  
+
+  Tests:    9 passed (12 assertions)
+  Duration: 0.31s
+
+
+TEST FILE: tests\Feature\AppointmentExpirationScheduleTest.php
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpirationScheduleTest
+  Γ£ô expiration service is resolvable  0.11s  
+  Γ£ô expiration command is registered  0.04s  
+  Γ£ô expiration command is scheduledΓÇª  0.02s  
+
+  Tests:    3 passed (5 assertions)
+  Duration: 0.24s
+
+
+TEST FILE: tests\Feature\AppointmentNotificationRouteTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentNotificationRouteTest
+  Γ£ô three notification routes exist   0.11s  
+  Γ£ô notification routes are authentiΓÇª 0.02s  
+  Γ£ô notification mutations use post   0.02s  
+  Γ£ô notification services are resolvΓÇª 0.02s  
+  Γ£ô notification route names are uniΓÇª 0.02s  
+
+  Tests:    5 passed (20 assertions)
+  Duration: 0.25s
+
+
+TEST FILE: tests\Feature\AppointmentObserverTransactionTest.php
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentObserverTransactionTest
+  Γ£ô creation requires transaction     0.12s  
+  Γ£ô status update requires transactiΓÇª 0.02s  
+  Γ£ô unchanged status does not requirΓÇª 0.02s  
+  Γ£ô creation is allowed inside transΓÇª 0.02s  
+
+  Tests:    4 passed (6 assertions)
+  Duration: 0.23s
+
+
+TEST FILE: tests\Feature\AppointmentSynchronizationSafetyTest.php
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentSynchronizationSafetyTest
+  Γ£ô context is shared in current scoΓÇª 0.11s  
+  Γ£ô cancellation requires transactioΓÇª 0.02s  
+  Γ£ô expiration requires transaction   0.02s  
+
+  Tests:    3 passed (3 assertions)
+  Duration: 0.23s
+
+
+TEST FILE: tests\Feature\AppointmentTransactionGuardTest.php
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentTransactionGuardTest
+  Γ£ô conflict check requires transactΓÇª 0.12s  
+  Γ£ô cancellation requires transactioΓÇª 0.02s  
+  Γ£ô expiration requires transaction   0.02s  
+
+  Tests:    3 passed (3 assertions)
+  Duration: 0.22s
+
+
+TEST FILE: tests\Feature\PublicExpertDirectoryContractTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PublicExpertDirectoryContractTest
+  Γ£ô guest can access directory        0.13s  
+  Γ£ô invalid consultation mode is rejΓÇª 0.02s  
+  Γ£ô page size is bounded              0.02s  
+  Γ£ô invalid public id is rejected     0.03s  
+  Γ£ô search length is bounded          0.02s  
+
+  Tests:    5 passed (13 assertions)
+  Duration: 0.30s
+
+
+TEST FILE: tests\Unit\AppointmentBookingPolicyTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentBookingPolicyTest
+  Γ£ô accepted request can receive proposal
+  Γ£ô unaccepted request cannot receive proposal
+  Γ£ô proposed appointment can receive response
+  Γ£ô confirmed appointment cannot be confirmed again
+  Γ£ô completed request cannot receive response
+  Γ£ô confirmed appointment can be cancelled
+  Γ£ô in progress service cannot be cancelled
+  Γ£ô terminal appointment cannot be cancelled
+  Γ£ô customer can read own appointment
+  Γ£ô expert can read assigned appointment
+  Γ£ô unrelated user cannot read appointment
+  Γ£ô administrator can read appointment
+  Γ£ô only assigned expert can respond
+  Γ£ô confirmed in progress appointment can complete
+  Γ£ô proposed appointment cannot complete
+
+  Tests:    15 passed (21 assertions)
+  Duration: 0.06s
+
+
+TEST FILE: tests\Unit\AppointmentConsentPolicyTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentConsentPolicyTest
+  Γ£ô customer role
+  Γ£ô expert role
+  Γ£ô unrelated user has no role
+  Γ£ô self booking has no role
+  Γ£ô no responses remain proposed
+  Γ£ô customer approval alone is insufficient
+  Γ£ô expert approval alone is insufficient
+  Γ£ô both approvals confirm appointment
+  Γ£ô customer can decline
+  Γ£ô expert can decline
+  Γ£ô invalid decision is rejected
+
+  Tests:    11 passed (11 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\AppointmentEventContextTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentEventContextTest
+  Γ£ô default context is empty
+  Γ£ô context is available during operation
+  Γ£ô context is restored after exception
+  Γ£ô nested context restores parent
+  Γ£ô context returns operation result
+
+  Tests:    5 passed (9 assertions)
+  Duration: 0.06s
+
+
+TEST FILE: tests\Unit\AppointmentEventPolicyTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentEventPolicyTest
+  Γ£ô customer acceptance event
+  Γ£ô customer decline event
+  Γ£ô expert acceptance event
+  Γ£ô expert decline event
+  Γ£ô invalid role is rejected
+  Γ£ô invalid decision is rejected
+  Γ£ô proposal event
+  Γ£ô confirmation event
+  Γ£ô cancellation event
+  Γ£ô completion event
+  Γ£ô unchanged status has no event
+  Γ£ô unknown status has no event
+  Γ£ô system event notifies both participants
+  Γ£ô customer action notifies expert
+  Γ£ô expert action notifies customer
+  Γ£ô duplicate recipients are removed
+  Γ£ô invalid recipient is excluded
+
+  Tests:    17 passed (17 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\AppointmentExpirationPolicyTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentExpirationPolicyTest
+  Γ£ô future proposal is not expired
+  Γ£ô proposal expires at start boundary
+  Γ£ô past proposal is expired
+  Γ£ô confirmed appointment does not expire
+  Γ£ô expired proposal releases availability
+  Γ£ô future proposal blocks availability
+  Γ£ô confirmed appointment blocks availability
+  Γ£ô terminal states do not block availability
+  Γ£ô expiration respects timezone offsets
+
+  Tests:    9 passed (11 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\AppointmentLifecycleTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentLifecycleTest
+  Γ£ô proposed can be confirmed
+  Γ£ô proposed can be declined
+  Γ£ô proposed can be cancelled
+  Γ£ô confirmed can be completed
+  Γ£ô confirmed can be cancelled
+  Γ£ô proposed cannot skip confirmation
+  Γ£ô completed is terminal
+  Γ£ô cancelled is terminal
+  Γ£ô declined is terminal
+  Γ£ô proposed blocks availability
+  Γ£ô confirmed blocks availability
+  Γ£ô terminal states release availability
+  Γ£ô invalid transition throws
+  Γ£ô unknown status throws
+
+  Tests:    14 passed (16 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\AppointmentWindowTest.php
+
+
+
+   PASS  Tests\Unit\AppointmentWindowTest
+  Γ£ô valid duration
+  Γ£ô overlapping appointments
+  Γ£ô adjacent appointments do not overlap
+  Γ£ô contained appointment overlaps
+  Γ£ô equal appointments overlap
+  Γ£ô reversed dates are rejected
+  Γ£ô zero duration is rejected
+  Γ£ô short duration is rejected
+  Γ£ô excessive duration is rejected
+  Γ£ô timezone normalization
+  Γ£ô future appointment
+  Γ£ô start time boundary
+  Γ£ô midnight crossing
+
+  Tests:    13 passed (15 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\ExpertProfileEligibilityContractTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ExpertProfileEligibilityContractTest
+  Γ£ô ineligible expert is not operatiΓÇª 0.12s  
+  Γ£ô eligible expert is operational    0.02s  
+  Γ£ô private expert is hidden          0.02s  
+  Γ£ô unverified expert is hidden       0.02s  
+  Γ£ô suspended expert is hidden        0.02s  
+  Γ£ô directory uses central publicatiΓÇª 0.02s  
+  Γ£ô online consultation uses centralΓÇª 0.02s  
+  Γ£ô field consultation uses centralΓÇª  0.02s  
+  Γ£ô disabled consultation modes areΓÇª  0.02s  
+  Γ£ô missing user is rejected          0.02s  
+
+  Tests:    10 passed (23 assertions)
+  Duration: 0.35s
+
+
+========== Membership and Subscriptions ==========
+
+TEST FILE: tests\Feature\SubscriptionLifecycleIntegrationTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\SubscriptionLifecycleIntegrationTest
+  Γ£ô safe database                     0.11s  
+  Γ£ô expiry is idempotent for missingΓÇª 0.03s  
+  Γ£ô renewal service resolves          0.02s  
+  Γ£ô financial report is not fake revΓÇª 0.04s  
+  Γ£ô report is read only               0.04s  
+  Γ£ô financial route requires two facΓÇª 0.02s  
+  Γ£ô renewal route is authenticated    0.02s  
+  Γ£ô expiration command registered     0.04s  
+
+  Tests:    8 passed (20 assertions)
+  Duration: 0.41s
+
+
+TEST FILE: tests\Feature\Organizations\OrganizationMembershipTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationMembershipTest
+  Γ£ô membership relationships work     0.15s  
+  Γ£ô user can join multiple organizatΓÇª 0.05s  
+  Γ£ô organization can have multiple uΓÇª 0.03s  
+  Γ£ô only active organizations are reΓÇª 0.06s  
+  Γ£ô only active members are returned  0.06s  
+  Γ£ô duplicate membership is rejected  0.04s  
+  Γ£ô membership can identify inviter   0.03s  
+  Γ£ô membership status helpers work    0.03s  
+
+  Tests:    8 passed (20 assertions)
+  Duration: 0.51s
+
+
+TEST FILE: tests\Unit\FoundingPartnerEligibilityTest.php
+
+
+
+   PASS  Tests\Unit\FoundingPartnerEligibilityTest
+  Γ£ô eligible partner can activate benefit
+  Γ£ô inactive partners are rejected
+  Γ£ô unverified partners are rejected
+  Γ£ô eligible activity is required
+  Γ£ô benefit cannot be activated twice
+  Γ£ô founding period is ninety days
+
+  Tests:    6 passed (8 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\MonetizationSubscriptionTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MonetizationSubscriptionTest
+  Γ£ô billing period with data set #0   0.11s  
+  Γ£ô billing period with data set #1   0.02s  
+  Γ£ô billing period with data set #2   0.02s  
+  Γ£ô billing period with data set #3   0.02s  
+  Γ£ô invalid interval                  0.02s  
+  Γ£ô feature snapshot                  0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô invalid snapshot with data set #ΓÇª 0.02s  
+  Γ£ô zero limit                        0.02s  
+  Γ£ô expiry boundary                   0.02s  
+
+  Tests:    15 passed (21 assertions)
+  Duration: 0.42s
+
+
+TEST FILE: tests\Unit\SubscriptionLifecycleTest.php
+
+
+
+   PASS  Tests\Unit\SubscriptionLifecycleTest
+  Γ£ô transition with data set #0
+  Γ£ô transition with data set #1
+  Γ£ô transition with data set #2
+  Γ£ô transition with data set #3
+  Γ£ô transition with data set #4
+  Γ£ô transition with data set #5
+  Γ£ô transition with data set #6
+  Γ£ô transition with data set #7
+  Γ£ô transition with data set #8
+  Γ£ô transition with data set #9
+  Γ£ô transition with data set #10
+  Γ£ô transition with data set #11
+  Γ£ô transition with data set #12
+  Γ£ô transition with data set #13
+
+  Tests:    14 passed (14 assertions)
+  Duration: 0.07s
+
+
+========== Equipment and Rentals ==========
+
+TEST FILE: tests\Unit\RentalRulesTest.php
+
+
+
+   PASS  Tests\Unit\RentalRulesTest
+  Γ£ô same day rental                   0.02s  
+  Γ£ô inclusive rental period
+  Γ£ô exact rental amount
+  Γ£ô shared boundary is overlap
+  Γ£ô separate periods do not overlap
+  Γ£ô invalid period is rejected
+  Γ£ô amount overflow is rejected
+  Γ£ô free rental is supported
+
+  Tests:    8 passed (8 assertions)
+  Duration: 0.09s
+
+
+========== Logistics and Delivery ==========
+NO MATCHING TEST FILES
+
+========== Workforce and HR ==========
+
+TEST FILE: tests\Feature\WorkforceOperationalMonitorTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WorkforceOperationalMonitorTest
+  Γ£ô safe database                     0.12s  
+  Γ£ô monitor resolves                  0.02s  
+  Γ£ô fefo planner resolves             0.02s  
+  Γ£ô monitor report structure          0.07s  
+  Γ£ô health matches findings           0.05s  
+  Γ£ô pending compensation count        0.09s  
+  Γ£ô monitor is read only              0.05s  
+  Γ£ô monitor route is protected        0.02s  
+  Γ£ô console command exists            0.04s  
+
+  Tests:    9 passed (22 assertions)
+  Duration: 0.54s
+
+
+TEST FILE: tests\Feature\Workforce\AdminWorkLogApiTest.php
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AdminWorkLogApiTest
+  Γ£ô admin can submit and approve a cΓÇª 0.27s  
+  Γ£ô cross organization team and emplΓÇª 0.10s  
+
+  Tests:    2 passed (18 assertions)
+  Duration: 0.44s
+
+
+TEST FILE: tests\Feature\Workforce\AttendanceApiTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceApiTest
+  Γ£ô guest cannot access attendance    0.17s  
+  Γ£ô admin without two factor is blocΓÇª 0.10s  
+  Γ£ô admin without permission cannotΓÇª  0.05s  
+  Γ£ô admin with view permission can lΓÇª 0.08s  
+  Γ£ô admin with create permission canΓÇª 0.08s  
+  Γ£ô admin with update permission canΓÇª 0.07s  
+  Γ£ô admin with approval permission cΓÇª 0.06s  
+  Γ£ô admin with approval permission cΓÇª 0.12s  
+  Γ£ô attendance decisions require appΓÇª 0.07s  
+  Γ£ô admin cannot access employee froΓÇª 0.06s  
+
+  Tests:    10 passed (40 assertions)
+  Duration: 0.94s
+
+
+TEST FILE: tests\Feature\Workforce\AttendanceServiceTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceServiceTest
+  Γ£ô attendance can be checked in      0.16s  
+  Γ£ô duplicate check in is rejected    0.05s  
+  Γ£ô check in requires working scheduΓÇª 0.04s  
+  Γ£ô current punch cannot use a futurΓÇª 0.05s  
+  Γ£ô overnight schedule can be used aΓÇª 0.05s  
+  Γ£ô check out calculates worked andΓÇª  0.05s  
+  Γ£ô attendance cannot be checked outΓÇª 0.05s  
+  Γ£ô attendance index can filter recoΓÇª 0.03s  
+  Γ£ô employee from another organizatiΓÇª 0.06s  
+  Γ£ô completed attendance can be apprΓÇª 0.04s  
+  Γ£ô completed attendance can be rejeΓÇª 0.03s  
+  Γ£ô attendance without checkout cannΓÇª 0.03s  
+  Γ£ô attendance cannot be approved twΓÇª 0.06s  
+  Γ£ô rejected attendance cannot be apΓÇª 0.06s  
+
+  Tests:    14 passed (21 assertions)
+  Duration: 0.84s
+
+
+TEST FILE: tests\Feature\Workforce\EmployeeCompensationApiTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationApiTest
+  Γ£ô guest cannot access compensationΓÇª 0.17s  
+  Γ£ô admin without two factor is blocΓÇª 0.11s  
+  Γ£ô admin without permission cannotΓÇª  0.08s  
+  Γ£ô admin with view permission can lΓÇª 0.07s  
+  Γ£ô admin with create permission canΓÇª 0.07s  
+  Γ£ô admin with update permission canΓÇª 0.07s  
+  Γ£ô admin with approve permission caΓÇª 0.09s  
+  Γ£ô admin cannot access employee froΓÇª 0.06s  
+
+  Tests:    8 passed (28 assertions)
+  Duration: 0.79s
+
+
+TEST FILE: tests\Feature\Workforce\EmployeeCompensationServiceTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationServiceTest
+  Γ£ô compensation can be created as pΓÇª 0.16s  
+  Γ£ô inactive currency is rejected     0.05s  
+  Γ£ô overlapping compensation periodΓÇª  0.05s  
+  Γ£ô pending compensation can be updaΓÇª 0.03s  
+  Γ£ô approved compensation cannot beΓÇª  0.07s  
+  Γ£ô pending compensation can be apprΓÇª 0.03s  
+  Γ£ô already approved compensation caΓÇª 0.06s  
+  Γ£ô compensation index can filter peΓÇª 0.03s  
+
+  Tests:    8 passed (18 assertions)
+  Duration: 0.56s
+
+
+TEST FILE: tests\Feature\Workforce\EmployeeModelTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeModelTest
+  Γ£ô employee can be created           0.14s  
+  Γ£ô employee belongs to membership    0.04s  
+  Γ£ô organization can have employees   0.05s  
+  Γ£ô user can retrieve employee profiΓÇª 0.03s  
+  Γ£ô active employee is operational    0.06s  
+  Γ£ô suspended employee is not operatΓÇª 0.04s  
+  Γ£ô active employees are filtered     0.03s  
+  Γ£ô future employee is not operationΓÇª 0.05s  
+  Γ£ô duplicate employee membership isΓÇª 0.05s  
+  Γ£ô termination before hire date isΓÇª  0.03s  
+  Γ£ô probation before hire date is reΓÇª 0.05s  
+  Γ£ô termination reason is hidden      0.05s  
+
+  Tests:    12 passed (22 assertions)
+  Duration: 0.69s
+
+
+TEST FILE: tests\Unit\WorkforceIntegrityRulesTest.php
+
+
+
+   PASS  Tests\Unit\WorkforceIntegrityRulesTest
+  Γ£ô valid closed period
+  Γ£ô open period
+  Γ£ô reversed period is invalid
+  Γ£ô invalid calendar date
+  Γ£ô leap date
+  Γ£ô adjacent periods do not overlap
+  Γ£ô shared end date overlaps
+  Γ£ô open periods overlap
+  Γ£ô invalid period throws
+
+  Tests:    9 passed (9 assertions)
+  Duration: 0.06s
+
+
+========== Organization and Partners ==========
+
+TEST FILE: tests\Feature\Organizations\OrganizationInvitationTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationInvitationTest
+  Γ£ô invitation can be created         0.15s  
+  Γ£ô invitation relationships work     0.05s  
+  Γ£ô pending invitation is valid       0.05s  
+  Γ£ô expired invitation is invalid     0.05s  
+  Γ£ô accepted invitation is invalid    0.07s  
+  Γ£ô revoked invitation is invalid     0.04s  
+  Γ£ô token hash is hidden              0.04s  
+  Γ£ô duplicate token hash is rejected  0.05s  
+
+  Tests:    8 passed (21 assertions)
+  Duration: 0.57s
+
+ALREADY EXECUTED: OrganizationMembershipTest.php
+
+TEST FILE: tests\Feature\Organizations\OrganizationModelTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationModelTest
+  Γ£ô organization can be created       0.13s  
+  Γ£ô organization has valid public id  0.03s  
+  Γ£ô organization belongs to country   0.04s  
+  Γ£ô active organization is recognizeΓÇª 0.02s  
+  Γ£ô pending organization is recognizΓÇª 0.04s  
+  Γ£ô sensitive attributes are protectΓÇª 0.04s  
+  Γ£ô organization can be soft deleted  0.07s  
+  Γ£ô organization can be restored      0.03s  
+  Γ£ô duplicate registration is rejectΓÇª 0.02s  
+
+  Tests:    9 passed (23 assertions)
+  Duration: 0.50s
+
+
+TEST FILE: tests\Feature\Partners\PartnerActivityTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  Γ£ô partner activity relationships wΓÇª 0.15s  
+  Γ£ô partner can have multiple activiΓÇª 0.05s  
+  Γ£ô activity can have multiple partnΓÇª 0.05s  
+  Γ£ô duplicate partner activity is reΓÇª 0.04s  
+  Γ£ô duplicate activity code is rejecΓÇª 0.04s  
+  Γ£ô active activity relationship filΓÇª 0.06s  
+  Γ£ô activity approval relationship wΓÇª 0.06s  
+  Γ£ô activity status helpers work      0.04s  
+  Γ£ô supplier activity is recognized   0.04s  
+  Γ£ô supplier without profile cannotΓÇª  0.06s  
+  Γ£ô expired license prevents operatiΓÇª 0.06s  
+  Γ£ô pending approval prevents operatΓÇª 0.05s  
+  Γ£ô suspended activity cannot operatΓÇª 0.05s  
+  Γ£ô approved marketplace activity caΓÇª 0.05s  
+  Γ£ô inactive activity definition preΓÇª 0.05s  
+
+  Tests:    15 passed (29 assertions)
+  Duration: 0.93s
+
+
+TEST FILE: tests\Feature\Partners\PartnerModelTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  Γ£ô individual partner can be createΓÇª 0.15s  
+  Γ£ô organization partner can be creaΓÇª 0.02s  
+  Γ£ô partner has valid public id       0.02s  
+  Γ£ô active verified partner is recogΓÇª 0.04s  
+  Γ£ô user can be customer and partner  0.03s  
+  Γ£ô organization can be customer andΓÇª 0.04s  
+  Γ£ô partner cannot have two owners    0.04s  
+  Γ£ô partner cannot exist without ownΓÇª 0.03s  
+  Γ£ô individual partner requires user  0.03s  
+  Γ£ô organization partner requires orΓÇª 0.02s  
+  Γ£ô unknown partner type is rejected  0.02s  
+  Γ£ô duplicate user partner is rejectΓÇª 0.02s  
+  Γ£ô duplicate organization partner iΓÇª 0.02s  
+  Γ£ô duplicate partner number is rejeΓÇª 0.03s  
+  Γ£ô sensitive partner attributes areΓÇª 0.04s  
+
+  Tests:    15 passed (37 assertions)
+  Duration: 0.64s
+
+
+TEST FILE: tests\Feature\Partners\PartnerProfileTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerProfileTest
+  Γ£ô supplier profile relationships wΓÇª 0.16s  
+  Γ£ô supplier with valid profile canΓÇª  0.05s  
+  Γ£ô supplier profile casts work       0.02s  
+  Γ£ô nursery profile relationships woΓÇª 0.04s  
+  Γ£ô nursery without profile cannot oΓÇª 0.05s  
+  Γ£ô nursery profile casts work        0.02s  
+  Γ£ô service provider profile relatioΓÇª 0.03s  
+  Γ£ô service provider without profileΓÇª 0.04s  
+  Γ£ô service provider casts work       0.04s  
+  Γ£ô supplier profile rejects wrong aΓÇª 0.04s  
+  Γ£ô nursery profile rejects wrong acΓÇª 0.02s  
+  Γ£ô service profile rejects wrong acΓÇª 0.04s  
+  Γ£ô duplicate supplier profile is reΓÇª 0.04s  
+  Γ£ô duplicate nursery profile is rejΓÇª 0.05s  
+  Γ£ô duplicate service profile is rejΓÇª 0.05s  
+
+  Tests:    15 passed (40 assertions)
+  Duration: 0.78s
+
+ALREADY EXECUTED: FoundingPartnerEligibilityTest.php
+
+TEST FILE: tests\Unit\PartnerCommissionBoundaryTest.php
+
+
+
+   PASS  Tests\Unit\PartnerCommissionBoundaryTest
+  Γ£ô before founding start uses normaΓÇª 0.02s  
+  Γ£ô founding start is inclusive
+  Γ£ô last second before expiry is free
+  Γ£ô exact expiry restores commission
+  Γ£ô revocation restores commission immediately
+  Γ£ô default rate is restored when no custom rate exists
+  Γ£ô explicit zero custom rate is preserved
+
+  Tests:    7 passed (7 assertions)
+  Duration: 0.08s
+
+
+TEST FILE: tests\Unit\PartnerCommissionServiceTest.php
+
+
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  Γ£ô active founding partner pays noΓÇª  0.02s  
+  Γ£ô expired benefit uses default rate
+  Γ£ô expired benefit uses custom rate
+  Γ£ô revoked benefit uses normal rate
+  Γ£ô benefit does not apply before activation
+  Γ£ô founding benefit overrides custom rate
+
+  Tests:    6 passed (6 assertions)
+  Duration: 0.08s
+
+
+========== Customer Support ==========
+NO MATCHING TEST FILES
+
+========== Finance and Wallet ==========
+
+TEST FILE: tests\Feature\FinancialReadinessTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\FinancialReadinessTest
+  Γ£ô report does not enable live postΓÇª 0.13s  
+  Γ£ô all payment providers are reportΓÇª 0.04s  
+  Γ£ô health matches violation counts   0.05s  
+  Γ£ô pending subscriptions match dataΓÇª 0.05s  
+  Γ£ô missing subscription is not discΓÇª 0.02s  
+  Γ£ô wallet history audit is read onlΓÇª 0.03s  
+  Γ£ô financial admin route is protectΓÇª 0.02s  
+  Γ£ô subscription readiness route isΓÇª  0.02s  
+
+  Tests:    8 passed (31 assertions)
+  Duration: 0.43s
+
+
+TEST FILE: tests\Feature\WalletIntegrationTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WalletIntegrationTest
+  Γ£ô wallet schema exists              0.12s  
+  Γ£ô disabled wallet cannot post       0.02s  
+  Γ£ô wallet integrity report is readaΓÇª 0.04s  
+  Γ£ô wallet read service resolves      0.02s  
+  Γ£ô wallet routes are authenticatedΓÇª  0.02s  
+
+  Tests:    5 passed (33 assertions)
+  Duration: 0.29s
+
+
+TEST FILE: tests\Unit\WalletBalanceReplayTest.php
+
+
+
+   PASS  Tests\Unit\WalletBalanceReplayTest
+  Γ£ô credit replays correctly
+  Γ£ô debit replays correctly
+  Γ£ô full debit is allowed
+  Γ£ô wrong recorded balance is rejected
+  Γ£ô negative balance is rejected
+  Γ£ô invalid direction is rejected
+  Γ£ô zero entry is rejected
+  Γ£ô limit is enforced
+
+  Tests:    8 passed (8 assertions)
+  Duration: 0.06s
+
+
+TEST FILE: tests\Unit\WalletLedgerTest.php
+
+
+
+   PASS  Tests\Unit\WalletLedgerTest
+  Γ£ô transfer preserves total balance
+  Γ£ô full balance can be transferred
+  Γ£ô insufficient balance is rejected
+  Γ£ô zero amount is rejected
+  Γ£ô negative amount is rejected
+  Γ£ô negative balance is rejected
+  Γ£ô balance limit is enforced
+  Γ£ô compatible accounts are allowed
+  Γ£ô cross currency transfer is rejected
+  Γ£ô live account is rejected
+  Γ£ô frozen account is rejected
+  Γ£ô same account is rejected
+  Γ£ô operation digest is deterministic
+  Γ£ô changed amount changes digest
+
+  Tests:    14 passed (15 assertions)
+  Duration: 0.06s
+
+
+========== ERP and Procurement ==========
+
+TEST FILE: tests\Feature\BatchAllocationPersistenceTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\BatchAllocationPersistenceTest
+  Γ£ô safe database                     0.11s  
+  Γ£ô allocation table exists           0.02s  
+  Γ£ô required columns exist            0.05s  
+  Γ£ô unique allocation index exists    0.05s  
+  Γ£ô audit report structure            0.04s  
+  Γ£ô audit is read only                0.03s  
+
+  Tests:    6 passed (10 assertions)
+  Duration: 0.36s
+
+
+TEST FILE: tests\Feature\ErpActionCenterTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpActionCenterTest
+  Γ£ô report structure                  0.22s  
+  Γ£ô stock counts match database       0.09s  
+  Γ£ô expired batch counts match detaiΓÇª 0.12s  
+  Γ£ô stock details are paginated       0.03s  
+  Γ£ô unknown stock filter is rejected  0.02s  
+  Γ£ô action center is read only        0.09s  
+  Γ£ô routes require full security      0.02s  
+
+  Tests:    7 passed (39 assertions)
+  Duration: 0.66s
+
+
+TEST FILE: tests\Feature\ErpIntegrationIntegrityTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpIntegrationIntegrityTest
+  Γ£ô receipt batch requires transactiΓÇª 0.11s  
+  Γ£ô procurement audit executes        0.03s  
+  Γ£ô batch audit returns warnings      0.05s  
+  Γ£ô operational metrics use actual dΓÇª 0.04s  
+  Γ£ô combined audit contains new metrΓÇª 0.04s  
+  Γ£ô batch audit is read only          0.04s  
+  Γ£ô procurement audit is read only    0.04s  
+
+  Tests:    7 passed (20 assertions)
+  Duration: 0.42s
+
+
+TEST FILE: tests\Feature\ErpOperationsTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpOperationsTest
+  Γ£ô safe database                     0.12s  
+  Γ£ô operations report structure       0.06s  
+  Γ£ô procurement quantities reconcile  0.03s  
+  Γ£ô quality rates                     0.03s  
+  Γ£ô tracking health matches violatioΓÇª 0.05s  
+  Γ£ô operations is read only           0.08s  
+  Γ£ô operations route security         0.02s  
+  Γ£ô operations command registered     0.04s  
+
+  Tests:    8 passed (18 assertions)
+  Duration: 0.49s
+
+
+TEST FILE: tests\Feature\ErpReadinessTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpReadinessTest
+  Γ£ô safe database                     0.11s  
+  Γ£ô services resolve                  0.02s  
+  Γ£ô all modules are reported          0.08s  
+  Γ£ô overall health matches modules    0.08s  
+  Γ£ô readiness is read only            0.07s  
+  Γ£ô readiness route is protected      0.02s  
+  Γ£ô command registered                0.05s  
+
+  Tests:    7 passed (20 assertions)
+  Duration: 0.48s
+
+ALREADY EXECUTED: PartnerProfileTest.php
+
+TEST FILE: tests\Unit\BatchAllocationLifecycleTest.php
+
+
+
+   PASS  Tests\Unit\BatchAllocationLifecycleTest
+  Γ£ô held can be consumed
+  Γ£ô held can be released
+  Γ£ô held can expire
+  Γ£ô consumption retry is allowed
+  Γ£ô consumed cannot be released
+  Γ£ô expired cannot be consumed
+  Γ£ô released cannot be held again
+  Γ£ô unknown status is rejected
+  Γ£ô available quantity
+  Γ£ô overallocation is rejected
+  Γ£ô negative quantity is rejected
+  Γ£ô exact reservation allocation
+  Γ£ô partial allocation is invalid
+  Γ£ô excess allocation is invalid
+  Γ£ô empty allocation is invalid
+  Γ£ô non integer quantity is invalid
+
+  Tests:    16 passed (16 assertions)
+  Duration: 0.09s
+
+
+TEST FILE: tests\Unit\OrderPaymentReconciliationTest.php
+
+
+
+   PASS  Tests\Unit\OrderPaymentReconciliationTest
+  Γ£ô valid transfer is eligible        0.02s  
+  Γ£ô paid order is rejected
+  Γ£ô expired order is rejected
+  Γ£ô wrong customer is rejected
+  Γ£ô unmatched transfer is rejected
+  Γ£ô missing review is rejected
+  Γ£ô self review is rejected
+  Γ£ô wrong amount is rejected
+  Γ£ô wrong currency is rejected
+  Γ£ô duplicate capture is rejected
+  Γ£ô pending payment is rejected
+
+  Tests:    11 passed (11 assertions)
+  Duration: 0.08s
+
+
+TEST FILE: tests\Unit\OrderPaymentStateTest.php
+
+
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  Γ£ô available sandbox
+  Γ£ô disabled sandbox
+  Γ£ô expired order
+  Γ£ô closed order
+  Γ£ô transfer blocks sandbox
+  Γ£ô pending sandbox can resume
+  Γ£ô duplicate attempts block payment
+  Γ£ô sandbox capture is not real revenue
+  Γ£ô paid without capture requires review
+  Γ£ô external capture requires verification
+  Γ£ô captured pending order is blocked
+  Γ£ô transfer and attempt conflict
+
+  Tests:    12 passed (17 assertions)
+  Duration: 0.06s
+
+
+TEST FILE: tests\Unit\ReceiptIntegrityRulesTest.php
+
+
+
+   PASS  Tests\Unit\ReceiptIntegrityRulesTest
+  Γ£ô partial receipt is valid
+  Γ£ô full rejection is valid
+  Γ£ô unbalanced receipt is invalid
+  Γ£ô over receipt is invalid
+  Γ£ô exact remaining quantity is valid
+  Γ£ô invalid previous progress is rejected
+  Γ£ô zero receipt is invalid
+  Γ£ô batch number requires tracking
+  Γ£ô expiration requires tracking
+  Γ£ô manufacture date requires tracking
+  Γ£ô untracked receipt
+  Γ£ô generated batch reference
+  Γ£ô supplier batch number is preserved
+  Γ£ô movement reference is lowercase
+  Γ£ô different lines have different keys
+
+  Tests:    15 passed (15 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\ReceiptQualityPolicyTest.php
+
+
+
+   PASS  Tests\Unit\ReceiptQualityPolicyTest
+  Γ£ô fully accepted
+  Γ£ô fully rejected
+  Γ£ô partially accepted
+  Γ£ô invalid totals
+  Γ£ô negative quantities
+  Γ£ô zero received is invalid
+  Γ£ô empty rate is not zero
+  Γ£ô valid percentage
+  Γ£ô invalid percentage
+
+  Tests:    9 passed (16 assertions)
+  Duration: 0.07s
+
+
+TEST FILE: tests\Unit\ReceiptTrackingPolicyTest.php
+
+
+
+   PASS  Tests\Unit\ReceiptTrackingPolicyTest
+  Γ£ô tracking policy with data set "first tracked receipt"
+  Γ£ô tracking policy with data set "existing tracked stock"
+  Γ£ô tracking policy with data set "mixed stock rejected"
+  Γ£ô tracking policy with data set "legacy reservation rejected"
+  Γ£ô tracking policy with data set "allocated reservation allowed"
+  Γ£ô tracking policy with data set "zero receipt rejected"
+  Γ£ô tracking policy with data set "negative receipt rejected"
+  Γ£ô tracking policy with data set "invalid resulting balance"
+  Γ£ô tracking policy with data set "excess reservation"
+  Γ£ô tracking policy with data set "negative allocation"
+  Γ£ô tracking policy with data set "negative batch quantity"
+  Γ£ô tracking policy with data set "excess allocated quantity"
+
+  Tests:    12 passed (12 assertions)
+  Duration: 0.09s
+
+
+========== Identity and Security ==========
+
+TEST FILE: tests\Feature\Authentication\SessionSecurityTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\SessionSecurityTest
+  Γ£ô guest cannot access me endpoint   0.17s  
+  Γ£ô authenticated user can access me  0.10s  
+  Γ£ô login creates security fingerpriΓÇª 0.03s  
+  Γ£ô logout terminates session         0.04s  
+  Γ£ô security version change invalidaΓÇª 0.06s  
+  Γ£ô password change invalidates sessΓÇª 0.05s  
+  Γ£ô suspended account loses sessionΓÇª  0.05s  
+  Γ£ô sensitive response is not cacheaΓÇª 0.03s  
+
+  Tests:    8 passed (19 assertions)
+  Duration: 0.60s
+
+
+TEST FILE: tests\Feature\Authentication\TwoFactorChallengeTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorChallengeTest
+  Γ£ô valid otp completes login         0.20s  
+  Γ£ô challenge requires pending login  0.04s  
+  Γ£ô invalid otp is rejected           0.05s  
+  Γ£ô expired challenge is rejected     0.07s  
+  Γ£ô password change invalidates chalΓÇª 0.06s  
+  Γ£ô security version change invalidaΓÇª 0.04s  
+  Γ£ô suspended user cannot complete cΓÇª 0.05s  
+  Γ£ô recovery code completes login     0.07s  
+  Γ£ô recovery code cannot be reused    0.06s  
+  Γ£ô otp cannot be reused              0.04s  
+  Γ£ô challenge requires authenticatioΓÇª 0.05s  
+  Γ£ô otp and recovery code cannot beΓÇª  0.05s  
+
+  Tests:    12 passed (43 assertions)
+  Duration: 0.84s
+
+
+TEST FILE: tests\Feature\Authentication\TwoFactorManagementTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorManagementTest
+  Γ£ô guest cannot access two factor sΓÇª 0.13s  
+  Γ£ô two factor is disabled by defaulΓÇª 0.09s  
+  Γ£ô user can start two factor setup   0.05s  
+  Γ£ô setup requires correct password   0.06s  
+  Γ£ô user can confirm two factor setuΓÇª 0.06s  
+  Γ£ô expired setup cannot be confirmeΓÇª 0.08s  
+  Γ£ô two factor secret is encrypted    0.04s  
+  Γ£ô user can disable two factor       0.09s  
+  Γ£ô user can regenerate recovery codΓÇª 0.11s  
+  Γ£ô setup response cannot be cached   0.08s  
+
+  Tests:    10 passed (51 assertions)
+  Duration: 0.86s
+
+
+TEST FILE: tests\Unit\ApprovalAuthorizationTest.php
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  Γ£ô self approval is denied           0.12s  
+  Γ£ô suspended user is denied          0.02s  
+  Γ£ô unverified user is denied         0.02s  
+  Γ£ô request assigned to another userΓÇª 0.02s  
+  Γ£ô organization scope requires orgaΓÇª 0.02s  
+  Γ£ô unknown scope is denied           0.02s  
+  Γ£ô missing role and permission areΓÇª  0.02s  
+  Γ£ô missing scoped permission is denΓÇª 0.02s  
+  Γ£ô correct scoped role can approve   0.02s  
+  Γ£ô wrong organization permission isΓÇª 0.02s  
+
+  Tests:    10 passed (15 assertions)
+  Duration: 0.35s
+
+
+========== vitest.account-navigation.config.mjs ==========
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/xampp/htdocs/khadra/frontend[39m
+
+ [32mΓ£ô[39m src/utils/workspaceAccessRules.test.mjs [2m([22m[2m24 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/utils/accountNavigation.test.mjs [2m([22m[2m11 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m35 passed[39m[22m[90m (35)[39m
+[2m   Start at [22m 15:18:18
+[2m   Duration [22m 132ms[2m (import 41%, transform 28%, tests 17%, worker 14%, environment 1%)[22m
+
+
+========== vitest.experience.config.mjs ==========
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/xampp/htdocs/khadra/frontend[39m
+
+ [32mΓ£ô[39m src/utils/experienceRules.test.mjs [2m([22m[2m18 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32mΓ£ô[39m src/utils/operationsWorkflow.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32mΓ£ô[39m src/utils/customerJourneyRules.test.mjs [2m([22m[2m16 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/utils/erpActionCenter.test.mjs [2m([22m[2m10 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/utils/walletMoney.test.mjs [2m([22m[2m7 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m      Tests [22m [1m[32m61 passed[39m[22m[90m (61)[39m
+[2m   Start at [22m 15:18:19
+[2m   Duration [22m 184ms[2m (import 42%, transform 27%, tests 16%, worker 14%, environment 1%)[22m
+
+
+========== FINAL SUMMARY ==========
+
+Module                       Test                                 Status
+------                       ----                                 ------
+Agricultural Services        AgriculturalAppointmentRouteTest     PASSED
+Agricultural Services        AgriculturalAppointmentSchemaTest    PASSED
+Agricultural Services        AgriculturalServiceWorkflowTest      PASSED
+Agricultural Services        PlantCompatibilityEngineTest         PASSED
+Agricultural Services        PlantCompatibilityIntegrityTest      PASSED
+Experts and Appointments     AppointmentAuditRouteTest            PASSED
+Experts and Appointments     AppointmentExpertDirectoryRouteTest  PASSED
+Experts and Appointments     AppointmentExpirationScheduleTest    PASSED
+Experts and Appointments     AppointmentNotificationRouteTest     PASSED
+Experts and Appointments     AppointmentObserverTransactionTest   PASSED
+Experts and Appointments     AppointmentSynchronizationSafetyTest PASSED
+Experts and Appointments     AppointmentTransactionGuardTest      PASSED
+Experts and Appointments     PublicExpertDirectoryContractTest    PASSED
+Experts and Appointments     AppointmentBookingPolicyTest         PASSED
+Experts and Appointments     AppointmentConsentPolicyTest         PASSED
+Experts and Appointments     AppointmentEventContextTest          PASSED
+Experts and Appointments     AppointmentEventPolicyTest           PASSED
+Experts and Appointments     AppointmentExpirationPolicyTest      PASSED
+Experts and Appointments     AppointmentLifecycleTest             PASSED
+Experts and Appointments     AppointmentWindowTest                PASSED
+Experts and Appointments     ExpertProfileEligibilityContractTest PASSED
+Membership and Subscriptions SubscriptionLifecycleIntegrationTest PASSED
+Membership and Subscriptions OrganizationMembershipTest           PASSED
+Membership and Subscriptions FoundingPartnerEligibilityTest       PASSED
+Membership and Subscriptions MonetizationSubscriptionTest         PASSED
+Membership and Subscriptions SubscriptionLifecycleTest            PASSED
+Equipment and Rentals        RentalRulesTest                      PASSED
+Logistics and Delivery       -                                    REVIEW
+Workforce and HR             WorkforceOperationalMonitorTest      PASSED
+Workforce and HR             AdminWorkLogApiTest                  PASSED
+Workforce and HR             AttendanceApiTest                    PASSED
+Workforce and HR             AttendanceServiceTest                PASSED
+Workforce and HR             EmployeeCompensationApiTest          PASSED
+Workforce and HR             EmployeeCompensationServiceTest      PASSED
+Workforce and HR             EmployeeModelTest                    PASSED
+Workforce and HR             WorkforceIntegrityRulesTest          PASSED
+Organization and Partners    OrganizationInvitationTest           PASSED
+Organization and Partners    OrganizationModelTest                PASSED
+Organization and Partners    PartnerActivityTest                  PASSED
+Organization and Partners    PartnerModelTest                     PASSED
+Organization and Partners    PartnerProfileTest                   PASSED
+Organization and Partners    PartnerCommissionBoundaryTest        PASSED
+Organization and Partners    PartnerCommissionServiceTest         PASSED
+Customer Support             -                                    REVIEW
+Finance and Wallet           FinancialReadinessTest               PASSED
+Finance and Wallet           WalletIntegrationTest                PASSED
+Finance and Wallet           WalletBalanceReplayTest              PASSED
+Finance and Wallet           WalletLedgerTest                     PASSED
+ERP and Procurement          BatchAllocationPersistenceTest       PASSED
+ERP and Procurement          ErpActionCenterTest                  PASSED
+ERP and Procurement          ErpIntegrationIntegrityTest          PASSED
+ERP and Procurement          ErpOperationsTest                    PASSED
+ERP and Procurement          ErpReadinessTest                     PASSED
+ERP and Procurement          BatchAllocationLifecycleTest         PASSED
+ERP and Procurement          OrderPaymentReconciliationTest       PASSED
+ERP and Procurement          OrderPaymentStateTest                PASSED
+ERP and Procurement          ReceiptIntegrityRulesTest            PASSED
+ERP and Procurement          ReceiptQualityPolicyTest             PASSED
+ERP and Procurement          ReceiptTrackingPolicyTest            PASSED
+Identity and Security        SessionSecurityTest                  PASSED
+Identity and Security        TwoFactorChallengeTest               PASSED
+Identity and Security        TwoFactorManagementTest              PASSED
+Identity and Security        ApprovalAuthorizationTest            PASSED
+Frontend                     vitest.account-navigation.config.mjs PASSED
+Frontend                     vitest.experience.config.mjs         PASSED
+
+
+
+PASSED GROUPS: 63
+FAILED GROUPS: 0
+REVIEW GROUPS: 2
+AUDIT FIX 08.4 REVIEW REQUIRED

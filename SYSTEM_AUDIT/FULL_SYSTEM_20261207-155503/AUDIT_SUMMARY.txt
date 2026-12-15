@@ -1,0 +1,54 @@
+KHADRA FULL SYSTEM AUDIT
+Accounts: 0
+Page visits: 28
+Controls: 785
+Findings requiring review: 14
+API errors: 29
+Console errors: 29
+Manual captures: 0
+
+{"account":"guest_1","device":"desktop","route":"/customer-support","type":"redirect_requires_review","destination":"/auth/login"}
+{"account":"guest_1","device":"desktop","route":"/my-garden","type":"redirect_requires_review","destination":"/auth/login"}
+{"account":"guest_1","device":"desktop","route":"/agricultural-ai","type":"redirect_requires_review","destination":"/auth/login"}
+{"account":"guest_1","device":"tablet","route":"/customer-support","type":"redirect_requires_review","destination":"/auth/login"}
+{"account":"guest_1","device":"tablet","route":"/services-hub","type":"page_inspection_failed","message":"page.waitForTimeout: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/membership-plans","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/equipment-rentals","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/my-garden","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/agricultural-ai","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/experts","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/encyclopedia","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/auth/login","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/auth/register","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+{"account":"guest_1","device":"tablet","route":"/auth/forgot-password","type":"page_inspection_failed","message":"page.goto: Target page, context or browser has been closed"}
+
+API ERRORS
+{"account":"guest_1","page":"http://localhost:5173/","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/agricultural-services","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/growing-advisor","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/discover-services","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/content-center","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/customer-support","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/services-hub","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/membership-plans","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/equipment-rentals","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/my-garden","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/agricultural-ai","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/experts","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/encyclopedia","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/auth/login","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/auth/register","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/auth/forgot-password","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/catalog","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/agricultural-services","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/growing-advisor","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/discover-services","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/content-center","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/customer-support","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}
+{"account":"guest_1","page":"http://localhost:5173/services-hub","method":"GET","endpoint":"http://localhost:8000/api/v1/auth/me","status":401,"retryAfter":null}

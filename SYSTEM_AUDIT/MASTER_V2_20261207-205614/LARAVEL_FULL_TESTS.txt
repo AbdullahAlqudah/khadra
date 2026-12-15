@@ -1,0 +1,2473 @@
+
+
+
+
+
+
+
+   PASS  Tests\Unit\AccountNotificationLinksTest
+  ✓ password reset email targets the… 0.26s  
+  ✓ invitation email keeps its token… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\AdminDashboardAccessTest
+  ✓ dashboard permission is required  0.07s  
+  ✓ admin only sees authorized secti… 0.04s  
+  ✓ workforce requires both permissi… 0.03s  
+  ✓ customer cannot access admin sec… 0.04s  
+  ✓ super admin can access known sec… 0.03s  
+
+
+
+   PASS  Tests\Unit\AdminDashboardRestrictedDataTest
+  ✓ restricted sections do not query… 0.05s  
+
+   PASS  Tests\Unit\AgriculturalServiceWorkflowTest
+  ✓ requested service can receive quote
+  ✓ quoted service can receive revised quote
+  ✓ accepted service cannot receive new quote
+  ✓ customer can cancel requested service
+  ✓ customer can cancel quoted service
+  ✓ completed service cannot be cancelled
+  ✓ only offered quote can be accepted
+  ✓ cancelled request cannot accept quote
+  ✓ accepted request can be scheduled
+  ✓ scheduled request can start
+  ✓ in progress request can complete
+  ✓ workflow cannot skip states
+  ✓ unknown action is rejected
+  ✓ terminal states are recognized
+  ✓ service cannot start early
+  ✓ service can start on scheduled date
+  ✓ missing schedule is rejected
+
+   NOTI  Tests\Unit\AiRequestPolicyTest
+  ✓ message validation
+  ✓ languages
+  ✓ operations
+  ✓ usage limits
+  ! invalid images are rejected → ge… 0.02s  
+
+   PASS  Tests\Unit\AppointmentBookingPolicyTest
+  ✓ accepted request can receive proposal
+  ✓ unaccepted request cannot receive proposal
+  ✓ proposed appointment can receive response
+  ✓ confirmed appointment cannot be confirmed again
+  ✓ completed request cannot receive response
+  ✓ confirmed appointment can be cancelled
+  ✓ in progress service cannot be cancelled
+  ✓ terminal appointment cannot be cancelled
+  ✓ customer can read own appointment
+  ✓ expert can read assigned appointment
+  ✓ unrelated user cannot read appointment
+  ✓ administrator can read appointment
+  ✓ only assigned expert can respond
+  ✓ confirmed in progress appointment can complete
+  ✓ proposed appointment cannot complete
+
+   PASS  Tests\Unit\AppointmentConsentPolicyTest
+  ✓ customer role
+  ✓ expert role
+  ✓ unrelated user has no role
+  ✓ self booking has no role
+  ✓ no responses remain proposed
+  ✓ customer approval alone is insufficient
+  ✓ expert approval alone is insufficient
+  ✓ both approvals confirm appointment
+  ✓ customer can decline
+  ✓ expert can decline
+  ✓ invalid decision is rejected
+
+   PASS  Tests\Unit\AppointmentEventContextTest
+  ✓ default context is empty
+  ✓ context is available during operation
+  ✓ context is restored after exception
+  ✓ nested context restores parent
+  ✓ context returns operation result
+
+   PASS  Tests\Unit\AppointmentEventPolicyTest
+  ✓ customer acceptance event
+  ✓ customer decline event
+  ✓ expert acceptance event
+  ✓ expert decline event
+  ✓ invalid role is rejected
+  ✓ invalid decision is rejected
+  ✓ proposal event
+  ✓ confirmation event
+  ✓ cancellation event
+  ✓ completion event
+  ✓ unchanged status has no event
+  ✓ unknown status has no event
+  ✓ system event notifies both participants
+  ✓ customer action notifies expert
+  ✓ expert action notifies customer
+  ✓ duplicate recipients are removed
+  ✓ invalid recipient is excluded
+
+   PASS  Tests\Unit\AppointmentExpirationPolicyTest
+  ✓ future proposal is not expired
+  ✓ proposal expires at start boundary
+  ✓ past proposal is expired
+  ✓ confirmed appointment does not expire
+  ✓ expired proposal releases availability
+  ✓ future proposal blocks availability
+  ✓ confirmed appointment blocks availability
+  ✓ terminal states do not block availability
+  ✓ expiration respects timezone offsets
+
+   PASS  Tests\Unit\AppointmentLifecycleTest
+  ✓ proposed can be confirmed
+  ✓ proposed can be declined
+  ✓ proposed can be cancelled
+  ✓ confirmed can be completed
+  ✓ confirmed can be cancelled
+  ✓ proposed cannot skip confirmation
+  ✓ completed is terminal
+  ✓ cancelled is terminal
+  ✓ declined is terminal
+  ✓ proposed blocks availability
+  ✓ confirmed blocks availability
+  ✓ terminal states release availability
+  ✓ invalid transition throws
+  ✓ unknown status throws
+
+   PASS  Tests\Unit\AppointmentWindowTest
+  ✓ valid duration
+  ✓ overlapping appointments
+  ✓ adjacent appointments do not overlap
+  ✓ contained appointment overlaps
+  ✓ equal appointments overlap
+  ✓ reversed dates are rejected
+  ✓ zero duration is rejected
+  ✓ short duration is rejected
+  ✓ excessive duration is rejected
+  ✓ timezone normalization
+  ✓ future appointment
+  ✓ start time boundary
+  ✓ midnight crossing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  ✓ self approval is denied           0.04s  
+  ✓ suspended user is denied          0.04s  
+  ✓ unverified user is denied         0.03s  
+  ✓ request assigned to another user… 0.03s  
+  ✓ organization scope requires orga… 0.03s  
+  ✓ unknown scope is denied           0.03s  
+  ✓ missing role and permission are…  0.03s  
+  ✓ missing scoped permission is den… 0.04s  
+  ✓ correct scoped role can approve   0.04s  
+  ✓ wrong organization permission is… 0.03s  
+
+   PASS  Tests\Unit\BatchAllocationLifecycleTest
+  ✓ held can be consumed
+  ✓ held can be released
+  ✓ held can expire
+  ✓ consumption retry is allowed
+  ✓ consumed cannot be released
+  ✓ expired cannot be consumed
+  ✓ released cannot be held again
+  ✓ unknown status is rejected
+  ✓ available quantity
+  ✓ overallocation is rejected
+  ✓ negative quantity is rejected
+  ✓ exact reservation allocation
+  ✓ partial allocation is invalid
+  ✓ excess allocation is invalid
+  ✓ empty allocation is invalid
+  ✓ non integer quantity is invalid
+
+   PASS  Tests\Unit\BatchPostingPolicyTest
+  ✓ adjustment policy with data set "untracked addition"
+  ✓ adjustment policy with data set "untracked deduction"
+  ✓ adjustment policy with data set "negative stock"
+  ✓ adjustment policy with data set "reserved stock protected"
+  ✓ adjustment policy with data set "tracked direct addition blocked"
+  ✓ adjustment policy with data set "tracked direct deduction blocked"
+  ✓ adjustment policy with data set "batch-aware deduction"
+  ✓ adjustment policy with data set "batch-aware addition"
+  ✓ adjustment policy with data set "depleted batch history protected"
+  ✓ adjustment policy with data set "invalid reservation balance"
+  ✓ adjustment policy with data set "negative reservation"
+  ✓ adjustment policy with data set "negative batch total"
+  ✓ adjustment policy with data set "maximum stock exceeded"
+  ✓ adjustment policy with data set "exact reserved quantity remains"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\CommerceIntegratedSettlementTest
+  ✓ commission is calculated after r… 0.03s  
+  ✓ zero commission                   0.03s  
+  ✓ full refund has no remaining pro… 0.03s  
+  ✓ full commission is balanced       0.03s  
+  ✓ calculated settlements satisfy i… 0.04s  
+  ✓ excess refund is rejected         0.05s  
+  ✓ invalid commission is rejected    0.03s  
+
+   PASS  Tests\Unit\CommerceIntegrityRulesTest
+  ✓ full refund is allowed
+  ✓ partial refund is allowed
+  ✓ excess refund is rejected
+  ✓ duplicate full refund is rejected
+  ✓ negative refund is rejected
+  ✓ zero refund is rejected
+  ✓ invalid capture is rejected
+  ✓ invalid refund history is rejected
+  ✓ balanced settlement
+  ✓ incorrect settlement is rejected
+  ✓ negative settlement is rejected
+  ✓ commission cannot exceed gross
+  ✓ zero fee settlement is balanced
+  ✓ balanced journal
+  ✓ unbalanced journal
+  ✓ empty journal is invalid
+  ✓ zero journal is invalid
+  ✓ integer amounts are summed
+  ✓ negative amount is rejected
+  ✓ decimal amount is rejected
+  ✓ numeric string is rejected
+  ✓ integer overflow is rejected
+
+   PASS  Tests\Unit\DisabledAiProviderTest
+  ✓ provider is unavailable           0.01s  
+  ✓ chat does not generate fake response
+  ✓ diagnosis does not generate fake result
+
+   PASS  Tests\Unit\ExampleTest
+  ✓ that true is true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ExpertProfileEligibilityContractTest
+  ✓ ineligible expert is not operati… 0.03s  
+  ✓ eligible expert is operational    0.03s  
+  ✓ private expert is hidden          0.04s  
+  ✓ unverified expert is hidden       0.03s  
+  ✓ suspended expert is hidden        0.03s  
+  ✓ directory uses central publicati… 0.03s  
+  ✓ online consultation uses central… 0.03s  
+  ✓ field consultation uses central…  0.03s  
+  ✓ disabled consultation modes are…  0.03s  
+  ✓ missing user is rejected          0.03s  
+
+   PASS  Tests\Unit\FefoAllocationPolicyTest
+  ✓ earliest expiry first             0.01s  
+  ✓ expired batches are excluded
+  ✓ non expiring batches are last
+  ✓ unavailable batches are excluded
+  ✓ insufficient quantity throws
+  ✓ duplicate batch is rejected
+  ✓ zero request is rejected
+  ✓ equal expiry uses stable id order
+  ✓ expiry today is eligible
+
+   PASS  Tests\Unit\FoundingPartnerEligibilityTest
+  ✓ eligible partner can activate benefit
+  ✓ inactive partners are rejected
+  ✓ unverified partners are rejected
+  ✓ eligible activity is required
+  ✓ benefit cannot be activated twice
+  ✓ founding period is ninety days
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\GeminiProviderTest
+  ✓ provider requires api key         0.04s  
+  ✓ provider requires valid model     0.03s  
+  ✓ manager resolves gemini           0.03s  
+  ✓ disabled configuration is preser… 0.03s  
+  ✓ image processing is disabled by…  0.03s  
+  ✓ image capability can be enabled   0.04s  
+  ✓ successful chat response          0.08s  
+  ✓ provider rejects incomplete resp… 0.03s  
+  ✓ provider rejects empty response   0.03s  
+  ✓ provider handles rate limit       0.03s  
+
+   PASS  Tests\Unit\InventoryIntegrityRulesTest
+  ✓ empty stock is valid              0.01s  
+  ✓ reserved stock is valid
+  ✓ negative reserved is invalid
+  ✓ reserved cannot exceed stock
+  ✓ negative stock is invalid
+  ✓ stock limit is enforced
+  ✓ available stock excludes reservations
+  ✓ invalid balance cannot return availability
+  ✓ available stock can be transferred
+  ✓ reserved stock cannot be transferred
+  ✓ zero transfer is invalid
+  ✓ partial acceptance is valid
+  ✓ full rejection is valid
+  ✓ receipt must balance
+  ✓ negative receipt is invalid
+  ✓ zero receipt is invalid
+  ✓ partial order receipt is valid
+  ✓ over receipt is invalid
+  ✓ complete receipt is valid
+
+   PASS  Tests\Unit\InvoiceAmountsTest
+  ✓ exact minor unit calculation      0.02s  
+  ✓ invoice total
+  ✓ credit note remaining amount
+  ✓ full credit is supported
+  ✓ credit cannot exceed invoice
+  ✓ negative price is rejected
+  ✓ zero quantity is rejected
+  ✓ integer overflow is rejected
+  ✓ total overflow is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MarketplaceSettlementCalculatorTest
+  ✓ normal settlement                 0.04s  
+  ✓ founding partner zero commission  0.04s  
+  ✓ full refund                       0.03s  
+  ✓ half up rounding                  0.03s  
+  ✓ maximum commission rate           0.03s  
+  ✓ large amount does not overflow    0.03s  
+  ✓ invalid gross is rejected         0.03s  
+  ✓ excessive refund is rejected      0.03s  
+  ✓ negative refund is rejected       0.04s  
+  ✓ negative commission is rejected   0.03s  
+  ✓ excessive commission is rejected  0.03s  
+  ✓ settlement balances               0.03s  
+
+   PASS  Tests\Unit\MonetizationCommissionTest
+  ✓ calculation with data set #0      0.01s  
+  ✓ calculation with data set #1
+  ✓ calculation with data set #2
+  ✓ calculation with data set #3
+  ✓ calculation with data set #4
+  ✓ calculation with data set #5
+  ✓ calculation with data set #6
+  ✓ founding boundary with data set #0
+  ✓ founding boundary with data set #1
+  ✓ founding boundary with data set #2
+  ✓ founding boundary with data set #3
+  ✓ founding boundary with data set #4
+  ✓ invalid rate
+  ✓ negative amount
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MonetizationSubscriptionTest
+  ✓ billing period with data set #0   0.03s  
+  ✓ billing period with data set #1   0.03s  
+  ✓ billing period with data set #2   0.03s  
+  ✓ billing period with data set #3   0.03s  
+  ✓ invalid interval                  0.03s  
+  ✓ feature snapshot                  0.03s  
+  ✓ invalid snapshot with data set #… 0.03s  
+  ✓ invalid snapshot with data set #… 0.03s  
+  ✓ invalid snapshot with data set #… 0.05s  
+  ✓ invalid snapshot with data set #… 0.05s  
+  ✓ invalid snapshot with data set #… 0.03s  
+  ✓ invalid snapshot with data set #… 0.03s  
+  ✓ invalid snapshot with data set #… 0.03s  
+  ✓ zero limit                        0.03s  
+  ✓ expiry boundary                   0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\OpenAiProviderTest
+  ✓ provider requires credentials     0.04s  
+  ✓ disabled provider remains disabl… 0.03s  
+  ✓ manager resolves openai provider  0.03s  
+  ✓ images are disabled by default    0.03s  
+  ✓ chat validates and returns respo… 0.03s  
+  ✓ empty provider response is rejec… 0.03s  
+  ✓ provider failure is handled       0.03s  
+
+   PASS  Tests\Unit\OperationalPriorityTest
+  ✓ zero findings are clear
+  ✓ critical finding
+  ✓ warning finding
+  ✓ information finding
+  ✓ negative count is rejected
+  ✓ invalid severity is rejected
+  ✓ summary counts finding types
+
+   PASS  Tests\Unit\OperationsPaymentPolicyTest
+  ✓ free pending subscription
+  ✓ paid pending subscription
+  ✓ active paid subscription requires verification
+  ✓ free active subscription
+  ✓ paid rental is not verified
+  ✓ active paid rental requires review
+  ✓ closed rental
+  ✓ negative amount is invalid
+  ✓ fractional minor amount is invalid
+  ✓ unknown resource is invalid
+  ✓ unknown status requires review
+  ✓ large amount is not converted to float
+  ✓ no unverified payment methods
+
+   PASS  Tests\Unit\OrderPaymentReconciliationTest
+  ✓ valid transfer is eligible
+  ✓ paid order is rejected            0.01s  
+  ✓ expired order is rejected
+  ✓ wrong customer is rejected
+  ✓ unmatched transfer is rejected
+  ✓ missing review is rejected
+  ✓ self review is rejected
+  ✓ wrong amount is rejected
+  ✓ wrong currency is rejected
+  ✓ duplicate capture is rejected
+  ✓ pending payment is rejected
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  ✓ available sandbox
+  ✓ disabled sandbox
+  ✓ expired order
+  ✓ closed order
+  ✓ transfer blocks sandbox
+  ✓ pending sandbox can resume
+  ✓ duplicate attempts block payment
+  ✓ sandbox capture is not real revenue
+  ✓ paid without capture requires review
+  ✓ external capture requires verification
+  ✓ captured pending order is blocked
+  ✓ transfer and attempt conflict
+
+   PASS  Tests\Unit\PartnerCommissionBoundaryTest
+  ✓ before founding start uses normal rate
+  ✓ founding start is inclusive
+  ✓ last second before expiry is free
+  ✓ exact expiry restores commission
+  ✓ revocation restores commission immediately
+  ✓ default rate is restored when no custom rate exists
+  ✓ explicit zero custom rate is preserved
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  ✓ active founding partner pays no commission
+  ✓ expired benefit uses default rate
+  ✓ expired benefit uses custom rate
+  ✓ revoked benefit uses normal rate
+  ✓ benefit does not apply before activation
+  ✓ founding benefit overrides custom rate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\PaymentFoundationTest
+  ✓ exact amount and currency         0.03s  
+  ✓ invalid amounts are rejected      0.03s  
+  ✓ refund limits                     0.03s  
+  ✓ disabled gateway                  0.03s  
+  ✓ unknown gateway                   0.03s  
+  ✓ stripe requires credentials       0.04s  
+  ✓ unimplemented gateway stays disa… 0.03s  
+  ✓ valid webhook signature           0.03s  
+  ✓ invalid webhook signature         0.04s  
+  ✓ expired webhook                   0.03s  
+  ✓ modified webhook payload          0.03s  
+  ✓ transfer reference normalization  0.03s  
+  ✓ invalid transfer reference        0.04s  
+
+   PASS  Tests\Unit\PlantCompatibilityEngineTest
+  ✓ matching conditions               0.02s  
+  ✓ outside range reduces score
+  ✓ missing information reduces coverage
+  ✓ no measurements have no score
+  ✓ season crossing calendar year
+  ✓ normal season
+
+   PASS  Tests\Unit\PlantCompatibilityIntegrityTest
+  ✓ all matching conditions
+  ✓ missing conditions are not assumed
+  ✓ missing profile reduces coverage
+  ✓ reversed range is unknown
+  ✓ invalid values are not coerced to zero
+  ✓ invalid ph is rejected
+  ✓ outside range is not unknown
+  ✓ numeric database strings are supported
+  ✓ normal season boundaries
+  ✓ cross year season
+  ✓ invalid months are rejected
+
+   PASS  Tests\Unit\PlatformManagementTest
+  ✓ draft content can be published
+  ✓ archived content cannot skip draft
+  ✓ verified record cannot be rejected
+  ✓ initiative cannot skip activation
+  ✓ no data does not mean success
+  ✓ consumption limit exceeded
+  ✓ open consumption period is not final
+  ✓ minimum target achieved
+  ✓ minimum target not achieved
+  ✓ internal records are not public content
+
+   PASS  Tests\Unit\QualityWorkflowTest
+  ✓ inspection requires start before result
+  ✓ active inspection can fail
+  ✓ corrective action requires resolution
+  ✓ resolved action can be verified
+  ✓ claim cannot skip review
+  ✓ approved claim can be resolved
+  ✓ closed ticket cannot transition
+  ✓ feedback can be moderated
+  ✓ unknown resource is rejected
+
+   PASS  Tests\Unit\ReceiptIntegrityRulesTest
+  ✓ partial receipt is valid
+  ✓ full rejection is valid
+  ✓ unbalanced receipt is invalid
+  ✓ over receipt is invalid
+  ✓ exact remaining quantity is valid
+  ✓ invalid previous progress is rejected
+  ✓ zero receipt is invalid
+  ✓ batch number requires tracking
+  ✓ expiration requires tracking
+  ✓ manufacture date requires tracking
+  ✓ untracked receipt
+  ✓ generated batch reference
+  ✓ supplier batch number is preserved
+  ✓ movement reference is lowercase
+  ✓ different lines have different keys
+
+   PASS  Tests\Unit\ReceiptQualityPolicyTest
+  ✓ fully accepted
+  ✓ fully rejected
+  ✓ partially accepted
+  ✓ invalid totals
+  ✓ negative quantities
+  ✓ zero received is invalid
+  ✓ empty rate is not zero
+  ✓ valid percentage
+  ✓ invalid percentage
+
+   PASS  Tests\Unit\ReceiptTrackingPolicyTest
+  ✓ tracking policy with data set "first tracked receipt"
+  ✓ tracking policy with data set "existing tracked stock"
+  ✓ tracking policy with data set "mixed stock rejected"
+  ✓ tracking policy with data set "legacy reservation rejected"
+  ✓ tracking policy with data set "allocated reservation allowed"
+  ✓ tracking policy with data set "zero receipt rejected"
+  ✓ tracking policy with data set "negative receipt rejected"
+  ✓ tracking policy with data set "invalid resulting balance"
+  ✓ tracking policy with data set "excess reservation"
+  ✓ tracking policy with data set "negative allocation"
+  ✓ tracking policy with data set "negative batch quantity"
+  ✓ tracking policy with data set "excess allocated quantity"
+
+   PASS  Tests\Unit\RentalRulesTest
+  ✓ same day rental
+  ✓ inclusive rental period
+  ✓ exact rental amount
+  ✓ shared boundary is overlap
+  ✓ separate periods do not overlap
+  ✓ invalid period is rejected
+  ✓ amount overflow is rejected
+  ✓ free rental is supported
+
+   PASS  Tests\Unit\ServiceQuotationRulesTest
+  ✓ three decimal currency
+  ✓ two decimal currency
+  ✓ zero decimal currency
+  ✓ zero amount is rejected
+  ✓ negative amount is rejected
+  ✓ exponential notation is rejected
+  ✓ invalid currency precision is rejected
+  ✓ trailing zeroes do not change precision
+  ✓ invalid amounts are rejected
+  ✓ amount length is bounded
+
+   PASS  Tests\Unit\StripeEventPolicyTest
+  ✓ supported event is received
+  ✓ unsupported event is ignored
+  ✓ invalid event id is rejected
+  ✓ invalid live mode is rejected
+  ✓ invalid payment object is rejected
+  ✓ invalid payment id is rejected
+  ✓ missing object is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\StripePaymentClientTest
+  ✓ create intent uses idempotency k… 0.03s  
+  ✓ retrieve intent                   0.03s  
+  ✓ valid capture                     0.04s  
+  ✓ wrong amount is rejected          0.03s  
+  ✓ test mode cannot confirm live pa… 0.03s  
+  ✓ pending payment is not capture    0.03s  
+  ✓ stripe not exposed to checkout y… 0.03s  
+  ✓ provider failure                  0.03s  
+
+   PASS  Tests\Unit\SubscriptionLifecycleTest
+  ✓ transition with data set #0       0.01s  
+  ✓ transition with data set #1
+  ✓ transition with data set #2
+  ✓ transition with data set #3
+  ✓ transition with data set #4
+  ✓ transition with data set #5
+  ✓ transition with data set #6
+  ✓ transition with data set #7
+  ✓ transition with data set #8
+  ✓ transition with data set #9
+  ✓ transition with data set #10
+  ✓ transition with data set #11
+  ✓ transition with data set #12
+  ✓ transition with data set #13
+
+   PASS  Tests\Unit\TransferOwnershipTest
+  ✓ actor and customer are distinct
+  ✓ wrong customer is denied
+  ✓ wrong order is denied
+  ✓ legacy unverified binding is denied
+  ✓ independent reviewer is allowed
+  ✓ submitter cannot approve
+  ✓ previous reviewer cannot approve
+  ✓ missing previous reviewer is denied
+  ✓ reference fingerprint named arguments
+
+   PASS  Tests\Unit\TransferReconciliationTest
+  ✓ valid statement matches
+  ✓ wrong amount is rejected
+  ✓ wrong currency is rejected
+  ✓ wrong account is rejected
+  ✓ wrong reference is rejected
+  ✓ pending statement is rejected
+  ✓ debit is not collection
+  ✓ missing bank reference is rejected
+  ✓ transfer lifecycle
+  ✓ unreconciled transfer is not revenue
+
+   PASS  Tests\Unit\WalletBalanceReplayTest
+  ✓ credit replays correctly
+  ✓ debit replays correctly
+  ✓ full debit is allowed
+  ✓ wrong recorded balance is rejected
+  ✓ negative balance is rejected
+  ✓ invalid direction is rejected
+  ✓ zero entry is rejected
+  ✓ limit is enforced
+
+   PASS  Tests\Unit\WalletLedgerTest
+  ✓ transfer preserves total balance
+  ✓ full balance can be transferred
+  ✓ insufficient balance is rejected
+  ✓ zero amount is rejected
+  ✓ negative amount is rejected
+  ✓ negative balance is rejected
+  ✓ balance limit is enforced
+  ✓ compatible accounts are allowed
+  ✓ cross currency transfer is rejected
+  ✓ live account is rejected
+  ✓ frozen account is rejected
+  ✓ same account is rejected
+  ✓ operation digest is deterministic
+  ✓ changed amount changes digest
+
+   PASS  Tests\Unit\WorkforceIntegrityRulesTest
+  ✓ valid closed period
+  ✓ open period
+  ✓ reversed period is invalid
+  ✓ invalid calendar date
+  ✓ leap date
+  ✓ adjacent periods do not overlap
+  ✓ shared end date overlaps
+  ✓ open periods overlap
+  ✓ invalid period throws
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AdministrativeRateLimitIsolationTest
+  ✓ report routes keep security and…  0.03s  
+  ✓ report budgets are independent    0.10s  
+  ✓ report requests do not consume w… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  ✓ all appointment routes are regis… 0.03s  
+  ✓ all appointment routes require a… 0.03s  
+  ✓ admin routes preserve two factor… 0.03s  
+  ✓ no appointment mutation uses get  0.03s  
+  ✓ customer consent route is regist… 0.04s  
+  ✓ expert consent route is preserve… 0.04s  
+  ✓ appointment route names are uniq… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentSchemaTest
+  ✓ appointment table exists          0.05s  
+  ✓ required columns exist            0.03s  
+  ✓ foreign keys exist                0.51s  
+  ✓ schedule index exists             0.03s  
+  ✓ internal identifiers are hidden   0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentAuditRouteTest
+  ✓ audit route exists                0.04s  
+  ✓ audit requires authentication     0.03s  
+  ✓ audit requires super admin        0.03s  
+  ✓ audit preserves two factor authe… 0.03s  
+  ✓ audit is read only                0.04s  
+  ✓ audit uses sensitive no cache     0.03s  
+  ✓ audit service is resolvable       0.03s  
+  ✓ observer is resolvable            0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpertDirectoryRouteTest
+  ✓ directory route exists            0.05s  
+  ✓ directory is read only            0.04s  
+  ✓ directory requires authenticatio… 0.05s  
+  ✓ directory requires active accoun… 0.05s  
+  ✓ directory requires super admin    0.03s  
+  ✓ directory preserves admin 2fa     0.04s  
+  ✓ directory requires secure sessio… 0.03s  
+  ✓ directory disables sensitive cac… 0.03s  
+  ✓ directory service is resolvable   0.03s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpirationScheduleTest
+  ✓ expiration service is resolvable  0.03s  
+  ✓ expiration command is registered  0.09s  
+  ✓ expiration command is scheduled…  0.04s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentNotificationRouteTest
+  ✓ three notification routes exist   0.03s  
+  ✓ notification routes are authenti… 0.03s  
+  ✓ notification mutations use post   0.04s  
+  ✓ notification services are resolv… 0.03s  
+  ✓ notification route names are uni… 0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentObserverTransactionTest
+  ✓ creation requires transaction     0.04s  
+  ✓ status update requires transacti… 0.03s  
+  ✓ unchanged status does not requir… 0.03s  
+  ✓ creation is allowed inside trans… 0.05s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentSynchronizationSafetyTest
+  ✓ context is shared in current sco… 0.03s  
+  ✓ cancellation requires transactio… 0.03s  
+  ✓ expiration requires transaction   0.03s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentTransactionGuardTest
+  ✓ conflict check requires transact… 0.04s  
+  ✓ cancellation requires transactio… 0.03s  
+  ✓ expiration requires transaction   0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AtomicBatchReservationTest
+  ✓ safe database                     0.03s  
+  ✓ reservation service resolves      0.03s  
+  ✓ allocation requires transaction   0.03s  
+  ✓ resolution requires transaction   0.03s  
+  ✓ monitor report structure          0.05s  
+  ✓ monitor status is valid           0.04s  
+  ✓ monitor does not modify stock     0.05s  
+  ✓ monitor route is protected        0.03s  
+  ✓ monitor command exists            0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\LoginTest
+  ✓ active user can login             0.13s  
+  ✓ invalid password is rejected      0.06s  
+  ✓ unknown email is rejected         0.05s  
+  ✓ suspended user cannot login       0.04s  
+  ✓ pending user cannot login         0.06s  
+  ✓ login requires email              0.03s  
+  ✓ login requires password           0.03s  
+  ✓ invalid email format is rejected  0.05s  
+  ✓ two factor user requires challen… 0.05s  
+  ✓ successful login updates last lo… 0.07s  
+  ✓ successful login creates securit… 0.08s  
+  ✓ failed login creates security ev… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\SessionSecurityTest
+  ✓ guest cannot access me endpoint   0.04s  
+  ✓ authenticated user can access me  0.07s  
+  ✓ login creates security fingerpri… 0.05s  
+  ✓ logout terminates session         0.06s  
+  ✓ security version change invalida… 0.07s  
+  ✓ password change invalidates sess… 0.08s  
+  ✓ suspended account loses session…  0.08s  
+  ✓ sensitive response is not cachea… 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorChallengeTest
+  ✓ valid otp completes login         0.08s  
+  ✓ challenge requires pending login  0.04s  
+  ✓ invalid otp is rejected           0.07s  
+  ✓ expired challenge is rejected     0.06s  
+  ✓ password change invalidates chal… 0.05s  
+  ✓ security version change invalida… 0.06s  
+  ✓ suspended user cannot complete c… 0.06s  
+  ✓ recovery code completes login     0.08s  
+  ✓ recovery code cannot be reused    0.08s  
+  ✓ otp cannot be reused              0.04s  
+  ✓ challenge requires authenticatio… 0.03s  
+  ✓ otp and recovery code cannot be…  0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorManagementTest
+  ✓ guest cannot access two factor s… 0.06s  
+  ✓ two factor is disabled by defaul… 0.09s  
+  ✓ user can start two factor setup   0.07s  
+  ✓ setup requires correct password   0.06s  
+  ✓ user can confirm two factor setu… 0.11s  
+  ✓ expired setup cannot be confirme… 0.07s  
+  ✓ two factor secret is encrypted    0.04s  
+  ✓ user can disable two factor       0.09s  
+  ✓ user can regenerate recovery cod… 0.14s  
+  ✓ setup response cannot be cached   0.08s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\BatchAllocationPersistenceTest
+  ✓ safe database                     0.03s  
+  ✓ allocation table exists           0.05s  
+  ✓ required columns exist            0.06s  
+  ✓ unique allocation index exists    0.04s  
+  ✓ audit report structure            0.04s  
+  ✓ audit is read only                0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\BusinessOperationsReportTest
+  ✓ quality uses receipt line counts  0.03s  
+  ✓ report matches posted receipts    0.04s  
+  ✓ business report structure         0.08s  
+  ✓ admin report requires two factor  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CommerceFinancialMonitorTest
+  ✓ monitor route exists              0.03s  
+  ✓ monitor requires authentication   0.03s  
+  ✓ monitor requires super admin      0.03s  
+  ✓ monitor requires two factor       0.03s  
+  ✓ monitor disables sensitive cachi… 0.03s  
+  ✓ monitor is read only              0.03s  
+  ✓ monitor command is registered     0.04s  
+  ✓ monitor is scheduled hourly       0.03s  
+  ✓ monitor service resolves          0.03s  
+  ✓ monitor reports real database co… 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CommerceFinancialReconciliationTest
+  ✓ command is registered             0.04s  
+  ✓ reconciliation service is resolv… 0.04s  
+  ✓ report contains financial sectio… 0.06s  
+  ✓ report health matches violations  0.05s  
+  ✓ reconciliation does not change f… 0.05s  
+  ✓ existing journal reconciliation…  0.05s  
+  ✓ report counts match database      0.04s  
+
+
+
+
+
+   PASS  Tests\Feature\CommerceIntegrityCommandTest
+  ✓ integrity command is registered   0.04s  
+  ✓ audit service is resolvable       0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Commerce\CatalogInventoryTest
+  ✓ procurement approval partial rec… 0.34s  
+  ✓ journal reconciliation backfills… 0.12s  
+  ✓ seller offers customer scope pri… 1.30s  
+  ✓ admin publishes a product and pr… 0.18s  
+  ✓ catalog only exposes published p… 0.06s  
+  ✓ adjustment and reservation retri… 0.07s  
+  ✓ insufficient hold leaves no part… 0.05s  
+  ✓ expired hold cannot be consumed…  0.05s  
+  ✓ service cannot change another or… 0.04s  
+  ✓ database rejects a balance assoc… 0.05s  
+  ✓ stock transfer moves quantity be… 0.06s  
+  ✓ stock transfer retry does not du… 0.05s  
+  ✓ stock transfer cannot move reser… 0.05s  
+  ✓ stock transfer rejects cross org… 0.04s  
+  ✓ procurement request requires app… 0.05s  
+  ✓ procurement invalid quantity is…  0.04s  
+  ✓ procurement request is organizat… 0.04s  
+  ✓ procurement order rejects invali… 0.06s  
+  ✓ procurement receipt rejects inva… 0.04s  
+  ✓ advanced inventory can create wa… 0.05s  
+  ✓ advanced inventory rejects dupli… 0.05s  
+  ✓ advanced inventory location is o… 0.05s  
+  ✓ advanced inventory can deactivat… 0.06s  
+  ✓ advanced inventory issue and ret… 0.08s  
+
+
+
+   PASS  Tests\Feature\Commerce\StockConcurrencyTest
+  ✓ two workers cannot hold the same… 0.76s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CoreFactoriesTest
+  ✓ organization factory              0.13s  
+  ✓ membership factory                0.10s  
+  ✓ customer factory                  0.08s  
+  ✓ partner factory                   0.13s  
+  ✓ partner activity factory          0.08s  
+  ✓ department factory                0.09s  
+  ✓ position factory                  0.11s  
+  ✓ employee factory                  0.14s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Customers\CustomerModelTest
+  ✓ individual customer can be creat… 0.05s  
+  ✓ organization customer can be cre… 0.04s  
+  ✓ customer uses public route key    0.04s  
+  ✓ customer status is recognized     0.04s  
+  ✓ customer cannot have two owners   0.05s  
+  ✓ customer cannot exist without ow… 0.04s  
+  ✓ individual requires user owner    0.03s  
+  ✓ organization requires organizati… 0.05s  
+  ✓ unknown customer type is rejecte… 0.05s  
+  ✓ user cannot have duplicate custo… 0.05s  
+  ✓ organization cannot have duplica… 0.04s  
+  ✓ customer number must be unique    0.05s  
+  ✓ sensitive customer attributes ar… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Database\DatabaseIntegrityTest
+  ✓ correct database is connected     0.04s  
+  ✓ foreign key checks are enabled    0.03s  
+  ✓ duplicate user email is rejected  0.05s  
+  ✓ duplicate public id is rejected   0.04s  
+  ✓ invalid foreign key is rejected   0.05s  
+  ✓ invalid sequence padding is reje… 0.04s  
+  ✓ transaction can be rolled back    0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpActionCenterTest
+  ✓ report structure                  0.26s  
+  ✓ stock counts match database       0.21s  
+  ✓ expired batch counts match detai… 0.16s  
+  ✓ stock details are paginated       0.04s  
+  ✓ unknown stock filter is rejected  0.03s  
+  ✓ action center is read only        0.16s  
+  ✓ routes require full security      0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpIntegrationIntegrityTest
+  ✓ receipt batch requires transacti… 0.04s  
+  ✓ procurement audit executes        0.04s  
+  ✓ batch audit returns warnings      0.04s  
+  ✓ operational metrics use actual d… 0.05s  
+  ✓ combined audit contains new metr… 0.06s  
+  ✓ batch audit is read only          0.04s  
+  ✓ procurement audit is read only    0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpOperationsTest
+  ✓ safe database                     0.04s  
+  ✓ operations report structure       0.07s  
+  ✓ procurement quantities reconcile  0.03s  
+  ✓ quality rates                     0.03s  
+  ✓ tracking health matches violatio… 0.03s  
+  ✓ operations is read only           0.08s  
+  ✓ operations route security         0.03s  
+  ✓ operations command registered     0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpReadinessTest
+  ✓ safe database                     0.03s  
+  ✓ services resolve                  0.03s  
+  ✓ all modules are reported          0.13s  
+  ✓ overall health matches modules    0.15s  
+  ✓ readiness is read only            0.10s  
+  ✓ readiness route is protected      0.03s  
+  ✓ command registered                0.03s  
+
+
+
+   PASS  Tests\Feature\ExampleTest
+  ✓ the application returns a succes… 0.05s  
+
+
+
+
+
+   PASS  Tests\Feature\ExternalPaymentRouteTest
+  ✓ stripe webhook route exists       0.04s  
+  ✓ payment monitor requires admin s… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\FinancialReadinessTest
+  ✓ report does not enable live post… 0.05s  
+  ✓ all payment providers are report… 0.04s  
+  ✓ health matches violation counts   0.04s  
+  ✓ pending subscriptions match data… 0.04s  
+  ✓ missing subscription is not disc… 0.04s  
+  ✓ wallet history audit is read onl… 0.04s  
+  ✓ financial admin route is protect… 0.03s  
+  ✓ subscription readiness route is…  0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\HealthApiTest
+  ✓ health api returns operational s… 0.04s  
+  ✓ health api returns degraded stat… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\IdentityRelationshipsTest
+  ✓ user can have preferences         0.05s  
+  ✓ user preferences casts are corre… 0.03s  
+  ✓ user can have security settings   0.05s  
+  ✓ two factor secret is encrypted    0.04s  
+  ✓ recovery codes are encrypted      0.03s  
+  ✓ two factor is disabled without c… 0.03s  
+  ✓ two factor is enabled after conf… 0.04s  
+  ✓ security secrets are hidden       0.03s  
+  ✓ security attributes are protecte… 0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\PrivateMediaScanTest
+  ✓ clean file becomes available and… 0.08s  
+  ✓ flagged file stays quarantined    0.06s  
+  ✓ scanner outage keeps file pendin… 0.06s  
+  ✓ mismatched checksum fails withou… 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\UserModelTest
+  ✓ user can be created               0.05s  
+  ✓ user can be retrieved             0.04s  
+  ✓ public id is generated automatic… 0.04s  
+  ✓ public ids are unique             0.05s  
+  ✓ user uses public id as route key  0.05s  
+  ✓ password is automatically hashed  0.04s  
+  ✓ password is hidden from serializ… 0.03s  
+  ✓ sensitive attributes are not fil… 0.04s  
+  ✓ allowed attributes are fillable   0.03s  
+  ✓ active user is recognized         0.06s  
+  ✓ pending user is recognized        0.04s  
+  ✓ user can be soft deleted          0.05s  
+  ✓ soft deleted user can be restore… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\InventoryIntegrityAuditTest
+  ✓ route exists                      0.04s  
+  ✓ route requires authentication     0.03s  
+  ✓ route requires super admin        0.03s  
+  ✓ route requires two factor         0.03s  
+  ✓ route prevents sensitive caching  0.03s  
+  ✓ route is read only                0.03s  
+  ✓ command is registered             0.03s  
+  ✓ command is scheduled              0.03s  
+  ✓ report uses actual database coun… 0.05s  
+  ✓ report health matches violations  0.04s  
+  ✓ audit does not modify records     0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\LogisticsCustomerCareSecurityTest
+  ✓ database is isolated              0.04s  
+  ✓ customer care routes require aut… 0.03s  
+  ✓ admin customer care preserves se… 0.03s  
+  ✓ delivery history is read only an… 0.05s  
+  ✓ operations audit is protected     0.04s  
+  ✓ guest cannot read customer ticke… 0.05s  
+  ✓ guest cannot read admin tickets   0.05s  
+  ✓ guest cannot read delivery histo… 0.03s  
+  ✓ guest cannot access operations a… 0.03s  
+  ✓ customer care mutations do not u… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\MonetizationIntegrationTest
+  ✓ safe database                     0.05s  
+  ✓ report                            0.06s  
+  ✓ missing user has no entitlements  0.04s  
+  ✓ admin route security              0.04s  
+  ✓ entitlements route security       0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\OperationsWorkflowAuditTest
+  ✓ audit structure                   0.06s  
+  ✓ overdue rentals match database    0.07s  
+  ✓ audit does not modify deliveries  0.04s  
+  ✓ missing equipment returns not fo… 0.03s  
+  ✓ missing rental cannot be cancell… 0.04s  
+  ✓ customer routes require authenti… 0.03s  
+  ✓ admin routes require two factor…  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationInvitationTest
+  ✓ invitation can be created         0.05s  
+  ✓ invitation relationships work     0.05s  
+  ✓ pending invitation is valid       0.05s  
+  ✓ expired invitation is invalid     0.05s  
+  ✓ accepted invitation is invalid    0.05s  
+  ✓ revoked invitation is invalid     0.04s  
+  ✓ token hash is hidden              0.04s  
+  ✓ duplicate token hash is rejected  0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationMembershipTest
+  ✓ membership relationships work     0.04s  
+  ✓ user can join multiple organizat… 0.04s  
+  ✓ organization can have multiple u… 0.04s  
+  ✓ only active organizations are re… 0.05s  
+  ✓ only active members are returned  0.07s  
+  ✓ duplicate membership is rejected  0.04s  
+  ✓ membership can identify inviter   0.04s  
+  ✓ membership status helpers work    0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationModelTest
+  ✓ organization can be created       0.04s  
+  ✓ organization has valid public id  0.04s  
+  ✓ organization belongs to country   0.04s  
+  ✓ active organization is recognize… 0.03s  
+  ✓ pending organization is recogniz… 0.05s  
+  ✓ sensitive attributes are protect… 0.04s  
+  ✓ organization can be soft deleted  0.06s  
+  ✓ organization can be restored      0.04s  
+  ✓ duplicate registration is reject… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  ✓ partner activity relationships w… 0.06s  
+  ✓ partner can have multiple activi… 0.05s  
+  ✓ activity can have multiple partn… 0.04s  
+  ✓ duplicate partner activity is re… 0.04s  
+  ✓ duplicate activity code is rejec… 0.03s  
+  ✓ active activity relationship fil… 0.05s  
+  ✓ activity approval relationship w… 0.05s  
+  ✓ activity status helpers work      0.04s  
+  ✓ supplier activity is recognized   0.04s  
+  ✓ supplier without profile cannot…  0.05s  
+  ✓ expired license prevents operati… 0.05s  
+  ✓ pending approval prevents operat… 0.05s  
+  ✓ suspended activity cannot operat… 0.04s  
+  ✓ approved marketplace activity ca… 0.06s  
+  ✓ inactive activity definition pre… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  ✓ individual partner can be create… 0.04s  
+  ✓ organization partner can be crea… 0.03s  
+  ✓ partner has valid public id       0.04s  
+  ✓ active verified partner is recog… 0.05s  
+  ✓ user can be customer and partner  0.06s  
+  ✓ organization can be customer and… 0.05s  
+  ✓ partner cannot have two owners    0.04s  
+  ✓ partner cannot exist without own… 0.04s  
+  ✓ individual partner requires user  0.05s  
+  ✓ organization partner requires or… 0.05s  
+  ✓ unknown partner type is rejected  0.03s  
+  ✓ duplicate user partner is reject… 0.05s  
+  ✓ duplicate organization partner i… 0.04s  
+  ✓ duplicate partner number is reje… 0.05s  
+  ✓ sensitive partner attributes are… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerProfileTest
+  ✓ supplier profile relationships w… 0.05s  
+  ✓ supplier with valid profile can…  0.05s  
+  ✓ supplier profile casts work       0.04s  
+  ✓ nursery profile relationships wo… 0.05s  
+  ✓ nursery without profile cannot o… 0.04s  
+  ✓ nursery profile casts work        0.03s  
+  ✓ service provider profile relatio… 0.05s  
+  ✓ service provider without profile… 0.04s  
+  ✓ service provider casts work       0.03s  
+  ✓ supplier profile rejects wrong a… 0.05s  
+  ✓ nursery profile rejects wrong ac… 0.04s  
+  ✓ service profile rejects wrong ac… 0.05s  
+  ✓ duplicate supplier profile is re… 0.05s  
+  ✓ duplicate nursery profile is rej… 0.04s  
+  ✓ duplicate service profile is rej… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentAvailabilityTest
+  ✓ disabled methods are not exposed  0.04s  
+  ✓ sandbox is explicitly simulation  0.04s  
+  ✓ configured stripe is not yet ava… 0.03s  
+  ✓ transfer cannot be started by co… 0.03s  
+  ✓ payment methods route is authent… 0.03s  
+  ✓ unknown provider is unavailable   0.03s  
+  ✓ wallet is unavailable             0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentDatabaseIntegrationTest
+  ✓ external payment table exists     0.04s  
+  ✓ transfer table exists             0.04s  
+  ✓ external event duplicate is prev… 0.04s  
+  ✓ payment monitors are readable     0.04s  
+
+
+
+   PASS  Tests\Feature\PaymentReconciliationRouteTest
+  ✓ reconciliation route is read onl… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PublicExpertDirectoryContractTest
+  ✓ guest can access directory        0.03s  
+  ✓ invalid consultation mode is rej… 0.04s  
+  ✓ page size is bounded              0.03s  
+  ✓ invalid public id is rejected     0.04s  
+  ✓ search length is bounded          0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Security\AdminRouteProtectionTest
+  ✓ admin api routes are registered   0.04s  
+  ✓ admin api routes require authent… 0.04s  
+  ✓ admin api routes require two fac… 0.03s  
+  ✓ admin api routes require active…  0.03s  
+  ✓ admin api routes require session… 0.03s  
+  ✓ admin api routes disable sensiti… 0.04s  
+  ✓ admin api routes require roles o… 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\SubscriptionLifecycleIntegrationTest
+  ✓ safe database                     0.03s  
+  ✓ expiry is idempotent for missing… 0.04s  
+  ✓ renewal service resolves          0.03s  
+  ✓ financial report is not fake rev… 0.06s  
+  ✓ report is read only               0.05s  
+  ✓ financial route requires two fac… 0.03s  
+  ✓ renewal route is authenticated    0.03s  
+  ✓ expiration command registered     0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\TransferApiSecurityTest
+  ✓ admin routes require full securi… 0.03s  
+  ✓ customer routes require authenti… 0.04s  
+  ✓ customer response hides internal… 0.03s  
+  ✓ admin response contains review f… 0.03s  
+  ✓ transfer review service is resol… 0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\TransferAuditIntegrationTest
+  ✓ customer binding schema exists    0.04s  
+  ✓ history route is protected        0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\TransferIntegrityTest
+  ✓ integrity report has expected se… 0.05s  
+  ✓ report health matches violation…  0.04s  
+  ✓ audit counts match database       0.03s  
+  ✓ audit does not modify transfer r… 0.04s  
+  ✓ audit route requires full admin…  0.03s  
+  ✓ audit command is registered       0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WalletIntegrationTest
+  ✓ wallet schema exists              0.04s  
+  ✓ disabled wallet cannot post       0.03s  
+  ✓ wallet integrity report is reada… 0.04s  
+  ✓ wallet read service resolves      0.03s  
+  ✓ wallet routes are authenticated…  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WorkforceOperationalMonitorTest
+  ✓ safe database                     0.03s  
+  ✓ monitor resolves                  0.03s  
+  ✓ fefo planner resolves             0.03s  
+  ✓ monitor report structure          0.08s  
+  ✓ health matches findings           0.07s  
+  ✓ pending compensation count        0.07s  
+  ✓ monitor is read only              0.07s  
+  ✓ monitor route is protected        0.03s  
+  ✓ console command exists            0.04s  
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AdminTeamApiTest
+  ✓ admin can create team add member… 0.15s  
+  ✓ team membership rejects cross or… 0.12s  
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AdminWorkLogApiTest
+  ✓ admin can submit and approve a c… 0.15s  
+  ✓ cross organization team and empl… 0.10s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceApiTest
+  ✓ guest cannot access attendance    0.05s  
+  ✓ admin without two factor is bloc… 0.10s  
+  ✓ admin without permission cannot…  0.08s  
+  ✓ admin with view permission can l… 0.11s  
+  ✓ admin with create permission can… 0.10s  
+  ✓ admin with update permission can… 0.09s  
+  ✓ admin with approval permission c… 0.10s  
+  ✓ admin with approval permission c… 0.10s  
+  ✓ attendance decisions require app… 0.12s  
+  ✓ admin cannot access employee fro… 0.08s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceServiceTest
+  ✓ attendance can be checked in      0.06s  
+  ✓ duplicate check in is rejected    0.05s  
+  ✓ check in requires working schedu… 0.04s  
+  ✓ current punch cannot use a futur… 0.06s  
+  ✓ overnight schedule can be used a… 0.07s  
+  ✓ check out calculates worked and…  0.06s  
+  ✓ attendance cannot be checked out… 0.05s  
+  ✓ attendance index can filter reco… 0.05s  
+  ✓ employee from another organizati… 0.05s  
+  ✓ completed attendance can be appr… 0.04s  
+  ✓ completed attendance can be reje… 0.06s  
+  ✓ attendance without checkout cann… 0.05s  
+  ✓ attendance cannot be approved tw… 0.05s  
+  ✓ rejected attendance cannot be ap… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\DepartmentPositionTest
+  ✓ department can be created         0.05s  
+  ✓ department can have children      0.04s  
+  ✓ active departments are filtered   0.04s  
+  ✓ root departments are filtered     0.04s  
+  ✓ duplicate department code is rej… 0.04s  
+  ✓ department code can exist in dif… 0.03s  
+  ✓ position relationships work       0.03s  
+  ✓ active positions are filtered     0.05s  
+  ✓ managerial position is recognize… 0.04s  
+  ✓ duplicate position code is rejec… 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationApiTest
+  ✓ guest cannot access compensation… 0.05s  
+  ✓ admin without two factor is bloc… 0.09s  
+  ✓ admin without permission cannot…  0.08s  
+  ✓ admin with view permission can l… 0.10s  
+  ✓ admin with create permission can… 0.11s  
+  ✓ admin with update permission can… 0.09s  
+  ✓ admin with approve permission ca… 0.10s  
+  ✓ admin cannot access employee fro… 0.09s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationServiceTest
+  ✓ compensation can be created as p… 0.05s  
+  ✓ inactive currency is rejected     0.04s  
+  ✓ overlapping compensation period…  0.04s  
+  ✓ pending compensation can be upda… 0.06s  
+  ✓ approved compensation cannot be…  0.06s  
+  ✓ pending compensation can be appr… 0.06s  
+  ✓ already approved compensation ca… 0.05s  
+  ✓ compensation index can filter pe… 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeModelTest
+  ✓ employee can be created           0.04s  
+  ✓ employee belongs to membership    0.04s  
+  ✓ organization can have employees   0.04s  
+  ✓ user can retrieve employee profi… 0.05s  
+  ✓ active employee is operational    0.04s  
+  ✓ suspended employee is not operat… 0.04s  
+  ✓ active employees are filtered     0.05s  
+  ✓ future employee is not operation… 0.04s  
+  ✓ duplicate employee membership is… 0.05s  
+  ✓ termination before hire date is…  0.04s  
+  ✓ probation before hire date is re… 0.05s  
+  ✓ termination reason is hidden      0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftApiTest
+  ✓ guest cannot access shifts        0.05s  
+  ✓ admin without permission cannot…  0.07s  
+  ✓ admin can list and show shifts    0.08s  
+  ✓ admin can create shift            0.09s  
+  ✓ admin can update shift            0.08s  
+  ✓ admin can change shift status     0.10s  
+  ✓ admin cannot access shift from a… 0.07s  
+  ✓ invalid shift data is rejected    0.09s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftServiceTest
+  ✓ shift can be created              0.05s  
+  ✓ shift can be retrieved            0.05s  
+  ✓ shift can be updated              0.04s  
+  ✓ shift can be deactivated          0.04s  
+  ✓ shift can be activated            0.04s  
+  ✓ shift index supports search and…  0.05s  
+  ✓ overnight shift can be created    0.04s  
+  ✓ invalid overnight times are reje… 0.04s  
+  ✓ break cannot equal shift duratio… 0.04s  
+  ✓ shift from another organization…  0.04s  
+
+  Tests:    1 notice, 1032 passed (4143 assertions)
+  Duration: 32.34s
+

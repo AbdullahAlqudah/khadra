@@ -1,5 +1,11 @@
 # KHADRA — Implementation Status
 
+## Current evidence
+
+The comprehensive December 4 audit is in [COMPREHENSIVE_PROGRESS_REPORT.md](COMPREHENSIVE_PROGRESS_REPORT.md). It found 337 API routes, 349 discovered Laravel tests, 64 passing unit tests and 74 passing React tests. Database-dependent checks remain blocked by MariaDB connection refusal. The report separates runtime evidence, historical results and source-only findings.
+
+The phase checklist below records the initial planning baseline. The December 4, 2026 recovery batch counted 336 registered API routes and 349 discoverable backend tests. The 64-test backend unit suite passed. Inspection found 194 table-definition files on disk in each of `khadra` and `khadra_testing`. SQL table and record counts, migration status, database integration tests, and authenticated journeys remain blocked by the Aria privilege-table startup failure. See the [deployment guide](DEPLOYMENT_GUIDE.md#xampp-mariadb-recovery), the [historical execution checkpoint](AUTONOMOUS_EXECUTION_STATUS.md), and the [requirements traceability matrix](REQUIREMENTS_TRACEABILITY.md).
+
 ## Phase 0 — Planning and Architecture
 
 - [x] Project vision

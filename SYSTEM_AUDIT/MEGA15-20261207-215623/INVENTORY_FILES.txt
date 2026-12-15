@@ -1,0 +1,8 @@
+C:\xampp\htdocs\khadra\backend\tests\Feature\AtomicBatchReservationTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\BatchAllocationPersistenceTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\InventoryIntegrityAuditTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Commerce\CatalogInventoryTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Commerce\StockConcurrencyTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\BatchAllocationLifecycleTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\BatchPostingPolicyTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\InventoryIntegrityRulesTest.php

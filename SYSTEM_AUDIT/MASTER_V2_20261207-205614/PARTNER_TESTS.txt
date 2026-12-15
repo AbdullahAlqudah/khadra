@@ -1,0 +1,185 @@
+
+
+
+   PASS  Tests\Unit\FoundingPartnerEligibilityTest
+  ✓ eligible partner can activate be… 0.01s  
+  ✓ inactive partners are rejected
+  ✓ unverified partners are rejected
+  ✓ eligible activity is required
+  ✓ benefit cannot be activated twice
+  ✓ founding period is ninety days
+
+
+
+   PASS  Tests\Unit\MarketplaceSettlementCalculatorTest
+  ✓ founding partner zero commission  0.22s  
+
+   PASS  Tests\Unit\PartnerCommissionBoundaryTest
+  ✓ before founding start uses normal rate
+  ✓ founding start is inclusive
+  ✓ last second before expiry is free
+  ✓ exact expiry restores commission
+  ✓ revocation restores commission immediately
+  ✓ default rate is restored when no custom rate exists
+  ✓ explicit zero custom rate is preserved
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  ✓ active founding partner pays no commission
+  ✓ expired benefit uses default rate
+  ✓ expired benefit uses custom rate
+  ✓ revoked benefit uses normal rate
+  ✓ benefit does not apply before activation
+  ✓ founding benefit overrides custom rate
+
+
+
+
+
+   PASS  Tests\Feature\CoreFactoriesTest
+  ✓ partner factory                   0.26s  
+  ✓ partner activity factory          0.12s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  ✓ partner activity relationships w… 0.08s  
+  ✓ partner can have multiple activi… 0.06s  
+  ✓ activity can have multiple partn… 0.04s  
+  ✓ duplicate partner activity is re… 0.04s  
+  ✓ duplicate activity code is rejec… 0.03s  
+  ✓ active activity relationship fil… 0.07s  
+  ✓ activity approval relationship w… 0.06s  
+  ✓ activity status helpers work      0.05s  
+  ✓ supplier activity is recognized   0.05s  
+  ✓ supplier without profile cannot…  0.04s  
+  ✓ expired license prevents operati… 0.04s  
+  ✓ pending approval prevents operat… 0.04s  
+  ✓ suspended activity cannot operat… 0.05s  
+  ✓ approved marketplace activity ca… 0.04s  
+  ✓ inactive activity definition pre… 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  ✓ individual partner can be create… 0.04s  
+  ✓ organization partner can be crea… 0.03s  
+  ✓ partner has valid public id       0.04s  
+  ✓ active verified partner is recog… 0.03s  
+  ✓ user can be customer and partner  0.05s  
+  ✓ organization can be customer and… 0.03s  
+  ✓ partner cannot have two owners    0.04s  
+  ✓ partner cannot exist without own… 0.03s  
+  ✓ individual partner requires user  0.04s  
+  ✓ organization partner requires or… 0.04s  
+  ✓ unknown partner type is rejected  0.04s  
+  ✓ duplicate user partner is reject… 0.05s  
+  ✓ duplicate organization partner i… 0.03s  
+  ✓ duplicate partner number is reje… 0.04s  
+  ✓ sensitive partner attributes are… 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerProfileTest
+  ✓ supplier profile relationships w… 0.06s  
+  ✓ supplier with valid profile can…  0.05s  
+  ✓ supplier profile casts work       0.03s  
+  ✓ nursery profile relationships wo… 0.06s  
+  ✓ nursery without profile cannot o… 0.04s  
+  ✓ nursery profile casts work        0.05s  
+  ✓ service provider profile relatio… 0.07s  
+  ✓ service provider without profile… 0.05s  
+  ✓ service provider casts work       0.04s  
+  ✓ supplier profile rejects wrong a… 0.04s  
+  ✓ nursery profile rejects wrong ac… 0.05s  
+  ✓ service profile rejects wrong ac… 0.05s  
+  ✓ duplicate supplier profile is re… 0.05s  
+  ✓ duplicate nursery profile is rej… 0.05s  
+  ✓ duplicate service profile is rej… 0.06s  
+
+  Tests:    67 passed (136 assertions)
+  Duration: 3.08s
+

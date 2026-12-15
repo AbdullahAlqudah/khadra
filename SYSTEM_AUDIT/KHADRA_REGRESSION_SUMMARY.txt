@@ -1,0 +1,25 @@
+KHADRA AUTOMATED ACCOUNT AUDIT
+Verified accounts: 0/0
+Pages inspected: 0
+Controls discovered: 0
+Links discovered: 0
+Issues: 0
+Blocked mutations: 0
+
+ACCOUNTS:
+
+INCOMPLETE ACCOUNTS:
+
+ISSUES:
+
+WORKSPACE REGRESSION:
+
+SECURITY CHECKS:
+
+RATE LIMIT EVENTS:
+
+LIMITATIONS:
+Read-only navigation after authentication.
+Business mutations were not tested.
+Cross-organization data isolation not fully verified.
+Mobile viewport simulation only.

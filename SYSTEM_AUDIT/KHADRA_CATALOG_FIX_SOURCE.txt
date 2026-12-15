@@ -1,0 +1,3976 @@
+﻿
+========== frontend\src\App.jsx ==========
+import { useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+
+import AppRouter from "./routes/AppRouter";
+import PageLoader from "./components/common/PageLoader";
+import RouteErrorBoundary from "./components/common/RouteErrorBoundary";
+
+import { useAuthStore } from "./stores/authStore";
+import { useWorkspaceStore } from "./stores/workspaceStore";
+import { installInterceptors } from "./services/installInterceptors";
+
+import "./styles/auth.css";
+import "./styles/experience.css";
+import RouteExperience from "./components/common/RouteExperience";
+
+installInterceptors();
+
+export default function App() {
+    const queryClient = useQueryClient();
+
+    const initialize = useAuthStore(
+        (state) => state.initialize
+    );
+
+    const initialized = useAuthStore(
+        (state) => state.initialized
+    );
+
+    useEffect(() => {
+        const unsubscribeAuth = useAuthStore.subscribe(
+            (current, previous) => {
+                if (
+                    current.user?.id !== previous.user?.id ||
+                    current.status === "guest" &&
+                    previous.status !== "guest"
+                ) {
+                    queryClient.clear();
+                }
+            }
+        );
+
+        const unsubscribeWorkspace = useWorkspaceStore.subscribe(
+            (current, previous) => {
+                if (
+                    current.activeWorkspace?.key !==
+                    previous.activeWorkspace?.key
+                ) {
+                    queryClient.clear();
+                }
+            }
+        );
+
+        initialize();
+
+        return () => {
+            unsubscribeAuth();
+            unsubscribeWorkspace();
+        };
+    }, [initialize, queryClient]);
+
+    if (!initialized) {
+        return <PageLoader />;
+    }
+
+    return (
+        <RouteErrorBoundary>
+            <RouteExperience />
+            <AppRouter />
+        </RouteErrorBoundary>
+    );
+}
+
+
+========== frontend\src\main.jsx ==========
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+
+import "./index.css";
+import "./i18n";
+
+import App from "./App";
+import AppProviders from "./app/AppProviders";
+
+createRoot(document.getElementById("root")).render(
+    <StrictMode>
+        <AppProviders>
+            <App />
+        </AppProviders>
+    </StrictMode>
+);
+
+========== frontend\src\components\account\ChangePasswordForm.jsx ==========
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { LockKeyhole } from "lucide-react";
+
+import authService from "../../services/authService";
+import { useAuthStore } from "../../stores/authStore";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+const initialForm = {
+    current_password: "",
+    password: "",
+    password_confirmation: "",
+};
+
+export default function ChangePasswordForm() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
+    const [form, setForm] = useState(initialForm);
+    const [error, setError] = useState("");
+
+    const mutation = useMutation({
+        mutationFn: authService.changePassword,
+
+        onSuccess: async () => {
+            setForm(initialForm);
+
+            try {
+                await authService.logout();
+            } catch {
+                // Local session state must still be cleared.
+            } finally {
+                useAuthStore.getState().invalidateSession();
+                queryClient.clear();
+                navigate("/auth/login", { replace: true });
+            }
+        },
+
+        onError: (exception) => {
+            const normalized = normalizeApiError(exception);
+
+            const messages = Object.values(
+                normalized.errors || {}
+            ).flat();
+
+            setError(
+                messages.length
+                    ? messages.join(" â€” ")
+                    : normalized.message
+            );
+        },
+    });
+
+    function submit(event) {
+        event.preventDefault();
+        setError("");
+
+        if (form.password !== form.password_confirmation) {
+            setError(
+                ar
+                    ? "ÙƒÙ„Ù…ØªØ§ Ø§Ù„Ù…Ø±ÙˆØ± ØºÙŠØ± Ù…ØªØ·Ø§Ø¨Ù‚ØªÙŠÙ†"
+                    : "Passwords do not match"
+            );
+
+            return;
+        }
+
+        if (
+            form.password.length < 12 ||
+            new TextEncoder().encode(form.password).length > 72
+        ) {
+            setError(
+                ar
+                    ? "ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± ÙŠØ¬Ø¨ Ø£Ù† ØªÙƒÙˆÙ† 12 Ø­Ø±ÙØ§Ù‹ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ ÙˆÙ„Ø§ ØªØªØ¬Ø§ÙˆØ² 72 Ø¨Ø§ÙŠØª."
+                    : "Password must be at least 12 characters and at most 72 bytes."
+            );
+
+            return;
+        }
+
+        mutation.mutate(form);
+    }
+
+    const fields = [
+        {
+            name: "current_password",
+            label: ar ? "ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø­Ø§Ù„ÙŠØ©" : "Current password",
+            autocomplete: "current-password",
+        },
+        {
+            name: "password",
+            label: ar ? "ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ± Ø§Ù„Ø¬Ø¯ÙŠØ¯Ø©" : "New password",
+            autocomplete: "new-password",
+        },
+        {
+            name: "password_confirmation",
+            label: ar ? "ØªØ£ÙƒÙŠØ¯ ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±" : "Confirm password",
+            autocomplete: "new-password",
+        },
+    ];
+
+    return (
+        <section className="account-panel">
+            <div className="account-panel-heading">
+                <LockKeyhole size={24} />
+
+                <div>
+                    <h2>
+                        {ar ? "ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±" : "Change password"}
+                    </h2>
+
+                    <p>
+                        {ar
+                            ? "Ø­Ø§ÙØ¸ Ø¹Ù„Ù‰ Ø£Ù…Ø§Ù† Ø­Ø³Ø§Ø¨Ùƒ"
+                            : "Keep your account secure"}
+                    </p>
+                </div>
+            </div>
+
+            <form className="account-form" onSubmit={submit}>
+                {error && (
+                    <div className="account-error" role="alert">
+                        {error}
+                    </div>
+                )}
+
+                {fields.map((field) => (
+                    <label
+                        className="account-field"
+                        key={field.name}
+                    >
+                        <span>{field.label}</span>
+
+                        <input
+                            type="password"
+                            required
+                            autoComplete={field.autocomplete}
+                            value={form[field.name]}
+                            onChange={(event) =>
+                                setForm((previous) => ({
+                                    ...previous,
+                                    [field.name]: event.target.value,
+                                }))
+                            }
+                        />
+                    </label>
+                ))}
+
+                <div className="account-notice">
+                    {ar
+                        ? "Ø§Ø³ØªØ®Ø¯Ù… 12 Ø­Ø±ÙØ§Ù‹ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„ØŒ Ù…Ø¹ Ø£Ø­Ø±Ù ÙƒØ¨ÙŠØ±Ø© ÙˆØµØºÙŠØ±Ø© ÙˆØ£Ø±Ù‚Ø§Ù… ÙˆØ±Ù…ÙˆØ²."
+                        : "Use at least 12 characters, including uppercase, lowercase, numbers and symbols."}
+                </div>
+
+                <button
+                    className="account-primary"
+                    disabled={mutation.isPending}
+                >
+                    {mutation.isPending
+                        ? ar ? "Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ø¯ÙŠØ«..." : "Updating..."
+                        : ar ? "ØªØºÙŠÙŠØ± ÙƒÙ„Ù…Ø© Ø§Ù„Ù…Ø±ÙˆØ±" : "Change password"}
+                </button>
+            </form>
+        </section>
+    );
+}
+
+========== frontend\src\components\agriculture\AgriculturalJourney.jsx ==========
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+    BookOpen,
+    Sprout,
+    ShoppingBasket,
+    UsersRound,
+    Flower2,
+    ArrowUpRight,
+} from "lucide-react";
+
+import {
+    buildAgriculturalJourney,
+} from "../../utils/agriculturalJourney";
+
+import "../../styles/agricultural-journey.css";
+
+export default function AgriculturalJourney({
+    species = null,
+    current = "",
+    compact = false,
+}) {
+    const { i18n } = useTranslation();
+
+    const ar = (
+        i18n.resolvedLanguage ||
+        i18n.language ||
+        "en"
+    ).startsWith("ar");
+
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const journey = buildAgriculturalJourney(species, ar);
+
+    const actions = [
+        {
+            id: "encyclopedia",
+            icon: BookOpen,
+            title: t("Plant encyclopedia", "Ø§Ù„Ù…ÙˆØ³ÙˆØ¹Ø© Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©"),
+            description: t(
+                "Explore published scientific information.",
+                "Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ø§Ù„Ø¹Ù„Ù…ÙŠØ© Ø§Ù„Ù…Ù†Ø´ÙˆØ±Ø©."
+            ),
+            path: journey.encyclopedia,
+        },
+        {
+            id: "advisor",
+            icon: Sprout,
+            title: t("Growing advisor", "Ø§Ù„Ù…Ø³ØªØ´Ø§Ø± Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠ"),
+            description: t(
+                "Evaluate your growing conditions.",
+                "Ù‚ÙŠÙ‘Ù… Ø¸Ø±ÙˆÙ Ø§Ù„Ø²Ø±Ø§Ø¹Ø© Ù„Ø¯ÙŠÙƒ."
+            ),
+            path: journey.advisor,
+        },
+        {
+            id: "catalog",
+            icon: ShoppingBasket,
+            title: t("Explore products", "Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª"),
+            description: t(
+                "Search the published product catalog.",
+                "Ø§Ø¨Ø­Ø« ÙÙŠ ÙƒØªØ§Ù„ÙˆØ¬ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª Ø§Ù„Ù…Ù†Ø´ÙˆØ±Ø©."
+            ),
+            path: journey.catalog,
+        },
+        {
+            id: "services",
+            icon: UsersRound,
+            title: t("Agricultural services", "Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©"),
+            description: t(
+                "Explore available professional services.",
+                "Ø§Ø³ØªÙƒØ´Ù Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ© Ø§Ù„Ù…Ù‡Ù†ÙŠØ© Ø§Ù„Ù…ØªØ§Ø­Ø©."
+            ),
+            path: journey.services,
+        },
+        {
+            id: "garden",
+            icon: Flower2,
+            title: t("My garden", "Ø­Ø¯ÙŠÙ‚ØªÙŠ"),
+            description: t(
+                "Manage your plants and care records.",
+                "Ø£Ø¯Ø± Ù†Ø¨Ø§ØªØ§ØªÙƒ ÙˆØ³Ø¬Ù„Ø§Øª Ø§Ù„Ø¹Ù†Ø§ÙŠØ© Ø¨Ù‡Ø§."
+            ),
+            path: journey.garden,
+        },
+    ].filter(item => item.id !== current);
+
+    return (
+        <section
+            className={
+                `kh-agricultural-journey${compact ? " is-compact" : ""}`
+            }
+            aria-label={t(
+                "Agricultural journey",
+                "Ø±Ø­Ù„ØªÙƒ Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©"
+            )}
+        >
+            <header className="kh-journey-header">
+                <div>
+                    <span className="kh-journey-eyebrow">
+                        KHADRA
+                    </span>
+
+                    <h3>
+                        {t(
+                            "Continue your agricultural journey",
+                            "Ø£ÙƒÙ…Ù„ Ø±Ø­Ù„ØªÙƒ Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©"
+                        )}
+                    </h3>
+
+                    {!compact && journey.speciesName && (
+                        <p>{journey.speciesName}</p>
+                    )}
+                </div>
+            </header>
+
+            <div className="kh-journey-grid">
+                {actions.map(item => {
+                    const Icon = item.icon;
+
+                    return (
+                        <Link
+                            key={item.id}
+                            to={item.path}
+                            className="kh-journey-action"
+                        >
+                            <span
+                                className="kh-journey-icon"
+                                aria-hidden="true"
+                            >
+                                <Icon size={21} />
+                            </span>
+
+                            <span className="kh-journey-content">
+                                <strong>{item.title}</strong>
+
+                                {!compact && (
+                                    <small>{item.description}</small>
+                                )}
+                            </span>
+
+                            <ArrowUpRight
+                                size={16}
+                                aria-hidden="true"
+                                className="kh-journey-arrow"
+                            />
+                        </Link>
+                    );
+                })}
+            </div>
+
+            {current !== "catalog" && (
+                <p className="kh-journey-disclaimer">
+                    {t(
+                        "Product search results are not scientifically verified compatibility recommendations.",
+                        "Ù†ØªØ§Ø¦Ø¬ Ø§Ù„Ø¨Ø­Ø« Ø¹Ù† Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª Ù„ÙŠØ³Øª ØªÙˆØµÙŠØ§Øª ØªÙˆØ§ÙÙ‚ Ù…Ø¹ØªÙ…Ø¯Ø© Ø¹Ù„Ù…ÙŠØ§."
+                    )}
+                </p>
+            )}
+        </section>
+    );
+}
+
+========== frontend\src\components\auth\GuestRoute.jsx ==========
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useAuthStore } from "../../stores/authStore";
+import { authenticatedDestination } from "../../utils/organizationInvitation";
+import PageLoader from "../common/PageLoader";
+
+export default function GuestRoute() {
+    const { state } = useLocation();
+    const status = useAuthStore((state) => state.status);
+
+    const initialized = useAuthStore(
+        (state) => state.initialized
+    );
+
+    if (!initialized) {
+        return <PageLoader />;
+    }
+
+    if (status === "authenticated") {
+        return <Navigate to={authenticatedDestination(state)} state={state} replace />;
+    }
+
+    if (status === "two_factor_required") {
+        return <Navigate to="/auth/two-factor" state={state} replace />;
+    }
+
+    return <Outlet />;
+}
+
+
+========== frontend\src\components\auth\LegalConsentGuard.jsx ==========
+import { useQuery } from "@tanstack/react-query";
+import { Navigate, Outlet } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import { useAuthStore } from "../../stores/authStore";
+import legalService from "../../services/legalService";
+import PageLoader from "../common/PageLoader";
+import FormError from "../common/FormError";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+export default function LegalConsentGuard() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+
+    const user = useAuthStore((state) => state.user);
+
+    const query = useQuery({
+        queryKey: ["legal", "pending", user?.id],
+        queryFn: async () => {
+            const data = await legalService.pending();
+
+            if (
+                typeof data?.requires_action !== "boolean" ||
+                !Array.isArray(data?.policies)
+            ) {
+                throw new Error("Invalid consent response.");
+            }
+
+            return data;
+        },
+        enabled: Boolean(user?.id),
+        staleTime: 30000,
+        retry: false,
+        refetchOnMount: true,
+    });
+
+    if (query.isPending) {
+        return <PageLoader />;
+    }
+
+    if (query.isError) {
+        return (
+            <main className="max-w-lg mx-auto p-8 space-y-4">
+                <FormError
+                    message={normalizeApiError(query.error).message}
+                />
+
+                <button
+                    type="button"
+                    className="auth-submit"
+                    onClick={() => query.refetch()}
+                >
+                    {ar ? "Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©" : "Retry"}
+                </button>
+            </main>
+        );
+    }
+
+    if (query.data.requires_action) {
+        return <Navigate to="/legal/consents" replace />;
+    }
+
+    return <Outlet />;
+}
+
+========== frontend\src\components\auth\ProtectedRoute.jsx ==========
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "../../stores/authStore";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import PageLoader from "../common/PageLoader";
+import FormError from "../common/FormError";
+
+export default function ProtectedRoute({
+    workspaceType = null,
+    requireOperational = false,
+}) {
+    const { i18n } = useTranslation();
+    const location = useLocation();
+
+    const isArabic = i18n.language.startsWith("ar");
+
+    const status = useAuthStore((state) => state.status);
+    const initialized = useAuthStore(
+        (state) => state.initialized
+    );
+
+    const error = useAuthStore((state) => state.error);
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    if (!initialized) {
+        return <PageLoader />;
+    }
+
+    if (status === "unavailable") {
+        return (
+            <main className="max-w-lg mx-auto p-8">
+                <FormError message={error?.message} />
+
+                <button
+                    type="button"
+                    className="mt-4 rounded-lg bg-green-700 px-5 py-3 text-white"
+                    onClick={() => window.location.reload()}
+                >
+                    {isArabic ? "Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©" : "Retry"}
+                </button>
+            </main>
+        );
+    }
+
+    if (status === "two_factor_required") {
+        return <Navigate to="/auth/two-factor" replace />;
+    }
+
+    if (status !== "authenticated") {
+        return <Navigate to="/auth/login" replace />;
+    }
+
+    if (workspaceType && !workspace) {
+        return <Navigate
+            to="/workspaces"
+            replace
+            state={{
+                returnTo: location.pathname + location.search + location.hash,
+                workspaceType,
+            }}
+        />;
+    }
+
+    if (
+        workspaceType &&
+        workspace?.type !== workspaceType
+    ) {
+        return <Navigate
+            to="/workspaces"
+            replace
+            state={{
+                returnTo: location.pathname + location.search + location.hash,
+                workspaceType,
+            }}
+        />;
+    }
+
+    if (
+        requireOperational &&
+        workspace?.operational !== true
+    ) {
+        return <Navigate to="/forbidden" replace />;
+    }
+
+    return <Outlet />;
+}
+
+========== frontend\src\components\common\Pagination.jsx ==========
+import { useTranslation } from "react-i18next";
+
+export default function Pagination({
+    meta,
+    onChange,
+    disabled = false,
+}) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+
+    if (!meta || meta.last_page <= 1) {
+        return null;
+    }
+
+    return (
+        <nav
+            className="onboarding-pagination"
+            aria-label={ar ? "ØªØ±Ù‚ÙŠÙ… Ø§Ù„ØµÙØ­Ø§Øª" : "Pagination"}
+        >
+            <button
+                type="button"
+                className="account-secondary"
+                disabled={
+                    disabled || meta.current_page <= 1
+                }
+                onClick={() =>
+                    onChange(meta.current_page - 1)
+                }
+            >
+                {ar ? "Ø§Ù„Ø³Ø§Ø¨Ù‚" : "Previous"}
+            </button>
+
+            <span>
+                {meta.current_page} / {meta.last_page}
+            </span>
+
+            <button
+                type="button"
+                className="account-secondary"
+                disabled={
+                    disabled ||
+                    meta.current_page >= meta.last_page
+                }
+                onClick={() =>
+                    onChange(meta.current_page + 1)
+                }
+            >
+                {ar ? "Ø§Ù„ØªØ§Ù„ÙŠ" : "Next"}
+            </button>
+        </nav>
+    );
+}
+
+========== frontend\src\components\common\RouteExperience.jsx ==========
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { isArabic } from "../../utils/experienceRules";
+
+export default function RouteExperience() {
+    const { pathname, hash } = useLocation();
+    const { i18n } = useTranslation();
+
+    const ar = isArabic(i18n.language);
+
+    useEffect(() => {
+        document.documentElement.lang = ar ? "ar" : "en";
+        document.documentElement.dir = ar ? "rtl" : "ltr";
+    }, [ar]);
+
+    useEffect(() => {
+        if (!hash) {
+            window.scrollTo({
+                top: 0,
+                behavior: "instant",
+            });
+        }
+    }, [pathname, hash]);
+
+    function skip(event) {
+        const main = document.querySelector("main");
+
+        if (!main) return;
+
+        event.preventDefault();
+
+        if (!main.hasAttribute("tabindex")) {
+            main.setAttribute("tabindex", "-1");
+        }
+
+        main.focus();
+        main.scrollIntoView({ block: "start" });
+    }
+
+    return (
+        <a
+            className="kx-skip-link"
+            href="#main-content"
+            onClick={skip}
+        >
+            {ar ? "Ø§Ù†ØªÙ‚Ù„ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ø­ØªÙˆÙ‰" : "Skip to content"}
+        </a>
+    );
+}
+
+========== frontend\src\components\marketplace\ProductOffers.jsx ==========
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import FormError from "../common/FormError";
+import Pagination from "../common/Pagination";
+import { canShop, formatMinor, marketplaceService } from "../../services/marketplaceService";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+export default function ProductOffers({ slug, language }) {
+    const [page, setPage] = useState(1);
+    const workspace = useWorkspaceStore((state) => state.activeWorkspace);
+    const shopping = canShop(workspace);
+    const scope = workspace?.public_id;
+    const client = useQueryClient();
+    const arabic = language.startsWith("ar");
+    const t = (ar, en) => arabic ? ar : en;
+    const offers = useQuery({ queryKey: ["marketplace-offers", slug, page], queryFn: () => marketplaceService.offers(slug, page) });
+    const cart = useQuery({
+        queryKey: ["marketplace-cart", scope],
+        queryFn: () => marketplaceService.cart(scope),
+        enabled: shopping,
+    });
+    const add = useMutation({
+        mutationFn: ({ customer, listing }) => marketplaceService.quantity(customer, listing, 1),
+        onSuccess(lines, { customer }) {
+            client.setQueryData(["marketplace-cart", customer], lines);
+        },
+    });
+
+    return <section className="account-panel account-stack mt-4">
+        <h2 className="font-semibold">{t("Ø¹Ø±ÙˆØ¶ Ø§Ù„Ø¨Ø§Ø¦Ø¹ÙŠÙ†", "Seller offers")}</h2>
+        {offers.isPending && <p role="status">{t("Ø¬Ø§Ø±Ù ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø¹Ø±ÙˆØ¶â€¦", "Loading offersâ€¦")}</p>}
+        <FormError message={offers.isError || add.isError || shopping && cart.isError
+            ? normalizeApiError(offers.error || add.error || cart.error).message : null} />
+        {offers.isSuccess && !offers.data.data.length && <p>{t("Ù„Ø§ ØªÙˆØ¬Ø¯ Ø¹Ø±ÙˆØ¶ Ù…ØªØ§Ø­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹.", "No offers are currently available.")}</p>}
+        {offers.data?.data.length > 0 && <ul className="account-stack">{offers.data.data.map((offer) => (
+            <li className="flex flex-wrap items-center gap-4" key={offer.public_id}>
+                <span>{offer.seller_name || offer.seller_legal_name} Â· {arabic ? offer.name_ar : offer.name_en}</span>
+                <strong>{formatMinor(offer.unit_price_minor, offer.currency, offer.decimal_places, language)}</strong>
+                {shopping && (cart.data?.some((line) => line.listing_public_id === offer.public_id) ?
+                    <Link className="auth-link" to="/customer/cart">{t("ÙÙŠ Ø§Ù„Ø³Ù„Ø©", "In your cart")}</Link> :
+                    <button type="button" className="account-secondary" disabled={!cart.isSuccess || add.isPending}
+                        onClick={() => add.mutate({ customer: scope, listing: offer.public_id })}>
+                        {t("Ø£Ø¶Ù Ù„Ù„Ø³Ù„Ø©", "Add to cart")}
+                    </button>)}
+            </li>
+        ))}</ul>}
+        {!shopping && offers.data?.data.length > 0 && <Link className="auth-link" to="/workspaces">
+            {t("Ø§Ø®ØªØ± Ù…Ø³Ø§Ø­Ø© Ø¹Ù…ÙŠÙ„ Ù„Ù„ØªØ³ÙˆÙ‚", "Choose a customer workspace to shop")}
+        </Link>}
+        <Pagination meta={offers.data?.meta} onChange={setPage} />
+    </section>;
+}
+
+
+========== frontend\src\pages\auth\LegalConsentPage.jsx ==========
+import { useState } from "react";
+import {
+    useQuery,
+    useQueryClient,
+} from "@tanstack/react-query";
+
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { FileCheck, LogOut } from "lucide-react";
+
+import legalService from "../../services/legalService";
+import { useAuthStore } from "../../stores/authStore";
+import FormError from "../../components/common/FormError";
+import PageLoader from "../../components/common/PageLoader";
+import AuthSubmit from "../../components/auth/AuthSubmit";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+export default function LegalConsentPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+    const language = ar ? "ar" : "en";
+
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
+
+    const [accepted, setAccepted] = useState({});
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const query = useQuery({
+        queryKey: ["legal", "consent-page", user?.id, language],
+
+        queryFn: async () => {
+            const pending = await legalService.pending();
+            const current = await legalService.policies(language);
+
+            if (
+                !Array.isArray(pending?.policies) ||
+                !Array.isArray(current)
+            ) {
+                throw new Error("Invalid legal policies response.");
+            }
+
+            return pending.policies.map((item) => {
+                const policy = current.find(
+                    (entry) =>
+                        entry.public_id === item.public_id
+                );
+
+                if (!policy) {
+                    throw new Error(
+                        "Policy version changed or is unavailable."
+                    );
+                }
+
+                return policy;
+            });
+        },
+
+        retry: false,
+        staleTime: 0,
+    });
+
+    const policies = query.data || [];
+
+    const allAccepted = policies.every(
+        (policy) =>
+            accepted[policy.public_id] ===
+            `${policy.language}:${policy.content_checksum}`
+    );
+
+    async function submit(event) {
+        event.preventDefault();
+
+        if (loading || !allAccepted) return;
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            for (const policy of policies) {
+                await legalService.record(policy.public_id, {
+                    language: policy.language,
+                    decision: "accepted",
+                    content_checksum: policy.content_checksum,
+                });
+            }
+
+            const remaining = await legalService.pending();
+
+            await queryClient.invalidateQueries({
+                queryKey: ["legal", "pending"],
+            });
+
+            if (remaining.requires_action === false) {
+                navigate("/workspaces", { replace: true });
+            } else {
+                await query.refetch();
+            }
+        } catch (failure) {
+            setError(normalizeApiError(failure));
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    async function signOut() {
+        setLoading(true);
+
+        try {
+            await logout();
+            queryClient.clear();
+
+            navigate("/auth/login", { replace: true });
+        } catch (failure) {
+            setError(normalizeApiError(failure));
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    if (query.isPending) {
+        return <PageLoader />;
+    }
+
+    return (
+        <main className="min-h-screen bg-khadra-cream p-6 md:p-12">
+            <section className="max-w-3xl mx-auto bg-white border border-gray-200 rounded-3xl p-6 md:p-10">
+                <FileCheck
+                    size={44}
+                    className="text-green-700 mb-5"
+                />
+
+                <h1 className="auth-title">
+                    {ar ? "Ø§Ù„Ø³ÙŠØ§Ø³Ø§Øª ÙˆØ§Ù„Ù…ÙˆØ§ÙÙ‚Ø§Øª" : "Policies and consent"}
+                </h1>
+
+                <p className="auth-description">
+                    {ar
+                        ? "Ø±Ø§Ø¬Ø¹ Ø§Ù„Ø³ÙŠØ§Ø³Ø§Øª Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø© Ù‚Ø¨Ù„ Ø§Ù„Ù…ØªØ§Ø¨Ø¹Ø©."
+                        : "Review the required policies before continuing."}
+                </p>
+
+                <FormError
+                    message={
+                        error?.message ||
+                        (query.isError
+                            ? normalizeApiError(query.error).message
+                            : null)
+                    }
+                />
+
+                {query.isError ? (
+                    <button
+                        type="button"
+                        className="auth-link my-4"
+                        onClick={() => query.refetch()}
+                    >
+                        {ar ? "Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©" : "Retry"}
+                    </button>
+                ) : (
+                    <form className="auth-form" onSubmit={submit}>
+                        {policies.map((policy) => (
+                            <article
+                                key={policy.public_id}
+                                className="auth-policy"
+                            >
+                                <h2 className="font-bold text-lg">
+                                    {policy.title}
+                                </h2>
+
+                                <p className="text-xs text-gray-500">
+                                    {ar ? "Ø§Ù„Ø¥ØµØ¯Ø§Ø±: " : "Version: "}
+                                    {policy.version}
+                                </p>
+
+                                <div className="auth-policy-content">
+                                    {policy.content}
+                                </div>
+
+                                <label className="flex items-start gap-3 text-sm">
+                                    <input
+                                        type="checkbox"
+                                        required
+                                        disabled={loading}
+                                        checked={
+                                            accepted[policy.public_id] ===
+                                            `${policy.language}:${policy.content_checksum}`
+                                        }
+                                        onChange={(event) =>
+                                            setAccepted((previous) => ({
+                                                ...previous,
+                                                [policy.public_id]:
+                                                    event.target.checked
+                                                        ? `${policy.language}:${policy.content_checksum}`
+                                                        : null,
+                                            }))
+                                        }
+                                    />
+
+                                    {ar
+                                        ? "Ù‚Ø±Ø£Øª Ø§Ù„Ø³ÙŠØ§Ø³Ø© ÙˆØ£ÙˆØ§ÙÙ‚ Ø¹Ù„ÙŠÙ‡Ø§."
+                                        : "I have read and accept this policy."}
+                                </label>
+                            </article>
+                        ))}
+
+                        <AuthSubmit
+                            loading={loading}
+                            disabled={!allAccepted}
+                        >
+                            {ar ? "Ø§Ù„Ù…ÙˆØ§ÙÙ‚Ø© ÙˆØ§Ù„Ù…ØªØ§Ø¨Ø¹Ø©" : "Accept and continue"}
+                        </AuthSubmit>
+                    </form>
+                )}
+
+                <button
+                    type="button"
+                    disabled={loading}
+                    onClick={signOut}
+                    className="flex items-center justify-center gap-2 w-full mt-6 text-red-700 text-sm"
+                >
+                    <LogOut size={18} />
+
+                    {ar ? "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬" : "Sign out"}
+                </button>
+            </section>
+        </main>
+    );
+}
+
+========== frontend\src\pages\auth\WorkspaceSelectionPage.jsx ==========
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+
+import {
+    ShoppingBag,
+    Handshake,
+    BriefcaseBusiness,
+    ShieldCheck,
+    ArrowRight,
+    LoaderCircle,
+    LogOut,
+} from "lucide-react";
+
+import { useAuthStore } from "../../stores/authStore";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+
+import FormError from "../../components/common/FormError";
+import LanguageSwitcher from "../../components/common/LanguageSwitcher";
+
+import { normalizeApiError } from "../../utils/apiErrors";
+import {
+    validWorkspaceType,
+    verifiedWorkspace,
+    workspaceDestination,
+} from "../../utils/workspaceAccessRules";
+
+import "../../styles/account.css";
+
+const types = {
+    customer: {
+        icon: ShoppingBag,
+        ar: "Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¹Ù…ÙŠÙ„",
+        en: "Customer",
+    },
+    partner: {
+        icon: Handshake,
+        ar: "Ø­Ø³Ø§Ø¨ Ø§Ù„Ø´Ø±ÙŠÙƒ",
+        en: "Partner",
+    },
+    employee: {
+        icon: BriefcaseBusiness,
+        ar: "Ù…Ø³Ø§Ø­Ø© Ø§Ù„Ù…ÙˆØ¸Ù",
+        en: "Employee",
+    },
+    admin: {
+        icon: ShieldCheck,
+        ar: "Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©",
+        en: "Administration",
+    },
+};
+
+export default function WorkspaceSelectionPage() {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const returnTo = location.state?.returnTo;
+    const requestedType = location.state?.workspaceType;
+    const queryClient = useQueryClient();
+
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
+
+    const workspaces = useWorkspaceStore(
+        (state) => state.workspaces
+    );
+
+    const load = useWorkspaceStore(
+        (state) => state.loadWorkspaces
+    );
+
+    const select = useWorkspaceStore(
+        (state) => state.selectWorkspace
+    );
+
+    const loading = useWorkspaceStore(
+        (state) => state.loading
+    );
+
+    const error = useWorkspaceStore(
+        (state) => state.error
+    );
+
+    const [actionError, setActionError] = useState(null);
+    const [signingOut, setSigningOut] = useState(false);
+    const [initializing, setInitializing] = useState(true);
+
+        // KHADRA_AUTO_WORKSPACE_V2
+
+    useEffect(() => {
+        let cancelled = false;
+
+        async function initializeWorkspaces() {
+            try {
+                const available = await load();
+
+                if (
+                    cancelled ||
+                    useAuthStore.getState().status !== "authenticated"
+                ) {
+                    return;
+                }
+
+                if (!Array.isArray(available)) {
+                    throw new Error("Invalid workspace response.");
+                }
+
+                const eligible = available.filter(
+                    workspace => validWorkspaceType(workspace.type)
+                );
+
+                const candidates = requestedType
+                    ? eligible.filter(
+                        workspace => workspace.type === requestedType
+                    )
+                    : eligible;
+
+                const current =
+                    useWorkspaceStore.getState().activeWorkspace;
+
+                // Keep manual workspace switching available.
+                if (current && !requestedType) {
+                    return;
+                }
+
+                if (candidates.length !== 1) {
+                    return;
+                }
+
+                const candidate = candidates[0];
+
+                if (candidate.operational !== true) {
+                    return;
+                }
+                const selected = await select(candidate.key);
+
+                if (
+                    cancelled ||
+                    useAuthStore.getState().status !== "authenticated"
+                ) {
+                    return;
+                }
+
+                if (!verifiedWorkspace(candidate, selected)) {
+                    throw new Error(
+                        "Workspace could not be verified. Select it again."
+                    );
+                }
+
+                navigate(
+                    workspaceDestination(selected, returnTo),
+                    { replace: true }
+                );
+            } catch (failure) {
+                if (!cancelled) {
+                    setActionError(normalizeApiError(failure));
+                }
+            } finally {
+                if (!cancelled) {
+                    setInitializing(false);
+                }
+            }
+        }
+
+        initializeWorkspaces();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [load, select, navigate, returnTo, requestedType]);
+
+    async function open(key) {
+        if (loading || signingOut || initializing) return;
+
+        setActionError(null);
+
+        try {
+            const candidate = workspaces.find(
+                item => item.key === key
+            );
+
+            if (!candidate || !validWorkspaceType(candidate.type)) {
+                throw new Error("Invalid workspace.");
+            }
+
+            const workspace = await select(key);
+
+            if (
+                useAuthStore.getState().status !== "authenticated"
+            ) {
+                return;
+            }
+
+            if (
+                !workspace ||
+                workspace.key !== candidate.key ||
+                workspace.type !== candidate.type
+            ) {
+                throw new Error(
+                    "Workspace could not be verified. Please retry."
+                );
+            }
+
+            navigate(
+                workspaceDestination(workspace, returnTo),
+                { replace: true }
+            );
+        } catch (failure) {
+            setActionError(normalizeApiError(failure));
+        }
+    }
+
+    async function signOut() {
+        if (signingOut || loading) return;
+
+        setSigningOut(true);
+        setActionError(null);
+
+        try {
+            await logout();
+
+            queryClient.clear();
+
+            navigate("/auth/login", {
+                replace: true,
+            });
+        } catch (failure) {
+            setActionError(normalizeApiError(failure));
+        } finally {
+            setSigningOut(false);
+        }
+    }
+
+    if (initializing) {
+        return (
+            <main
+                className="min-h-screen bg-khadra-cream flex items-center justify-center"
+                aria-busy="true"
+            >
+                <div className="flex flex-col items-center gap-4 text-green-800"
+                    role="status">
+                    <LoaderCircle
+                        size={38}
+                        className="animate-spin"
+                        aria-hidden="true"
+                    />
+                    <p className="font-medium">
+                        {t(
+                            "Ø¬Ø§Ø± ØªØ¬Ù‡ÙŠØ² Ø­Ø³Ø§Ø¨Ùƒ...",
+                            "Preparing your account..."
+                        )}
+                    </p>
+                </div>
+            </main>
+        );
+    }
+
+    return (
+        <main className="min-h-screen bg-khadra-cream p-6 md:p-12">
+            <div className="mx-auto max-w-5xl">
+
+                {/* Header */}
+
+                <header className="flex flex-wrap items-center justify-between gap-4 mb-12">
+                    <div>
+                        <h1 className="text-2xl font-bold text-khadra-forest">
+                            KHADRA â€” Ø®Ø¶Ø±Ø§Ø¡
+                        </h1>
+
+                        <p className="text-gray-500">
+                            {t("Ù…Ø±Ø­Ø¨Ø§Ù‹ØŒ ", "Welcome, ")}
+                            {user?.name}
+                        </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-5">
+                        <LanguageSwitcher />
+
+                        <button
+                            type="button"
+                            onClick={signOut}
+                            disabled={signingOut || loading}
+                            className="flex items-center gap-2 text-red-700"
+                        >
+                            <LogOut size={18} />
+
+                            {signingOut
+                                ? t(
+                                    "Ø¬Ø§Ø±ÙŠ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬...",
+                                    "Signing out..."
+                                )
+                                : t(
+                                    "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø®Ø±ÙˆØ¬",
+                                    "Sign out"
+                                )}
+                        </button>
+                    </div>
+                </header>
+
+                {/* Workspace heading */}
+
+                <h2 className="text-3xl font-bold mb-3">
+                    {t(
+                        "Ø§Ø®ØªØ± Ù…Ø³Ø§Ø­Ø© Ø§Ù„Ø¹Ù…Ù„",
+                        "Select your workspace"
+                    )}
+                </h2>
+
+                <p className="text-gray-500 mb-8">
+                    {t(
+                        "Ø§Ø®ØªØ± Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø°ÙŠ ØªØ±ÙŠØ¯ Ø§Ù„Ø¹Ù…Ù„ Ù…Ù† Ø®Ù„Ø§Ù„Ù‡.",
+                        "Choose the account you want to work with."
+                    )}
+                </p>
+
+                <FormError
+                    message={
+                        actionError?.message ||
+                        error?.message
+                    }
+                />
+
+                {/* Loading */}
+
+                {loading && (
+                    <div
+                        className="flex justify-center p-10"
+                        role="status"
+                        aria-label={t(
+                            "Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„",
+                            "Loading"
+                        )}
+                    >
+                        <LoaderCircle
+                            size={32}
+                            className="animate-spin text-green-700"
+                        />
+                    </div>
+                )}
+
+                {/* Retry */}
+
+                {!loading && error && (
+                    <button
+                        type="button"
+                        className="auth-link my-4"
+                        onClick={() =>
+                            load().catch(() => {})
+                        }
+                    >
+                        {t(
+                            "Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©",
+                            "Retry"
+                        )}
+                    </button>
+                )}
+
+                {/* Empty state */}
+
+                {!loading &&
+                    !error &&
+                    workspaces.length === 0 && (
+                        <div className="bg-white rounded-2xl p-8 border border-gray-200">
+                            {t(
+                                "Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø³Ø§Ø­Ø§Øª Ø¹Ù…Ù„ Ù…ØªØ§Ø­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹. ØªØ­Ù‚Ù‚ Ù…Ù† Ø­Ø§Ù„Ø© Ø­Ø³Ø§Ø¨Ùƒ.",
+                                "No workspaces are available. Check your account status."
+                            )}
+                        </div>
+                    )}
+
+                {/* Available workspaces */}
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
+                    {workspaces.map((workspace) => {
+                        const type = types[workspace.type];
+
+                        if (!type) return null;
+
+                        const Icon = type.icon;
+
+                        const operational =
+                            workspace.operational === true;
+
+                        const requiresSecurity =
+                            workspace.type === "admin" &&
+                            !operational;
+
+                        return (
+                            <button
+                                type="button"
+                                key={workspace.key}
+                                disabled={loading || signingOut}
+                                onClick={() =>
+                                    open(workspace.key)
+                                }
+                                className="text-start bg-white border border-gray-200 rounded-2xl p-6 hover:border-green-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                            >
+                                <div className="w-14 h-14 rounded-xl bg-green-50 flex items-center justify-center text-green-700 mb-5">
+                                    <Icon size={28} />
+                                </div>
+
+                                <h3 className="text-xl font-bold mb-2">
+                                    {ar ? type.ar : type.en}
+                                </h3>
+
+                                <p className="text-sm text-gray-500">
+                                    {workspace.name ||
+                                        workspace.reference ||
+                                        workspace.key}
+                                </p>
+
+                                {requiresSecurity && (
+                                    <div className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+                                        {t(
+                                            "ÙŠØ¬Ø¨ Ø§Ø³ØªÙƒÙ…Ø§Ù„ Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø£Ù…Ø§Ù† Ù‚Ø¨Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ù„ÙˆØ­Ø© Ø§Ù„Ø¥Ø¯Ø§Ø±Ø©.",
+                                            "Complete security settings before accessing administration."
+                                        )}
+                                    </div>
+                                )}
+
+                                <div className="flex items-center justify-between border-t border-gray-100 mt-5 pt-4">
+                                    <span
+                                        className={
+                                            operational
+                                                ? "text-green-700 text-sm"
+                                                : "text-amber-700 text-sm"
+                                        }
+                                    >
+                                        {operational
+                                            ? t(
+                                                "Ø¬Ø§Ù‡Ø² Ù„Ù„Ø¹Ù…Ù„",
+                                                "Operational"
+                                            )
+                                            : t(
+                                                "ÙˆØµÙˆÙ„ Ù…Ø­Ø¯ÙˆØ¯",
+                                                "Limited access"
+                                            )}
+                                    </span>
+
+                                    <ArrowRight
+                                        size={20}
+                                        className={
+                                            ar ? "rotate-180" : ""
+                                        }
+                                    />
+                                </div>
+                            </button>
+                        );
+                    })}
+                </div>
+
+            </div>
+        </main>
+    );
+}
+
+========== frontend\src\pages\partner\PartnerRegistrationPage.jsx ==========
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate, Link } from "react-router-dom";
+
+import {
+    Sprout,
+    Truck,
+    Trees,
+    Wrench,
+    Store,
+    GraduationCap,
+    CheckCircle2,
+    Building2,
+} from "lucide-react";
+
+import partnerService, {
+    partnerActivities,
+} from "../../services/partnerService";
+
+import { normalizeApiError } from "../../utils/apiErrors";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+
+import "../../styles/onboarding.css";
+
+const icons = {
+    supplier: Truck,
+    nursery: Trees,
+    service_provider: Wrench,
+    marketplace_seller: Store,
+    agricultural_expert: GraduationCap,
+};
+
+const descriptions = {
+    supplier: {
+        ar: "ØªÙˆØ±ÙŠØ¯ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª ÙˆØ§Ù„Ù…Ø³ØªÙ„Ø²Ù…Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©.",
+        en: "Supply agricultural products and materials.",
+    },
+
+    nursery: {
+        ar: "Ø¥Ù†ØªØ§Ø¬ ÙˆØ¨ÙŠØ¹ Ø§Ù„Ù†Ø¨Ø§ØªØ§Øª ÙˆØ§Ù„Ø£Ø´Ø¬Ø§Ø± ÙˆØ§Ù„Ø´ØªÙ„Ø§Øª.",
+        en: "Produce and sell plants, trees and seedlings.",
+    },
+
+    service_provider: {
+        ar: "ØªÙ‚Ø¯ÙŠÙ… Ø§Ù„Ø®Ø¯Ù…Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ© ÙˆØ§Ù„ØµÙŠØ§Ù†Ø© ÙˆØ§Ù„ØªÙ†ÙÙŠØ°.",
+        en: "Provide agricultural and maintenance services.",
+    },
+
+    marketplace_seller: {
+        ar: "Ø¹Ø±Ø¶ ÙˆØ¨ÙŠØ¹ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª Ø¹Ø¨Ø± Ø§Ù„Ø³ÙˆÙ‚ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ.",
+        en: "List and sell products through the marketplace.",
+    },
+
+    agricultural_expert: {
+        ar: "ØªÙ‚Ø¯ÙŠÙ… Ø§Ù„Ø§Ø³ØªØ´Ø§Ø±Ø§Øª ÙˆØ§Ù„Ø®Ø¨Ø±Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©.",
+        en: "Provide agricultural expertise and consultations.",
+    },
+};
+
+export default function PartnerRegistrationPage() {
+    const { i18n } = useTranslation();
+    const navigate = useNavigate();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const [activities, setActivities] = useState([]);
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+    const [registered, setRegistered] = useState(false);
+
+    function toggleActivity(code) {
+        setActivities((previous) =>
+            previous.includes(code)
+                ? previous.filter((item) => item !== code)
+                : [...previous, code]
+        );
+
+        setError("");
+    }
+
+    async function submit(event) {
+        event.preventDefault();
+
+        if (busy || registered) return;
+
+        if (!activities.length) {
+            setError(t(
+                "Ø§Ø®ØªØ± Ù†Ø´Ø§Ø·Ø§Ù‹ ÙˆØ§Ø­Ø¯Ø§Ù‹ Ø¹Ù„Ù‰ Ø§Ù„Ø£Ù‚Ù„.",
+                "Select at least one activity."
+            ));
+
+            return;
+        }
+
+        setBusy(true);
+        setError("");
+
+        try {
+            await partnerService.register({
+                activities,
+            });
+
+            setRegistered(true);
+
+            useWorkspaceStore.getState().clear();
+        } catch (exception) {
+            const normalized = normalizeApiError(exception);
+
+            const messages = Object.values(
+                normalized.errors || {}
+            ).flat();
+
+            setError(
+                messages.length
+                    ? messages.join(" â€” ")
+                    : normalized.message
+            );
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    if (registered) {
+        return (
+            <section className="account-panel onboarding-success">
+                <CheckCircle2 size={58} />
+
+                <h2>
+                    {t(
+                        "ØªÙ… ØªØ³Ø¬ÙŠÙ„ Ø·Ù„Ø¨ Ø§Ù„Ø´Ø±Ø§ÙƒØ©",
+                        "Partner registration completed"
+                    )}
+                </h2>
+
+                <p>
+                    {t(
+                        "ÙŠÙ…ÙƒÙ†Ùƒ Ø§Ù„Ø§Ù†ØªÙ‚Ø§Ù„ Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø­Ø© Ø¹Ù…Ù„ Ø§Ù„Ø´Ø±ÙŠÙƒ ÙˆØ§Ø³ØªÙƒÙ…Ø§Ù„ Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„ØªØ­Ù‚Ù‚ ÙˆØ§Ù„Ù…ÙˆØ§ÙÙ‚Ø© Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©.",
+                        "You can access your partner workspace and complete the required verification and approval procedures."
+                    )}
+                </p>
+
+                <button
+                    className="account-primary"
+                    onClick={() =>
+                        navigate("/workspaces", {
+                            replace: true,
+                        })
+                    }
+                >
+                    {t("Ù…Ø³Ø§Ø­Ø§Øª Ø§Ù„Ø¹Ù…Ù„", "Workspaces")}
+                </button>
+            </section>
+        );
+    }
+
+    return (
+        <section className="account-panel">
+            <div className="account-panel-heading">
+                <Sprout size={28} />
+
+                <div>
+                    <h2>
+                        {t("Ø§Ù†Ø¶Ù… ÙƒØ´Ø±ÙŠÙƒ", "Become a partner")}
+                    </h2>
+
+                    <p>
+                        {t(
+                            "Ø§Ø®ØªØ± Ø§Ù„Ø£Ù†Ø´Ø·Ø© Ø§Ù„ØªÙŠ ØªØ±ØºØ¨ Ø¨Ù…Ù…Ø§Ø±Ø³ØªÙ‡Ø§ Ø¹Ø¨Ø± Ø®Ø¶Ø±Ø§Ø¡.",
+                            "Choose the activities you want to perform through Khadra."
+                        )}
+                    </p>
+                </div>
+            </div>
+
+            <form className="account-form" onSubmit={submit}>
+                {error && (
+                    <div className="account-error" role="alert">
+                        {error}
+                    </div>
+                )}
+
+                <div className="onboarding-activities">
+                    {partnerActivities.map((activity) => {
+                        const Icon = icons[activity.code];
+                        const selected =
+                            activities.includes(activity.code);
+
+                        return (
+                            <label
+                                key={activity.code}
+                                className={
+                                    `onboarding-activity ${
+                                        selected ? "selected" : ""
+                                    }`
+                                }
+                            >
+                                <div className="onboarding-icon">
+                                    <Icon size={25} />
+                                </div>
+
+                                <div className="onboarding-activity-text">
+                                    <strong>
+                                        {ar ? activity.ar : activity.en}
+                                    </strong>
+
+                                    <p>
+                                        {ar
+                                            ? descriptions[activity.code].ar
+                                            : descriptions[activity.code].en}
+                                    </p>
+                                </div>
+
+                                <input
+                                    type="checkbox"
+                                    checked={selected}
+                                    disabled={busy}
+                                    onChange={() =>
+                                        toggleActivity(activity.code)
+                                    }
+                                />
+                            </label>
+                        );
+                    })}
+                </div>
+
+                <div className="account-notice">
+                    {t(
+                        "Ø§Ù„ØªØ³Ø¬ÙŠÙ„ Ù„Ø§ ÙŠØ¹Ù†ÙŠ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø£Ù†Ø´Ø·Ø© Ù…Ø¨Ø§Ø´Ø±Ø©. ØªØ®Ø¶Ø¹ Ø§Ù„Ø£Ù†Ø´Ø·Ø© Ù„Ù„ØªØ­Ù‚Ù‚ ÙˆØ§Ù„Ù…ÙˆØ§ÙÙ‚Ø© ÙˆØ§Ù„ØªØ±Ø§Ø®ÙŠØµ Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©.",
+                        "Registration does not activate activities automatically. Verification, approval and applicable licenses are required."
+                    )}
+                </div>
+
+                <button
+                    className="account-primary"
+                    disabled={busy || !activities.length}
+                >
+                    {busy
+                        ? t("Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ³Ø¬ÙŠÙ„...", "Registering...")
+                        : t("ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø´Ø±Ø§ÙƒØ©", "Register partnership")}
+                </button>
+
+                <Link
+                    to="/account/organizations"
+                    className="onboarding-company-link"
+                >
+                    <Building2 size={22} />
+
+                    {t(
+                        "Ù‡Ù„ ØªÙ…Ø«Ù„ Ø´Ø±ÙƒØ©ØŸ Ø³Ø¬Ù„ Ù…Ø¤Ø³Ø³Ø© Ø¨Ø¯Ù„Ø§Ù‹ Ù…Ù† Ø°Ù„Ùƒ.",
+                        "Representing a company? Register an organization instead."
+                    )}
+                </Link>
+            </form>
+        </section>
+    );
+}
+
+========== frontend\src\pages\public\CatalogPage.jsx ==========
+import ScientificProductIdentity from "../../components/agriculture/ScientificProductIdentity";
+import ScientificCatalogNotice from "../../components/agriculture/ScientificCatalogNotice";
+import {
+    scientificCatalogFilters,
+    preserveScientificFilters,
+    clearScientificFilters,
+} from "../../utils/scientificCatalog";
+import AgriculturalJourney from "../../components/agriculture/AgriculturalJourney";
+
+import { useQuery } from "@tanstack/react-query";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+    Leaf, Search, ShoppingCart, UserRound,
+    ArrowRight, Sprout, Package, ArrowLeft
+} from "lucide-react";
+import LanguageSwitcher from "../../components/common/LanguageSwitcher";
+import Pagination from "../../components/common/Pagination";
+import ProductOffers from "../../components/marketplace/ProductOffers";
+import { useAuthStore } from "../../stores/authStore";
+import api from "../../services/api";
+import "../../styles/account.css";
+import "../../styles/onboarding.css";
+import "../../styles/marketplace.css";
+
+function ProductImage() {
+    return (
+        <div className="km-product-image">
+            <Sprout size={72} strokeWidth={1.2} />
+        </div>
+    );
+}
+
+export default function CatalogPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+    const title = item => ar ? item.name_ar : item.name_en;
+
+    const user = useAuthStore(state => state.user);
+    const customer = user?.roles?.includes("customer");
+
+    const { slug } = useParams();
+    const [params, setParams] = useSearchParams();
+
+    /* KHADRA_CATEGORY_FILTER_V1 */
+    const category = params.get("category") ?? "";
+    const search = params.get("search") ?? "";
+
+    function changeCategory(value) {
+        setParams(previous => {
+            const next = new URLSearchParams(previous);
+
+            if (value) {
+                next.set("category", value);
+            } else {
+                next.delete("category");
+            }
+
+            next.delete("page");
+
+            return next;
+        });
+    }
+    const page = params.get("page") ?? "1";
+    const scientific = scientificCatalogFilters(params);
+
+    function setCatalogParams(value) {
+        setParams(previous => {
+            const result = typeof value === "function"
+                ? value(previous)
+                : value;
+
+            const next = preserveScientificFilters(
+                new URLSearchParams(result),
+                previous
+            );
+
+            if (category && !next.has("category")) {
+                next.set("category", category);
+            }
+
+            return next;
+        });
+    }
+
+
+    const query = useQuery({
+        queryKey: [
+            "public-catalog",
+            slug,
+            search,
+            page,
+            category,
+            scientific.species,
+            scientific.variety,
+            scientific.invalid,
+        ],
+        enabled: Boolean(slug) || !scientific.invalid,
+        queryFn: async () => {
+            const response = await api.get(
+                slug
+                    ? `/catalog/products/${encodeURIComponent(slug)}`
+                    : "/catalog/products",
+                {
+                    params: slug ? undefined : {
+                        search: search || undefined,
+                        category: category || undefined,
+                        species: scientific.species || undefined,
+                        variety: scientific.variety || undefined,
+                        page
+                    }
+                }
+            );
+
+            return response.data;
+        },
+        retry: (times, error) =>
+            !error.response && times < 2,
+    });
+
+    const categories = useQuery({
+        queryKey: ["marketplace-categories"],
+        queryFn: async () => {
+            const response = await api.get("/catalog/categories");
+            return response.data.data;
+        },
+        enabled: !slug,
+    });
+
+    const product = slug ? query.data?.data : null;
+    const products = slug ? [] : query.data?.data ?? [];
+    const BackIcon = ar ? ArrowRight : ArrowLeft;
+
+    return (
+        <div className="km-store" dir={ar ? "rtl" : "ltr"}>
+            <header className="km-header">
+                <div className="km-container km-header-inner">
+                    <Link to="/" className="km-brand">
+                        <Leaf size={32} />
+                        <span>KHADRA</span>
+                    </Link>
+
+                    <nav className="km-nav">
+                        <Link to="/catalog">
+                            {t("Ø§Ù„Ù…ØªØ¬Ø±", "Marketplace")}
+                        </Link>
+                        <Link to="/agricultural-services">
+                            {t("Ø§Ù„Ø®Ø¯Ù…Ø§Øª", "Services")}
+                        </Link>
+                        <Link to="/encyclopedia">
+                            {t("Ø§Ù„Ù…ÙˆØ³ÙˆØ¹Ø©", "Encyclopedia")}
+                        </Link>
+                    </nav>
+
+                    <div className="km-header-actions">
+                        <LanguageSwitcher />
+
+                        {(!user || customer) && (
+                            <Link
+                                to={customer ? "/customer/cart" : "/auth/login"}
+                                aria-label={t("Ø§Ù„Ø³Ù„Ø©", "Cart")}
+                            >
+                                <ShoppingCart size={23} />
+                            </Link>
+                        )}
+
+                        <Link
+                            to={user ? "/workspaces" : "/auth/login"}
+                            aria-label={
+                                user
+                                    ? t("Ø­Ø³Ø§Ø¨ÙŠ", "My account")
+                                    : t("ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„", "Sign in")
+                            }
+                        >
+                            <UserRound size={23} />
+                        </Link>
+                    </div>
+                </div>
+            </header>
+
+            <main className="km-container km-main">
+                {!slug && (
+                    <ScientificCatalogNotice
+                        filters={scientific}
+                        onClear={() => setParams(
+                            previous => clearScientificFilters(previous)
+                        )}
+                    />
+                )}
+
+                
+
+                {!slug && (
+                    <>
+                        <section className="km-hero">
+                            <span className="km-eyebrow">
+                                {t("Ø³ÙˆÙ‚ Ø®Ø¶Ø±Ø§Ø¡ Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠ", "Khadra Marketplace")}
+                            </span>
+
+                            <h1>
+                                {t(
+                                    "ÙƒÙ„ Ù…Ø§ ØªØ­ØªØ§Ø¬Ù‡ Ù„Ø­Ø¯ÙŠÙ‚ØªÙƒ",
+                                    "Everything your garden needs"
+                                )}
+                            </h1>
+
+                            <p>
+                                {t(
+                                    "Ø§ÙƒØªØ´Ù Ø§Ù„Ù†Ø¨Ø§ØªØ§Øª ÙˆØ§Ù„Ø£Ø´Ø¬Ø§Ø± ÙˆØ§Ù„Ø¨Ø°ÙˆØ± ÙˆØ§Ù„Ù…Ø³ØªÙ„Ø²Ù…Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©.",
+                                    "Discover plants, trees, seeds and agricultural supplies."
+                                )}
+                            </p>
+
+                            <form
+                                key={search}
+                                className="km-search"
+                                onSubmit={event => {
+                                    event.preventDefault();
+                                    const term = String(
+                                        new FormData(event.currentTarget)
+                                            .get("search") ?? ""
+                                    ).trim();
+
+                                    setCatalogParams(term ? { search: term } : {});
+                                }}
+                            >
+                                <Search size={22} />
+                                <input
+                                    name="search"
+                                    type="search"
+                                    maxLength={120}
+                                    defaultValue={search}
+                                    aria-label={t("Ø§Ø¨Ø­Ø« Ø¹Ù† Ù…Ù†ØªØ¬", "Find a product")}
+                                    placeholder={t("Ø§Ø¨Ø­Ø« Ø¹Ù† Ù…Ù†ØªØ¬...", "Search products...")}
+                                />
+                                <button type="submit">
+                                    {t("Ø¨Ø­Ø«", "Search")}
+                                </button>
+                            </form>
+                        </section>
+
+                        <section className="km-section">
+                            <h2>{t("Ø§Ù„ØªØµÙ†ÙŠÙØ§Øª", "Categories")}</h2>
+
+                            <div className="km-categories">
+    {[
+        {
+            slug: "",
+            name_ar: "Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª",
+            name_en: "All products"
+        },
+        ...(Array.isArray(categories.data)
+            ? categories.data
+            : [])
+    ].map(item => (
+        <button
+            type="button"
+            key={item.slug || "all"}
+            className="km-category"
+            aria-pressed={category === item.slug}
+            onClick={() => changeCategory(item.slug)}
+            style={{
+                cursor: "pointer",
+                pointerEvents: "auto",
+                border: "1px solid #d6e5d9",
+                background: category === item.slug
+                    ? "#216b45"
+                    : "#ffffff",
+                color: category === item.slug
+                    ? "#ffffff"
+                    : "#216b45",
+                fontWeight: 600,
+                padding: "10px 18px",
+                borderRadius: "24px"
+            }}
+        >
+            <Leaf size={15} />
+            {title(item)}
+        </button>
+    ))}
+</div>
+
+<p
+    role="status"
+    style={{
+        marginTop: "14px",
+        color: "#216b45",
+        fontWeight: 600
+    }}
+>
+    {query.isFetching
+        ? t("Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª...", "Loading products...")
+        : query.isSuccess
+            ? `${t("Ø¹Ø¯Ø¯ Ø§Ù„Ù†ØªØ§Ø¦Ø¬", "Results")}: ${query.data?.meta?.total ?? products.length}`
+            : ""}
+</p>
+                        </section>
+                    </>
+                )}
+
+                {slug && (
+                    <Link to="/catalog" className="km-back">
+                        <BackIcon size={20} />
+                        {t("Ø¬Ù…ÙŠØ¹ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª", "All products")}
+                    </Link>
+                )}
+
+                {query.isPending && query.fetchStatus !== "idle" && (
+                    <p role="status" className="km-message">
+                        {t("Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...", "Loading...")}
+                    </p>
+                )}
+
+                {query.isError && (
+                    <div role="alert" className="km-message">
+                        <p>
+                            {slug && query.error.response?.status === 404
+                                ? t("Ø§Ù„Ù…Ù†ØªØ¬ ØºÙŠØ± Ù…ØªØ§Ø­.", "Product unavailable.")
+                                : t("ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ù…ØªØ¬Ø±.", "Unable to load catalog.")}
+                        </p>
+                        <button onClick={() => query.refetch()}>
+                            {t("Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©", "Retry")}
+                        </button>
+                    </div>
+                )}
+
+                {!slug && query.isSuccess && (
+                    <section className="km-section">
+                        <div className="km-section-heading">
+                            <h2>{t("ØªØµÙØ­ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª", "Browse products")}</h2>
+                            {search && (
+                                <button onClick={() => setCatalogParams({})}>
+                                    {t("Ù…Ø³Ø­ Ø§Ù„Ø¨Ø­Ø«", "Clear search")}
+                                </button>
+                            )}
+                        </div>
+
+                        {products.length === 0 && (
+                            <p className="km-message">
+                                {t("Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†ØªØ¬Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø©.", "No matching products.")}
+                            </p>
+                        )}
+
+                        <div className="km-grid">
+                            {products.map(item => (
+                                <article className="km-card" key={item.public_id}>
+                                    <Link to={`/catalog/${encodeURIComponent(item.slug)}`} aria-label={`${t("Ø¹Ø±Ø¶ Ø§Ù„Ù…Ù†ØªØ¬", "View product")}: ${title(item)}`}>
+                                        <ProductImage />
+                                    </Link>
+
+                                    <div className="km-card-body">
+                                        <h3>
+    <Link to={`/catalog/${encodeURIComponent(item.slug)}`}>
+        {title(item)}
+    </Link>
+</h3>
+
+                                        <Link
+                                            className="km-card-button"
+                                            to={`/catalog/${encodeURIComponent(item.slug)}`}
+                                        >
+                                            {t("Ø¹Ø±Ø¶ Ø§Ù„ØªÙØ§ØµÙŠÙ„ ÙˆØ§Ù„Ø£Ø³Ø¹Ø§Ø±", "Details and prices")}
+                                            <BackIcon size={17} />
+                                        </Link>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <Pagination
+                            meta={query.data.meta}
+                            onChange={next => setCatalogParams(
+                                search
+                                    ? { search, page: String(next) }
+                                    : { page: String(next) }
+                            )}
+                        />
+                    </section>
+                )}
+
+                {product && (
+                    <>
+                        <article className="km-detail">
+                            <ProductImage />
+
+                            <div className="km-detail-content">
+                                <span className="km-eyebrow">
+                                    {t("Ù…Ù†ØªØ¬Ø§Øª Ø®Ø¶Ø±Ø§Ø¡", "Khadra products")}
+                                </span>
+
+                                <h1>{title(product)}</h1>
+
+                                <p>
+                                    {ar
+                                        ? product.description_ar
+                                        : product.description_en}
+                                </p>
+
+                                <ScientificProductIdentity
+                                    identity={product.plant_identity}
+                                />
+
+                                <h2>{t("Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ù…Ù†ØªØ¬", "Product variants")}</h2>
+
+                                <div className="km-variants">
+                                    {(product.variants ?? []).map(item => (
+                                        <div key={item.public_id}>
+                                            <Package size={19} />
+                                            {title(item)}
+                                            <bdi>{item.unit_symbol}</bdi>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </article>
+
+                        <section className="km-offers">
+                            <ProductOffers
+                                key={slug}
+                                slug={slug}
+                                language={i18n.language}
+                            />
+                        </section>
+                    </>
+                )}
+            
+                <AgriculturalJourney current="catalog" />
+</main>
+
+            <footer className="km-footer">
+                <Leaf size={24} />
+                <strong>KHADRA</strong>
+                <span>
+                    {t("Ù†Ø²Ø±Ø¹ Ù…Ø³ØªÙ‚Ø¨Ù„Ø§Ù‹ Ø£Ø®Ø¶Ø±", "Growing a greener future")}
+                </span>
+            </footer>
+        </div>
+    );
+}
+
+
+========== frontend\src\pages\public\OperationsCatalogPage.jsx ==========
+import OperationsPaymentWorkspace from "../../components/OperationsPaymentWorkspace";
+import CustomerEquipmentWorkspace from "../../components/CustomerEquipmentWorkspace";
+import WalletBalancePanel from "../../components/WalletBalancePanel";
+import { useState } from 'react';
+import { useAuthStore } from '../../stores/authStore';
+import SubscriptionHistoryPanel from '../../components/SubscriptionHistoryPanel';
+import SubscriptionEntitlementsPanel from '../../components/SubscriptionEntitlementsPanel';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { Tractor, CreditCard } from 'lucide-react';
+import { operationsService } from '../../services/operationsService';
+import { formatMinor } from '../../utils/invoiceMoney.js';
+
+export default function OperationsCatalogPage({ equipment = false }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const client = useQueryClient();
+    const user = useAuthStore(state => state.user);
+    const authStatus = useAuthStore(state => state.status);
+    const userId = authStatus === 'authenticated'
+        ? user?.id
+        : null;
+    const [page, setPage] = useState(1);
+    const [selected, setSelected] = useState(null);
+    const [start, setStart] = useState('');
+    const [end, setEnd] = useState('');
+    const [requestKey, setRequestKey] = useState(null);
+
+    const resource = equipment ? 'equipment' : 'plans';
+    const Icon = equipment ? Tractor : CreditCard;
+
+    const catalog = useQuery({
+        queryKey: ['operations-catalog', resource, page],
+        queryFn: () => operationsService.catalog(resource, page),
+    });
+
+    const mutation = useMutation({
+        mutationFn: payload => equipment
+            ? operationsService.rent(payload)
+            : operationsService.subscribe(payload),
+
+        onSuccess: () => {
+            client.invalidateQueries({
+                queryKey: ['my-operations'],
+            });
+
+            if (!equipment && userId) {
+                client.invalidateQueries({
+                    queryKey: ['subscription-history', userId],
+                });
+
+                client.invalidateQueries({
+                    queryKey: ['subscription-entitlements', userId],
+                });
+            }
+            setSelected(null);
+            setRequestKey(null);
+        },
+    });
+
+    function select(record) {
+        mutation.reset();
+        setSelected(record);
+        setRequestKey(crypto.randomUUID());
+        setStart('');
+        setEnd('');
+    }
+
+    function submit(event) {
+        event.preventDefault();
+
+        mutation.mutate(equipment ? {
+            equipment: selected.public_id,
+            starts_on: start,
+            ends_on: end,
+            request_key: requestKey,
+        } : {
+            plan: selected.public_id,
+            request_key: requestKey,
+        });
+    }
+
+    return (
+        <main className="mx-auto max-w-7xl space-y-8 p-6" dir={ar ? 'rtl' : 'ltr'}>
+            <header className="rounded-3xl bg-green-950 p-10 text-white">
+                <Icon size={48} />
+
+                <h1 className="mt-5 text-4xl font-bold">
+                    {equipment
+                        ? t('Agricultural equipment', 'Ø§Ù„Ù…Ø¹Ø¯Ø§Øª Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠØ©')
+                        : t('Membership plans', 'Ø®Ø·Ø· Ø§Ù„Ø§Ø´ØªØ±Ø§Ùƒ')}
+                </h1>
+
+                <p className="mt-3 text-green-100">
+                    {t(
+                        'Explore available options and submit your request.',
+                        'Ø§Ø³ØªØ¹Ø±Ø¶ Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ù…ØªØ§Ø­Ø© ÙˆØ£Ø±Ø³Ù„ Ø·Ù„Ø¨Ùƒ.'
+                    )}
+                </p>
+            </header>
+
+            {catalog.isPending && <p>{t('Loading...', 'Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...')}</p>}
+
+            {catalog.isError && (
+                <p role="alert">{t('Catalog unavailable.', 'ØªØ¹Ø°Ø± ØªØ­Ù…ÙŠÙ„ Ø§Ù„Ø®ÙŠØ§Ø±Ø§Øª.')}</p>
+            )}
+
+            {mutation.isSuccess && (
+                <p role="status" className="rounded-xl border p-4 text-green-700">
+                    {t(
+                        'Request submitted. Activation or confirmation is pending.',
+                        'ØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨ØŒ ÙˆØ¨Ø§Ù†ØªØ¸Ø§Ø± Ø§Ù„ØªÙØ¹ÙŠÙ„ Ø£Ùˆ Ø§Ù„ØªØ£ÙƒÙŠØ¯.'
+                    )}
+                </p>
+            )}
+
+            <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {(catalog.data?.data || []).map(record => (
+                    <article key={record.public_id} className="account-panel account-stack">
+                        <Icon size={30} className="text-green-700" />
+
+                        <h2 className="text-xl font-bold">
+                            {ar ? record.name_ar : record.name_en}
+                        </h2>
+
+                        <p className="text-2xl font-bold text-green-700">
+                            {formatMinor(
+                                equipment ? record.daily_rate_minor : record.price_minor,
+                                record.currency,
+                                record.currency_decimals
+                            )}
+                        </p>
+
+                        <p>
+                            {equipment
+                                ? t('Per day', 'Ù„ÙƒÙ„ ÙŠÙˆÙ…')
+                                : record.billing_interval}
+                        </p>
+
+                        <button
+                            className="account-primary"
+                            disabled={mutation.isPending}
+                            onClick={() => select(record)}
+                        >
+                            {equipment
+                                ? t('Request rental', 'Ø·Ù„Ø¨ Ø§Ø³ØªØ¦Ø¬Ø§Ø±')
+                                : t('Request subscription', 'Ø·Ù„Ø¨ Ø§Ø´ØªØ±Ø§Ùƒ')}
+                        </button>
+                    </article>
+                ))}
+            </section>
+
+            {catalog.isSuccess && !catalog.data?.data?.length && (
+                <p>{t('No options available yet.', 'Ù„Ø§ ØªÙˆØ¬Ø¯ Ø®ÙŠØ§Ø±Ø§Øª Ù…ØªØ§Ø­Ø© Ø­Ø§Ù„ÙŠØ§Ù‹.')}</p>
+            )}
+
+            {selected && (
+                <form className="account-panel account-stack" onSubmit={submit}>
+                    <h2 className="text-xl font-bold">
+                        {ar ? selected.name_ar : selected.name_en}
+                    </h2>
+
+                    {equipment && (
+                        <>
+                            <label>
+                                {t('Start date', 'ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¨Ø¯Ø§ÙŠØ©')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    value={start}
+                                    onChange={event => {
+                                        setStart(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+
+                            <label>
+                                {t('End date', 'ØªØ§Ø±ÙŠØ® Ø§Ù„Ù†Ù‡Ø§ÙŠØ©')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    min={start}
+                                    value={end}
+                                    onChange={event => {
+                                        setEnd(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+                        </>
+                    )}
+
+                    <p className="text-sm opacity-70">
+                        {t(
+                            'Paid requests cannot be activated until payment integration is available.',
+                            'Ø§Ù„Ø·Ù„Ø¨Ø§Øª Ø§Ù„Ù…Ø¯ÙÙˆØ¹Ø© Ù„Ø§ ÙŠÙ…ÙƒÙ† ØªÙØ¹ÙŠÙ„Ù‡Ø§ Ù‚Ø¨Ù„ Ø§Ø³ØªÙƒÙ…Ø§Ù„ Ø±Ø¨Ø· Ø§Ù„Ø¯ÙØ¹.'
+                        )}
+                    </p>
+
+                    {mutation.isError && (
+                        <p role="alert" className="text-red-700">
+                            {mutation.error?.response?.status === 401
+                                ? t('Please sign in first.', 'Ø³Ø¬Ù„ Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø£ÙˆÙ„Ø§Ù‹.')
+                                : mutation.error?.response?.data?.message ||
+                                    t('Request failed.', 'ØªØ¹Ø°Ø± Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨.')}
+                        </p>
+                    )}
+
+                    <button
+                        className="account-primary"
+                        disabled={mutation.isPending}
+                        type="submit"
+                    >
+                        {t('Submit request', 'Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø·Ù„Ø¨')}
+                    </button>
+                </form>
+            )}
+
+            <div className="flex justify-between">
+                <button
+                    className="account-secondary"
+                    disabled={page <= 1}
+                    onClick={() => setPage(page - 1)}
+                >
+                    {t('Previous', 'Ø§Ù„Ø³Ø§Ø¨Ù‚')}
+                </button>
+
+                <span>{page} / {catalog.data?.last_page || 1}</span>
+
+                <button
+                    className="account-secondary"
+                    disabled={page >= (catalog.data?.last_page || 1)}
+                    onClick={() => setPage(page + 1)}
+                >
+                    {t('Next', 'Ø§Ù„ØªØ§Ù„ÙŠ')}
+                </button>
+            </div>
+            {!equipment && userId && (
+                <div
+                    key={userId}
+                    className="space-y-6"
+                >
+                    <SubscriptionEntitlementsPanel
+                        userId={userId}
+                    />
+<WalletBalancePanel
+    key={userId}
+    userId={userId}
+    language={i18n.language}
+/>
+
+                    <SubscriptionHistoryPanel
+                        userId={userId}
+                    />
+                </div>
+            )}
+        
+            {equipment && userId && (
+                <CustomerEquipmentWorkspace
+                    key={userId}
+                    userId={userId}
+                    selectedEquipment={selected?.public_id}
+                />
+            )}
+
+            {userId && !equipment && (
+                <OperationsPaymentWorkspace
+                    key={`${userId}:subscriptions`}
+                    userId={userId}
+                    equipment={false}
+                    language={i18n.language}
+                />
+            )}
+</main>
+    );
+}
+
+========== frontend\src\routes\AppRouter.jsx ==========
+import AuthenticatedService from "../components/auth/AuthenticatedService";
+import AdminCatalogManagementPage from "../pages/admin/AdminCatalogManagementPage.jsx";
+import BusinessAccountGuard from "../components/auth/BusinessAccountGuard";
+import LandingPage from "../pages/public/LandingPage";
+import { lazy, Suspense } from "react";
+import {
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
+
+import SystemHealthPage from "../pages/public/SystemHealthPage";
+
+import AuthLayout from "../layouts/AuthLayout";
+import CustomerLayout from "../layouts/CustomerLayout";
+import PartnerLayout from "../layouts/PartnerLayout";
+import EmployeeLayout from "../layouts/EmployeeLayout";
+import AdminLayout from "../layouts/AdminLayout";
+
+import AccountLayout from "../components/account/AccountLayout";
+
+import GuestRoute from "../components/auth/GuestRoute";
+import ProtectedRoute from "../components/auth/ProtectedRoute";
+import LegalConsentGuard from "../components/auth/LegalConsentGuard";
+import PageLoader from "../components/common/PageLoader";
+
+import LoginPage from "../pages/auth/LoginPage";
+import RegisterPage from "../pages/auth/RegisterPage";
+import TwoFactorPage from "../pages/auth/TwoFactorPage";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import VerifyEmailPage from "../pages/auth/VerifyEmailPage";
+import WorkspaceSelectionPage from "../pages/auth/WorkspaceSelectionPage";
+import LegalConsentPage from "../pages/auth/LegalConsentPage";
+
+import AccountSettingsPage from "../pages/account/AccountSettingsPage";
+import ProfilePage from "../pages/account/ProfilePage";
+import SecurityPage from "../pages/account/SecurityPage";
+import PreferencesPage from "../pages/account/PreferencesPage";
+
+import OrganizationsPage from "../pages/organizations/OrganizationsPage";
+import AcceptInvitationPage from "../pages/organizations/AcceptInvitationPage";
+import { invitationPath } from "../utils/organizationInvitation";
+import OrganizationDetailsPage from "../pages/organizations/OrganizationDetailsPage";
+
+import PartnerRegistrationPage from "../pages/partner/PartnerRegistrationPage";
+
+import VerificationRequestsPage from "../pages/verification/VerificationRequestsPage";
+import VerificationDetailsPage from "../pages/verification/VerificationDetailsPage";
+
+import CustomerDashboard from "../pages/customer/CustomerDashboard";
+import PartnerDashboard from "../pages/partner/PartnerDashboard";
+import EmployeeDashboard from "../pages/employee/EmployeeDashboard";
+
+import ForbiddenPage from "../pages/errors/ForbiddenPage";
+import NotFoundPage from "../pages/errors/NotFoundPage";
+
+const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
+const AdminOrganizationsPage = lazy(() => import("../pages/admin/AdminOrganizationsPage"));
+const AdminPartnersPage = lazy(() => import("../pages/admin/AdminPartnersPage"));
+const AdminProductsPage = lazy(() => import("../pages/admin/AdminProductsPage"));
+const AdminVerificationsPage = lazy(() => import("../pages/admin/AdminVerificationsPage"));
+const PublicExpertDirectoryPage = lazy(() => import("../pages/public/PublicExpertDirectoryPage"));
+const AdminExpertsPage = lazy(() => import("../pages/admin/AdminExpertsPage"));
+const AdminUsersPage = lazy(() => import("../pages/admin/AdminUsersPage"));
+const AdminRolesPage = lazy(() => import("../pages/admin/AdminRolesPage"));
+const AdminAttendancePage = lazy(() => import("../pages/admin/AdminAttendancePage"));
+const AdminWorkforcePage = lazy(() => import("../pages/admin/AdminWorkforcePage"));
+const CatalogPage = lazy(() => import("../pages/public/CatalogPage"));
+const MarketplaceCartPage = lazy(() => import("../pages/customer/MarketplaceCartPage"));
+const SellerListingsPage = lazy(() => import("../pages/partner/SellerListingsPage"));
+const SellerFulfillmentPage = lazy(() => import("../pages/partner/SellerFulfillmentPage"));
+const SellerReturnsPage = lazy(() => import("../pages/partner/SellerReturnsPage"));
+const MarketplaceSettlementsPage = lazy(() => import("../pages/partner/MarketplaceSettlementsPage"));
+const MarketplaceJournalPage = lazy(() => import("../pages/admin/MarketplaceJournalPage"));
+const ProcurementPage = lazy(() => import("../pages/admin/ProcurementPage"));
+
+const AdminInventoryPage = lazy(() => import("../pages/admin/AdminInventoryPage"));
+
+const AdminAdvancedInventoryPage = lazy(() => import("../pages/admin/AdminAdvancedInventoryPage"));
+
+const AdminAgriculturePage = lazy(() => import('../pages/admin/AdminAgriculturePage'));
+
+const PlantEncyclopediaPage = lazy(() => import('../pages/public/PlantEncyclopediaPage'));
+
+const AgriculturalAiPage = lazy(() => import('../pages/public/AgriculturalAiPage'));
+const AdminAiPage = lazy(() => import('../pages/admin/AdminAiPage'));
+const MyGardenPage = lazy(() => import('../pages/public/MyGardenPage'));
+
+const AdminProjectsPage = lazy(() => import('../pages/admin/AdminProjectsPage'));
+
+const AdminFinancePage = lazy(() => import('../pages/admin/AdminFinancePage'));
+
+const AdminCommissionsPage = lazy(() => import('../pages/admin/AdminCommissionsPage'));
+
+const MarketplaceInvoicesPage = lazy(() => import('../pages/admin/MarketplaceInvoicesPage'));
+
+const AdminOperationsPage = lazy(() => import('../pages/admin/AdminOperationsPage'));
+const OperationsCatalogPage = lazy(() => import('../pages/public/OperationsCatalogPage'));
+const CustomerCarePage = lazy(() => import('../pages/admin/CustomerCarePage'));
+
+const AdminPlatformPage = lazy(() => import('../pages/admin/AdminPlatformPage'));
+const ContentCenterPage = lazy(() => import('../pages/public/ContentCenterPage'));
+const UnifiedFinancePage = lazy(() => import('../pages/admin/UnifiedFinancePage'));
+const AdminModuleCenterPage = lazy(() => import('../pages/admin/AdminModuleCenterPage'));
+const ServiceDirectoryPage = lazy(() => import('../pages/public/ServiceDirectoryPage'));
+
+const GrowingAdvisorPage = lazy(() => import('../pages/public/GrowingAdvisorPage'));
+const AgriculturalServicesPage = lazy(() => import('../pages/public/AgriculturalServicesPage'));
+const AdminAgriculturalOperationsPage = lazy(() => import('../pages/admin/AdminAgriculturalOperationsPage'));
+export default function AppRouter() {
+    return (
+        <Routes>
+    <Route path="/agricultural-services" element={<Suspense fallback={<PageLoader />}><AgriculturalServicesPage /></Suspense>} />
+    <Route path="/growing-advisor" element={<Suspense fallback={<PageLoader />}><GrowingAdvisorPage /></Suspense>} />
+    <Route path="/discover-services" element={<Suspense fallback={<PageLoader />}><ServiceDirectoryPage /></Suspense>} />
+    <Route path="/content-center" element={<Suspense fallback={<PageLoader />}><ContentCenterPage /></Suspense>} />
+    <Route path="/customer-support" element={<Suspense fallback={<PageLoader />}><AuthenticatedService><CustomerCarePage /></AuthenticatedService></Suspense>} />
+    <Route
+        path="/services-hub"
+        element={
+            <Suspense fallback={<PageLoader />}>
+                <ServicesHubPage />
+            </Suspense>
+        }
+    />
+    <Route path="/membership-plans" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage /></Suspense>} />
+    <Route path="/equipment-rentals" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage key="equipment" equipment /></Suspense>} />
+    <Route path="/my-garden" element={<Suspense fallback={<PageLoader />}><AuthenticatedService><MyGardenPage /></AuthenticatedService></Suspense>} />
+    <Route path="/agricultural-ai" element={<Suspense fallback={<PageLoader />}><AuthenticatedService><AgriculturalAiPage /></AuthenticatedService></Suspense>} />
+    <Route path="/experts" element={<PublicExpertDirectoryPage />} />
+                <Route path="/encyclopedia" element={<Suspense fallback={<PageLoader />}><PlantEncyclopediaPage /></Suspense>} />
+            <Route path="/catalog/:slug?" element={<Suspense fallback={<PageLoader />}><CatalogPage /></Suspense>} />
+            <Route
+                path="/"
+                element={<LandingPage />}
+            />
+
+            <Route
+                path="/system-health"
+                element={<SystemHealthPage />}
+            />
+
+            <Route element={<AuthLayout />}>
+                <Route path={invitationPath} element={<AcceptInvitationPage />} />
+            </Route>
+
+            <Route path="/auth" element={<AuthLayout />}>
+                <Route element={<GuestRoute />}>
+                    <Route path="login" element={<LoginPage />} />
+
+                    <Route path="register" element={<RegisterPage />} />
+
+                    <Route
+                        path="forgot-password"
+                        element={<ForgotPasswordPage />}
+                    />
+
+                    <Route
+                        path="reset-password"
+                        element={<ResetPasswordPage />}
+                    />
+
+                    <Route
+                        path="verify-email"
+                        element={<VerifyEmailPage />}
+                    />
+                </Route>
+
+                <Route
+                    path="two-factor"
+                    element={<TwoFactorPage />}
+                />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
+                <Route
+                    path="/legal/consents"
+                    element={<LegalConsentPage />}
+                />
+
+                <Route element={<LegalConsentGuard />}>
+                    <Route
+                        path="/workspaces"
+                        element={<WorkspaceSelectionPage />}
+                    />
+
+                    {/* Shared account management */}
+
+                    <Route
+                        path="/account"
+                        element={<AccountLayout />}
+                    >
+                        <Route
+                            index
+                            element={<AccountSettingsPage />}
+                        />
+
+                        <Route
+                            path="profile"
+                            element={<ProfilePage />}
+                        />
+
+                        <Route
+                            path="security"
+                            element={<SecurityPage />}
+                        />
+
+                        <Route
+                            path="preferences"
+                            element={<PreferencesPage />}
+                        />
+
+                        <Route
+                            path="organizations"
+                            element={<OrganizationsPage />}
+                        />
+
+                        <Route
+                            path="organizations/:publicId"
+                            element={<OrganizationDetailsPage />}
+                        />
+
+                        <Route element={<BusinessAccountGuard />}><Route
+                            path="partner"
+                            element={<PartnerRegistrationPage />}
+                        /></Route>
+
+                        <Route
+                            path="verification"
+                            element={<VerificationRequestsPage />}
+                        />
+
+                        <Route
+                            path="verification/:publicId"
+                            element={<VerificationDetailsPage />}
+                        />
+                    </Route>
+
+                    {/* Customer workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="customer" />
+                        }
+                    >
+                        <Route
+                            path="/customer"
+                            element={<CustomerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<CustomerDashboard />}
+                            />
+                            <Route path="cart" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                            <Route path="orders" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage history /></Suspense>} />
+                            <Route path="orders/:order" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Partner workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="partner" />
+                        }
+                    >
+                        <Route
+                            path="/partner"
+                            element={<PartnerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<PartnerDashboard />}
+                            />
+                            <Route path="listings" element={<Suspense fallback={<PageLoader />}><SellerListingsPage /></Suspense>} />
+                            <Route path="fulfillment/:order?" element={<Suspense fallback={<PageLoader />}><SellerFulfillmentPage /></Suspense>} />
+                            <Route path="returns" element={<Suspense fallback={<PageLoader />}><SellerReturnsPage /></Suspense>} />
+                            <Route path="settlements" element={<Suspense fallback={<PageLoader />}><MarketplaceSettlementsPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Employee workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="employee" />
+                        }
+                    >
+                        <Route
+                            path="/employee"
+                            element={<EmployeeLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<EmployeeDashboard />}
+                            />
+                        </Route>
+                    </Route>
+
+                    {/* Admin workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute
+                                workspaceType="admin"
+                                requireOperational
+                            />
+                        }
+                    >
+                        <Route
+                            path="/admin"
+                            element={
+                                <Suspense fallback={<PageLoader />}>
+                                    <AdminLayout />
+                                </Suspense>
+                            }
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<AdminDashboard />}
+                            />
+
+                            <Route
+                                path="users"
+                                element={<AdminUsersPage />}
+                            />
+
+                            <Route
+                                path="roles"
+                                element={<AdminRolesPage />}
+                            />
+
+                            <Route path="attendance" element={<AdminAttendancePage />} />
+                            <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProductsPage /></Suspense>} />
+                            <Route path="catalog-management" element={<Suspense fallback={<PageLoader />}><AdminCatalogManagementPage /></Suspense>} />
+    <Route path="nursery" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage nursery /></Suspense>} />
+    <Route path="agricultural-services" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage /></Suspense>} />
+    <Route path="unified-finance" element={<Suspense fallback={<PageLoader />}><UnifiedFinancePage /></Suspense>} />
+    <Route path="modules" element={<Suspense fallback={<PageLoader />}><AdminModuleCenterPage /></Suspense>} />
+                            <Route path="settlements" element={<MarketplaceSettlementsPage finance />} />
+                            <Route path="journal" element={<MarketplaceJournalPage />} />
+    <Route path="finance" element={<Suspense fallback={<PageLoader />}><AdminFinancePage /></Suspense>} />
+    <Route path="commissions" element={<Suspense fallback={<PageLoader />}><AdminCommissionsPage /></Suspense>} />
+    <Route path="invoices" element={<Suspense fallback={<PageLoader />}><MarketplaceInvoicesPage admin /></Suspense>} />
+    <Route path="operations" element={<Suspense fallback={<PageLoader />}><AdminOperationsPage /></Suspense>} />
+    <Route path="customer-care" element={<Suspense fallback={<PageLoader />}><CustomerCarePage admin /></Suspense>} />
+    <Route path="platform" element={<Suspense fallback={<PageLoader />}><AdminPlatformPage /></Suspense>} />
+                            <Route path="procurement" element={<ProcurementPage />} />
+                <Route path="agriculture" element={<AdminAgriculturePage />} />
+    <Route path="ai" element={<Suspense fallback={<PageLoader />}><AdminAiPage /></Suspense>} />
+<Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventoryPage /></Suspense>} />
+<Route path="advanced-inventory" element={<Suspense fallback={<PageLoader />}><AdminAdvancedInventoryPage /></Suspense>} />
+                            <Route path="teams" element={<AdminWorkforcePage key="teams" module="teams" />} />
+    <Route path="projects" element={<Suspense fallback={<PageLoader />}><AdminProjectsPage /></Suspense>} />
+                            <Route path="work-logs" element={<AdminWorkforcePage key="work_logs" module="work_logs" />} />
+
+                            <Route
+                                path="organizations"
+                                element={<AdminOrganizationsPage />}
+                            />
+
+                            <Route
+                                path="partners"
+                                element={<AdminPartnersPage />}
+                            />
+
+                            <Route
+                                path="verifications"
+                                element={<AdminVerificationsPage />}
+                            />
+
+                            <Route
+                                path="experts"
+                                element={<AdminExpertsPage />}
+                            />
+                        </Route>
+                    </Route>
+                </Route>
+            </Route>
+
+            <Route
+                path="/forbidden"
+                element={<ForbiddenPage />}
+            />
+
+            <Route
+                path="*"
+                element={<NotFoundPage />}
+            />
+        </Routes>
+    );
+}
+
+
+const ServicesHubPage = lazy(
+    () => import("../pages/public/ServicesHubPage")
+);
+
+========== frontend\src\services\api.js ==========
+import axios from "axios";
+
+export const API_ORIGIN = (
+    import.meta.env.VITE_API_URL || "http://localhost:8000"
+).replace(/\/+$/, "");
+
+export const http = axios.create({
+    baseURL: API_ORIGIN,
+    withCredentials: true,
+    withXSRFToken: true,
+    timeout: 30000,
+
+    headers: {
+        Accept: "application/json",
+        "X-Requested-With": "XMLHttpRequest",
+    },
+});
+
+const api = axios.create({
+    baseURL: `${API_ORIGIN}/api/v1`,
+    withCredentials: true,
+    withXSRFToken: true,
+    timeout: 30000,
+
+    headers: {
+        Accept: "application/json",
+        "X-Requested-With": "XMLHttpRequest",
+    },
+});
+
+api.interceptors.request.use((config) => {
+    const language =
+        document.documentElement.lang === "en" ? "en" : "ar";
+
+    config.headers.set("Accept-Language", language);
+
+    return config;
+});
+
+export { api };
+
+export default api;
+
+========== frontend\src\services\authService.js ==========
+import api from "./api";
+import initializeCsrf from "./csrfService";
+
+async function mutate(method, url, payload = {}) {
+    await initializeCsrf();
+
+    const response = await api.request({
+        method,
+        url,
+        data: payload,
+    });
+
+    return response.data;
+}
+
+export const authService = {
+    login(credentials) {
+        return mutate("post", "/auth/login", credentials);
+    },
+
+    async me() {
+        const response = await api.get("/auth/me");
+
+        return response.data;
+    },
+
+    logout() {
+        return mutate("post", "/auth/logout");
+    },
+
+    registerCustomer(payload) {
+        return mutate(
+            "post",
+            "/auth/register/customer",
+            payload
+        );
+    },
+
+    registerPartner(payload) {
+        return mutate(
+            "post",
+            "/auth/register/partner",
+            payload
+        );
+    },
+
+    challenge(payload) {
+        return mutate(
+            "post",
+            "/auth/two-factor/challenge",
+            payload
+        );
+    },
+
+    resendVerification(email) {
+        return mutate(
+            "post",
+            "/auth/email/resend",
+            { email }
+        );
+    },
+
+    forgotPassword(email) {
+        return mutate(
+            "post",
+            "/auth/forgot-password",
+            { email }
+        );
+    },
+
+    resetPassword(payload) {
+        return mutate(
+            "post",
+            "/auth/reset-password",
+            payload
+        );
+    },
+
+    changePassword(payload) {
+        return mutate(
+            "post",
+            "/auth/change-password",
+            payload
+        );
+    },
+
+    async twoFactorStatus() {
+        const response = await api.get(
+            "/auth/two-factor/status"
+        );
+
+        return response.data;
+    },
+
+    setupTwoFactor(payload) {
+        return mutate(
+            "post",
+            "/auth/two-factor/setup",
+            payload
+        );
+    },
+
+    confirmTwoFactor(payload) {
+        return mutate(
+            "post",
+            "/auth/two-factor/confirm",
+            payload
+        );
+    },
+
+    regenerateRecoveryCodes(payload) {
+        return mutate(
+            "post",
+            "/auth/two-factor/recovery-codes",
+            payload
+        );
+    },
+
+    disableTwoFactor(payload) {
+        return mutate(
+            "delete",
+            "/auth/two-factor",
+            payload
+        );
+    },
+};
+
+export default authService;
+
+========== frontend\src\services\installInterceptors.js ==========
+import api from "./api";
+import { useAuthStore } from "../stores/authStore";
+import { useWorkspaceStore } from "../stores/workspaceStore";
+
+let installed = false;
+
+export function installInterceptors() {
+    if (installed) {
+        return;
+    }
+
+    installed = true;
+
+    api.interceptors.request.use((config) => {
+        const workspace =
+            useWorkspaceStore.getState().activeWorkspace;
+
+        if (workspace?.key) {
+            config.headers.set(
+                "X-Workspace-Key",
+                workspace.key
+            );
+        }
+
+        return config;
+    });
+
+    api.interceptors.response.use(
+        (response) => response,
+
+        (error) => {
+            const status = error?.response?.status;
+            const url = error?.config?.url ?? "";
+
+            const authenticationEndpoint =
+                url.startsWith("/auth/login") ||
+                url.startsWith("/auth/two-factor/challenge");
+
+            if (status === 401 && !authenticationEndpoint) {
+                const auth = useAuthStore.getState();
+
+                if (auth.status === "authenticated") {
+                    auth.invalidateSession();
+                }
+            }
+
+            return Promise.reject(error);
+        }
+    );
+}
+
+========== frontend\src\services\workspaceService.js ==========
+import api from "./api";
+
+export const workspaceService = {
+    async list() {
+        const response = await api.get("/workspaces");
+
+        return response.data.data;
+    },
+
+    async show(key) {
+        const response = await api.get(
+            `/workspaces/${encodeURIComponent(key)}`
+        );
+
+        return response.data.data;
+    },
+};
+
+export default workspaceService;
+
+========== frontend\src\stores\authStore.js ==========
+import { create } from "zustand";
+import authService from "../services/authService";
+import { normalizeApiError } from "../utils/apiErrors";
+import { useWorkspaceStore } from "./workspaceStore";
+
+let operationVersion = 0;
+
+function clearWorkspaces() {
+    useWorkspaceStore.getState().clear();
+}
+
+function extractUser(response) {
+    const user = response?.data?.user ?? response?.data;
+
+    if (
+        !user ||
+        typeof user !== "object" ||
+        typeof user.id !== "string"
+    ) {
+        throw new Error("Invalid authenticated user response.");
+    }
+
+    return user;
+}
+
+export const useAuthStore = create((set, get) => ({
+    user: null,
+    status: "idle",
+    initialized: false,
+    loading: false,
+    error: null,
+
+    async initialize() {
+        if (get().initialized || get().loading) {
+            return;
+        }
+
+        const version = ++operationVersion;
+
+        set({
+            loading: true,
+            error: null,
+        });
+
+        try {
+            const response = await authService.me();
+            const user = extractUser(response);
+
+            if (version !== operationVersion) {
+                return;
+            }
+
+            await useWorkspaceStore.getState().restore(user.id);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            set({
+                user,
+                status: "authenticated",
+                initialized: true,
+                loading: false,
+            });
+        } catch (error) {
+            if (version !== operationVersion) {
+                return;
+            }
+
+            const normalized = normalizeApiError(error);
+
+            clearWorkspaces();
+
+            set({
+                user: null,
+                status: normalized.status === 401
+                    ? "guest"
+                    : "unavailable",
+                initialized: true,
+                loading: false,
+                error: normalized.status === 401
+                    ? null
+                    : normalized,
+            });
+        }
+    },
+
+    async login(credentials) {
+        const version = ++operationVersion;
+
+        clearWorkspaces();
+
+        set({
+            loading: true,
+            error: null,
+            user: null,
+            status: "guest",
+        });
+
+        try {
+            const response = await authService.login(credentials);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            const requiresTwoFactor =
+                response?.data?.two_factor_required === true ||
+                response?.two_factor_required === true;
+
+            if (requiresTwoFactor) {
+                set({
+                    status: "two_factor_required",
+                    loading: false,
+                    initialized: true,
+                });
+
+                return {
+                    requiresTwoFactor: true,
+                };
+            }
+
+            const profile = await authService.me();
+            const user = extractUser(profile);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            await useWorkspaceStore.getState().restore(user.id);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            set({
+                user,
+                status: "authenticated",
+                initialized: true,
+                loading: false,
+            });
+
+            return {
+                requiresTwoFactor: false,
+                user,
+            };
+        } catch (error) {
+            if (version === operationVersion) {
+                set({
+                    user: null,
+                    status: "guest",
+                    loading: false,
+                    error: normalizeApiError(error),
+                });
+            }
+
+            throw error;
+        }
+    },
+
+    async completeTwoFactor(payload) {
+        if (get().status !== "two_factor_required") {
+            throw new Error("No pending authentication challenge.");
+        }
+
+        const version = ++operationVersion;
+
+        set({
+            loading: true,
+            error: null,
+        });
+
+        try {
+            await authService.challenge(payload);
+
+            const response = await authService.me();
+            const user = extractUser(response);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            await useWorkspaceStore.getState().restore(user.id);
+
+            if (version !== operationVersion) {
+                return null;
+            }
+
+            set({
+                user,
+                status: "authenticated",
+                initialized: true,
+                loading: false,
+            });
+
+            return user;
+        } catch (error) {
+            if (version === operationVersion) {
+                set({
+                    loading: false,
+                    error: normalizeApiError(error),
+                });
+            }
+
+            throw error;
+        }
+    },
+
+    async logout() {
+        const version = ++operationVersion;
+
+        set({
+            loading: true,
+            error: null,
+        });
+
+        try {
+            await authService.logout();
+        } catch (error) {
+            const normalized = normalizeApiError(error);
+
+            if (normalized.status !== 401) {
+                if (version === operationVersion) {
+                    set({
+                        loading: false,
+                        error: normalized,
+                    });
+                }
+
+                throw error;
+            }
+        }
+
+        if (version !== operationVersion) {
+            return;
+        }
+
+        clearWorkspaces();
+
+        set({
+            user: null,
+            status: "guest",
+            initialized: true,
+            loading: false,
+            error: null,
+        });
+    },
+
+    clearError() {
+        set({ error: null });
+    },
+
+    invalidateSession() {
+        operationVersion++;
+
+        clearWorkspaces();
+
+        set({
+            user: null,
+            status: "guest",
+            initialized: true,
+            loading: false,
+            error: null,
+        });
+    },
+}));
+
+export default useAuthStore;
+
+========== frontend\src\stores\workspaceStore.js ==========
+import { create } from "zustand";
+import workspaceService from "../services/workspaceService";
+import { normalizeApiError } from "../utils/apiErrors";
+
+const workspaceTypes = [
+    "customer",
+    "partner",
+    "employee",
+    "admin",
+];
+
+const storageKey = "khadra.workspace.selection.v1";
+
+let requestVersion = 0;
+let pendingLoad = null;
+
+function readSelection() {
+    try {
+        const value = JSON.parse(
+            sessionStorage.getItem(storageKey) || "null"
+        );
+
+        return value &&
+            typeof value.userId === "string" &&
+            typeof value.key === "string"
+            ? value
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+function saveSelection(userId, key) {
+    if (!userId || !key) return;
+
+    try {
+        sessionStorage.setItem(
+            storageKey,
+            JSON.stringify({ userId, key })
+        );
+    } catch {
+        // Storage is optional.
+    }
+}
+
+function removeSelection() {
+    try {
+        sessionStorage.removeItem(storageKey);
+    } catch {
+        // Storage is optional.
+    }
+}
+
+export const useWorkspaceStore = create((set, get) => ({
+    workspaces: [],
+    activeWorkspace: null,
+    ownerId: null,
+    loading: false,
+    error: null,
+
+    async loadWorkspaces() {
+        if (pendingLoad) return pendingLoad;
+
+        const version = ++requestVersion;
+
+        set({
+            loading: true,
+            error: null,
+        });
+
+        const task = (async () => {
+            try {
+                const data = await workspaceService.list();
+
+                if (version !== requestVersion) {
+                    return [];
+                }
+
+                const workspaces = (
+                    Array.isArray(data?.workspaces)
+                        ? data.workspaces
+                        : []
+                ).filter(workspace =>
+                    workspace &&
+                    typeof workspace.key === "string" &&
+                    workspaceTypes.includes(workspace.type)
+                );
+
+                const previousKey =
+                    get().activeWorkspace?.key;
+
+                const activeWorkspace =
+                    workspaces.find(
+                        workspace => workspace.key === previousKey
+                    ) ?? null;
+
+                set({
+                    workspaces,
+                    activeWorkspace,
+                    loading: false,
+                });
+
+                return workspaces;
+            } catch (error) {
+                if (version !== requestVersion) {
+                    return [];
+                }
+
+                set({
+                    loading: false,
+                    error: normalizeApiError(error),
+                    workspaces: [],
+                    activeWorkspace: null,
+                });
+
+                throw error;
+            }
+        })();
+
+        pendingLoad = task;
+
+        try {
+            return await task;
+        } finally {
+            if (pendingLoad === task) {
+                pendingLoad = null;
+            }
+        }
+    },
+
+    async restore(userId) {
+        if (!userId) return null;
+
+        set({ ownerId: userId });
+
+        const saved = readSelection();
+
+        if (!saved || saved.userId !== userId) {
+            removeSelection();
+            return null;
+        }
+
+        try {
+            const available = await get().loadWorkspaces();
+
+            if (get().ownerId !== userId) {
+                return null;
+            }
+
+            const candidate = available.find(
+                item => item.key === saved.key
+            );
+
+            if (!candidate) {
+                removeSelection();
+                return null;
+            }
+
+            return await get().selectWorkspace(candidate.key);
+        } catch {
+            return null;
+        }
+    },
+
+    async selectWorkspace(key) {
+        const workspace = get().workspaces.find(
+            item => item.key === key
+        );
+
+        if (!workspace) {
+            throw new Error("Invalid workspace.");
+        }
+
+        const version = ++requestVersion;
+
+        set({
+            loading: true,
+            error: null,
+            activeWorkspace: null,
+        });
+
+        try {
+            const verifiedWorkspace =
+                await workspaceService.show(key);
+
+            if (version !== requestVersion) {
+                return null;
+            }
+
+            if (
+                verifiedWorkspace?.key !== key ||
+                verifiedWorkspace?.type !== workspace.type ||
+                !workspaceTypes.includes(verifiedWorkspace?.type)
+            ) {
+                throw new Error("Invalid workspace response.");
+            }
+
+            set({
+                activeWorkspace: verifiedWorkspace,
+                loading: false,
+            });
+
+            saveSelection(get().ownerId, key);
+
+            return verifiedWorkspace;
+        } catch (error) {
+            if (version === requestVersion) {
+                removeSelection();
+
+                set({
+                    activeWorkspace: null,
+                    loading: false,
+                    error: normalizeApiError(error),
+                });
+            }
+
+            throw error;
+        }
+    },
+
+    clear() {
+        requestVersion++;
+        pendingLoad = null;
+        removeSelection();
+
+        set({
+            workspaces: [],
+            activeWorkspace: null,
+            ownerId: null,
+            loading: false,
+            error: null,
+        });
+    },
+}));
+
+export default useWorkspaceStore;
+
+========== frontend\src\tests\authStore.test.js ==========
+import {
+    beforeEach,
+    describe,
+    expect,
+    it,
+    vi,
+} from "vitest";
+
+import authService from "../services/authService";
+import { useAuthStore } from "../stores/authStore";
+import { useWorkspaceStore } from "../stores/workspaceStore";
+
+vi.mock("../services/authService", () => ({
+    default: {
+        login: vi.fn(),
+        me: vi.fn(),
+        logout: vi.fn(),
+        challenge: vi.fn(),
+    },
+}));
+
+const user = {
+    id: "01KHADRA000000000000000001",
+    name: "Test User",
+    email: "test@example.com",
+    status: "active",
+    email_verified: true,
+    roles: ["customer"],
+    permissions: ["dashboard.customer"],
+};
+
+describe("KHADRA authentication store", () => {
+    beforeEach(() => {
+        vi.resetAllMocks();
+
+        useAuthStore.getState().invalidateSession();
+
+        useAuthStore.setState({
+            status: "idle",
+            initialized: false,
+            loading: false,
+            error: null,
+        });
+    });
+
+    it("initializes an authenticated session", async () => {
+        authService.me.mockResolvedValue({
+            success: true,
+            data: user,
+        });
+
+        await useAuthStore.getState().initialize();
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("authenticated");
+
+        expect(
+            useAuthStore.getState().user.id
+        ).toBe(user.id);
+    });
+
+    it("initializes a guest session after HTTP 401", async () => {
+        authService.me.mockRejectedValue({
+            response: {
+                status: 401,
+            },
+        });
+
+        await useAuthStore.getState().initialize();
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("guest");
+    });
+
+    it("distinguishes server failure from a guest session", async () => {
+        authService.me.mockRejectedValue({
+            response: {
+                status: 503,
+            },
+        });
+
+        await useAuthStore.getState().initialize();
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("unavailable");
+    });
+
+    it("authenticates using the backend resource id", async () => {
+        authService.login.mockResolvedValue({
+            success: true,
+            data: {
+                two_factor_required: false,
+                user,
+            },
+        });
+
+        authService.me.mockResolvedValue({
+            success: true,
+            data: user,
+        });
+
+        const result = await useAuthStore.getState().login({
+            email: user.email,
+            password: "TestPassword123!",
+        });
+
+        expect(result.requiresTwoFactor).toBe(false);
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("authenticated");
+    });
+
+    it("requires a two-factor challenge", async () => {
+        authService.login.mockResolvedValue({
+            success: true,
+            data: {
+                two_factor_required: true,
+                user: null,
+            },
+        });
+
+        const result = await useAuthStore.getState().login({
+            email: user.email,
+            password: "TestPassword123!",
+        });
+
+        expect(result.requiresTwoFactor).toBe(true);
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("two_factor_required");
+
+        expect(authService.me).not.toHaveBeenCalled();
+    });
+
+    it("completes a valid two-factor challenge", async () => {
+        useAuthStore.setState({
+            status: "two_factor_required",
+        });
+
+        authService.challenge.mockResolvedValue({
+            success: true,
+        });
+
+        authService.me.mockResolvedValue({
+            success: true,
+            data: user,
+        });
+
+        await useAuthStore
+            .getState()
+            .completeTwoFactor({
+                code: "123456",
+            });
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("authenticated");
+    });
+
+    it("clears authentication and workspace on logout", async () => {
+        useAuthStore.setState({
+            user,
+            status: "authenticated",
+        });
+
+        useWorkspaceStore.setState({
+            activeWorkspace: {
+                key: "customer:test",
+                type: "customer",
+            },
+        });
+
+        authService.logout.mockResolvedValue({
+            success: true,
+        });
+
+        await useAuthStore.getState().logout();
+
+        expect(useAuthStore.getState().user).toBeNull();
+
+        expect(
+            useWorkspaceStore.getState().activeWorkspace
+        ).toBeNull();
+
+        expect(
+            useAuthStore.getState().status
+        ).toBe("guest");
+    });
+});
+
+========== frontend\src\tests\catalog.test.jsx ==========
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { expect, it, vi } from "vitest";
+import CatalogPage from "../pages/public/CatalogPage";
+import api from "../services/api";
+
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "ar" } }) }));
+vi.mock("../services/api", () => ({ default: { get: vi.fn() } }));
+
+it("searches published listings and opens localized product details", async () => {
+    const product = { public_id: "p", slug: "olive", name_ar: "Ø²ÙŠØªÙˆÙ†", name_en: "Olive" };
+    api.get.mockImplementation(async (path, options) => {
+        if (path.endsWith("/olive")) return { data: { data: {
+            ...product, description_ar: "Ø´ØªÙ„Ø© Ø²ÙŠØªÙˆÙ†",
+            variants: [{ public_id: "v", name_ar: "ØµØºÙŠØ±", unit_symbol: "pc" }],
+        } } };
+        const data = options.params.search === "Ø²ÙŠØªÙˆÙ†" ? [product] : [];
+        return { data: { data, meta: { current_page: 1, last_page: 1 } } };
+    });
+    const user = userEvent.setup();
+    render(<QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter initialEntries={["/catalog"]}>
+            <Routes><Route path="/catalog/:slug?" element={<CatalogPage />} /></Routes>
+        </MemoryRouter>
+    </QueryClientProvider>);
+
+    await screen.findByText("Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ù†ØªØ¬Ø§Øª Ù…Ø·Ø§Ø¨Ù‚Ø©.");
+    await user.type(screen.getByRole("searchbox", { name: "Ø§Ø¨Ø­Ø« Ø¹Ù† Ù…Ù†ØªØ¬" }), "Ø²ÙŠØªÙˆÙ†");
+    await user.click(screen.getByRole("button", { name: "Ø¨Ø­Ø«" }));
+    expect(
+        screen.getByRole("link", { name: "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯Ø®ÙˆÙ„" })
+    ).toBeInTheDocument();
+
+    expect(
+        await screen.findByRole("link", {
+            name: "Ø¹Ø±Ø¶ Ø§Ù„Ù…Ù†ØªØ¬: Ø²ÙŠØªÙˆÙ†",
+        })
+    ).toBeInTheDocument();
+
+    await user.click(
+        await screen.findByRole("link", {
+            name: "Ø²ÙŠØªÙˆÙ†",
+            exact: true,
+        })
+    );
+    expect(await screen.findByRole("heading", { name: "Ø²ÙŠØªÙˆÙ†" })).toBeInTheDocument();
+    expect(screen.getByText("Ø´ØªÙ„Ø© Ø²ÙŠØªÙˆÙ†")).toBeInTheDocument();
+    expect(screen.getByText(/ØµØºÙŠØ±/)).toBeInTheDocument();
+});
+
+
+========== frontend\src\utils\agriculturalJourney.js ==========
+import { replaceControlCharacters } from "./controlCharacters.js";
+
+export function normalizeSpeciesSlug(value) {
+    if (typeof value !== "string") return null;
+
+    const slug = value.trim();
+
+    if (
+        slug.length === 0 ||
+        slug.length > 150 ||
+        !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+    ) {
+        return null;
+    }
+
+    return slug;
+}
+
+export function normalizeSpeciesName(value) {
+    if (typeof value !== "string") return "";
+
+    return Array.from(
+        replaceControlCharacters(value)
+            .replace(/\s+/g, " ")
+            .trim()
+    ).slice(0, 120).join("");
+}
+
+export function speciesDisplayName(species, arabic = false) {
+    if (!species || typeof species !== "object") return "";
+
+    const names = arabic
+        ? [species.name_ar, species.name_en, species.scientific_name]
+        : [species.name_en, species.name_ar, species.scientific_name];
+
+    for (const name of names) {
+        const normalized = normalizeSpeciesName(name);
+
+        if (normalized) return normalized;
+    }
+
+    return "";
+}
+
+export function buildAgriculturalJourney(species, arabic = false) {
+    const slug = normalizeSpeciesSlug(species?.slug);
+    const name = speciesDisplayName(species, arabic);
+
+    const catalogParams = new URLSearchParams();
+
+    if (slug) {
+        catalogParams.set("species", slug);
+    } else if (name) {
+        catalogParams.set("search", name);
+    }
+
+    return {
+        encyclopedia: slug
+            ? `/encyclopedia?plant=${encodeURIComponent(slug)}`
+            : "/encyclopedia",
+
+        advisor: "/growing-advisor",
+
+        catalog: slug || name
+            ? `/catalog?${catalogParams.toString()}`
+            : "/catalog",
+
+        services: "/agricultural-services",
+
+        garden: "/my-garden",
+
+        speciesName: name,
+
+        hasSpecies: Boolean(slug),
+
+        commercialMatch: slug ? "verified_identity" : "search_only",
+    };
+}

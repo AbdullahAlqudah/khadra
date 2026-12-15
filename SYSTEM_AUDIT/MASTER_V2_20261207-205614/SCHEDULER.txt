@@ -1,0 +1,21 @@
+
+
+
+  */5 * * * *  php artisan khadra:expire-approvals  Next Due: 4 دقائق من الآن
+  *   * * * *  php artisan khadra:expire-stock-reservations  Next Due: 59 ثانية من الآن
+  */5 * * * *  php artisan khadra:expire-verifications  Next Due: 4 دقائق من الآن
+  *   * * * *  php artisan khadra:expire-agricultural-appointments  Next Due: 59 ثانية من الآن
+  0   * * * *  php artisan khadra:commerce-monitor  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:inventory-integrity  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:workforce-integrity  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:batch-allocation-integrity  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:monetization-integrity  Next Due: 39 دقيقة من الآن
+  *   * * * *  php artisan khadra:subscriptions-expire  Next Due: 59 ثانية من الآن
+  0   * * * *  php artisan khadra:transfer-integrity  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:wallet-integrity  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:financial-readiness  Next Due: 39 دقيقة من الآن
+  0   0 * * *  php artisan khadra:wallet-history-audit  Next Due: 5 ساعات من الآن
+  0   * * * *  php artisan khadra:erp-action-center  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:operations-workflow-audit  Next Due: 39 دقيقة من الآن
+  0   * * * *  php artisan khadra:business-operations  Next Due: 39 دقيقة من الآن
+

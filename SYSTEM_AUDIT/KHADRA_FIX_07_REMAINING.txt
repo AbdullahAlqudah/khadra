@@ -1,0 +1,3698 @@
+
+========== frontend\src\components\account\ChangePasswordForm.jsx ==========
+import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+import { LockKeyhole } from "lucide-react";
+
+import authService from "../../services/authService";
+import { useAuthStore } from "../../stores/authStore";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+const initialForm = {
+    current_password: "",
+    password: "",
+    password_confirmation: "",
+};
+
+export default function ChangePasswordForm() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
+    const [form, setForm] = useState(initialForm);
+    const [error, setError] = useState("");
+
+    const mutation = useMutation({
+        mutationFn: authService.changePassword,
+
+        onSuccess: async () => {
+            setForm(initialForm);
+
+            try {
+                await authService.logout();
+            } catch {
+                // Local session state must still be cleared.
+            } finally {
+                useAuthStore.getState().invalidateSession();
+                queryClient.clear();
+                navigate("/auth/login", { replace: true });
+            }
+        },
+
+        onError: (exception) => {
+            const normalized = normalizeApiError(exception);
+
+            const messages = Object.values(
+                normalized.errors || {}
+            ).flat();
+
+            setError(
+                messages.length
+                    ? messages.join(" — ")
+                    : normalized.message
+            );
+        },
+    });
+
+    function submit(event) {
+        event.preventDefault();
+        setError("");
+
+        if (form.password !== form.password_confirmation) {
+            setError(
+                ar
+                    ? "كلمتا المرور غير متطابقتين"
+                    : "Passwords do not match"
+            );
+
+            return;
+        }
+
+        if (
+            form.password.length < 12 ||
+            new TextEncoder().encode(form.password).length > 72
+        ) {
+            setError(
+                ar
+                    ? "كلمة المرور يجب أن تكون 12 حرفاً على الأقل ولا تتجاوز 72 بايت."
+                    : "Password must be at least 12 characters and at most 72 bytes."
+            );
+
+            return;
+        }
+
+        mutation.mutate(form);
+    }
+
+    const fields = [
+        {
+            name: "current_password",
+            label: ar ? "كلمة المرور الحالية" : "Current password",
+            autocomplete: "current-password",
+        },
+        {
+            name: "password",
+            label: ar ? "كلمة المرور الجديدة" : "New password",
+            autocomplete: "new-password",
+        },
+        {
+            name: "password_confirmation",
+            label: ar ? "تأكيد كلمة المرور" : "Confirm password",
+            autocomplete: "new-password",
+        },
+    ];
+
+    return (
+        <section className="account-panel">
+            <div className="account-panel-heading">
+                <LockKeyhole size={24} />
+
+                <div>
+                    <h2>
+                        {ar ? "تغيير كلمة المرور" : "Change password"}
+                    </h2>
+
+                    <p>
+                        {ar
+                            ? "حافظ على أمان حسابك"
+                            : "Keep your account secure"}
+                    </p>
+                </div>
+            </div>
+
+            <form className="account-form" onSubmit={submit}>
+                {error && (
+                    <div className="account-error" role="alert">
+                        {error}
+                    </div>
+                )}
+
+                {fields.map((field) => (
+                    <label
+                        className="account-field"
+                        key={field.name}
+                    >
+                        <span>{field.label}</span>
+
+                        <input
+                            type="password"
+                            required
+                            autoComplete={field.autocomplete}
+                            value={form[field.name]}
+                            onChange={(event) =>
+                                setForm((previous) => ({
+                                    ...previous,
+                                    [field.name]: event.target.value,
+                                }))
+                            }
+                        />
+                    </label>
+                ))}
+
+                <div className="account-notice">
+                    {ar
+                        ? "استخدم 12 حرفاً على الأقل، مع أحرف كبيرة وصغيرة وأرقام ورموز."
+                        : "Use at least 12 characters, including uppercase, lowercase, numbers and symbols."}
+                </div>
+
+                <button
+                    className="account-primary"
+                    disabled={mutation.isPending}
+                >
+                    {mutation.isPending
+                        ? ar ? "جاري التحديث..." : "Updating..."
+                        : ar ? "تغيير كلمة المرور" : "Change password"}
+                </button>
+            </form>
+        </section>
+    );
+}
+
+========== frontend\src\components\agriculture\ScientificCatalogNotice.jsx ==========
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { ShieldCheck, X } from "lucide-react";
+import "../../styles/scientific-catalog.css";
+
+export default function ScientificCatalogNotice({
+    filters,
+    onClear,
+}) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith("ar");
+
+    const t = (en, arabic) => ar ? arabic : en;
+
+    if (!filters.active && !filters.invalid) {
+        return null;
+    }
+
+    return (
+        <section
+            className="kh-scientific-identity"
+            role={filters.invalid ? "alert" : "status"}
+        >
+            <div className="kh-scientific-heading">
+                <ShieldCheck size={20} aria-hidden="true" />
+
+                <strong>
+                    {filters.invalid
+                        ? t("Invalid plant filter", "فلتر نباتي غير صالح")
+                        : t(
+                            "Verified plant products",
+                            "المنتجات المرتبطة علميا بالنبات"
+                        )}
+                </strong>
+
+                <button
+                    type="button"
+                    onClick={onClear}
+                    className="kh-scientific-clear"
+                >
+                    <X size={16} aria-hidden="true" />
+                    {t("Clear filter", "إلغاء الفلتر")}
+                </button>
+            </div>
+
+            {!filters.invalid && (
+                <>
+                    <p>
+                        {t(
+                            "Only published products with verified botanical links are included.",
+                            "تعرض فقط المنتجات المنشورة ذات العلاقات النباتية المعتمدة."
+                        )}
+                    </p>
+
+                    {filters.species && (
+                        <Link
+                            to={`/encyclopedia?plant=${encodeURIComponent(filters.species)}`}
+                        >
+                            {t("View plant information", "عرض معلومات النبات")}
+                        </Link>
+                    )}
+
+                    <small>
+                        {t(
+                            "Product availability and environmental suitability must be checked separately.",
+                            "يجب التحقق من توفر المنتج وملاءمة الظروف الزراعية بشكل مستقل."
+                        )}
+                    </small>
+                </>
+            )}
+        </section>
+    );
+}
+
+========== frontend\src\components\auth\AuthInput.jsx ==========
+import { useId, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+export default function AuthInput({
+    label,
+    error,
+    type = "text",
+    ...props
+}) {
+    const id = useId();
+    const [visible, setVisible] = useState(false);
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language === "ar";
+    const password = type === "password";
+
+    const input = (
+        <input
+            {...props}
+            id={id}
+            className="auth-input"
+            type={password && visible ? "text" : type}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${id}-error` : undefined}
+        />
+    );
+
+    return (
+        <div className="auth-field">
+            <label htmlFor={id}>{label}</label>
+
+            {password ? (
+                <div className="auth-password">
+                    {input}
+
+                    <button
+                        type="button"
+                        aria-label={
+                            visible
+                                ? ar ? "إخفاء كلمة المرور" : "Hide password"
+                                : ar ? "إظهار كلمة المرور" : "Show password"
+                        }
+                        onClick={() => setVisible(!visible)}
+                    >
+                        {visible
+                            ? <EyeOff size={19} />
+                            : <Eye size={19} />}
+                    </button>
+                </div>
+            ) : input}
+
+            {error && (
+                <span
+                    id={`${id}-error`}
+                    className="auth-field-error"
+                    role="alert"
+                >
+                    {error}
+                </span>
+            )}
+        </div>
+    );
+}
+
+========== frontend\src\components\auth\ProtectedRoute.jsx ==========
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "../../stores/authStore";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import PageLoader from "../common/PageLoader";
+import FormError from "../common/FormError";
+
+export default function ProtectedRoute({
+    workspaceType = null,
+    requireOperational = false,
+}) {
+    const { i18n } = useTranslation();
+    const location = useLocation();
+
+    const isArabic = i18n.language.startsWith("ar");
+
+    const status = useAuthStore((state) => state.status);
+    const initialized = useAuthStore(
+        (state) => state.initialized
+    );
+
+    const error = useAuthStore((state) => state.error);
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    if (!initialized) {
+        return <PageLoader />;
+    }
+
+    if (status === "unavailable") {
+        return (
+            <main className="max-w-lg mx-auto p-8">
+                <FormError message={error?.message} />
+
+                <button
+                    type="button"
+                    className="mt-4 rounded-lg bg-green-700 px-5 py-3 text-white"
+                    onClick={() => window.location.reload()}
+                >
+                    {isArabic ? "إعادة المحاولة" : "Retry"}
+                </button>
+            </main>
+        );
+    }
+
+    if (status === "two_factor_required") {
+        return <Navigate to="/auth/two-factor" replace />;
+    }
+
+    if (status !== "authenticated") {
+        return <Navigate to="/auth/login" replace />;
+    }
+
+    if (workspaceType && !workspace) {
+        return <Navigate
+            to="/workspaces"
+            replace
+            state={{
+                returnTo: location.pathname + location.search + location.hash,
+                workspaceType,
+            }}
+        />;
+    }
+
+    if (
+        workspaceType &&
+        workspace?.type !== workspaceType
+    ) {
+        return <Navigate
+            to="/workspaces"
+            replace
+            state={{
+                returnTo: location.pathname + location.search + location.hash,
+                workspaceType,
+            }}
+        />;
+    }
+
+    if (
+        requireOperational &&
+        workspace?.operational !== true
+    ) {
+        return <Navigate to="/forbidden" replace />;
+    }
+
+    return <Outlet />;
+}
+
+========== frontend\src\components\dashboard\CustomerJourneyWorkspace.jsx ==========
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+
+import {
+    Store,
+    ShoppingCart,
+    ClipboardList,
+    Sprout,
+    BookOpen,
+    Droplets,
+    GraduationCap,
+    CalendarDays,
+    Tractor,
+    Wallet,
+    Headphones,
+    UserRound,
+    ArrowUpRight,
+    LayoutGrid,
+} from "lucide-react";
+
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import { useAuthStore } from "../../stores/authStore";
+
+import {
+    canShop,
+    marketplaceService,
+} from "../../services/marketplaceService";
+
+import {
+    customerJourneyGroups,
+    cartLineCount,
+} from "../../utils/customerJourneyRules";
+
+import { isArabic } from "../../utils/experienceRules";
+import ExperienceState from "../common/ExperienceState";
+
+import "../../styles/customer-journey.css";
+
+const icons = {
+    ai: Sprout,
+    store: Store,
+    cart: ShoppingCart,
+    orders: ClipboardList,
+    garden: Sprout,
+    book: BookOpen,
+    advisor: Droplets,
+    expert: GraduationCap,
+    calendar: CalendarDays,
+    equipment: Tractor,
+    wallet: Wallet,
+    support: Headphones,
+    profile: UserRound,
+};
+
+export default function CustomerJourneyWorkspace() {
+    const { i18n } = useTranslation();
+    const ar = isArabic(i18n.language);
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const workspace = useWorkspaceStore(
+        state => state.activeWorkspace
+    );
+
+    const user = useAuthStore(state => state.user);
+    const status = useAuthStore(state => state.status);
+
+    const shopping = status === "authenticated"
+        && Boolean(user?.id)
+        && Boolean(workspace?.public_id)
+        && Boolean(canShop(workspace));
+
+    const cart = useQuery({
+        queryKey: [
+            "marketplace-cart",
+            workspace?.public_id,
+        ],
+        queryFn: () => marketplaceService.cart(
+            workspace.public_id
+        ),
+        enabled: shopping,
+        retry: false,
+        staleTime: 15000,
+    });
+
+    const groups = customerJourneyGroups(shopping);
+
+    return (
+        <section
+            className="kc-workspace"
+            dir={ar ? "rtl" : "ltr"}
+        >
+            <header className="kc-welcome">
+                <div>
+                    <span className="kc-eyebrow">
+                        KHADRA — خضراء
+                    </span>
+
+                    <h2>
+                        {t(
+                            "Your agricultural workspace",
+                            "مساحة عملك الزراعية"
+                        )}
+                    </h2>
+
+                    <p>
+                        {t(
+                            "Everything you need to shop, grow and manage your agricultural activities.",
+                            "كل ما تحتاجه للتسوق والزراعة وإدارة أنشطتك الزراعية."
+                        )}
+                    </p>
+                </div>
+
+                <Link
+                    to="/services-hub"
+                    className="kc-light-button"
+                >
+                    <LayoutGrid size={19} aria-hidden="true" />
+                    {t("All services", "جميع الخدمات")}
+                </Link>
+            </header>
+
+            {shopping && (
+                <section className="kc-cart-summary">
+                    <div className="kc-cart-icon">
+                        <ShoppingCart
+                            size={28}
+                            aria-hidden="true"
+                        />
+                    </div>
+
+                    <div className="kc-cart-info">
+                        <h3>
+                            {t("Shopping cart", "سلة المشتريات")}
+                        </h3>
+
+                        {cart.isPending && (
+                            <p role="status">
+                                {t("Loading cart...", "جاري تحميل السلة...")}
+                            </p>
+                        )}
+
+                        {cart.isSuccess && (
+                            <p>
+                                {cartLineCount(cart.data) ?? "—"}{" "}
+                                {t("product lines", "بنود منتجات")}
+                            </p>
+                        )}
+
+                        {cart.isError && (
+                            <ExperienceState
+                                error={cart.error}
+                                onRetry={() => cart.refetch()}
+                            />
+                        )}
+                    </div>
+
+                    <Link
+                        to="/customer/cart"
+                        className="kc-button"
+                    >
+                        {t("Open cart", "افتح السلة")}
+                    </Link>
+                </section>
+            )}
+
+            {!shopping && (
+                <section className="kc-workspace-notice">
+                    <p>
+                        {t(
+                            "Shopping and order management require an operational customer workspace.",
+                            "يتطلب الشراء وإدارة الطلبات مساحة عمل عميل مفعلة."
+                        )}
+                    </p>
+
+                    <Link to="/workspaces">
+                        {t("Manage workspaces", "إدارة مساحات العمل")}
+                    </Link>
+                </section>
+            )}
+
+            <div className="kc-group-grid">
+                {groups.map(group => (
+                    <article
+                        className="kc-group"
+                        key={group.id}
+                    >
+                        <h3>{ar ? group.ar : group.en}</h3>
+
+                        <div className="kc-action-list">
+                            {group.actions.map(action => {
+                                const Icon =
+                                    icons[action.icon] ?? Sprout;
+
+                                return (
+                                    <Link
+                                        key={action.path}
+                                        to={action.path}
+                                        className="kc-action"
+                                    >
+                                        <span className="kc-action-icon">
+                                            <Icon
+                                                size={20}
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+
+                                        <span>
+                                            {ar
+                                                ? action.ar
+                                                : action.en}
+                                        </span>
+
+                                        <ArrowUpRight
+                                            className="kc-action-arrow"
+                                            size={17}
+                                            aria-hidden="true"
+                                        />
+                                    </Link>
+                                );
+                            })}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+========== frontend\src\components\expert\ExpertPublicationPanel.jsx ==========
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Globe, EyeOff, ShieldCheck } from "lucide-react";
+import expertPublicationService from "../../services/expertPublicationService";
+import "../../styles/expert-publication.css";
+
+export default function ExpertPublicationPanel({
+    profile,
+    onChanged,
+}) {
+    const { i18n } = useTranslation();
+
+    const isArabic = i18n.language.startsWith("ar");
+
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+    const [confirming, setConfirming] = useState(false);
+
+    if (!profile?.public_id) {
+        return null;
+    }
+
+    const isPublic =
+        profile.is_public === true ||
+        profile.is_public === 1 ||
+        profile.is_public === "1";
+
+    const isApproved =
+        profile.status === "active" &&
+        profile.verification_status === "verified";
+
+    const canChange = isPublic || isApproved;
+
+    async function changePublication() {
+        setBusy(true);
+        setError("");
+        setSuccess("");
+
+        try {
+            const result =
+                await expertPublicationService.updatePublication(
+                    !isPublic
+                );
+
+            setConfirming(false);
+
+            setSuccess(
+                result.is_public
+                    ? isArabic
+                        ? "تم نشر الملف المهني بنجاح."
+                        : "Expert profile published successfully."
+                    : isArabic
+                        ? "تم إلغاء نشر الملف المهني."
+                        : "Expert profile unpublished successfully."
+            );
+
+            await onChanged?.(result);
+
+        } catch (err) {
+            setError(
+                err.response?.data?.errors?.profile?.[0] ||
+                err.response?.data?.message ||
+                (isArabic
+                    ? "تعذر تحديث حالة النشر."
+                    : "Unable to update publication status.")
+            );
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    return (
+        <section className="expert-publication-panel">
+            <div className="expert-publication-heading">
+                <div className="expert-publication-icon">
+                    {isPublic ? <Globe /> : <EyeOff />}
+                </div>
+
+                <div>
+                    <h3>
+                        {isArabic
+                            ? "نشر الملف المهني"
+                            : "Profile Publication"}
+                    </h3>
+
+                    <p>
+                        {isPublic
+                            ? isArabic
+                                ? "ملفك المهني منشور."
+                                : "Your professional profile is published."
+                            : isArabic
+                                ? "ملفك المهني غير منشور."
+                                : "Your professional profile is private."}
+                    </p>
+                </div>
+            </div>
+
+            {!isApproved && !isPublic && (
+                <div className="expert-publication-notice">
+                    <ShieldCheck size={20} />
+
+                    <span>
+                        {isArabic
+                            ? "يجب اعتماد ملفك المهني قبل نشره."
+                            : "Your profile must be approved before publication."}
+                    </span>
+                </div>
+            )}
+
+            {error && (
+                <div
+                    className="expert-publication-error"
+                    role="alert"
+                >
+                    {error}
+                </div>
+            )}
+
+            {success && (
+                <div
+                    className="expert-publication-success"
+                    role="status"
+                >
+                    {success}
+                </div>
+            )}
+
+            {canChange && !confirming && (
+                <button
+                    type="button"
+                    className="expert-publication-button"
+                    disabled={busy}
+                    onClick={() => setConfirming(true)}
+                >
+                    {isPublic
+                        ? isArabic
+                            ? "إلغاء النشر"
+                            : "Unpublish Profile"
+                        : isArabic
+                            ? "نشر الملف المهني"
+                            : "Publish Profile"}
+                </button>
+            )}
+
+            {confirming && (
+                <div className="expert-publication-confirm">
+                    <p>
+                        {isPublic
+                            ? isArabic
+                                ? "هل أنت متأكد من إلغاء نشر ملفك المهني؟"
+                                : "Are you sure you want to unpublish your profile?"
+                            : isArabic
+                                ? "هل أنت متأكد من نشر ملفك المهني؟"
+                                : "Are you sure you want to publish your profile?"}
+                    </p>
+
+                    <div className="expert-publication-actions">
+                        <button
+                            type="button"
+                            className="expert-publication-button"
+                            disabled={busy}
+                            onClick={changePublication}
+                        >
+                            {busy
+                                ? isArabic
+                                    ? "جاري الحفظ..."
+                                    : "Saving..."
+                                : isArabic
+                                    ? "تأكيد"
+                                    : "Confirm"}
+                        </button>
+
+                        <button
+                            type="button"
+                            className="expert-publication-cancel"
+                            disabled={busy}
+                            onClick={() => setConfirming(false)}
+                        >
+                            {isArabic ? "إلغاء" : "Cancel"}
+                        </button>
+                    </div>
+                </div>
+            )}
+        </section>
+    );
+}
+
+========== frontend\src\components\marketplace\FeaturedProducts.jsx ==========
+import { useQuery } from "@tanstack/react-query";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Search, Sprout, ArrowRight, ShoppingBag } from "lucide-react";
+import api from "../../services/api";
+
+export default function FeaturedProducts() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+    const navigate = useNavigate();
+
+    const products = useQuery({
+        queryKey: ["landing-products"],
+        queryFn: async () => {
+            const response = await api.get("/catalog/products");
+            return Array.isArray(response.data?.data)
+                ? response.data.data.slice(0, 8)
+                : [];
+        },
+        staleTime: 60000,
+    });
+
+    const categories = useQuery({
+        queryKey: ["landing-categories"],
+        queryFn: async () => {
+            const response = await api.get("/catalog/categories");
+            return Array.isArray(response.data?.data)
+                ? response.data.data
+                : [];
+        },
+        staleTime: 60000,
+    });
+
+    function search(event) {
+        event.preventDefault();
+
+        const term = String(
+            new FormData(event.currentTarget).get("search") || ""
+        ).trim();
+
+        navigate(
+            term
+                ? `/catalog?search=${encodeURIComponent(term)}`
+                : "/catalog"
+        );
+    }
+
+    return (
+        <section className="kh-section" id="marketplace">
+            <span className="kh-kicker">
+                {t("سوق خضراء", "KHADRA MARKETPLACE")}
+            </span>
+
+            <h2>
+                {t("اكتشف المنتجات الزراعية", "Discover agricultural products")}
+            </h2>
+
+            <form
+                onSubmit={search}
+                className="mb-8 flex flex-wrap gap-3 rounded-2xl bg-white p-4 shadow-sm"
+            >
+                <input
+                    type="search"
+                    name="search"
+                    maxLength={120}
+                    placeholder={t("ابحث عن نبات أو منتج", "Search for plants or products")}
+                    aria-label={t("البحث عن المنتجات", "Search products")}
+                    className="min-w-0 flex-1 rounded-xl border border-green-200 p-4"
+                />
+
+                <button type="submit" className="kh-button">
+                    <Search size={20} />
+                    {t("بحث", "Search")}
+                </button>
+            </form>
+
+            {categories.isSuccess && categories.data.length > 0 && (
+                <div className="mb-10">
+                    <h3 className="mb-4 text-xl font-bold">
+                        {t("التصنيفات", "Categories")}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-3">
+                        {categories.data.slice(0, 10).map((category) => (
+                            <span
+                                key={category.public_id || category.slug}
+                                className="flex items-center gap-2 rounded-full bg-green-100 px-5 py-3 text-green-900"
+                            >
+                                <Sprout size={18} />
+                                {ar ? category.name_ar : category.name_en}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
+
+            {products.isPending && (
+                <div role="status" className="kh-grid">
+                    {Array.from({ length: 6 }, (_, index) => (
+                        <div
+                            key={index}
+                            className="h-64 animate-pulse rounded-2xl bg-green-100"
+                        />
+                    ))}
+                </div>
+            )}
+
+            {products.isError && (
+                <div role="alert" className="kh-card">
+                    <p>
+                        {t("تعذر تحميل المنتجات.", "Unable to load products.")}
+                    </p>
+
+                    <button
+                        type="button"
+                        className="kh-button mt-4"
+                        onClick={() => products.refetch()}
+                    >
+                        {t("إعادة المحاولة", "Try again")}
+                    </button>
+                </div>
+            )}
+
+            {products.isSuccess && products.data.length === 0 && (
+                <div className="kh-card items-center text-center">
+                    <ShoppingBag size={48} />
+                    <h3>{t("المنتجات قريباً", "Products coming soon")}</h3>
+                    <p>
+                        {t(
+                            "ستظهر المنتجات بعد اعتمادها ونشرها.",
+                            "Products will appear after approval and publication."
+                        )}
+                    </p>
+                </div>
+            )}
+
+            {products.isSuccess && products.data.length > 0 && (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                    {products.data.map((product) => (
+                        <Link
+                            key={product.public_id}
+                            to={`/catalog/${encodeURIComponent(product.slug)}`}
+                            className="kh-card"
+                        >
+                            <div className="grid h-40 place-items-center rounded-xl bg-green-100 text-green-700">
+                                <Sprout size={64} strokeWidth={1.2} />
+                            </div>
+
+                            <h3>{ar ? product.name_ar : product.name_en}</h3>
+
+                            <p>
+                                {t("عرض التفاصيل والأسعار", "View details and prices")}
+                            </p>
+
+                            <span className="kh-card-link">
+                                {t("عرض المنتج", "View product")}
+                                <ArrowRight size={16} />
+                            </span>
+                        </Link>
+                    ))}
+                </div>
+            )}
+
+            <div className="mt-8 text-center">
+                <Link to="/catalog" className="kh-button">
+                    {t("جميع المنتجات", "View all products")}
+                    <ArrowRight size={18} />
+                </Link>
+            </div>
+        </section>
+    );
+}
+
+========== frontend\src\components\marketplace\ProductOffers.jsx ==========
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import FormError from "../common/FormError";
+import Pagination from "../common/Pagination";
+import { canShop, formatMinor, marketplaceService } from "../../services/marketplaceService";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+export default function ProductOffers({ slug, language }) {
+    const [page, setPage] = useState(1);
+    const workspace = useWorkspaceStore((state) => state.activeWorkspace);
+    const shopping = canShop(workspace);
+    const scope = workspace?.public_id;
+    const client = useQueryClient();
+    const arabic = language.startsWith("ar");
+    const t = (ar, en) => arabic ? ar : en;
+    const offers = useQuery({ queryKey: ["marketplace-offers", slug, page], queryFn: () => marketplaceService.offers(slug, page) });
+    const cart = useQuery({
+        queryKey: ["marketplace-cart", scope],
+        queryFn: () => marketplaceService.cart(scope),
+        enabled: shopping,
+    });
+    const add = useMutation({
+        mutationFn: ({ customer, listing }) => marketplaceService.quantity(customer, listing, 1),
+        onSuccess(lines, { customer }) {
+            client.setQueryData(["marketplace-cart", customer], lines);
+        },
+    });
+
+    return <section className="account-panel account-stack mt-4">
+        <h2 className="font-semibold">{t("عروض البائعين", "Seller offers")}</h2>
+        {offers.isPending && <p role="status">{t("جارٍ تحميل العروض…", "Loading offers…")}</p>}
+        <FormError message={offers.isError || add.isError || shopping && cart.isError
+            ? normalizeApiError(offers.error || add.error || cart.error).message : null} />
+        {offers.isSuccess && !offers.data.data.length && <p>{t("لا توجد عروض متاحة حالياً.", "No offers are currently available.")}</p>}
+        {offers.data?.data.length > 0 && <ul className="account-stack">{offers.data.data.map((offer) => (
+            <li className="flex flex-wrap items-center gap-4" key={offer.public_id}>
+                <span>{offer.seller_name || offer.seller_legal_name} · {arabic ? offer.name_ar : offer.name_en}</span>
+                <strong>{formatMinor(offer.unit_price_minor, offer.currency, offer.decimal_places, language)}</strong>
+                {shopping && (cart.data?.some((line) => line.listing_public_id === offer.public_id) ?
+                    <Link className="auth-link" to="/customer/cart">{t("في السلة", "In your cart")}</Link> :
+                    <button type="button" className="account-secondary" disabled={!cart.isSuccess || add.isPending}
+                        onClick={() => add.mutate({ customer: scope, listing: offer.public_id })}>
+                        {t("أضف للسلة", "Add to cart")}
+                    </button>)}
+            </li>
+        ))}</ul>}
+        {!shopping && offers.data?.data.length > 0 && <Link className="auth-link" to="/workspaces">
+            {t("اختر مساحة عميل للتسوق", "Choose a customer workspace to shop")}
+        </Link>}
+        <Pagination meta={offers.data?.meta} onChange={setPage} />
+    </section>;
+}
+
+
+========== frontend\src\layouts\DashboardLayout.jsx ==========
+import {
+    accountNavigationPolicy,
+    visibleAccountLinks,
+} from "../utils/accountNavigation";
+import AdminNavigation from "../components/admin/AdminNavigation";
+import { useState } from "react";
+
+import {
+    Link,
+    NavLink,
+    Outlet,
+    useNavigate,
+} from "react-router-dom";
+
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+
+import {
+    Leaf,
+    LayoutDashboard,
+    ArrowLeftRight,
+    LogOut,
+    Menu,
+    X,
+    UserRound,
+    CircleAlert,
+    Settings,
+    ShieldCheck,
+    Building2,
+    FileCheck,
+    Sprout,
+    ClipboardList,
+    ShoppingCart,
+    Store,
+} from "lucide-react";
+
+import { useAuthStore } from "../stores/authStore";
+import { useWorkspaceStore } from "../stores/workspaceStore";
+
+import LanguageSwitcher from "../components/common/LanguageSwitcher";
+import FormError from "../components/common/FormError";
+
+import { normalizeApiError } from "../utils/apiErrors";
+import { canShop, marketplaceActivity } from "../services/marketplaceService";
+
+import "../styles/dashboard.css";
+
+export default function DashboardLayout({ type }) {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const names = {
+        customer: t("حساب العميل", "Customer"),
+        partner: t("حساب الشريك", "Partner"),
+        employee: t("مساحة الموظف", "Employee"),
+        admin: t("لوحة الإدارة", "Administration"),
+    };
+
+    const allAccountLinks = [
+        {
+            to: "/account/profile",
+            icon: Settings,
+            label: t("إعدادات الحساب", "Account settings"),
+        },
+        {
+            to: "/account/security",
+            icon: ShieldCheck,
+            label: t("الأمان", "Security"),
+        },
+        {
+            to: "/account/organizations",
+            icon: Building2,
+            label: t("مؤسساتي", "My organizations"),
+        },
+        {
+            to: "/account/verification",
+            icon: FileCheck,
+            label: t("طلبات التحقق", "Verification"),
+        },
+    ];
+
+    if (type === "partner") {
+        allAccountLinks.push({
+            to: "/account/partner",
+            icon: Sprout,
+            label: t("انضم كشريك", "Become a partner"),
+        });
+    }
+
+    const accountLinks = visibleAccountLinks(
+        allAccountLinks,
+        accountNavigationPolicy(user, workspace)
+    );
+
+    async function signOut() {
+        if (loading) return;
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            await logout();
+
+            queryClient.clear();
+
+            navigate("/auth/login", {
+                replace: true,
+            });
+        } catch (failure) {
+            setError(normalizeApiError(failure));
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <div className={`khadra-dashboard khadra-dashboard--${type}`} dir={ar ? "rtl" : "ltr"}>
+            {sidebarOpen && (
+                <button
+                    type="button"
+                    className="dashboard-overlay"
+                    aria-label={t("إغلاق القائمة", "Close menu")}
+                    onClick={() => setSidebarOpen(false)}
+                />
+            )}
+
+            <aside id="dashboard-sidebar"
+                className={`dashboard-sidebar ${
+                    sidebarOpen ? "is-open" : ""
+                }`}
+            >
+                <div className="dashboard-brand">
+                    <Leaf size={32} />
+
+                    <div>
+                        <strong>KHADRA</strong>
+                        <small>خضراء</small>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="dashboard-close"
+                        aria-label={t("إغلاق القائمة", "Close menu")}
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <X size={22} />
+                    </button>
+                </div>
+
+                <div className="dashboard-workspace">
+                    <span>{names[type]}</span>
+
+                    <small>
+                        {workspace?.name ||
+                            workspace?.reference ||
+                            names[type]}
+                    </small>
+                </div>
+
+                <nav
+                    className="dashboard-nav"
+                    aria-label={t(
+                        "القائمة الرئيسية",
+                        "Main navigation"
+                    )}
+                >
+                    <NavLink
+                        to={`/${type}/dashboard`}
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <LayoutDashboard size={20} />
+
+                        {t("لوحة التحكم", "Dashboard")}
+                    </NavLink>
+
+                    {type === "customer" && canShop(workspace) && (
+                        <>
+                            <NavLink to="/catalog" onClick={() => setSidebarOpen(false)}>
+                                <Store size={20} /> {t("المنتجات", "Products")}
+                            </NavLink>
+                            <NavLink to="/customer/cart" onClick={() => setSidebarOpen(false)}>
+                                <ShoppingCart size={20} /> {t("السلة", "Cart")}
+                            </NavLink>
+                            <NavLink to="/customer/orders" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("طلباتي", "My orders")}
+                            </NavLink>
+                        </>
+                    )}
+                    {type === "partner" && marketplaceActivity(workspace) && (
+                        <>
+                            <NavLink to="/partner/listings" onClick={() => setSidebarOpen(false)}>
+                                <Store size={20} /> {t("عروض المتجر", "Seller listings")}
+                            </NavLink>
+                            <NavLink to="/partner/fulfillment" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("تجهيز الطلبات", "Fulfillment")}
+                            </NavLink>
+                            <NavLink to="/partner/returns" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("طلبات الإرجاع", "Returns")}
+                            </NavLink>
+                            <NavLink to="/partner/settlements" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("التسويات", "Settlements")}
+                            </NavLink>
+                        </>
+                    )}
+
+                    <Link
+                        to="/workspaces"
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <ArrowLeftRight size={20} />
+
+                        {t("مساحات العمل", "Workspaces")}
+                    </Link>
+
+                    {type === "admin" && (
+                        <AdminNavigation
+                            user={user}
+                            onNavigate={() => setSidebarOpen(false)}
+                        />
+                    )}
+
+                    <div className="dashboard-nav-heading">
+                        {t("إدارة الحساب", "Account management")}
+                    </div>
+
+                    {accountLinks.filter(({ to }) =>
+                        (type !== "admin" && type !== "customer") ||
+                        [
+                            "/account/profile",
+                            "/account/security"
+                        ].includes(to)
+                    ).map(
+                        ({ to, icon: Icon, label }) => (
+                            <Link
+                                key={to}
+                                to={to}
+                                onClick={() =>
+                                    setSidebarOpen(false)
+                                }
+                            >
+                                <Icon size={20} />
+
+                                {label}
+                            </Link>
+                        )
+                    )}
+                </nav>
+
+                <div className="dashboard-sidebar-footer">
+                    <button
+                        type="button"
+                        disabled={loading}
+                        onClick={signOut}
+                        className="dashboard-logout"
+                    >
+                        <LogOut size={20} />
+
+                        {loading
+                            ? t("جاري الخروج...", "Signing out...")
+                            : t("تسجيل الخروج", "Sign out")}
+                    </button>
+                </div>
+            </aside>
+
+            <div className="dashboard-main">
+                <header className="dashboard-header">
+                    <div className="flex items-center gap-4">
+                        <button
+                            type="button"
+                            className="dashboard-menu" aria-expanded={sidebarOpen} aria-controls="dashboard-sidebar"
+                            aria-label={t("فتح القائمة", "Open menu")}
+                            onClick={() => setSidebarOpen(true)}
+                        >
+                            <Menu size={24} />
+                        </button>
+
+                        <h1 className="font-bold">
+                            {names[type]}
+                        </h1>
+                    </div>
+
+                    <div className="flex items-center gap-5">
+                        <LanguageSwitcher />
+
+                        <Link
+                            to="/account/profile"
+                            className="dashboard-user"
+                            aria-label={t(
+                                "الملف الشخصي",
+                                "Profile"
+                            )}
+                        >
+                            <div className="dashboard-avatar">
+                                <UserRound size={21} />
+                            </div>
+
+                            <span>{user?.name}</span>
+                        </Link>
+                    </div>
+                </header>
+
+                <main className="dashboard-content">
+                    <FormError message={error?.message} />
+
+                    {workspace?.operational !== true && (
+                        <div className="dashboard-notice">
+                            <CircleAlert size={21} />
+
+                            <span>
+                                {t(
+                                    "مساحة العمل محدودة حالياً. بعض العمليات تتطلب استكمال التحقق أو التفعيل.",
+                                    "This workspace has limited access. Some operations require verification or activation."
+                                )}
+                            </span>
+                        </div>
+                    )}
+
+                    <Outlet />
+                </main>
+
+                <footer className="dashboard-footer">
+                    KHADRA — خضراء
+                </footer>
+            </div>
+        </div>
+    );
+}
+
+
+========== frontend\src\pages\account\SecurityPage.jsx ==========
+import { useTranslation } from "react-i18next";
+import { ShieldCheck, KeyRound, ChevronDown, Smartphone, Info } from "lucide-react";
+import ChangePasswordForm from "../../components/account/ChangePasswordForm";
+import TwoFactorSettings from "../../components/account/TwoFactorSettings";
+import "../../styles/security.css";
+
+export default function SecurityPage() {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (arabic, english) => ar ? arabic : english;
+
+    return (
+        <div className="security-page" dir={ar ? "rtl" : "ltr"}>
+
+            <header className="security-hero">
+                <div className="security-hero-icon">
+                    <ShieldCheck size={30} />
+                </div>
+
+                <div>
+                    <span className="security-eyebrow">
+                        {t("مركز الأمان", "Security Center")}
+                    </span>
+
+                    <h1>
+                        {t("الأمان وحماية الحساب", "Account Security")}
+                    </h1>
+
+                    <p>
+                        {t(
+                            "تحكم بإعدادات الأمان واحمِ حسابك في خضراء.",
+                            "Manage your security settings and protect your Khadra account."
+                        )}
+                    </p>
+                </div>
+            </header>
+
+            <section className="security-card">
+
+                <div className="security-card-heading">
+                    <div className="security-icon">
+                        <ShieldCheck size={25} />
+                    </div>
+
+                    <div>
+                        <h2>
+                            {t(
+                                "المصادقة الثنائية",
+                                "Two-Factor Authentication"
+                            )}
+                        </h2>
+
+                        <p>
+                            {t(
+                                "طبقة حماية إضافية لحسابك.",
+                                "An additional layer of protection for your account."
+                            )}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="security-notice">
+                    <Info size={21} />
+
+                    <div>
+                        <strong>
+                            {t("حماية الحساب الإداري", "Administrator protection")}
+                        </strong>
+
+                        <p>
+                            {t(
+                                "المصادقة الثنائية إلزامية للحسابات الإدارية قبل الوصول إلى لوحة التحكم.",
+                                "Two-factor authentication is required for administrative access."
+                            )}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="security-steps">
+                    {[
+                        t("تأكيد الهوية", "Verify identity"),
+                        t("ربط التطبيق", "Connect app"),
+                        t("تأكيد الرمز", "Confirm code")
+                    ].map((step, index) => (
+                        <div className="security-step" key={step}>
+                            <span>{index + 1}</span>
+                            <strong>{step}</strong>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="security-instructions">
+                    <Smartphone size={25} />
+
+                    <div>
+                        <strong>
+                            {t("طريقة الإعداد", "Setup instructions")}
+                        </strong>
+
+                        <ol>
+                            <li>
+                                {t(
+                                    "أدخل كلمة مرور تسجيل الدخول في الحقل أدناه لبدء الإعداد.",
+                                    "Enter your current login password below to begin setup."
+                                )}
+                            </li>
+
+                            <li>
+                                {t(
+                                    "اربط حسابك بتطبيق Google Authenticator أو Microsoft Authenticator.",
+                                    "Connect your account to Google Authenticator or Microsoft Authenticator."
+                                )}
+                            </li>
+
+                            <li>
+                                {t(
+                                    "أدخل رمز التحقق المكون من 6 أرقام وأكمل التفعيل.",
+                                    "Enter the six-digit verification code to finish setup."
+                                )}
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div className="security-factor-content">
+                    <TwoFactorSettings />
+                </div>
+
+            </section>
+
+            <details className="security-password-card">
+                <summary>
+                    <div className="security-icon">
+                        <KeyRound size={23} />
+                    </div>
+
+                    <div className="security-password-title">
+                        <h2>
+                            {t("تغيير كلمة المرور", "Change Password")}
+                        </h2>
+
+                        <p>
+                            {t(
+                                "اضغط هنا لتحديث كلمة مرور حسابك.",
+                                "Click here to update your account password."
+                            )}
+                        </p>
+                    </div>
+
+                    <ChevronDown
+                        className="security-chevron"
+                        size={22}
+                    />
+                </summary>
+
+                <div className="security-password-content">
+                    <ChangePasswordForm />
+                </div>
+            </details>
+
+        </div>
+    );
+}
+
+========== frontend\src\pages\admin\AdminCatalogManagementPage.jsx ==========
+import { useEffect, useRef, useState } from "react";
+import { Navigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "../../stores/authStore";
+import api from "../../services/api";
+import { initializeCsrf } from "../../services/csrfService";
+import "../../styles/admin-catalog-management.css";
+
+const base = "/admin/catalog/management";
+const specs = "/admin/catalog/specifications";
+
+async function loadAll(url) {
+    let page = 1;
+    let rows = [];
+    let lastPage = 1;
+
+    do {
+        const response = await api.get(url, {
+            params: { page },
+        });
+
+        const result = response.data.data;
+
+        if (Array.isArray(result)) return result;
+
+        rows = [...rows, ...result.data];
+        lastPage = result.last_page;
+        page++;
+    } while (page <= lastPage);
+
+    return rows;
+}
+
+function errorMessage(error) {
+    const data = error.response?.data;
+
+    return data?.errors
+        ? Object.values(data.errors).flat().join(" | ")
+        : data?.message || error.message;
+}
+
+function Modal({ children, close, busy, title }) {
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const dialog = ref.current;
+        dialog.showModal();
+
+        return () => dialog.close();
+    }, []);
+
+    return (
+        <dialog
+            ref={ref}
+            className="kcm-modal"
+            aria-label={title}
+            onCancel={(event) => {
+                event.preventDefault();
+                if (!busy) close();
+            }}
+        >
+            <header className="kcm-heading">
+                <h2>{title}</h2>
+                <button
+                    type="button"
+                    disabled={busy}
+                    onClick={close}
+                    aria-label="Close"
+                >
+                    X
+                </button>
+            </header>
+
+            {children}
+        </dialog>
+    );
+}
+
+export default function AdminCatalogManagementPage() {
+    const user = useAuthStore((state) => state.user);
+
+    if (!user?.roles?.includes("super_admin")) {
+        return <Navigate to="/forbidden" replace />;
+    }
+
+    return <Management key={user.id} />;
+}
+
+function Management() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+    const name = (item) => ar ? item.name_ar : item.name_en;
+
+    const [categories, setCategories] = useState([]);
+    const [attributes, setAttributes] = useState([]);
+    const [definitions, setDefinitions] = useState([]);
+    const [categoryId, setCategoryId] = useState("");
+    const [tab, setTab] = useState("categories");
+    const [search, setSearch] = useState("");
+    const [modal, setModal] = useState(null);
+    const [form, setForm] = useState({});
+    const [busy, setBusy] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [definitionLoading, setDefinitionLoading] = useState(false);
+    const [error, setError] = useState("");
+    const [modalError, setModalError] = useState("");
+    const [success, setSuccess] = useState("");
+    const [revision, setRevision] = useState(0);
+
+    useEffect(() => {
+        let active = true;
+
+        Promise.all([
+            loadAll(`${base}/categories`),
+            loadAll(`${base}/attributes`),
+        ]).then(([cats, attrs]) => {
+            if (!active) return;
+
+            setCategories(cats);
+            setAttributes(attrs);
+            setError("");
+        }).catch((failure) => {
+            if (active) setError(errorMessage(failure));
+        }).finally(() => {
+            if (active) setLoading(false);
+        });
+
+        return () => { active = false; };
+    }, [revision]);
+
+    useEffect(() => {
+        let active = true;
+
+        if (categoryId) {
+            api.get(`${specs}/categories/${categoryId}`)
+                .then((response) => {
+                    if (active) {
+                        setDefinitions(response.data.data);
+                    }
+                })
+                .catch((failure) => {
+                    if (active) setError(errorMessage(failure));
+                })
+                .finally(() => {
+                    if (active) setDefinitionLoading(false);
+                });
+        }
+
+        return () => { active = false; };
+    }, [categoryId, revision]);
+
+    function update(key, value) {
+        setForm((previous) => ({
+            ...previous,
+            [key]: value,
+        }));
+    }
+
+    function open(type, data = {}) {
+        setModalError("");
+        setSuccess("");
+        setForm(data);
+        setModal(type);
+    }
+
+    function selectCategory(id) {
+        setDefinitions([]);
+        setDefinitionLoading(true);
+        setError("");
+        setCategoryId(id);
+        setRevision((value) => value + 1);
+        setTab("mapping");
+    }
+
+    function refresh() {
+        setLoading(true);
+        setError("");
+        if (categoryId) setDefinitionLoading(true);
+        setRevision((value) => value + 1);
+    }
+
+    async function save(event) {
+        event.preventDefault();
+
+        if (busy) return;
+
+        setBusy(true);
+        setModalError("");
+
+        try {
+            await initializeCsrf();
+
+            if (modal === "category") {
+                await api.post("/admin/catalog/categories", {
+                    slug: form.slug,
+                    name_ar: form.name_ar,
+                    name_en: form.name_en,
+                    parent_public_id:
+                        form.parent_public_id || null,
+                });
+            }
+
+            if (modal === "attribute") {
+                await api.post(`${base}/attributes`, {
+                    code: form.code,
+                    name_ar: form.name_ar,
+                    name_en: form.name_en,
+                    data_type: form.data_type,
+                    minimum_value:
+                        form.data_type === "number" &&
+                        form.minimum_value !== "" &&
+                        form.minimum_value != null
+                            ? Number(form.minimum_value)
+                            : null,
+                    maximum_value:
+                        form.data_type === "number" &&
+                        form.maximum_value !== "" &&
+                        form.maximum_value != null
+                            ? Number(form.maximum_value)
+                            : null,
+                    is_filterable: Boolean(form.is_filterable),
+                });
+            }
+
+            if (modal === "option") {
+                await api.post(
+                    `${base}/attributes/${form.attribute_public_id}/options`,
+                    {
+                        code: form.code,
+                        name_ar: form.name_ar,
+                        name_en: form.name_en,
+                        sort_order: Number(form.sort_order || 0),
+                    }
+                );
+            }
+
+            if (modal === "mapping") {
+                await api.put(
+                    `${base}/categories/${categoryId}/attributes`,
+                    {
+                        attribute_public_id: form.attribute_public_id,
+                        value_scope: form.value_scope,
+                        is_required: Boolean(form.is_required),
+                        sort_order: Number(form.sort_order || 0),
+                    }
+                );
+            }
+
+            setModal(null);
+            setSuccess(t("تم الحفظ بنجاح", "Saved successfully"));
+            refresh();
+        } catch (failure) {
+            setModalError(errorMessage(failure));
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function field(label, key, options = {}) {
+        return (
+            <label className="kcm-field">
+                <span>{label}</span>
+                <input
+                    {...options}
+                    value={form[key] ?? ""}
+                    onChange={(event) =>
+                        update(key, event.target.value)
+                    }
+                />
+            </label>
+        );
+    }
+
+    function names() {
+        return (
+            <>
+                {field(t("الاسم بالعربية", "Arabic name"), "name_ar", {
+                    required: true,
+                    maxLength: 150,
+                })}
+                {field(t("الاسم بالإنجليزية", "English name"), "name_en", {
+                    required: true,
+                    maxLength: 150,
+                })}
+            </>
+        );
+    }
+
+    const matches = (item) =>
+        [item.name_ar, item.name_en, item.code, item.slug]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase()
+            .includes(search.toLowerCase());
+
+    const selectedCategory = categories.find(
+        (item) => item.public_id === categoryId
+    );
+
+    const titles = {
+        category: t("إضافة تصنيف", "Add category"),
+        attribute: t("إضافة مواصفة", "Add attribute"),
+        option: t("إضافة خيار", "Add option"),
+        mapping: t("ربط مواصفة", "Assign attribute"),
+    };
+
+    return (
+        <main className="kcm-page" dir={ar ? "rtl" : "ltr"}>
+            <header className="kcm-heading">
+                <div>
+                    <h1>
+                        {t("التصنيفات والمواصفات", "Categories & Attributes")}
+                    </h1>
+                    <p>
+                        {t(
+                            "إدارة هيكل المنتجات والمواصفات الديناميكية",
+                            "Manage catalog structure and dynamic specifications"
+                        )}
+                    </p>
+                </div>
+
+                <button onClick={refresh} disabled={loading}>
+                    {t("تحديث", "Refresh")}
+                </button>
+            </header>
+
+            <div className="kcm-stats">
+                <article>
+                    <small>{t("التصنيفات", "Categories")}</small>
+                    <strong>{categories.length}</strong>
+                </article>
+                <article>
+                    <small>{t("المواصفات", "Attributes")}</small>
+                    <strong>{attributes.length}</strong>
+                </article>
+                <article>
+                    <small>{t("قابلة للفلترة", "Filterable")}</small>
+                    <strong>
+                        {attributes.filter(
+                            (item) => Number(item.is_filterable)
+                        ).length}
+                    </strong>
+                </article>
+            </div>
+
+            <nav className="kcm-tabs">
+                {[
+                    ["categories", t("التصنيفات", "Categories")],
+                    ["attributes", t("المواصفات", "Attributes")],
+                    ["mapping", t("ربط المواصفات", "Assignments")],
+                ].map(([key, label]) => (
+                    <button
+                        key={key}
+                        className={tab === key ? "active" : ""}
+                        onClick={() => {
+                            setTab(key);
+                            setSearch("");
+                        }}
+                    >
+                        {label}
+                    </button>
+                ))}
+            </nav>
+
+            {error && (
+                <div className="kcm-error" role="alert">{error}</div>
+            )}
+
+            {success && (
+                <div className="kcm-success" role="status">{success}</div>
+            )}
+
+            {loading ? (
+                <p>{t("جاري التحميل...", "Loading...")}</p>
+            ) : (
+                <section className="kcm-panel">
+                    <header className="kcm-heading">
+                        {tab !== "mapping" ? (
+                            <input
+                                className="kcm-search"
+                                placeholder={t("بحث...", "Search...")}
+                                value={search}
+                                onChange={(event) =>
+                                    setSearch(event.target.value)
+                                }
+                            />
+                        ) : (
+                            <select
+                                value={categoryId}
+                                onChange={(event) =>
+                                    selectCategory(event.target.value)
+                                }
+                            >
+                                <option value="" disabled>
+                                    {t("اختر التصنيف", "Choose category")}
+                                </option>
+
+                                {categories.filter(
+                                    (item) => Number(item.is_active)
+                                ).map((item) => (
+                                    <option
+                                        key={item.public_id}
+                                        value={item.public_id}
+                                    >
+                                        {name(item)}
+                                    </option>
+                                ))}
+                            </select>
+                        )}
+
+                        {tab === "categories" && (
+                            <button
+                                className="kcm-primary"
+                                onClick={() => open("category")}
+                            >
+                                + {titles.category}
+                            </button>
+                        )}
+
+                        {tab === "attributes" && (
+                            <button
+                                className="kcm-primary"
+                                onClick={() => open("attribute", {
+                                    data_type: "number",
+                                    is_filterable: true,
+                                })}
+                            >
+                                + {titles.attribute}
+                            </button>
+                        )}
+
+                        {tab === "mapping" && (
+                            <button
+                                className="kcm-primary"
+                                disabled={!categoryId || definitionLoading}
+                                onClick={() => open("mapping", {
+                                    value_scope: "product",
+                                    is_required: false,
+                                    sort_order: 0,
+                                })}
+                            >
+                                + {titles.mapping}
+                            </button>
+                        )}
+                    </header>
+
+                    {tab === "categories" && (
+                        <div className="kcm-list">
+                            {categories.filter(matches).map((item) => (
+                                <article
+                                    className="kcm-item"
+                                    key={item.public_id}
+                                >
+                                    <div>
+                                        <h3>{name(item)}</h3>
+                                        <small>{item.slug}</small>
+                                    </div>
+
+                                    <span>
+                                        {Number(item.is_active)
+                                            ? t("نشط", "Active")
+                                            : t("غير نشط", "Inactive")}
+                                    </span>
+
+                                    <button
+                                        disabled={!Number(item.is_active)}
+                                        onClick={() =>
+                                            selectCategory(item.public_id)
+                                        }
+                                    >
+                                        {t("إدارة المواصفات", "Manage attributes")}
+                                    </button>
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                    {tab === "attributes" && (
+                        <div className="kcm-list">
+                            {attributes.filter(matches).map((item) => (
+                                <article
+                                    className="kcm-item"
+                                    key={item.public_id}
+                                >
+                                    <div>
+                                        <h3>{name(item)}</h3>
+                                        <small>{item.code}</small>
+                                    </div>
+
+                                    <span>{item.data_type}</span>
+
+                                    <span>
+                                        {Number(item.is_filterable)
+                                            ? t("قابلة للفلترة", "Filterable")
+                                            : "-"}
+                                    </span>
+
+                                    {item.data_type === "select" &&
+                                        Number(item.is_active) === 1 && (
+                                        <button onClick={() =>
+                                            open("option", {
+                                                attribute_public_id: item.public_id,
+                                                sort_order: 0,
+                                            })
+                                        }>
+                                            + {titles.option}
+                                        </button>
+                                    )}
+                                </article>
+                            ))}
+                        </div>
+                    )}
+
+                    {tab === "mapping" && (
+                        <>
+                            {selectedCategory && (
+                                <h2>{name(selectedCategory)}</h2>
+                            )}
+
+                            {definitionLoading ? (
+                                <p>{t("جاري التحميل...", "Loading...")}</p>
+                            ) : (
+                                <div className="kcm-list">
+                                    {categoryId && !definitions.length && (
+                                        <p>
+                                            {t(
+                                                "لا توجد مواصفات معروضة",
+                                                "No attributes to display"
+                                            )}
+                                        </p>
+                                    )}
+
+                                    {definitions.map((item) => (
+                                        <article
+                                            className="kcm-item"
+                                            key={item.public_id}
+                                        >
+                                            <div>
+                                                <h3>{name(item)}</h3>
+                                                <small>{item.code}</small>
+
+                                                {item.options?.length > 0 && (
+                                                    <p>
+                                                        {item.options.map(name).join(" / ")}
+                                                    </p>
+                                                )}
+                                            </div>
+
+                                            <span>{item.value_scope}</span>
+                                            <span>{item.data_type}</span>
+                                            <span>
+                                                {Number(item.is_required)
+                                                    ? t("إجباري", "Required")
+                                                    : t("اختياري", "Optional")}
+                                            </span>
+                                        </article>
+                                    ))}
+                                </div>
+                            )}
+                        </>
+                    )}
+                </section>
+            )}
+
+            {modal && (
+                <Modal
+                    title={titles[modal]}
+                    busy={busy}
+                    close={() => setModal(null)}
+                >
+                    <form onSubmit={save} className="kcm-form">
+                        {modalError && (
+                            <div className="kcm-error" role="alert">
+                                {modalError}
+                            </div>
+                        )}
+
+                        <fieldset disabled={busy}>
+                            {modal === "category" && (
+                                <>
+                                    {names()}
+
+                                    {field("Slug", "slug", {
+                                        required: true,
+                                        maxLength: 120,
+                                        pattern: "[a-z0-9]+(-[a-z0-9]+)*",
+                                    })}
+
+                                    <label className="kcm-field">
+                                        <span>
+                                            {t("التصنيف الرئيسي", "Parent category")}
+                                        </span>
+                                        <select
+                                            value={form.parent_public_id || ""}
+                                            onChange={(event) =>
+                                                update(
+                                                    "parent_public_id",
+                                                    event.target.value
+                                                )
+                                            }
+                                        >
+                                            <option value="">
+                                                {t("بدون تصنيف رئيسي", "No parent")}
+                                            </option>
+
+                                            {categories.filter(
+                                                (item) => Number(item.is_active)
+                                            ).map((item) => (
+                                                <option
+                                                    key={item.public_id}
+                                                    value={item.public_id}
+                                                >
+                                                    {name(item)}
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </label>
+                                </>
+                            )}
+
+                            {modal === "attribute" && (
+                                <>
+                                    {names()}
+
+                                    {field("Code", "code", {
+                                        required: true,
+                                        maxLength: 80,
+                                        pattern: "[a-z][a-z0-9_]*",
+                                    })}
+
+                                    <label className="kcm-field">
+                                        <span>{t("نوع البيانات", "Data type")}</span>
+                                        <select
+                                            value={form.data_type}
+                                            onChange={(event) =>
+                                                update("data_type", event.target.value)
+                                            }
+                                        >
+                                            <option value="number">{t("رقم", "Number")}</option>
+                                            <option value="text">{t("نص", "Text")}</option>
+                                            <option value="boolean">{t("نعم أو لا", "Boolean")}</option>
+                                            <option value="select">{t("قائمة خيارات", "Select")}</option>
+                                            <option value="date">{t("تاريخ", "Date")}</option>
+                                        </select>
+                                    </label>
+
+                                    {form.data_type === "number" && (
+                                        <>
+                                            {field(t("الحد الأدنى", "Minimum"), "minimum_value", {
+                                                type: "number",
+                                                step: "any",
+                                            })}
+
+                                            {field(t("الحد الأعلى", "Maximum"), "maximum_value", {
+                                                type: "number",
+                                                step: "any",
+                                            })}
+                                        </>
+                                    )}
+
+                                    <label className="kcm-check">
+                                        <input
+                                            type="checkbox"
+                                            checked={Boolean(form.is_filterable)}
+                                            onChange={(event) =>
+                                                update("is_filterable", event.target.checked)
+                                            }
+                                        />
+                                        {t("قابلة للفلترة", "Filterable")}
+                                    </label>
+                                </>
+                            )}
+
+                            {modal === "option" && (
+                                <>
+                                    {names()}
+
+                                    {field("Code", "code", {
+                                        required: true,
+                                        maxLength: 80,
+                                        pattern: "[a-z0-9_\\-]+",
+                                    })}
+
+                                    {field(t("الترتيب", "Sort order"), "sort_order", {
+                                        type: "number",
+                                        min: 0,
+                                        max: 10000,
+                                    })}
+                                </>
+                            )}
+
+                            {modal === "mapping" && (
+                                <>
+                                    <label className="kcm-field">
+                                        <span>{t("المواصفة", "Attribute")}</span>
+
+                                        <select
+                                            required
+                                            value={form.attribute_public_id || ""}
+                                            onChange={(event) =>
+                                                update("attribute_public_id", event.target.value)
+                                            }
+                                        >
+                                            <option value="">
+                                                {t("اختر المواصفة", "Choose attribute")}
+                                            </option>
+
+                                            {attributes.filter(
+                                                (item) =>
+                                                    Number(item.is_active) &&
+                                                    !definitions.some(
+                                                        (definition) =>
+                                                            definition.public_id === item.public_id
+                                                    )
+                                            ).map((item) => (
+                                                <option
+                                                    key={item.public_id}
+                                                    value={item.public_id}
+                                                >
+                                                    {name(item)} ({item.code})
+                                                </option>
+                                            ))}
+                                        </select>
+                                    </label>
+
+                                    <label className="kcm-field">
+                                        <span>{t("نطاق المواصفة", "Value scope")}</span>
+                                        <select
+                                            value={form.value_scope}
+                                            onChange={(event) =>
+                                                update("value_scope", event.target.value)
+                                            }
+                                        >
+                                            <option value="product">
+                                                {t("المنتج", "Product")}
+                                            </option>
+                                            <option value="variant">
+                                                {t("نسخة المنتج", "Variant")}
+                                            </option>
+                                        </select>
+                                    </label>
+
+                                    <label className="kcm-check">
+                                        <input
+                                            type="checkbox"
+                                            checked={Boolean(form.is_required)}
+                                            onChange={(event) =>
+                                                update("is_required", event.target.checked)
+                                            }
+                                        />
+                                        {t("مواصفة إجبارية", "Required attribute")}
+                                    </label>
+
+                                    {field(t("الترتيب", "Sort order"), "sort_order", {
+                                        type: "number",
+                                        required: true,
+                                        min: 0,
+                                        max: 10000,
+                                    })}
+                                </>
+                            )}
+                        </fieldset>
+
+                        <footer className="kcm-actions">
+                            <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => setModal(null)}
+                            >
+                                {t("إلغاء", "Cancel")}
+                            </button>
+
+                            <button
+                                type="submit"
+                                className="kcm-primary"
+                                disabled={busy}
+                            >
+                                {busy
+                                    ? t("جاري الحفظ...", "Saving...")
+                                    : t("حفظ", "Save")}
+                            </button>
+                        </footer>
+                    </form>
+                </Modal>
+            )}
+        </main>
+    );
+}
+
+========== frontend\src\pages\auth\ForgotPasswordPage.jsx ==========
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { KeyRound } from "lucide-react";
+
+import AuthInput from "../../components/auth/AuthInput";
+import AuthSubmit from "../../components/auth/AuthSubmit";
+import FormError from "../../components/common/FormError";
+import useApiForm from "../../hooks/useApiForm";
+import authService from "../../services/authService";
+import { getFieldError } from "../../utils/apiErrors";
+
+export default function ForgotPasswordPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+
+    const form = useApiForm({
+        email: "",
+    });
+
+    async function submit(event) {
+        event.preventDefault();
+
+        await form.execute(
+            (values) =>
+                authService.forgotPassword(values.email.trim()),
+            ar
+                ? "إذا كان البريد مسجلاً لدينا، فسيتم إرسال رابط استعادة كلمة المرور."
+                : "If the email is registered, a password reset link will be sent."
+        );
+    }
+
+    return (
+        <>
+            <KeyRound size={44} className="text-green-700 mb-5" />
+
+            <h1 className="auth-title">
+                {ar ? "نسيت كلمة المرور؟" : "Forgot password?"}
+            </h1>
+
+            <p className="auth-description">
+                {ar
+                    ? "أدخل بريدك الإلكتروني لاستعادة حسابك."
+                    : "Enter your email address to recover your account."}
+            </p>
+
+            <form className="auth-form" onSubmit={submit}>
+                <FormError message={form.error?.message} />
+
+                {form.success && (
+                    <div
+                        role="status"
+                        className="rounded-xl bg-green-50 p-4 text-sm text-green-800"
+                    >
+                        {form.success}
+                    </div>
+                )}
+
+                <AuthInput
+                    label={ar ? "البريد الإلكتروني" : "Email address"}
+                    type="email"
+                    name="email"
+                    value={form.values.email}
+                    onChange={(event) =>
+                        form.update("email", event.target.value)
+                    }
+                    error={getFieldError(
+                        form.error?.errors,
+                        "email"
+                    )}
+                    autoComplete="email"
+                    maxLength={255}
+                    dir="ltr"
+                    required
+                />
+
+                <AuthSubmit loading={form.loading}>
+                    {ar ? "إرسال رابط الاستعادة" : "Send reset link"}
+                </AuthSubmit>
+
+                <Link
+                    to="/auth/login"
+                    className="auth-link text-center text-sm"
+                >
+                    {ar ? "العودة لتسجيل الدخول" : "Back to sign in"}
+                </Link>
+            </form>
+        </>
+    );
+}
+
+========== frontend\src\pages\auth\ResetPasswordPage.jsx ==========
+import {
+    Link,
+    useNavigate,
+    useSearchParams,
+} from "react-router-dom";
+
+import { useTranslation } from "react-i18next";
+import { LockKeyhole } from "lucide-react";
+
+import AuthInput from "../../components/auth/AuthInput";
+import AuthSubmit from "../../components/auth/AuthSubmit";
+import FormError from "../../components/common/FormError";
+import useApiForm from "../../hooks/useApiForm";
+import authService from "../../services/authService";
+import { getFieldError } from "../../utils/apiErrors";
+
+export default function ResetPasswordPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+
+    const navigate = useNavigate();
+    const [params] = useSearchParams();
+
+    const token = params.get("token") || "";
+
+    const form = useApiForm({
+        email: params.get("email") || "",
+        password: "",
+        password_confirmation: "",
+    });
+
+    async function submit(event) {
+        event.preventDefault();
+
+        if (
+            form.values.password !==
+            form.values.password_confirmation
+        ) {
+            form.setError({
+                message: ar
+                    ? "كلمتا المرور غير متطابقتين."
+                    : "Passwords do not match.",
+            });
+
+            return;
+        }
+
+        if (
+            new TextEncoder()
+                .encode(form.values.password).length > 72
+        ) {
+            form.setError({
+                message: ar
+                    ? "كلمة المرور طويلة جداً."
+                    : "Password exceeds the allowed length.",
+            });
+
+            return;
+        }
+
+        const result = await form.execute((values) =>
+            authService.resetPassword({
+                ...values,
+                email: values.email.trim(),
+                token,
+            })
+        );
+
+        if (result?.success) {
+            navigate("/auth/login", {
+                replace: true,
+            });
+        }
+    }
+
+    return (
+        <>
+            <LockKeyhole
+                size={44}
+                className="text-green-700 mb-5"
+            />
+
+            <h1 className="auth-title">
+                {ar ? "كلمة مرور جديدة" : "New password"}
+            </h1>
+
+            <p className="auth-description">
+                {ar
+                    ? "اختر كلمة مرور قوية لحماية حسابك."
+                    : "Choose a strong password to protect your account."}
+            </p>
+
+            {!token ? (
+                <div className="space-y-4">
+                    <FormError
+                        message={
+                            ar
+                                ? "رابط الاستعادة غير صالح."
+                                : "Invalid password reset link."
+                        }
+                    />
+
+                    <Link
+                        to="/auth/forgot-password"
+                        className="auth-link"
+                    >
+                        {ar ? "طلب رابط جديد" : "Request a new link"}
+                    </Link>
+                </div>
+            ) : (
+                <form className="auth-form" onSubmit={submit}>
+                    <FormError message={form.error?.message} />
+
+                    <AuthInput
+                        label={ar ? "البريد الإلكتروني" : "Email"}
+                        type="email"
+                        value={form.values.email}
+                        onChange={(event) =>
+                            form.update("email", event.target.value)
+                        }
+                        autoComplete="email"
+                        dir="ltr"
+                        required
+                        error={getFieldError(
+                            form.error?.errors,
+                            "email"
+                        )}
+                    />
+
+                    {[
+                        {
+                            name: "password",
+                            label: ar
+                                ? "كلمة المرور الجديدة"
+                                : "New password",
+                        },
+                        {
+                            name: "password_confirmation",
+                            label: ar
+                                ? "تأكيد كلمة المرور"
+                                : "Confirm password",
+                        },
+                    ].map((field) => (
+                        <AuthInput
+                            key={field.name}
+                            label={field.label}
+                            type="password"
+                            value={form.values[field.name]}
+                            onChange={(event) =>
+                                form.update(
+                                    field.name,
+                                    event.target.value
+                                )
+                            }
+                            autoComplete="new-password"
+                            minLength={12}
+                            maxLength={72}
+                            required
+                            error={getFieldError(
+                                form.error?.errors,
+                                field.name
+                            )}
+                        />
+                    ))}
+
+                    <AuthSubmit loading={form.loading}>
+                        {ar ? "حفظ كلمة المرور" : "Reset password"}
+                    </AuthSubmit>
+                </form>
+            )}
+        </>
+    );
+}
+
+========== frontend\src\pages\errors\ForbiddenPage.jsx ==========
+import { Link } from "react-router-dom";
+import { ShieldAlert } from "lucide-react";
+import { useTranslation } from "react-i18next";
+
+export default function ForbiddenPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+
+    return (
+        <main className="min-h-screen flex items-center justify-center p-6 bg-khadra-cream">
+            <section className="max-w-lg text-center bg-white rounded-3xl border border-gray-200 p-10">
+                <ShieldAlert
+                    size={64}
+                    className="mx-auto mb-6 text-amber-600"
+                />
+
+                <p className="text-5xl font-bold mb-4">403</p>
+
+                <h1 className="text-2xl font-bold mb-4">
+                    {ar ? "الوصول غير مسموح" : "Access forbidden"}
+                </h1>
+
+                <p className="text-gray-500 mb-8">
+                    {ar
+                        ? "لا تملك الصلاحيات اللازمة لهذه العملية."
+                        : "You do not have permission to perform this operation."}
+                </p>
+
+                <Link to="/workspaces" className="auth-submit">
+                    {ar ? "مساحات العمل" : "Back to workspaces"}
+                </Link>
+            </section>
+        </main>
+    );
+}
+
+========== frontend\src\pages\public\CatalogPage.jsx ==========
+import ScientificProductIdentity from "../../components/agriculture/ScientificProductIdentity";
+import ScientificCatalogNotice from "../../components/agriculture/ScientificCatalogNotice";
+import {
+    scientificCatalogFilters,
+    preserveScientificFilters,
+    clearScientificFilters,
+} from "../../utils/scientificCatalog";
+import AgriculturalJourney from "../../components/agriculture/AgriculturalJourney";
+
+import { useQuery } from "@tanstack/react-query";
+import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+    Leaf, Search, ShoppingCart, UserRound,
+    ArrowRight, Sprout, Package, ArrowLeft
+} from "lucide-react";
+import LanguageSwitcher from "../../components/common/LanguageSwitcher";
+import Pagination from "../../components/common/Pagination";
+import ProductOffers from "../../components/marketplace/ProductOffers";
+import { useAuthStore } from "../../stores/authStore";
+import api from "../../services/api";
+import "../../styles/account.css";
+import "../../styles/onboarding.css";
+import "../../styles/marketplace.css";
+
+function ProductImage() {
+    return (
+        <div className="km-product-image">
+            <Sprout size={72} strokeWidth={1.2} />
+        </div>
+    );
+}
+
+export default function CatalogPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+    const title = item => ar ? item.name_ar : item.name_en;
+
+    const user = useAuthStore(state => state.user);
+    const customer = user?.roles?.includes("customer");
+
+    const { slug } = useParams();
+    const [params, setParams] = useSearchParams();
+
+    /* KHADRA_CATEGORY_FILTER_V1 */
+    const category = params.get("category") ?? "";
+    const search = params.get("search") ?? "";
+
+    function changeCategory(value) {
+        setParams(previous => {
+            const next = new URLSearchParams(previous);
+
+            if (value) {
+                next.set("category", value);
+            } else {
+                next.delete("category");
+            }
+
+            next.delete("page");
+
+            return next;
+        });
+    }
+    const page = params.get("page") ?? "1";
+    const scientific = scientificCatalogFilters(params);
+
+    function setCatalogParams(value) {
+        setParams(previous => {
+            const result = typeof value === "function"
+                ? value(previous)
+                : value;
+
+            const next = preserveScientificFilters(
+                new URLSearchParams(result),
+                previous
+            );
+
+            if (category && !next.has("category")) {
+                next.set("category", category);
+            }
+
+            return next;
+        });
+    }
+
+
+    const query = useQuery({
+        queryKey: [
+            "public-catalog",
+            slug,
+            search,
+            page,
+            category,
+            scientific.species,
+            scientific.variety,
+            scientific.invalid,
+        ],
+        enabled: Boolean(slug) || !scientific.invalid,
+        queryFn: async () => {
+            const response = await api.get(
+                slug
+                    ? `/catalog/products/${encodeURIComponent(slug)}`
+                    : "/catalog/products",
+                {
+                    params: slug ? undefined : {
+                        search: search || undefined,
+                        category: category || undefined,
+                        species: scientific.species || undefined,
+                        variety: scientific.variety || undefined,
+                        page
+                    }
+                }
+            );
+
+            return response.data;
+        },
+        retry: (times, error) =>
+            !error.response && times < 2,
+    });
+
+    const categories = useQuery({
+        queryKey: ["marketplace-categories"],
+        queryFn: async () => {
+            const response = await api.get("/catalog/categories");
+            return response.data.data;
+        },
+        enabled: !slug,
+    });
+
+    const product = slug ? query.data?.data : null;
+    const products = slug ? [] : query.data?.data ?? [];
+    const BackIcon = ar ? ArrowRight : ArrowLeft;
+
+    return (
+        <div className="km-store" dir={ar ? "rtl" : "ltr"}>
+            <header className="km-header">
+                <div className="km-container km-header-inner">
+                    <Link to="/" className="km-brand">
+                        <Leaf size={32} />
+                        <span>KHADRA</span>
+                    </Link>
+
+                    <nav className="km-nav">
+                        <Link to="/catalog">
+                            {t("المتجر", "Marketplace")}
+                        </Link>
+                        <Link to="/agricultural-services">
+                            {t("الخدمات", "Services")}
+                        </Link>
+                        <Link to="/encyclopedia">
+                            {t("الموسوعة", "Encyclopedia")}
+                        </Link>
+                    </nav>
+
+                    <div className="km-header-actions">
+                        <LanguageSwitcher />
+
+                        {(!user || customer) && (
+                            <Link
+                                to={customer ? "/customer/cart" : "/auth/login"}
+                                aria-label={t("السلة", "Cart")}
+                            >
+                                <ShoppingCart size={23} />
+                            </Link>
+                        )}
+
+                        <Link to={user ? "/workspaces" : "/auth/login"}>
+                            <UserRound size={23} />
+                        </Link>
+                    </div>
+                </div>
+            </header>
+
+            <main className="km-container km-main">
+                {!slug && (
+                    <ScientificCatalogNotice
+                        filters={scientific}
+                        onClear={() => setParams(
+                            previous => clearScientificFilters(previous)
+                        )}
+                    />
+                )}
+
+                
+
+                {!slug && (
+                    <>
+                        <section className="km-hero">
+                            <span className="km-eyebrow">
+                                {t("سوق خضراء الزراعي", "Khadra Marketplace")}
+                            </span>
+
+                            <h1>
+                                {t(
+                                    "كل ما تحتاجه لحديقتك",
+                                    "Everything your garden needs"
+                                )}
+                            </h1>
+
+                            <p>
+                                {t(
+                                    "اكتشف النباتات والأشجار والبذور والمستلزمات الزراعية.",
+                                    "Discover plants, trees, seeds and agricultural supplies."
+                                )}
+                            </p>
+
+                            <form
+                                key={search}
+                                className="km-search"
+                                onSubmit={event => {
+                                    event.preventDefault();
+                                    const term = String(
+                                        new FormData(event.currentTarget)
+                                            .get("search") ?? ""
+                                    ).trim();
+
+                                    setCatalogParams(term ? { search: term } : {});
+                                }}
+                            >
+                                <Search size={22} />
+                                <input
+                                    name="search"
+                                    type="search"
+                                    maxLength={120}
+                                    defaultValue={search}
+                                    aria-label={t("ابحث عن منتج", "Find a product")}
+                                    placeholder={t("ابحث عن منتج...", "Search products...")}
+                                />
+                                <button type="submit">
+                                    {t("بحث", "Search")}
+                                </button>
+                            </form>
+                        </section>
+
+                        <section className="km-section">
+                            <h2>{t("التصنيفات", "Categories")}</h2>
+
+                            <div className="km-categories">
+    {[
+        {
+            slug: "",
+            name_ar: "جميع المنتجات",
+            name_en: "All products"
+        },
+        ...(Array.isArray(categories.data)
+            ? categories.data
+            : [])
+    ].map(item => (
+        <button
+            type="button"
+            key={item.slug || "all"}
+            className="km-category"
+            aria-pressed={category === item.slug}
+            onClick={() => changeCategory(item.slug)}
+            style={{
+                cursor: "pointer",
+                pointerEvents: "auto",
+                border: "1px solid #d6e5d9",
+                background: category === item.slug
+                    ? "#216b45"
+                    : "#ffffff",
+                color: category === item.slug
+                    ? "#ffffff"
+                    : "#216b45",
+                fontWeight: 600,
+                padding: "10px 18px",
+                borderRadius: "24px"
+            }}
+        >
+            <Leaf size={15} />
+            {title(item)}
+        </button>
+    ))}
+</div>
+
+<p
+    role="status"
+    style={{
+        marginTop: "14px",
+        color: "#216b45",
+        fontWeight: 600
+    }}
+>
+    {query.isFetching
+        ? t("جاري تحميل المنتجات...", "Loading products...")
+        : query.isSuccess
+            ? `${t("عدد النتائج", "Results")}: ${query.data?.meta?.total ?? products.length}`
+            : ""}
+</p>
+                        </section>
+                    </>
+                )}
+
+                {slug && (
+                    <Link to="/catalog" className="km-back">
+                        <BackIcon size={20} />
+                        {t("جميع المنتجات", "All products")}
+                    </Link>
+                )}
+
+                {query.isPending && query.fetchStatus !== "idle" && (
+                    <p role="status" className="km-message">
+                        {t("جاري التحميل...", "Loading...")}
+                    </p>
+                )}
+
+                {query.isError && (
+                    <div role="alert" className="km-message">
+                        <p>
+                            {slug && query.error.response?.status === 404
+                                ? t("المنتج غير متاح.", "Product unavailable.")
+                                : t("تعذر تحميل المتجر.", "Unable to load catalog.")}
+                        </p>
+                        <button onClick={() => query.refetch()}>
+                            {t("إعادة المحاولة", "Retry")}
+                        </button>
+                    </div>
+                )}
+
+                {!slug && query.isSuccess && (
+                    <section className="km-section">
+                        <div className="km-section-heading">
+                            <h2>{t("تصفح المنتجات", "Browse products")}</h2>
+                            {search && (
+                                <button onClick={() => setCatalogParams({})}>
+                                    {t("مسح البحث", "Clear search")}
+                                </button>
+                            )}
+                        </div>
+
+                        {products.length === 0 && (
+                            <p className="km-message">
+                                {t("لا توجد منتجات مطابقة.", "No matching products.")}
+                            </p>
+                        )}
+
+                        <div className="km-grid">
+                            {products.map(item => (
+                                <article className="km-card" key={item.public_id}>
+                                    <Link to={`/catalog/${encodeURIComponent(item.slug)}`}>
+                                        <ProductImage />
+                                    </Link>
+
+                                    <div className="km-card-body">
+                                        <h3>
+    <Link to={`/catalog/${encodeURIComponent(item.slug)}`}>
+        {title(item)}
+    </Link>
+</h3>
+
+                                        <Link
+                                            className="km-card-button"
+                                            to={`/catalog/${encodeURIComponent(item.slug)}`}
+                                        >
+                                            {t("عرض التفاصيل والأسعار", "Details and prices")}
+                                            <BackIcon size={17} />
+                                        </Link>
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+
+                        <Pagination
+                            meta={query.data.meta}
+                            onChange={next => setCatalogParams(
+                                search
+                                    ? { search, page: String(next) }
+                                    : { page: String(next) }
+                            )}
+                        />
+                    </section>
+                )}
+
+                {product && (
+                    <>
+                        <article className="km-detail">
+                            <ProductImage />
+
+                            <div className="km-detail-content">
+                                <span className="km-eyebrow">
+                                    {t("منتجات خضراء", "Khadra products")}
+                                </span>
+
+                                <h1>{title(product)}</h1>
+
+                                <p>
+                                    {ar
+                                        ? product.description_ar
+                                        : product.description_en}
+                                </p>
+
+                                <ScientificProductIdentity
+                                    identity={product.plant_identity}
+                                />
+
+                                <h2>{t("خيارات المنتج", "Product variants")}</h2>
+
+                                <div className="km-variants">
+                                    {(product.variants ?? []).map(item => (
+                                        <div key={item.public_id}>
+                                            <Package size={19} />
+                                            {title(item)}
+                                            <bdi>{item.unit_symbol}</bdi>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </article>
+
+                        <section className="km-offers">
+                            <ProductOffers
+                                key={slug}
+                                slug={slug}
+                                language={i18n.language}
+                            />
+                        </section>
+                    </>
+                )}
+            
+                <AgriculturalJourney current="catalog" />
+</main>
+
+            <footer className="km-footer">
+                <Leaf size={24} />
+                <strong>KHADRA</strong>
+                <span>
+                    {t("نزرع مستقبلاً أخضر", "Growing a greener future")}
+                </span>
+            </footer>
+        </div>
+    );
+}
+
+
+========== frontend\src\pages\public\LandingPage.jsx ==========
+import ServicesHubLink from "../../components/common/ServicesHubLink";
+import FeaturedProducts from "../../components/marketplace/FeaturedProducts";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+    Leaf, Sprout, ShoppingBag, Tractor, BookOpen,
+    Bot, Flower2, Droplets, ArrowRight, Store,
+    ShieldCheck, Users, CalendarDays
+} from "lucide-react";
+
+import LanguageSwitcher from "../../components/common/LanguageSwitcher";
+import { useAuthStore } from "../../stores/authStore";
+import "../../styles/landing.css";
+
+export default function LandingPage() {
+    const [year] = useState(() => new Date().getFullYear());
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const user = useAuthStore((state) => state.user);
+    const customer = user?.roles?.includes("customer");
+
+    const sections = [
+        {
+            icon: ShoppingBag,
+            title: t("السوق الزراعي", "Agricultural Marketplace"),
+            text: t("اكتشف النباتات والأشجار والمستلزمات الزراعية.", "Discover plants, trees and agricultural supplies."),
+            to: "/catalog",
+        },
+        {
+            icon: Sprout,
+            title: t("الخدمات الزراعية", "Agricultural Services"),
+            text: t("خدمات الزراعة والصيانة وتنسيق الحدائق.", "Planting, maintenance and landscaping services."),
+            to: "/agricultural-services",
+        },
+        {
+            icon: Tractor,
+            title: t("تأجير المعدات", "Equipment Rental"),
+            text: t("اكتشف المعدات الزراعية المتاحة للتأجير.", "Explore agricultural equipment for rent."),
+            to: "/equipment-rentals",
+        },
+        {
+            icon: BookOpen,
+            title: t("الموسوعة الزراعية", "Plant Encyclopedia"),
+            text: t("تعرف على النباتات واحتياجاتها الزراعية.", "Explore plant species and growing requirements."),
+            to: "/encyclopedia",
+        },
+        {
+            icon: Droplets,
+            title: t("المستشار الزراعي", "Growing Advisor"),
+            text: t("اكتشف النباتات المناسبة لظروف الزراعة لديك.", "Find plants suited to your growing conditions."),
+            to: "/growing-advisor",
+        },
+        {
+            icon: CalendarDays,
+            title: t("خطط الاشتراك", "Membership Plans"),
+            text: t("استكشف الخطط والخدمات المتاحة.", "Explore available plans and services."),
+            to: "/membership-plans",
+        },
+    ];
+
+    return (
+        <div className="kh-landing" dir={ar ? "rtl" : "ltr"}>
+            <header className="kh-header">
+                <Link to="/" className="kh-brand">
+                    <Leaf size={34} />
+                    <span>KHADRA<small>خضراء</small></span>
+                </Link>
+
+                <nav className="kh-nav">
+                    <Link to="/catalog">{t("السوق", "Marketplace")}</Link>
+                    <Link to="/agricultural-services">{t("الخدمات", "Services")}</Link>
+                    <Link to="/encyclopedia">{t("الموسوعة", "Encyclopedia")}</Link>
+                    <Link to="/growing-advisor">{t("المستشار", "Advisor")}</Link>
+                </nav>
+
+                <div className="kh-actions">
+                    <LanguageSwitcher />
+                    {user ? (
+                        <Link className="kh-button" to="/workspaces">
+                            {t("حسابي", "My account")}
+                        </Link>
+                    ) : (
+                        <Link className="kh-button" to="/auth/login">
+                            {t("تسجيل الدخول", "Sign in")}
+                        </Link>
+                    )}
+                </div>
+            </header>
+
+            <main>
+                <section className="kh-hero">
+                    <div className="kh-hero-copy">
+                        <span className="kh-eyebrow">
+                            <Sprout size={18} />
+                            {t("مستقبل الزراعة يبدأ هنا", "The future of agriculture starts here")}
+                        </span>
+
+                        <h1>
+                            {t("ازرع اليوم.", "Grow today.")}
+                            <br />
+                            <em>{t("لمستقبل أكثر خضرة.", "A greener tomorrow.")}</em>
+                        </h1>
+
+                        <p>
+                            {t(
+                                "منصة زراعية تجمع النباتات والمنتجات والخدمات والمعرفة الزراعية في مكان واحد.",
+                                "One agricultural platform for plants, products, professional services and growing knowledge."
+                            )}
+                        </p>
+
+                        <div className="kh-hero-actions">
+                            <Link className="kh-button" to="/catalog">
+                                {t("تصفح السوق", "Explore marketplace")}
+                                <ArrowRight size={18} />
+                            </Link>
+                            <Link className="kh-button kh-outline" to="/growing-advisor">
+                                {t("اكتشف ما يمكنك زراعته", "Find what to grow")}
+                            </Link>
+                        </div>
+                    </div>
+
+                    <div className="kh-hero-art" aria-hidden="true">
+                        <div className="kh-art-circle">
+                            <Sprout size={170} strokeWidth={1.1} />
+                        </div>
+                        <div className="kh-art-card">
+                            <Leaf size={30} />
+                            <strong>{t("حياة أكثر خضرة", "Live greener")}</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section className="kh-section">
+                    <span className="kh-kicker">{t("اكتشف خضراء", "DISCOVER KHADRA")}</span>
+                    <h2>{t("كل ما تحتاجه للزراعة", "Everything you need to grow")}</h2>
+
+                    <div className="kh-grid">
+                        {sections.map(({icon: Icon, title, text, to}) => (
+                            <Link className="kh-card" key={to} to={to}>
+                                <span className="kh-card-icon"><Icon size={30} /></span>
+                                <h3>{title}</h3>
+                                <p>{text}</p>
+                                <span className="kh-card-link">
+                                    {t("استكشف", "Explore")} <ArrowRight size={16} />
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+
+                <FeaturedProducts />
+                <section className="kh-tools">
+                    <div>
+                        <Bot size={42} />
+                        <h2>{t("الذكاء الاصطناعي الزراعي", "Agricultural AI")}</h2>
+                        <p>{t("أدوات ذكية لدعم المعرفة والعناية بالنباتات.", "Smart tools for plant knowledge and care.")}</p>
+                        {(!user || customer) && (
+                            <Link className="kh-button" to={user ? "/agricultural-ai" : "/auth/login"}>
+                                {t("اكتشف الأدوات", "Explore tools")}
+                            </Link>
+                        )}
+                    </div>
+
+                    <div>
+                        <Flower2 size={42} />
+                        <h2>{t("حديقتي", "My Garden")}</h2>
+                        <p>{t("نظم نباتاتك ومهام العناية بحديقتك.", "Organize your plants and garden care tasks.")}</p>
+                        {(!user || customer) && (
+                            <Link className="kh-button" to={user ? "/my-garden" : "/auth/login"}>
+                                {t("ابدأ الآن", "Get started")}
+                            </Link>
+                        )}
+                    </div>
+                </section>
+
+                {!user && (
+                    <section className="kh-business">
+                        <Store size={48} />
+                        <h2>{t("نمّ أعمالك مع خضراء", "Grow your business with Khadra")}</h2>
+                        <p>{t("للمشاتل والموردين والتجار ومقدمي الخدمات والمستشارين الزراعيين.", "For nurseries, suppliers, sellers, service providers and agricultural experts.")}</p>
+                        <Link className="kh-button" to="/auth/register?type=business">
+                            {t("إنشاء حساب أعمال", "Create a business account")}
+                        </Link>
+                    </section>
+                )}
+
+                <section className="kh-benefits">
+                    <span><Leaf />{t("منصة زراعية متخصصة", "Agricultural platform")}</span>
+                    <span><ShieldCheck />{t("حسابات وصلاحيات منظمة", "Account security")}</span>
+                    <span><Users />{t("مجتمع زراعي متكامل", "Agricultural community")}</span>
+                </section>
+            <section className="kx-hub">
+    <ServicesHubLink />
+</section>
+</main>
+
+            <footer className="kh-footer">
+                <strong>KHADRA — خضراء</strong>
+                <Link to="/content-center">{t("المحتوى الزراعي", "Agricultural content")}</Link>
+                <span>{year} © KHADRA</span>
+            </footer>
+        </div>
+    );
+}
+
+
+========== frontend\src\pages\public\OperationsCatalogPage.jsx ==========
+import OperationsPaymentWorkspace from "../../components/OperationsPaymentWorkspace";
+import CustomerEquipmentWorkspace from "../../components/CustomerEquipmentWorkspace";
+import WalletBalancePanel from "../../components/WalletBalancePanel";
+import { useState } from 'react';
+import { useAuthStore } from '../../stores/authStore';
+import SubscriptionHistoryPanel from '../../components/SubscriptionHistoryPanel';
+import SubscriptionEntitlementsPanel from '../../components/SubscriptionEntitlementsPanel';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { Tractor, CreditCard } from 'lucide-react';
+import { operationsService } from '../../services/operationsService';
+import { formatMinor } from '../../components/finance/InvoiceDocument';
+
+export default function OperationsCatalogPage({ equipment = false }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const t = (en, arabic) => ar ? arabic : en;
+
+    const client = useQueryClient();
+    const user = useAuthStore(state => state.user);
+    const authStatus = useAuthStore(state => state.status);
+    const userId = authStatus === 'authenticated'
+        ? user?.id
+        : null;
+    const [page, setPage] = useState(1);
+    const [selected, setSelected] = useState(null);
+    const [start, setStart] = useState('');
+    const [end, setEnd] = useState('');
+    const [requestKey, setRequestKey] = useState(null);
+
+    const resource = equipment ? 'equipment' : 'plans';
+    const Icon = equipment ? Tractor : CreditCard;
+
+    const catalog = useQuery({
+        queryKey: ['operations-catalog', resource, page],
+        queryFn: () => operationsService.catalog(resource, page),
+    });
+
+    const mutation = useMutation({
+        mutationFn: payload => equipment
+            ? operationsService.rent(payload)
+            : operationsService.subscribe(payload),
+
+        onSuccess: () => {
+            client.invalidateQueries({
+                queryKey: ['my-operations'],
+            });
+
+            if (!equipment && userId) {
+                client.invalidateQueries({
+                    queryKey: ['subscription-history', userId],
+                });
+
+                client.invalidateQueries({
+                    queryKey: ['subscription-entitlements', userId],
+                });
+            }
+            setSelected(null);
+            setRequestKey(null);
+        },
+    });
+
+    function select(record) {
+        mutation.reset();
+        setSelected(record);
+        setRequestKey(crypto.randomUUID());
+        setStart('');
+        setEnd('');
+    }
+
+    function submit(event) {
+        event.preventDefault();
+
+        mutation.mutate(equipment ? {
+            equipment: selected.public_id,
+            starts_on: start,
+            ends_on: end,
+            request_key: requestKey,
+        } : {
+            plan: selected.public_id,
+            request_key: requestKey,
+        });
+    }
+
+    return (
+        <main className="mx-auto max-w-7xl space-y-8 p-6" dir={ar ? 'rtl' : 'ltr'}>
+            <header className="rounded-3xl bg-green-950 p-10 text-white">
+                <Icon size={48} />
+
+                <h1 className="mt-5 text-4xl font-bold">
+                    {equipment
+                        ? t('Agricultural equipment', 'المعدات الزراعية')
+                        : t('Membership plans', 'خطط الاشتراك')}
+                </h1>
+
+                <p className="mt-3 text-green-100">
+                    {t(
+                        'Explore available options and submit your request.',
+                        'استعرض الخيارات المتاحة وأرسل طلبك.'
+                    )}
+                </p>
+            </header>
+
+            {catalog.isPending && <p>{t('Loading...', 'جاري التحميل...')}</p>}
+
+            {catalog.isError && (
+                <p role="alert">{t('Catalog unavailable.', 'تعذر تحميل الخيارات.')}</p>
+            )}
+
+            {mutation.isSuccess && (
+                <p role="status" className="rounded-xl border p-4 text-green-700">
+                    {t(
+                        'Request submitted. Activation or confirmation is pending.',
+                        'تم إرسال الطلب، وبانتظار التفعيل أو التأكيد.'
+                    )}
+                </p>
+            )}
+
+            <section className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {(catalog.data?.data || []).map(record => (
+                    <article key={record.public_id} className="account-panel account-stack">
+                        <Icon size={30} className="text-green-700" />
+
+                        <h2 className="text-xl font-bold">
+                            {ar ? record.name_ar : record.name_en}
+                        </h2>
+
+                        <p className="text-2xl font-bold text-green-700">
+                            {formatMinor(
+                                equipment ? record.daily_rate_minor : record.price_minor,
+                                record.currency,
+                                record.currency_decimals
+                            )}
+                        </p>
+
+                        <p>
+                            {equipment
+                                ? t('Per day', 'لكل يوم')
+                                : record.billing_interval}
+                        </p>
+
+                        <button
+                            className="account-primary"
+                            disabled={mutation.isPending}
+                            onClick={() => select(record)}
+                        >
+                            {equipment
+                                ? t('Request rental', 'طلب استئجار')
+                                : t('Request subscription', 'طلب اشتراك')}
+                        </button>
+                    </article>
+                ))}
+            </section>
+
+            {catalog.isSuccess && !catalog.data?.data?.length && (
+                <p>{t('No options available yet.', 'لا توجد خيارات متاحة حالياً.')}</p>
+            )}
+
+            {selected && (
+                <form className="account-panel account-stack" onSubmit={submit}>
+                    <h2 className="text-xl font-bold">
+                        {ar ? selected.name_ar : selected.name_en}
+                    </h2>
+
+                    {equipment && (
+                        <>
+                            <label>
+                                {t('Start date', 'تاريخ البداية')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    value={start}
+                                    onChange={event => {
+                                        setStart(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+
+                            <label>
+                                {t('End date', 'تاريخ النهاية')}
+                                <input
+                                    className="account-field"
+                                    type="date"
+                                    required
+                                    min={start}
+                                    value={end}
+                                    onChange={event => {
+                                        setEnd(event.target.value);
+                                        setRequestKey(crypto.randomUUID());
+                                    }}
+                                />
+                            </label>
+                        </>
+                    )}
+
+                    <p className="text-sm opacity-70">
+                        {t(
+                            'Paid requests cannot be activated until payment integration is available.',
+                            'الطلبات المدفوعة لا يمكن تفعيلها قبل استكمال ربط الدفع.'
+                        )}
+                    </p>
+
+                    {mutation.isError && (
+                        <p role="alert" className="text-red-700">
+                            {mutation.error?.response?.status === 401
+                                ? t('Please sign in first.', 'سجل الدخول أولاً.')
+                                : mutation.error?.response?.data?.message ||
+                                    t('Request failed.', 'تعذر إرسال الطلب.')}
+                        </p>
+                    )}
+
+                    <button
+                        className="account-primary"
+                        disabled={mutation.isPending}
+                        type="submit"
+                    >
+                        {t('Submit request', 'إرسال الطلب')}
+                    </button>
+                </form>
+            )}
+
+            <div className="flex justify-between">
+                <button
+                    className="account-secondary"
+                    disabled={page <= 1}
+                    onClick={() => setPage(page - 1)}
+                >
+                    {t('Previous', 'السابق')}
+                </button>
+
+                <span>{page} / {catalog.data?.last_page || 1}</span>
+
+                <button
+                    className="account-secondary"
+                    disabled={page >= (catalog.data?.last_page || 1)}
+                    onClick={() => setPage(page + 1)}
+                >
+                    {t('Next', 'التالي')}
+                </button>
+            </div>
+            {!equipment && userId && (
+                <div
+                    key={userId}
+                    className="space-y-6"
+                >
+                    <SubscriptionEntitlementsPanel
+                        userId={userId}
+                    />
+<WalletBalancePanel
+    key={userId}
+    userId={userId}
+    language={i18n.language}
+/>
+
+                    <SubscriptionHistoryPanel
+                        userId={userId}
+                    />
+                </div>
+            )}
+        
+            {equipment && userId && (
+                <CustomerEquipmentWorkspace
+                    key={userId}
+                    userId={userId}
+                    selectedEquipment={selected?.public_id}
+                />
+            )}
+
+            {userId && !equipment && (
+                <OperationsPaymentWorkspace
+                    key={`${userId}:subscriptions`}
+                    userId={userId}
+                    equipment={false}
+                    language={i18n.language}
+                />
+            )}
+</main>
+    );
+}
+
+========== frontend\src\tests\catalog.test.jsx ==========
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { expect, it, vi } from "vitest";
+import CatalogPage from "../pages/public/CatalogPage";
+import api from "../services/api";
+
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "ar" } }) }));
+vi.mock("../services/api", () => ({ default: { get: vi.fn() } }));
+
+it("searches published listings and opens localized product details", async () => {
+    const product = { public_id: "p", slug: "olive", name_ar: "زيتون", name_en: "Olive" };
+    api.get.mockImplementation(async (path, options) => {
+        if (path.endsWith("/olive")) return { data: { data: {
+            ...product, description_ar: "شتلة زيتون",
+            variants: [{ public_id: "v", name_ar: "صغير", unit_symbol: "pc" }],
+        } } };
+        const data = options.params.search === "زيتون" ? [product] : [];
+        return { data: { data, meta: { current_page: 1, last_page: 1 } } };
+    });
+    const user = userEvent.setup();
+    render(<QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter initialEntries={["/catalog"]}>
+            <Routes><Route path="/catalog/:slug?" element={<CatalogPage />} /></Routes>
+        </MemoryRouter>
+    </QueryClientProvider>);
+
+    await screen.findByText("لا توجد منتجات مطابقة.");
+    await user.type(screen.getByRole("searchbox", { name: "ابحث عن منتج" }), "زيتون");
+    await user.click(screen.getByRole("button", { name: "بحث" }));
+    await user.click(await screen.findByRole("link", { name: "زيتون" }));
+    expect(await screen.findByRole("heading", { name: "زيتون" })).toBeInTheDocument();
+    expect(screen.getByText("شتلة زيتون")).toBeInTheDocument();
+    expect(screen.getByText(/صغير/)).toBeInTheDocument();
+});
+
+
+========== frontend\src\utils\scientificCatalog.js ==========
+import { normalizeSpeciesSlug } from "./agriculturalJourney.js";
+
+export function normalizeVarietyId(value) {
+    if (typeof value !== "string") return null;
+
+    const id = value.trim().toUpperCase();
+
+    return /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(id)
+        ? id
+        : null;
+}
+
+export function scientificCatalogFilters(params) {
+    const rawSpecies = params.get("species");
+    const rawVariety = params.get("variety");
+
+    const species = normalizeSpeciesSlug(rawSpecies);
+    const variety = normalizeVarietyId(rawVariety);
+
+    return {
+        species,
+        variety,
+        active: Boolean(species || variety),
+        invalid: Boolean(
+            (rawSpecies !== null && !species) ||
+            (rawVariety !== null && !variety)
+        ),
+    };
+}
+
+export function preserveScientificFilters(next, previous) {
+    for (const key of ["species", "variety"]) {
+        if (previous.has(key) && !next.has(key)) {
+            next.set(key, previous.get(key));
+        }
+    }
+
+    return next;
+}
+
+export function clearScientificFilters(params) {
+    const next = new URLSearchParams(params);
+
+    next.delete("species");
+    next.delete("variety");
+    next.delete("page");
+
+    return next;
+}
+
+export function scientificCatalogUrl(species, variety = null) {
+    const slug = normalizeSpeciesSlug(species);
+    const varietyId = normalizeVarietyId(variety);
+
+    if (!slug) return "/catalog";
+
+    const params = new URLSearchParams({
+        species: slug,
+    });
+
+    if (varietyId) {
+        params.set("variety", varietyId);
+    }
+
+    return `/catalog?${params.toString()}`;
+}

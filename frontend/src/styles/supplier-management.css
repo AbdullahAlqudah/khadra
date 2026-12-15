@@ -1,0 +1,525 @@
+.supplier-panel {
+    display: grid;
+    gap: 1.5rem;
+    background: #fff;
+    border: 1px solid #dce6df;
+    border-radius: 20px;
+    padding: clamp(1rem, 3vw, 2rem);
+    color: #194536;
+    min-width: 0;
+    scroll-margin-top: 100px;
+}
+
+.supplier-header,
+.supplier-actions,
+.supplier-tabs,
+.supplier-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+}
+
+.supplier-header {
+    justify-content: space-between;
+}
+
+.supplier-header h2 {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.supplier-header p {
+    color: #52665b;
+    margin-top: .5rem;
+    line-height: 1.7;
+}
+
+.supplier-tabs {
+    padding: .5rem;
+    background: #edf4ee;
+    border-radius: 12px;
+}
+
+.supplier-tabs button {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1rem;
+    min-height: 44px;
+    border-radius: 9px;
+}
+
+.supplier-tabs button[aria-pressed="true"] {
+    background: #194536;
+    color: white;
+}
+
+.supplier-form {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background: #f7faf6;
+    border: 1px solid #dce6df;
+    border-radius: 16px;
+}
+
+.supplier-form h3,
+.supplier-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.supplier-form-grid,
+.supplier-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+}
+
+.supplier-form label {
+    display: grid;
+    gap: .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+    min-width: 0;
+}
+
+.supplier-panel input,
+.supplier-panel select,
+.supplier-panel textarea {
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    padding: .75rem;
+    border: 1px solid #bdcec2;
+    border-radius: 9px;
+    background: white;
+    color: #194536;
+    font: inherit;
+}
+
+.supplier-wide {
+    grid-column: 1 / -1;
+}
+
+.supplier-search input {
+    flex: 1 1 220px;
+}
+
+.supplier-card {
+    display: grid;
+    align-content: start;
+    gap: .75rem;
+    padding: 1.25rem;
+    border: 1px solid #dce6df;
+    border-radius: 14px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.supplier-card dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .75rem;
+    font-size: .9rem;
+    padding-block: .75rem;
+    border-block: 1px solid #edf0ed;
+}
+
+.supplier-card dt {
+    color: #52665b;
+}
+
+.supplier-card dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+}
+
+.supplier-status {
+    justify-self: start;
+    padding: .35rem .7rem;
+    background: #edf4ee;
+    border-radius: 7px;
+    font-size: .85rem;
+}
+
+.supplier-empty {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2rem 1rem;
+    background: #f7faf6;
+    border: 1px dashed #bdcec2;
+    border-radius: 14px;
+}
+
+.supplier-success {
+    background: #e8f5e9;
+    color: #205a34;
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.supplier-panel button {
+    min-height: 44px;
+}
+
+.supplier-panel button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.supplier-panel :focus-visible {
+    outline: 3px solid #327b52;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .supplier-grid,
+    .supplier-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .supplier-header > button,
+    .supplier-actions > button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* MEGA21 supplier experience */
+
+.supplier-search select {
+    flex: 0 1 200px;
+    width: auto;
+    min-width: 140px;
+}
+
+.supplier-search button {
+    flex-shrink: 0;
+}
+
+.supplier-card dd {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.supplier-panel [role="alert"] {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .supplier-search select,
+    .supplier-search input,
+    .supplier-search button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+}
+
+
+/* MEGA22 validation and accessibility */
+
+.supplier-field-error {
+    color: #a52222;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.supplier-panel input[aria-invalid="true"],
+.supplier-panel select[aria-invalid="true"] {
+    border-color: #b42318;
+    box-shadow: 0 0 0 1px #b42318;
+}
+
+.supplier-card button:disabled {
+    cursor: not-allowed;
+}
+
+.supplier-panel input[type="number"] {
+    font-variant-numeric: tabular-nums;
+}
+
+.supplier-panel textarea {
+    resize: vertical;
+}
+
+.supplier-card .supplier-actions {
+    align-items: stretch;
+}
+
+@media (max-width: 640px) {
+    .supplier-form {
+        padding: .85rem;
+    }
+
+    .supplier-card dl {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .supplier-card .supplier-actions > button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .supplier-panel *,
+    .supplier-panel *::before,
+    .supplier-panel *::after {
+        scroll-behavior: auto;
+        transition: none;
+        animation: none;
+    }
+}
+
+
+/* MEGA23 - Quantity movement history */
+
+.supplier-movement-panel {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #dce6df;
+    border-radius: 16px;
+    background: #f7faf6;
+    min-width: 0;
+}
+
+.supplier-movement-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    font-weight: 700;
+}
+
+.supplier-movement-note {
+    padding: .85rem;
+    background: #edf4ee;
+    border-radius: 10px;
+    color: #52665b;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.supplier-movement-list {
+    display: grid;
+    gap: .75rem;
+}
+
+.supplier-movement-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid #dce6df;
+    background: #fff;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.supplier-movement-row > div {
+    display: grid;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.supplier-movement-row small,
+.supplier-movement-row p {
+    color: #52665b;
+    font-size: .8rem;
+}
+
+.supplier-movement-row strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.movement-positive {
+    color: #21613b;
+}
+
+.movement-negative {
+    color: #a52222;
+}
+
+@media (max-width: 640px) {
+    .supplier-movement-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .supplier-movement-row > div:first-child {
+        grid-column: 1 / -1;
+        padding-bottom: .75rem;
+        border-bottom: 1px solid #dce6df;
+    }
+}
+
+
+/* MEGA24 Procurement integration */
+
+.supplier-order-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 1rem;
+}
+
+.supplier-order-summary > div {
+    display: grid;
+    gap: .5rem;
+    padding: 1rem;
+    border: 1px solid #dce6df;
+    background: white;
+    border-radius: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.supplier-order-summary small {
+    color: #52665b;
+}
+
+.supplier-order-summary strong {
+    font-variant-numeric: tabular-nums;
+}
+
+.supplier-catalog-selector {
+    display: grid;
+    gap: .75rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid #dce6df;
+    border-radius: 12px;
+}
+
+.supplier-catalog-selector > p {
+    font-size: .9rem;
+    color: #52665b;
+}
+
+.supplier-catalog-option {
+    display: grid;
+    gap: .35rem;
+    padding: .85rem;
+    text-align: start;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+}
+
+.supplier-catalog-option[aria-pressed="true"] {
+    background: #e8f5e9;
+    border-color: #278456;
+    box-shadow: inset 0 0 0 1px #278456;
+}
+
+.supplier-catalog-option small {
+    color: #52665b;
+}
+
+
+/* MEGA25 Supplier order workflow */
+
+.supplier-response-panel {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #dce6df;
+    background: #fff;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.supplier-response-panel header {
+    display: grid;
+    gap: .5rem;
+}
+
+.supplier-response-status {
+    color: #21613b;
+    font-weight: 600;
+}
+
+.supplier-response-panel fieldset {
+    display: grid;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+.supplier-response-panel legend {
+    font-weight: 600;
+    margin-bottom: .75rem;
+}
+
+.supplier-response-panel label {
+    display: grid;
+    gap: .5rem;
+}
+
+.supplier-response-panel input,
+.supplier-response-panel textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #cbd8ce;
+    border-radius: 8px;
+    padding: .75rem;
+    min-height: 44px;
+}
+
+.supplier-response-panel button {
+    min-height: 44px;
+}
+
+.supplier-response-success {
+    padding: .75rem;
+    border-radius: 8px;
+    background: #edf5ef;
+    color: #21613b;
+}
+
+.supplier-response-timeline {
+    display: grid;
+    gap: .8rem;
+    list-style: none;
+    padding: 0;
+}
+
+.supplier-response-timeline li {
+    display: grid;
+    gap: .4rem;
+    border-inline-start: 3px solid #278456;
+    background: #f7faf6;
+    border-radius: 8px;
+    padding: .85rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+.supplier-response-timeline small {
+    color: #52665b;
+}
+
+.supplier-response-timeline p {
+    white-space: pre-wrap;
+}
+
+@media (max-width: 640px) {
+    .supplier-response-panel .supplier-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .supplier-response-panel button {
+        width: 100%;
+    }
+}

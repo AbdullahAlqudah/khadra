@@ -25,3 +25,25 @@ Thumbs.db
 
 # Logs
 *.log
+# KHADRA secure backup protection
+.env
+.env.*
+!.env.example
+!.env.testing.example
+
+*.sql
+*.sql.gz
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+
+node_modules/
+vendor/
+
+/backend/storage/app/
+/backend/storage/framework/
+/backend/storage/logs/
+/secure-backups/
+

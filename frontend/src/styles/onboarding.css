@@ -1,0 +1,433 @@
+.onboarding-activities {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.onboarding-activity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #dfe7e0;
+  border-radius: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    border-color 160ms,
+    background 160ms;
+}
+
+.onboarding-activity:hover {
+  border-color: #95d5b2;
+  background: #f8fbf8;
+}
+
+.onboarding-activity.selected {
+  border-color: #40916c;
+  background: #edf7ef;
+}
+
+.onboarding-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e1f1e6;
+  color: #2d6a4f;
+}
+
+.onboarding-activity-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.onboarding-activity-text strong {
+  display: block;
+  font-size: 15px;
+  color: #1b4332;
+}
+
+.onboarding-activity-text p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #66766c;
+}
+
+.onboarding-activity input {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: #2d6a4f;
+}
+
+.onboarding-company-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: #f7f5ee;
+  border: 1px solid #e6e1d4;
+  border-radius: 12px;
+  color: #2d6a4f;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.onboarding-title {
+  margin: 0 0 24px;
+  color: #1b4332;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.onboarding-success,
+.onboarding-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 45px 25px;
+}
+
+.onboarding-success > svg,
+.onboarding-empty > svg {
+  color: #40916c;
+}
+
+.onboarding-success h2,
+.onboarding-empty h3 {
+  margin: 0;
+  color: #1b4332;
+  font-weight: 700;
+}
+
+.onboarding-success p,
+.onboarding-empty p {
+  margin: 0;
+  color: #66766c;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 550px;
+}
+
+.onboarding-success .account-primary {
+  align-self: center;
+}
+
+.onboarding-organization {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.onboarding-organization-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.onboarding-organization-info h3 {
+  color: #1b4332;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.onboarding-organization-info p {
+  color: #66766c;
+  font-size: 13px;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.onboarding-statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.onboarding-status {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f0f2f0;
+  color: #66766c;
+}
+
+.onboarding-status.active,
+.onboarding-status.verified {
+  background: #e1f1e6;
+  color: #2d6a4f;
+}
+
+.onboarding-status.pending,
+.onboarding-status.unverified {
+  background: #fff3d9;
+  color: #8c651b;
+}
+
+.onboarding-status.rejected,
+.onboarding-status.suspended {
+  background: #fff1f0;
+  color: #a52a2a;
+}
+
+.onboarding-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px;
+}
+
+@media (max-width: 540px) {
+  .onboarding-activity {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .onboarding-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .onboarding-organization {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .onboarding-organization > a {
+    width: 100%;
+  }
+
+  .onboarding-actions > button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-activity {
+    transition: none;
+  }
+}
+
+/* Organization management */
+
+.organization-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+[dir="rtl"] .organization-back svg {
+  transform: rotate(180deg);
+}
+
+.organization-data-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.organization-data-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: #f8faf8;
+  border: 1px solid #e1e8e2;
+  border-radius: 10px;
+}
+
+.organization-data-item span {
+  font-size: 13px;
+  color: #66766c;
+}
+
+.organization-data-item strong {
+  font-size: 14px;
+  color: #1b4332;
+  overflow-wrap: anywhere;
+}
+
+.organization-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.organization-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.organization-table th {
+  background: #f1f6f2;
+  color: #1b4332;
+  text-align: start;
+  font-weight: 700;
+}
+
+.organization-table th,
+.organization-table td {
+  padding: 14px;
+  border-bottom: 1px solid #e1e8e2;
+}
+
+.organization-table td {
+  color: #405348;
+}
+
+.organization-table tbody tr:hover {
+  background: #f8faf8;
+}
+
+.organization-table .account-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.organization-invitation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 18px;
+  margin-top: 12px;
+  border: 1px solid #e1e8e2;
+  border-radius: 12px;
+}
+
+.organization-invitation strong {
+  font-size: 14px;
+  color: #1b4332;
+  overflow-wrap: anywhere;
+}
+
+.organization-invitation p {
+  margin: 8px 0;
+  font-size: 13px;
+  color: #66766c;
+}
+
+.organization-confirmation {
+  border: 1px solid #e6b9b9;
+  background: #fffafa;
+}
+
+.organization-confirmation h3 {
+  color: #a52a2a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.onboarding-status {
+  align-items: center;
+  gap: 5px;
+}
+
+.onboarding-status.accepted {
+  background: #e1f1e6;
+  color: #2d6a4f;
+}
+
+.onboarding-status.revoked,
+.onboarding-status.expired {
+  background: #f1f2f1;
+  color: #66766c;
+}
+
+@media (max-width: 540px) {
+  .organization-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .organization-invitation {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .organization-invitation > button {
+    width: 100%;
+  }
+}
+
+
+/* KHADRA MEGA18: account onboarding journey */
+
+.khadra-onboarding-steps {
+    display: grid;
+    gap: 12px;
+    width: min(100%, 540px);
+    margin: 20px auto;
+    text-align: start;
+}
+
+.khadra-onboarding-steps > div {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid #dce6df;
+    border-radius: 12px;
+    background: #f7faf6;
+    color: #194536;
+}
+
+.khadra-onboarding-steps > div > :first-child {
+    flex-shrink: 0;
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.onboarding-success {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.onboarding-success .account-primary,
+.onboarding-success .account-secondary {
+    min-height: 44px;
+    justify-content: center;
+}
+
+.onboarding-success :focus-visible {
+    outline: 3px solid #327b52;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .onboarding-success .account-primary,
+    .onboarding-success .account-secondary {
+        width: 100%;
+    }
+
+    .khadra-onboarding-steps > div {
+        padding: 12px;
+    }
+}

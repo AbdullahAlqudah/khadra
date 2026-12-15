@@ -1,0 +1,164 @@
+.kh-agricultural-journey {
+    --journey-accent: #276749;
+    --journey-border: #dce8df;
+    display: grid;
+    gap: 18px;
+    padding: 24px;
+    margin-block: 24px;
+    border: 1px solid var(--journey-border);
+    border-radius: 20px;
+    background: #f8fbf8;
+    color: #173d2b;
+}
+
+.kh-journey-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.kh-journey-eyebrow {
+    display: block;
+    color: var(--journey-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    margin-block-end: 7px;
+}
+
+.kh-journey-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.kh-journey-header p {
+    margin-block-start: 6px;
+    font-size: .9rem;
+    color: #486657;
+}
+
+.kh-journey-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 210px), 1fr)
+    );
+    gap: 12px;
+}
+
+.kh-journey-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 76px;
+    padding: 14px;
+    border: 1px solid var(--journey-border);
+    border-radius: 14px;
+    background: #fff;
+    color: #173d2b;
+    text-decoration: none;
+    transition:
+        border-color .18s ease,
+        background-color .18s ease,
+        transform .18s ease;
+}
+
+.kh-journey-action:hover {
+    border-color: #79a98a;
+    background: #f0f8f1;
+    transform: translateY(-2px);
+}
+
+.kh-journey-action:focus-visible {
+    outline: 3px solid var(--journey-accent);
+    outline-offset: 3px;
+}
+
+.kh-journey-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #e8f3e9;
+    color: var(--journey-accent);
+}
+
+.kh-journey-content {
+    display: grid;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.kh-journey-content strong {
+    font-size: .9rem;
+    overflow-wrap: anywhere;
+}
+
+.kh-journey-content small {
+    font-size: .77rem;
+    color: #486657;
+    line-height: 1.6;
+}
+
+.kh-journey-arrow {
+    flex-shrink: 0;
+    color: #52745e;
+}
+
+.kh-journey-disclaimer {
+    margin: 0;
+    font-size: .78rem;
+    color: #52685a;
+    line-height: 1.7;
+}
+
+.kh-agricultural-journey.is-compact {
+    padding: 16px;
+    gap: 12px;
+    margin-block: 18px;
+}
+
+.is-compact .kh-journey-grid {
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 150px), 1fr)
+    );
+}
+
+.is-compact .kh-journey-action {
+    min-height: 58px;
+    padding: 10px;
+}
+
+.is-compact .kh-journey-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+}
+
+@media (max-width: 600px) {
+    .kh-agricultural-journey {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .kh-journey-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kh-journey-action {
+        transition: none;
+    }
+
+    .kh-journey-action:hover {
+        transform: none;
+    }
+}

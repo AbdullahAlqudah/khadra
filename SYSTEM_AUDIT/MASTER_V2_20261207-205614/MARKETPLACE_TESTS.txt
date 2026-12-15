@@ -1,0 +1,49 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MarketplaceSettlementCalculatorTest
+  ✓ normal settlement                 0.21s  
+  ✓ founding partner zero commission  0.05s  
+  ✓ full refund                       0.03s  
+  ✓ half up rounding                  0.03s  
+  ✓ maximum commission rate           0.04s  
+  ✓ large amount does not overflow    0.03s  
+  ✓ invalid gross is rejected         0.04s  
+  ✓ excessive refund is rejected      0.04s  
+  ✓ negative refund is rejected       0.05s  
+  ✓ negative commission is rejected   0.03s  
+  ✓ excessive commission is rejected  0.03s  
+  ✓ settlement balances               0.03s  
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  ✓ approved marketplace activity ca… 0.11s  
+
+  Tests:    13 passed (44 assertions)
+  Duration: 1.07s
+

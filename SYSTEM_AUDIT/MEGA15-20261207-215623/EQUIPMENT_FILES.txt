@@ -1,0 +1,1 @@
+C:\xampp\htdocs\khadra\backend\tests\Unit\RentalRulesTest.php

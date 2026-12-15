@@ -1,0 +1,300 @@
+/* KHADRA UNIFIED PLATFORM EXPERIENCE */
+
+:root {
+    --kh-ui-primary: #2d6a4f;
+    --kh-ui-forest: #1b4332;
+    --kh-ui-surface: #ffffff;
+    --kh-ui-background: #f5f7f3;
+    --kh-ui-border: #dce6de;
+    --kh-ui-text: #24352b;
+    --kh-ui-muted: #52645a;
+    --kh-ui-focus: #40916c;
+    --kh-ui-radius: 14px;
+}
+
+.khadra-dashboard,
+.account-shell,
+.kx-hub {
+    min-width: 0;
+}
+
+.dashboard-main,
+.dashboard-content,
+.account-content,
+.account-layout,
+.account-container {
+    min-width: 0;
+}
+
+.dashboard-content {
+    padding: clamp(14px, 2.5vw, 32px);
+}
+
+.dashboard-content > *,
+.account-content > * {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dashboard-header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.dashboard-header > *,
+.dashboard-user {
+    min-width: 0;
+}
+
+.dashboard-user {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-avatar {
+    flex-shrink: 0;
+}
+
+.dashboard-card,
+.admin-dashboard-panel,
+.kx-journey-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border-radius: var(--kh-ui-radius);
+}
+
+.dashboard-card-value {
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-card-label {
+    line-height: 1.6;
+}
+
+.dashboard-hero {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-hero > div {
+    min-width: 0;
+}
+
+.dashboard-sidebar {
+    overscroll-behavior: contain;
+}
+
+.dashboard-nav a,
+.dashboard-logout,
+.account-nav-link {
+    min-height: 44px;
+}
+
+.dashboard-nav a span,
+.account-nav-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-nav a svg,
+.account-nav-link svg {
+    flex-shrink: 0;
+}
+
+.dashboard-menu,
+.dashboard-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.kh-nav-search {
+    min-width: 0;
+}
+
+.kh-nav-search input {
+    min-height: 30px;
+}
+
+.kh-nav-search button {
+    min-width: 32px;
+    min-height: 32px;
+}
+
+.kh-nav-group-title {
+    min-height: 40px;
+}
+
+.account-header {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.account-header > * {
+    min-width: 0;
+}
+
+.account-back {
+    min-height: 44px;
+}
+
+[dir="rtl"] .account-back svg {
+    transform: rotate(180deg);
+}
+
+.khadra-dashboard :where(
+    button,
+    a,
+    input,
+    select,
+    textarea
+):focus-visible,
+.account-shell :where(
+    button,
+    a,
+    input,
+    select,
+    textarea
+):focus-visible,
+.kx-hub :where(
+    button,
+    a,
+    input,
+    select,
+    textarea
+):focus-visible {
+    outline: 2px solid var(--kh-ui-focus);
+    outline-offset: 3px;
+}
+
+.dashboard-sidebar :where(a, button):focus-visible {
+    outline-color: #b7e4c7;
+    outline-offset: -2px;
+}
+
+.dashboard-content button:disabled,
+.account-content button:disabled {
+    cursor: not-allowed;
+}
+
+.dashboard-content :where(
+    .kh-chart-table-wrap,
+    .kea-table-wrap
+) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+}
+
+.dashboard-content :where(
+    .kh-chart-table-wrap,
+    .kea-table-wrap
+) table {
+    width: 100%;
+}
+
+.dashboard-content :where(
+    input,
+    select,
+    textarea
+),
+.account-content :where(
+    input,
+    select,
+    textarea
+) {
+    max-width: 100%;
+}
+
+.khadra-dashboard :where(
+    h1, h2, h3, h4
+),
+.account-shell :where(
+    h1, h2, h3, h4
+) {
+    overflow-wrap: anywhere;
+}
+
+.dashboard-content img,
+.account-content img {
+    max-width: 100%;
+}
+
+@media (max-width: 850px) {
+    .dashboard-header {
+        padding: 12px 16px;
+    }
+
+    .dashboard-content {
+        padding: 16px;
+    }
+
+    .dashboard-sidebar {
+        padding-bottom: max(
+            16px,
+            env(safe-area-inset-bottom)
+        );
+    }
+
+    .dashboard-overlay {
+        touch-action: none;
+    }
+
+    .dashboard-grid {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-content {
+        padding: 12px;
+    }
+
+    .dashboard-grid,
+    .admin-charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-card {
+        padding: 16px;
+    }
+
+    .dashboard-hero {
+        padding: 20px;
+    }
+
+    .dashboard-hero h2 {
+        font-size: 23px;
+        line-height: 1.5;
+    }
+
+    .dashboard-footer {
+        padding: 16px;
+    }
+
+    .account-header strong {
+        font-size: 14px;
+    }
+
+    .account-content :where(
+        input,
+        select,
+        textarea
+    ),
+    .dashboard-content :where(
+        input,
+        select,
+        textarea
+    ) {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .khadra-dashboard *,
+    .account-shell *,
+    .kx-hub * {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

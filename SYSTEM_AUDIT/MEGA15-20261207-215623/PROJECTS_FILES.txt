@@ -1,0 +1,2 @@
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\AdminTeamApiTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\AdminWorkLogApiTest.php

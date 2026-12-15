@@ -1,0 +1,7 @@
+C:\xampp\htdocs\khadra\backend\tests\Feature\WorkforceOperationalMonitorTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\AttendanceApiTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\AttendanceServiceTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\EmployeeCompensationApiTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\EmployeeCompensationServiceTest.php
+C:\xampp\htdocs\khadra\backend\tests\Feature\Workforce\EmployeeModelTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\WorkforceIntegrityRulesTest.php

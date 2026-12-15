@@ -1,0 +1,55 @@
+KHADRA BROWSER AUDIT
+Pages inspected: 56
+Controls discovered: 687
+Issues: 42
+High priority: 0
+
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/auth/login","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-agave","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-aglaonema","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-almond-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-aloe-vera","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-amaryllis-bulbs","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-apple-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-apricot-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-barrel-cactus","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-basil","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-bougainvillea","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cactus-mix","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-calathea","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-carnation","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-carrot-seeds","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cherry-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-chrysanthemum","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-coco-peat","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-compost","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-coriander","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cucumber-seeds","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/auth/login","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-agave","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-aglaonema","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-almond-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-aloe-vera","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-amaryllis-bulbs","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-apple-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-apricot-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-barrel-cactus","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-basil","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-bougainvillea","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cactus-mix","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-calathea","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-carnation","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-carrot-seeds","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cherry-tree","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-chrysanthemum","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-coco-peat","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-compost","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-coriander","type":null,"disabled":false}
+REVIEW | /catalog | Unnamed control | {"tag":"A","text":"","href":"/catalog/demo-cucumber-seeds","type":null,"disabled":false}
+
+LIMITATIONS
+Guest browser tests only.
+No business mutations were allowed.
+Button inventory does not prove button functionality.
+Protected routes require authenticated acceptance tests.
+External destinations were not visited.

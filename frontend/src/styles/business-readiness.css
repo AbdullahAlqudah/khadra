@@ -1,0 +1,159 @@
+.br-panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border: 1px solid #dce6df;
+    border-radius: 20px;
+    background: #fff;
+    color: #173b2d;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.br-header,
+.br-row,
+.br-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.br-header {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e4ebe5;
+}
+
+.br-eyebrow {
+    font-size: .72rem;
+    letter-spacing: .08em;
+    font-weight: 700;
+    color: #527760;
+}
+
+.br-header h2 {
+    margin: .4rem 0;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-weight: 750;
+}
+
+.br-header p,
+.br-next p {
+    color: #506458;
+    line-height: 1.8;
+}
+
+.br-progress {
+    display: grid;
+    gap: .75rem;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #f3f7f2;
+}
+
+.br-progress progress {
+    width: 100%;
+    height: 12px;
+    accent-color: #2f7650;
+}
+
+.br-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+}
+
+.br-card {
+    display: grid;
+    align-content: start;
+    gap: .85rem;
+    padding: 1rem;
+    border: 1px solid #dce6df;
+    border-radius: 14px;
+    background: #fafcf9;
+    min-width: 0;
+}
+
+.br-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    justify-self: start;
+    padding: .45rem .7rem;
+    border-radius: 8px;
+    font-size: .82rem;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.br-ok {
+    background: #e1f1e6;
+    color: #205d36;
+}
+
+.br-wait {
+    background: #fff1d7;
+    color: #805318;
+}
+
+.br-next {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f4f8f3;
+    border: 1px solid #dce6df;
+    border-radius: 14px;
+}
+
+.br-next svg {
+    flex-shrink: 0;
+}
+
+.br-actions {
+    justify-content: flex-start;
+}
+
+.br-actions a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+}
+
+.br-panel :focus-visible {
+    outline: 3px solid #327b52;
+    outline-offset: 3px;
+}
+
+.br-empty {
+    padding: 1.5rem;
+    text-align: center;
+    color: #506458;
+    background: #f5f8f4;
+    border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+    .br-actions a {
+        width: 100%;
+    }
+
+    .br-header {
+        align-items: flex-start;
+    }
+
+    .br-card {
+        padding: .85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .br-panel * {
+        animation: none;
+        transition: none;
+    }
+}

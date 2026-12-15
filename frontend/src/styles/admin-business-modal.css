@@ -1,0 +1,113 @@
+.kh-admin-modal {
+    width: min(1100px, calc(100vw - 40px));
+    max-width: none;
+    max-height: 88dvh;
+    padding: 0;
+    margin: auto;
+    border: 1px solid #dce7df;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #173f30;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 25px 90px rgba(0, 30, 15, .25);
+    scrollbar-width: thin;
+}
+
+.kh-admin-modal::backdrop {
+    background: rgba(10, 35, 24, .62);
+    backdrop-filter: blur(4px);
+}
+
+.kh-modal-content {
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    width: 100%;
+}
+
+.kh-admin-modal .business-detail-panel {
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 26px;
+    box-shadow: none;
+}
+
+.kh-admin-modal .business-section-heading {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fff;
+    padding: 15px 0;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e1e9e3;
+}
+
+.kh-admin-modal .business-details-grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.kh-admin-modal .business-detail-field {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.kh-admin-modal .business-activity {
+    margin-bottom: 15px;
+}
+
+.kh-admin-modal button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.kh-verification-notice {
+    padding: 18px;
+    margin: 18px 0;
+    border: 1px solid #e8dcb9;
+    border-radius: 12px;
+    background: #fffbef;
+    color: #795b20;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.kh-verification-notice strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.kh-verification-notice a {
+    display: inline-flex;
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: #28664d;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+.kh-activation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0;
+}
+
+@media (max-width: 600px) {
+    .kh-admin-modal {
+        width: calc(100vw - 20px);
+        max-height: 94dvh;
+        border-radius: 14px;
+    }
+
+    .kh-admin-modal .business-detail-panel {
+        padding: 15px;
+    }
+
+    .kh-admin-modal .business-details-grid {
+        grid-template-columns: 1fr;
+    }
+}

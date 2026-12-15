@@ -1,0 +1,2770 @@
+﻿
+========================================
+C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminDashboardCharts.jsx
+========================================
+import { useTranslation } from "react-i18next";
+
+import {
+    ResponsiveContainer,
+    BarChart,
+    Bar,
+    CartesianGrid,
+    XAxis,
+    YAxis,
+    Tooltip,
+    PieChart,
+    Pie,
+    Cell,
+} from "recharts";
+
+const COLORS = [
+    "#2d6a4f",
+    "#e9b949",
+    "#457b9d",
+    "#d97706",
+    "#dc2626",
+    "#94a3b8",
+];
+
+export default function AdminDashboardCharts({ data }) {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const verification = [
+        {
+            name: t("معتمدة", "Approved"),
+            value: data.verification.approved,
+        },
+        {
+            name: t("مقدمة", "Submitted"),
+            value: data.verification.submitted,
+        },
+        {
+            name: t("قيد المراجعة", "Under review"),
+            value: data.verification.under_review,
+        },
+        {
+            name: t("تحتاج تعديلاً", "Changes requested"),
+            value: data.verification.changes_requested,
+        },
+        {
+            name: t("مرفوضة", "Rejected"),
+            value: data.verification.rejected,
+        },
+        {
+            name: t("منتهية", "Expired"),
+            value: data.verification.expired,
+        },
+    ].map((item, index) => ({
+        ...item,
+        color: COLORS[index],
+    }));
+
+    const accounts = [
+        {
+            name: t("المستخدمون", "Users"),
+            total: data.users.total,
+            active: data.users.active,
+        },
+        {
+            name: t("العملاء", "Customers"),
+            total: data.customers.total,
+            active: data.customers.active,
+        },
+        {
+            name: t("المؤسسات", "Organizations"),
+            total: data.organizations.total,
+            active: data.organizations.active,
+        },
+        {
+            name: t("الشركاء", "Partners"),
+            total: data.partners.total,
+            active: data.partners.active,
+        },
+    ];
+
+    const verificationTotal = verification.reduce(
+        (sum, item) => sum + Number(item.value || 0),
+        0
+    );
+
+    return (
+        <div className="admin-charts-grid">
+            <section className="admin-dashboard-panel">
+                <div className="admin-panel-heading">
+                    <h3>
+                        {t(
+                            "الحسابات المسجلة والفعالة",
+                            "Registered and active accounts"
+                        )}
+                    </h3>
+
+                    <p>
+                        {t(
+                            "مقارنة أعداد الحسابات حسب النوع",
+                            "Account counts by category"
+                        )}
+                    </p>
+                </div>
+
+                <div className="admin-chart-container" dir="ltr">
+                    <ResponsiveContainer width="100%" height={300}>
+                        <BarChart data={accounts}>
+                            <CartesianGrid
+                                strokeDasharray="3 3"
+                                vertical={false}
+                                stroke="#e5e7eb"
+                            />
+
+                            <XAxis
+                                dataKey="name"
+                                tick={{ fontSize: 11 }}
+                                axisLine={false}
+                                tickLine={false}
+                            />
+
+                            <YAxis
+                                allowDecimals={false}
+                                axisLine={false}
+                                tickLine={false}
+                            />
+
+                            <Tooltip />
+
+                            <Bar
+                                dataKey="total"
+                                name={t("الإجمالي", "Total")}
+                                fill="#95d5b2"
+                                radius={[5, 5, 0, 0]}
+                            />
+
+                            <Bar
+                                dataKey="active"
+                                name={t("الفعال", "Active")}
+                                fill="#2d6a4f"
+                                radius={[5, 5, 0, 0]}
+                            />
+                        </BarChart>
+                    </ResponsiveContainer>
+                </div>
+
+                <div className="admin-chart-legend">
+                    <span>
+                        <i style={{ background: "#95d5b2" }} />
+                        {t("الإجمالي", "Total")}
+                    </span>
+
+                    <span>
+                        <i style={{ background: "#2d6a4f" }} />
+                        {t("الفعال", "Active")}
+                    </span>
+                </div>
+            </section>
+
+            <section className="admin-dashboard-panel">
+                <div className="admin-panel-heading">
+                    <h3>
+                        {t(
+                            "حالات طلبات التوثيق",
+                            "Verification request statuses"
+                        )}
+                    </h3>
+
+                    <p>
+                        {t(
+                            "توزيع الطلبات حسب حالة المعالجة",
+                            "Request distribution by review status"
+                        )}
+                    </p>
+                </div>
+
+                {verificationTotal > 0 ? (
+                    <div className="admin-chart-container">
+                        <ResponsiveContainer width="100%" height={230}>
+                            <PieChart>
+                                <Pie
+                                    data={verification.filter(
+                                        (item) => item.value > 0
+                                    )}
+                                    dataKey="value"
+                                    nameKey="name"
+                                    innerRadius={60}
+                                    outerRadius={95}
+                                    paddingAngle={2}
+                                >
+                                    {verification
+                                        .filter((item) => item.value > 0)
+                                        .map((item) => (
+                                            <Cell
+                                                key={item.name}
+                                                fill={item.color}
+                                            />
+                                        ))}
+                                </Pie>
+
+                                <Tooltip />
+                            </PieChart>
+                        </ResponsiveContainer>
+                    </div>
+                ) : (
+                    <div className="admin-chart-empty">
+                        {t(
+                            "لا توجد طلبات ضمن حالات التوثيق المعروضة.",
+                            "No requests in the displayed statuses."
+                        )}
+                    </div>
+                )}
+
+                <div className="admin-chart-legend">
+                    {verification.map((item) => (
+                        <span key={item.name}>
+                            <i style={{ background: item.color }} />
+                            {item.name}: {item.value}
+                        </span>
+                    ))}
+                </div>
+            </section>
+        </div>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\components\dashboard\DashboardOverview.jsx
+========================================
+import DashboardQuickActions from "./DashboardQuickActions";
+import { useTranslation } from "react-i18next";
+
+import {
+    Sprout,
+    UserRound,
+    ShieldCheck,
+    BriefcaseBusiness,
+} from "lucide-react";
+
+import { useAuthStore } from "../../stores/authStore";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+
+export default function DashboardOverview({ type }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language === "ar";
+
+    const user = useAuthStore((state) => state.user);
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    const descriptions = {
+        customer: ar
+            ? "مساحتك لإدارة احتياجاتك وتجاربك الزراعية."
+            : "Your workspace for managing your agricultural needs.",
+
+        partner: ar
+            ? "مساحتك لإدارة أنشطتك وشراكتك مع خضراء."
+            : "Manage your activities and partnership with KHADRA.",
+
+        employee: ar
+            ? "مساحتك لإدارة مهامك ومسؤولياتك الوظيفية."
+            : "Manage your tasks and professional responsibilities.",
+
+        admin: ar
+            ? "مساحة إدارة ومتابعة أنظمة منصة خضراء."
+            : "Manage and monitor the KHADRA platform.",
+    };
+
+    const names = {
+        customer: ar ? "عميل" : "Customer",
+        partner: ar ? "شريك" : "Partner",
+        employee: ar ? "موظف" : "Employee",
+        admin: ar ? "إدارة" : "Administration",
+    };
+
+    const cards = [
+        {
+            icon: UserRound,
+            label: ar ? "نوع مساحة العمل" : "Workspace type",
+            value: names[type],
+        },
+        {
+            icon: ShieldCheck,
+            label: ar ? "حالة الوصول" : "Access status",
+            value: workspace?.operational
+                ? ar ? "جاهز للعمل" : "Operational"
+                : ar ? "وصول محدود" : "Limited access",
+        },
+        {
+            icon: BriefcaseBusiness,
+            label: ar ? "مساحة العمل" : "Workspace",
+            value:
+                workspace?.name ||
+                workspace?.reference ||
+                names[type],
+        },
+    ];
+
+    return (
+        <>
+            <section className="dashboard-hero">
+                <div>
+                    <h2>
+                        {ar ? "مرحباً، " : "Welcome, "}
+                        {user?.name}
+                    </h2>
+
+                    <p>{descriptions[type]}</p>
+                </div>
+
+                <Sprout size={94} strokeWidth={1.2} />
+            </section>
+
+            <section className="dashboard-grid">
+                {cards.map((card) => {
+                    const Icon = card.icon;
+
+                    return (
+                        <article
+                            key={card.label}
+                            className="dashboard-card"
+                        >
+                            <div className="dashboard-card-icon">
+                                <Icon size={22} />
+                            </div>
+
+                            <p className="dashboard-card-label">
+                                {card.label}
+                            </p>
+
+                            <h3 className="dashboard-card-value">
+                                {card.value}
+                            </h3>
+                        </article>
+                    );
+                })}
+            </section>
+
+            <DashboardQuickActions type={type} />
+            <section className="dashboard-card">
+                <h2 className="text-lg font-bold mb-5">
+                    {ar ? "معلومات الحساب" : "Account information"}
+                </h2>
+
+                <dl className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <dt className="dashboard-card-label">
+                            {ar ? "الاسم" : "Name"}
+                        </dt>
+
+                        <dd>{user?.name}</dd>
+                    </div>
+
+                    <div>
+                        <dt className="dashboard-card-label">
+                            {ar ? "البريد الإلكتروني" : "Email"}
+                        </dt>
+
+                        <dd className="break-all">
+                            {user?.email}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt className="dashboard-card-label">
+                            {ar ? "التحقق من البريد" : "Email verification"}
+                        </dt>
+
+                        <dd>
+                            {user?.email_verified
+                                ? ar ? "تم التحقق" : "Verified"
+                                : ar ? "غير محقق" : "Unverified"}
+                        </dd>
+                    </div>
+
+                    <div>
+                        <dt className="dashboard-card-label">
+                            {ar ? "مرجع مساحة العمل" : "Workspace reference"}
+                        </dt>
+
+                        <dd className="break-all">
+                            {workspace?.reference || workspace?.key}
+                        </dd>
+                    </div>
+                </dl>
+            </section>
+        </>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\components\dashboard\DashboardQuickActions.jsx
+========================================
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import {
+    ShoppingBag, ShoppingCart, ClipboardList,
+    Sprout, Bot, BookOpen, Tractor, CalendarDays,
+    Store, Wallet, Settings, ShieldCheck,
+    ArrowRight, Droplets, Headphones
+} from "lucide-react";
+import { useAuthStore } from "../../stores/authStore";
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import { canShop, marketplaceActivity } from "../../services/marketplaceService";
+
+export default function DashboardQuickActions({ type }) {
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const user = useAuthStore(state => state.user);
+    const workspace = useWorkspaceStore(state => state.activeWorkspace);
+
+    const actions = [];
+
+    const add = (icon, a, e, to) => {
+        actions.push({ icon, label: t(a, e), to });
+    };
+
+    if (type === "customer") {
+        add(ShoppingBag, "السوق الزراعي", "Marketplace", "/catalog");
+
+        if (canShop(workspace)) {
+            add(ShoppingCart, "سلة المشتريات", "Shopping cart", "/customer/cart");
+            add(ClipboardList, "طلباتي", "My orders", "/customer/orders");
+        }
+
+        add(Sprout, "حديقتي", "My garden", "/my-garden");
+        add(Bot, "الذكاء الاصطناعي", "Agricultural AI", "/agricultural-ai");
+        add(BookOpen, "الموسوعة الزراعية", "Encyclopedia", "/encyclopedia");
+        add(Droplets, "المستشار الزراعي", "Growing advisor", "/growing-advisor");
+        add(CalendarDays, "الخدمات الزراعية", "Agricultural services", "/agricultural-services");
+        add(Tractor, "تأجير المعدات", "Equipment rental", "/equipment-rentals");
+        add(Wallet, "الاشتراكات", "Membership plans", "/membership-plans");
+        add(Headphones, "الدعم", "Customer support", "/customer-support");
+    }
+
+    if (type === "partner") {
+        if (marketplaceActivity(workspace)) {
+            add(Store, "عروض المنتجات", "Seller listings", "/partner/listings");
+            add(ClipboardList, "إدارة الطلبات", "Fulfillment", "/partner/fulfillment");
+            add(ShoppingBag, "المرتجعات", "Returns", "/partner/returns");
+            add(Wallet, "التسويات المالية", "Settlements", "/partner/settlements");
+        }
+
+        add(Settings, "المؤسسات", "Organizations", "/account/organizations");
+        add(ShieldCheck, "طلبات التحقق", "Verification", "/account/verification");
+    }
+
+    if (type === "admin") {
+        const has = permission =>
+            user?.permissions?.includes(permission);
+
+        if (has("users.view")) {
+            add(Settings, "المستخدمون", "Users", "/admin/users");
+        }
+
+        if (has("verifications.view")) {
+            add(ShieldCheck, "التوثيق", "Verifications", "/admin/verifications");
+        }
+
+        if (has("finance.view")) {
+            add(Wallet, "الإدارة المالية", "Finance", "/admin/finance");
+        }
+    }
+
+    add(Settings, "الملف الشخصي", "Profile", "/account/profile");
+    add(ShieldCheck, "الأمان", "Security", "/account/security");
+
+    return (
+        <section className="dashboard-card">
+            <h2 className="mb-5 text-xl font-bold">
+                {t("الوصول السريع", "Quick actions")}
+            </h2>
+
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {actions.map(({ icon: Icon, label, to }) => (
+                    <Link
+                        key={to}
+                        to={to}
+                        className="flex items-center gap-4 rounded-xl border border-green-100 bg-white p-4 text-green-900 transition hover:bg-green-50"
+                    >
+                        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-green-100">
+                            <Icon size={24} />
+                        </span>
+
+                        <span className="flex-1 font-semibold">
+                            {label}
+                        </span>
+
+                        <ArrowRight size={18} />
+                    </Link>
+                ))}
+            </div>
+        </section>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\layouts\AdminLayout.jsx
+========================================
+import DashboardLayout from "./DashboardLayout";
+
+export default function AdminLayout() {
+    return <DashboardLayout type="admin" />;
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\layouts\DashboardLayout.jsx
+========================================
+import { canViewAdvancedInventory } from "../services/advancedInventoryService";
+import { canViewInventory } from "../services/adminInventoryService";
+import { useState } from "react";
+
+import {
+    Link,
+    NavLink,
+    Outlet,
+    useNavigate,
+} from "react-router-dom";
+
+import { useTranslation } from "react-i18next";
+import { useQueryClient } from "@tanstack/react-query";
+
+import {
+    Leaf,
+    LayoutDashboard,
+    ArrowLeftRight,
+    LogOut,
+    Menu,
+    X,
+    UserRound,
+    CircleAlert,
+    Settings,
+    ShieldCheck,
+    Building2,
+    FileCheck,
+    Sprout,
+    Clock,
+    Users,
+    ClipboardList,
+    ShoppingCart,
+    Store,
+} from "lucide-react";
+
+import { useAuthStore } from "../stores/authStore";
+import { useWorkspaceStore } from "../stores/workspaceStore";
+
+import LanguageSwitcher from "../components/common/LanguageSwitcher";
+import FormError from "../components/common/FormError";
+
+import { normalizeApiError } from "../utils/apiErrors";
+import { canViewAttendance } from "../services/adminAttendanceService";
+import { canViewWorkforce } from "../services/adminWorkforceService";
+import { canShop, marketplaceActivity } from "../services/marketplaceService";
+
+import "../styles/dashboard.css";
+
+export default function DashboardLayout({ type }) {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const navigate = useNavigate();
+    const queryClient = useQueryClient();
+
+    const user = useAuthStore((state) => state.user);
+    const logout = useAuthStore((state) => state.logout);
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    const [sidebarOpen, setSidebarOpen] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
+
+    const names = {
+        customer: t("حساب العميل", "Customer"),
+        partner: t("حساب الشريك", "Partner"),
+        employee: t("مساحة الموظف", "Employee"),
+        admin: t("لوحة الإدارة", "Administration"),
+    };
+
+    const accountLinks = [
+        {
+            to: "/account/profile",
+            icon: Settings,
+            label: t("إعدادات الحساب", "Account settings"),
+        },
+        {
+            to: "/account/security",
+            icon: ShieldCheck,
+            label: t("الأمان", "Security"),
+        },
+        {
+            to: "/account/organizations",
+            icon: Building2,
+            label: t("مؤسساتي", "My organizations"),
+        },
+        {
+            to: "/account/verification",
+            icon: FileCheck,
+            label: t("طلبات التحقق", "Verification"),
+        },
+    ];
+
+    if (type === "partner") {
+        accountLinks.push({
+            to: "/account/partner",
+            icon: Sprout,
+            label: t("انضم كشريك", "Become a partner"),
+        });
+    }
+
+    async function signOut() {
+        if (loading) return;
+
+        setLoading(true);
+        setError(null);
+
+        try {
+            await logout();
+
+            queryClient.clear();
+
+            navigate("/auth/login", {
+                replace: true,
+            });
+        } catch (failure) {
+            setError(normalizeApiError(failure));
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    return (
+        <div className="khadra-dashboard">
+            {sidebarOpen && (
+                <button
+                    type="button"
+                    className="dashboard-overlay"
+                    aria-label={t("إغلاق القائمة", "Close menu")}
+                    onClick={() => setSidebarOpen(false)}
+                />
+            )}
+
+            <aside
+                className={`dashboard-sidebar ${
+                    sidebarOpen ? "is-open" : ""
+                }`}
+            >
+                <div className="dashboard-brand">
+                    <Leaf size={32} />
+
+                    <div>
+                        <strong>KHADRA</strong>
+                        <small>خضراء</small>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="dashboard-close"
+                        aria-label={t("إغلاق القائمة", "Close menu")}
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <X size={22} />
+                    </button>
+                </div>
+
+                <div className="dashboard-workspace">
+                    <span>{names[type]}</span>
+
+                    <small>
+                        {workspace?.name ||
+                            workspace?.reference ||
+                            names[type]}
+                    </small>
+                </div>
+
+                <nav
+                    className="dashboard-nav"
+                    aria-label={t(
+                        "القائمة الرئيسية",
+                        "Main navigation"
+                    )}
+                >
+                    <NavLink
+                        to={`/${type}/dashboard`}
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <LayoutDashboard size={20} />
+
+                        {t("لوحة التحكم", "Dashboard")}
+                    </NavLink>
+
+                    {type === "customer" && canShop(workspace) && (
+                        <>
+                            <NavLink to="/catalog" onClick={() => setSidebarOpen(false)}>
+                                <Store size={20} /> {t("المنتجات", "Products")}
+                            </NavLink>
+                            <NavLink to="/customer/cart" onClick={() => setSidebarOpen(false)}>
+                                <ShoppingCart size={20} /> {t("السلة", "Cart")}
+                            </NavLink>
+                            <NavLink to="/customer/orders" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("طلباتي", "My orders")}
+                            </NavLink>
+                        </>
+                    )}
+                    {type === "partner" && marketplaceActivity(workspace) && (
+                        <>
+                            <NavLink to="/partner/listings" onClick={() => setSidebarOpen(false)}>
+                                <Store size={20} /> {t("عروض المتجر", "Seller listings")}
+                            </NavLink>
+                            <NavLink to="/partner/fulfillment" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("تجهيز الطلبات", "Fulfillment")}
+                            </NavLink>
+                            <NavLink to="/partner/returns" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("طلبات الإرجاع", "Returns")}
+                            </NavLink>
+                            <NavLink to="/partner/settlements" onClick={() => setSidebarOpen(false)}>
+                                <ClipboardList size={20} /> {t("التسويات", "Settlements")}
+                            </NavLink>
+                        </>
+                    )}
+
+                    <Link
+                        to="/workspaces"
+                        onClick={() => setSidebarOpen(false)}
+                    >
+                        <ArrowLeftRight size={20} />
+
+                        {t("مساحات العمل", "Workspaces")}
+                    </Link>
+
+                    {type === "admin" && (
+                        <>
+                            <div className="dashboard-nav-heading">
+                                {t("إدارة النظام", "System management")}
+                            </div>
+
+                            {user?.roles?.includes("super_admin") && (
+    <NavLink
+        to="/admin/catalog-management"
+        onClick={() => setSidebarOpen(false)}
+    >
+        <ClipboardList size={20} />
+        {t("التصنيفات والمواصفات", "Categories & Attributes")}
+    </NavLink>
+)}
+{user?.roles?.includes("super_admin") && (
+    <NavLink
+        to="/admin/products"
+        onClick={() => setSidebarOpen(false)}
+    >
+        <Store size={20} />
+        {t("\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0646\u062a\u062c\u0627\u062a", "Products")}
+    </NavLink>
+)}
+{canViewAdvancedInventory(user) && (
+    <NavLink
+        to="/admin/advanced-inventory"
+        onClick={() => setSidebarOpen(false)}
+    >
+        <Store size={20} />
+        {t("المخزون المتقدم", "Advanced Inventory")}
+    </NavLink>
+)}
+{user?.roles?.includes('super_admin') && (
+    <NavLink
+        to="/admin/modules"
+        onClick={() => setSidebarOpen(false)}
+        className="flex items-center gap-3 rounded-xl px-4 py-3 font-medium hover:bg-green-100"
+    >
+        <Store size={20} />
+        <span>{t('مركز إدارة خضراء', 'Management Center')}</span>
+    </NavLink>
+)}
+{user?.permissions?.includes("agriculture.view") && (
+    <NavLink
+        to="/admin/agriculture"
+        onClick={() => setSidebarOpen(false)}
+    >
+        <span>{t('\u0627\u0644\u0645\u0648\u0633\u0648\u0639\u0629 \u0627\u0644\u0632\u0631\u0627\u0639\u064a\u0629', 'Agricultural Encyclopedia')}</span>
+    </NavLink>
+)}
+
+
+{canViewInventory(user) && (
+    <NavLink to="/admin/inventory" onClick={() => setSidebarOpen(false)}>
+        <Store size={20} />
+        {t("المستودعات والمخزون", "Warehouses & Inventory")}
+    </NavLink>
+)}
+{canViewAttendance(user) && (
+                                <NavLink to="/admin/attendance" onClick={() => setSidebarOpen(false)}>
+                                    <Clock size={20} />
+                                    {t("الحضور والانصراف", "Attendance")}
+                                </NavLink>
+                            )}
+                            {user?.permissions?.includes("finance.view") && (
+                                <>
+                                    <NavLink to="/admin/settlements" onClick={() => setSidebarOpen(false)}>
+                                        <ClipboardList size={20} /> {t("تسويات البائعين", "Seller settlements")}
+                                    </NavLink>
+                                    <NavLink to="/admin/journal" onClick={() => setSidebarOpen(false)}>
+                                        <ClipboardList size={20} /> {t("القيود التجريبية", "Sandbox journal")}
+                                    </NavLink>
+                                </>
+                            )}
+                            {user?.roles?.includes("super_admin") && user.permissions?.includes("procurement.view") && user.permissions.includes("organizations.view") && (
+                                <NavLink to="/admin/procurement" onClick={() => setSidebarOpen(false)}>
+                                    <ClipboardList size={20} /> {t("أوامر الشراء", "Purchase orders")}
+                                </NavLink>
+                            )}
+                            {canViewWorkforce(user, "teams") && (
+                                <NavLink to="/admin/teams" onClick={() => setSidebarOpen(false)}>
+                                    <Users size={20} />
+                                    {t("الفرق", "Teams")}
+                                </NavLink>
+                            )}
+                            {canViewWorkforce(user, "work_logs") && (
+                                <NavLink to="/admin/work-logs" onClick={() => setSidebarOpen(false)}>
+                                    <ClipboardList size={20} />
+                                    {t("سجلات العمل", "Work logs")}
+                                </NavLink>
+                            )}
+
+                            {user?.permissions?.includes("users.view") && (<NavLink
+                                to="/admin/users"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <UserRound size={20} />
+                                {t("المستخدمون", "Users")}
+                            </NavLink>)}
+
+                            {user?.permissions?.includes("roles.view") && (<NavLink
+                                to="/admin/roles"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <ShieldCheck size={20} />
+                                {t("الأدوار والصلاحيات", "Roles & Permissions")}
+                            </NavLink>)}
+
+                            {user?.permissions?.includes("organizations.view") && (<NavLink
+                                to="/admin/organizations"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <Building2 size={20} />
+                                {t("المؤسسات", "Organizations")}
+                            </NavLink>)}
+
+                            {user?.permissions?.includes("partners.view") && (<NavLink
+                                to="/admin/partners"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <Sprout size={20} />
+                                {t("الشركاء", "Partners")}
+                            </NavLink>)}
+
+                            {user?.permissions?.includes("verifications.view") && (<NavLink
+                                to="/admin/verifications"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <FileCheck size={20} />
+                                {t("طلبات التحقق", "Verifications")}
+                            </NavLink>)}
+
+                            {user?.permissions?.includes("verifications.approve") && (<NavLink
+                                to="/admin/experts"
+                                onClick={() => setSidebarOpen(false)}
+                            >
+                                <UserRound size={20} />
+                                {t("اعتماد الخبراء", "Expert Approvals")}
+                            </NavLink>)}
+                        </>
+                    )}
+                    <div className="dashboard-nav-heading">
+                        {t("إدارة الحساب", "Account management")}
+                    </div>
+
+                    {accountLinks.filter(({ to }) =>
+                        (type !== "admin" && type !== "customer") ||
+                        [
+                            "/account/profile",
+                            "/account/security"
+                        ].includes(to)
+                    ).map(
+                        ({ to, icon: Icon, label }) => (
+                            <Link
+                                key={to}
+                                to={to}
+                                onClick={() =>
+                                    setSidebarOpen(false)
+                                }
+                            >
+                                <Icon size={20} />
+
+                                {label}
+                            </Link>
+                        )
+                    )}
+                </nav>
+
+                <div className="dashboard-sidebar-footer">
+                    <button
+                        type="button"
+                        disabled={loading}
+                        onClick={signOut}
+                        className="dashboard-logout"
+                    >
+                        <LogOut size={20} />
+
+                        {loading
+                            ? t("جاري الخروج...", "Signing out...")
+                            : t("تسجيل الخروج", "Sign out")}
+                    </button>
+                </div>
+            </aside>
+
+            <div className="dashboard-main">
+                <header className="dashboard-header">
+                    <div className="flex items-center gap-4">
+                        <button
+                            type="button"
+                            className="dashboard-menu"
+                            aria-label={t("فتح القائمة", "Open menu")}
+                            onClick={() => setSidebarOpen(true)}
+                        >
+                            <Menu size={24} />
+                        </button>
+
+                        <h1 className="font-bold">
+                            {names[type]}
+                        </h1>
+                    </div>
+
+                    <div className="flex items-center gap-5">
+                        <LanguageSwitcher />
+
+                        <Link
+                            to="/account/profile"
+                            className="dashboard-user"
+                            aria-label={t(
+                                "الملف الشخصي",
+                                "Profile"
+                            )}
+                        >
+                            <div className="dashboard-avatar">
+                                <UserRound size={21} />
+                            </div>
+
+                            <span>{user?.name}</span>
+                        </Link>
+                    </div>
+                </header>
+
+                <main className="dashboard-content">
+                    <FormError message={error?.message} />
+
+                    {workspace?.operational !== true && (
+                        <div className="dashboard-notice">
+                            <CircleAlert size={21} />
+
+                            <span>
+                                {t(
+                                    "مساحة العمل محدودة حالياً. بعض العمليات تتطلب استكمال التحقق أو التفعيل.",
+                                    "This workspace has limited access. Some operations require verification or activation."
+                                )}
+                            </span>
+                        </div>
+                    )}
+
+                    <Outlet />
+                </main>
+
+                <footer className="dashboard-footer">
+                    KHADRA — خضراء
+                </footer>
+            </div>
+        </div>
+    );
+}
+
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\pages\admin\AdminDashboard.jsx
+========================================
+import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
+
+import {
+    Users,
+    UserRound,
+    Building2,
+    Handshake,
+    ShieldCheck,
+    GraduationCap,
+    BriefcaseBusiness,
+    Network,
+    RefreshCw,
+    LoaderCircle,
+    Clock,
+    CircleAlert,
+    ClipboardCheck,
+    UserCheck,
+    Globe,
+    Layers,
+    LayoutDashboard,
+} from "lucide-react";
+
+import adminDashboardService from "../../services/adminDashboardService";
+
+import AdminStatCard from "../../components/admin/AdminStatCard";
+import AdminDashboardCharts from "../../components/admin/AdminDashboardCharts";
+
+import { normalizeApiError } from "../../utils/apiErrors";
+
+import "../../styles/admin-dashboard.css";
+
+export default function AdminDashboard() {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const dashboardQuery = useQuery({
+        queryKey: ["admin", "dashboard", "overview"],
+        queryFn: adminDashboardService.overview,
+        staleTime: 60_000,
+        retry: false,
+    });
+
+    if (dashboardQuery.isPending) {
+        return (
+            <div className="admin-dashboard-loading" role="status">
+                <LoaderCircle
+                    size={34}
+                    className="animate-spin"
+                />
+
+                <p>
+                    {t(
+                        "جاري تحميل إحصائيات لوحة الإدارة...",
+                        "Loading administration statistics..."
+                    )}
+                </p>
+            </div>
+        );
+    }
+
+    if (dashboardQuery.isError) {
+        return (
+            <div className="admin-dashboard-error" role="alert">
+                <CircleAlert size={32} />
+
+                <h3>
+                    {t(
+                        "تعذر تحميل لوحة الإدارة",
+                        "Unable to load dashboard"
+                    )}
+                </h3>
+
+                <p>
+                    {
+                        normalizeApiError(
+                            dashboardQuery.error
+                        ).message
+                    }
+                </p>
+
+                <button
+                    type="button"
+                    className="admin-refresh-button"
+                    onClick={() => dashboardQuery.refetch()}
+                >
+                    <RefreshCw size={18} />
+
+                    {t("إعادة المحاولة", "Retry")}
+                </button>
+            </div>
+        );
+    }
+
+    const data = dashboardQuery.data;
+
+    const mainStats = [
+        {
+            title: t("إجمالي المستخدمين", "Total users"),
+            value: data.users.total,
+            icon: Users,
+            description: t(
+                `${data.users.active} مستخدم فعال`,
+                `${data.users.active} active users`
+            ),
+        },
+        {
+            title: t("العملاء", "Customers"),
+            value: data.customers.total,
+            icon: UserRound,
+            tone: "blue",
+            description: t(
+                `${data.customers.individual} عميل فردي`,
+                `${data.customers.individual} individual customers`
+            ),
+        },
+        {
+            title: t("المؤسسات", "Organizations"),
+            value: data.organizations.total,
+            icon: Building2,
+            tone: "purple",
+            description: t(
+                `${data.organizations.verified} مؤسسة موثقة`,
+                `${data.organizations.verified} verified organizations`
+            ),
+        },
+        {
+            title: t("الشركاء", "Partners"),
+            value: data.partners.total,
+            icon: Handshake,
+            tone: "orange",
+            description: t(
+                `${data.partners.active} شريك فعال`,
+                `${data.partners.active} active partners`
+            ),
+        },
+        {
+            title: t("طلبات التوثيق", "Verification requests"),
+            value: data.verification.total,
+            icon: ShieldCheck,
+            tone: "blue",
+            description: t(
+                `${data.verification.under_review} قيد المراجعة`,
+                `${data.verification.under_review} under review`
+            ),
+        },
+        {
+            title: t("الخبراء الزراعيون", "Agricultural experts"),
+            value: data.experts.total,
+            icon: GraduationCap,
+            description: t(
+                `${data.experts.verified} خبير موثق`,
+                `${data.experts.verified} verified experts`
+            ),
+        },
+        {
+            title: t("الموظفون", "Employees"),
+            value: data.workforce.employees,
+            icon: BriefcaseBusiness,
+            tone: "purple",
+            description: t(
+                `${data.workforce.active_employees} موظف فعال`,
+                `${data.workforce.active_employees} active employees`
+            ),
+        },
+        {
+            title: t("أنشطة الشركاء", "Partner activities"),
+            value: data.partners.activities,
+            icon: Layers,
+            tone: "orange",
+            description: t(
+                `${data.partners.approved_activities} نشاط معتمد`,
+                `${data.partners.approved_activities} approved activities`
+            ),
+        },
+    ];
+
+    const pendingItems = [
+        {
+            label: t("مستخدمون قيد التفعيل", "Pending users"),
+            value: data.users.pending,
+        },
+        {
+            label: t("مؤسسات قيد التفعيل", "Pending organizations"),
+            value: data.organizations.pending,
+        },
+        {
+            label: t("شركاء قيد التفعيل", "Pending partners"),
+            value: data.partners.pending,
+        },
+        {
+            label: t("أنشطة تنتظر الاعتماد", "Pending activities"),
+            value: data.partners.pending_activities,
+        },
+        {
+            label: t("طلبات توثيق مقدمة", "Submitted requests"),
+            value: data.verification.submitted,
+        },
+        {
+            label: t("ملفات خبراء قيد الاعتماد", "Pending expert profiles"),
+            value: data.experts.pending,
+        },
+    ];
+
+    const workforceStats = [
+        {
+            title: t("الأقسام الإدارية", "Departments"),
+            value: data.workforce.departments,
+            icon: Network,
+        },
+        {
+            title: t("المناصب الوظيفية", "Positions"),
+            value: data.workforce.positions,
+            icon: BriefcaseBusiness,
+            tone: "blue",
+        },
+        {
+            title: t("الموظفون الفعالون", "Active employees"),
+            value: data.workforce.active_employees,
+            icon: UserCheck,
+        },
+        {
+            title: t("ملفات الخبراء المنشورة", "Published expert profiles"),
+            value: data.experts.published,
+            icon: Globe,
+            tone: "purple",
+        },
+    ];
+
+    return (
+        <main className="admin-dashboard">
+            <header className="admin-dashboard-header">
+                <div>
+                    <div className="admin-dashboard-eyebrow">
+                        <LayoutDashboard size={18} />
+
+                        {t(
+                            "الإدارة المركزية",
+                            "Central Administration"
+                        )}
+                    </div>
+
+                    <h1>
+                        {t(
+                            "لوحة تحكم خضراء",
+                            "KHADRA Administration Dashboard"
+                        )}
+                    </h1>
+
+                    <p>
+                        {t(
+                            "نظرة شاملة على المنصة والعمليات الإدارية.",
+                            "Overview of platform and administrative operations."
+                        )}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    className="admin-refresh-button"
+                    disabled={dashboardQuery.isFetching}
+                    onClick={() => dashboardQuery.refetch()}
+                >
+                    <RefreshCw
+                        size={18}
+                        className={
+                            dashboardQuery.isFetching
+                                ? "animate-spin"
+                                : ""
+                        }
+                    />
+
+                    {t("تحديث البيانات", "Refresh data")}
+                </button>
+            </header>
+
+            <div className="admin-last-update">
+                <Clock size={15} />
+
+                {t("آخر تحديث:", "Last updated:")}
+
+                {" "}
+
+                {new Intl.DateTimeFormat(
+                    ar ? "ar-JO" : "en-US",
+                    {
+                        dateStyle: "medium",
+                        timeStyle: "short",
+                    }
+                ).format(new Date(data.generated_at))}
+            </div>
+
+            <div className="admin-stats-grid">
+                {mainStats.map((item) => (
+                    <AdminStatCard
+                        key={item.title}
+                        {...item}
+                    />
+                ))}
+            </div>
+
+            <AdminDashboardCharts data={data} />
+
+            <section className="admin-dashboard-panel">
+                <div className="admin-panel-heading">
+                    <h3>
+                        <ClipboardCheck size={22} />
+
+                        {t(
+                            "العمليات التي تحتاج متابعة",
+                            "Operations requiring attention"
+                        )}
+                    </h3>
+
+                    <p>
+                        {t(
+                            "الحسابات والطلبات التي تنتظر المعالجة الإدارية.",
+                            "Accounts and requests awaiting administrative processing."
+                        )}
+                    </p>
+                </div>
+
+                <div className="admin-pending-list">
+                    {pendingItems.map((item) => (
+                        <div
+                            className="admin-pending-row"
+                            key={item.label}
+                        >
+                            <span>{item.label}</span>
+
+                            <strong
+                                className={
+                                    item.value > 0
+                                        ? "admin-count-warning"
+                                        : "admin-count-neutral"
+                                }
+                            >
+                                {item.value}
+                            </strong>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section>
+                <div className="admin-section-heading">
+                    <h2>
+                        {t(
+                            "الإدارة والكوادر المهنية",
+                            "Administration and professional workforce"
+                        )}
+                    </h2>
+                </div>
+
+                <div className="admin-stats-grid">
+                    {workforceStats.map((item) => (
+                        <AdminStatCard
+                            key={item.title}
+                            {...item}
+                        />
+                    ))}
+                </div>
+            </section>
+        </main>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\pages\admin\AdminModuleCenterPage.jsx
+========================================
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { LayoutGrid, ArrowUpRight } from 'lucide-react';
+import { useAuthStore } from '../../stores/authStore';
+import { adminModules } from '../../components/integration/adminModules';
+
+const groups = [
+    ['Operations', 'العمليات'],
+    ['Agriculture', 'الزراعة'],
+    ['Finance', 'المالية'],
+    ['Workforce', 'الموارد البشرية'],
+    ['Platform', 'إدارة المنصة'],
+];
+
+export default function AdminModuleCenterPage() {
+    const { i18n } = useTranslation();
+    const ar = i18n.language?.startsWith('ar');
+    const user = useAuthStore(state => state.user);
+
+    if (!user?.roles?.includes('super_admin')) {
+        return <p>{ar ? 'غير مصرح بالوصول' : 'Access denied'}</p>;
+    }
+
+    return (
+        <main className="account-stack" dir={ar ? 'rtl' : 'ltr'}>
+            <header className="rounded-3xl bg-green-950 p-8 text-white">
+                <LayoutGrid size={40} />
+
+                <h1 className="mt-4 text-3xl font-bold">
+                    {ar ? 'مركز إدارة خضراء' : 'Khadra Management Center'}
+                </h1>
+
+                <p className="mt-3 text-green-100">
+                    {ar
+                        ? 'جميع الأنظمة الإدارية في مكان واحد'
+                        : 'All registered management modules in one place'}
+                </p>
+            </header>
+
+            {groups.map(([group, arabic]) => (
+                <section key={group} className="account-panel account-stack">
+                    <h2 className="text-xl font-bold">
+                        {ar ? arabic : group}
+                    </h2>
+
+                    <div className="grid gap-4 md:grid-cols-3">
+                        {adminModules
+                            .filter(module => module.group === group)
+                            .map(module => (
+                                <Link
+                                    key={module.path}
+                                    to={module.path}
+                                    className="flex items-center justify-between rounded-xl border p-5 hover:border-green-600"
+                                >
+                                    <span>{ar ? module.ar : module.en}</span>
+                                    <ArrowUpRight size={18} />
+                                </Link>
+                            ))}
+                    </div>
+                </section>
+            ))}
+        </main>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\pages\customer\CustomerDashboard.jsx
+========================================
+import DashboardOverview from "../../components/dashboard/DashboardOverview";
+
+export default function CustomerDashboard() {
+    return <DashboardOverview type="customer" />;
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\pages\employee\EmployeeDashboard.jsx
+========================================
+import DashboardOverview from "../../components/dashboard/DashboardOverview";
+
+export default function EmployeeDashboard() {
+    return <DashboardOverview type="employee" />;
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\pages\partner\PartnerDashboard.jsx
+========================================
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
+import {
+    RefreshCw,
+    Building2,
+    CircleAlert,
+} from "lucide-react";
+
+import DashboardOverview from "../../components/dashboard/DashboardOverview";
+import PartnerVerificationPanel from "../../components/partner/PartnerVerificationPanel";
+import PartnerActivityProfiles from "../../components/partner/PartnerActivityProfiles";
+import ExpertManagementPanel from "../../components/expert/ExpertManagementPanel";
+
+import { useWorkspaceStore } from "../../stores/workspaceStore";
+import { normalizeApiError } from "../../utils/apiErrors";
+
+import "../../styles/account.css";
+import "../../styles/verification.css";
+import "../../styles/partner.css";
+import "../../styles/expert.css";
+
+export default function PartnerDashboard() {
+    const { i18n } = useTranslation();
+
+    const ar = i18n.language.startsWith("ar");
+    const t = (a, e) => ar ? a : e;
+
+    const workspace = useWorkspaceStore(
+        (state) => state.activeWorkspace
+    );
+
+    const loadWorkspaces = useWorkspaceStore(
+        (state) => state.loadWorkspaces
+    );
+
+    const [refreshing, setRefreshing] = useState(false);
+    const [error, setError] = useState("");
+
+    if (!workspace || workspace.type !== "partner") {
+        return null;
+    }
+
+    const canManage =
+        workspace.owner_type === "individual" ||
+        (
+            workspace.owner_type === "organization" &&
+            ["owner", "manager"].includes(
+                workspace.membership_role
+            )
+        );
+
+    const partner = {
+        public_id: workspace.public_id,
+        partner_number: workspace.reference_number,
+        verification_status: workspace.verification_status,
+        status: workspace.status,
+        name: workspace.name,
+    };
+
+    const activities = Array.isArray(workspace.activities)
+        ? workspace.activities
+        : [];
+
+    const isExpert =
+        workspace.owner_type === "individual" &&
+        activities.some(
+            (activity) =>
+                activity.code === "agricultural_expert"
+        );
+
+    async function refresh() {
+        if (refreshing) return;
+
+        setRefreshing(true);
+        setError("");
+
+        try {
+            await loadWorkspaces();
+        } catch (failure) {
+            setError(
+                normalizeApiError(failure).message
+            );
+        } finally {
+            setRefreshing(false);
+        }
+    }
+
+    return (
+        <div className="partner-dashboard-stack">
+            <DashboardOverview type="partner" />
+
+            <div className="partner-dashboard-toolbar">
+                <div>
+                    <h2>
+                        {t(
+                            "إدارة حساب الشريك",
+                            "Partner account management"
+                        )}
+                    </h2>
+
+                    <p>
+                        {t(
+                            "متابعة حالة الحساب والأنشطة والتوثيق.",
+                            "Manage account status, activities and verification."
+                        )}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    className="account-secondary"
+                    disabled={refreshing}
+                    onClick={refresh}
+                >
+                    <RefreshCw
+                        size={18}
+                        className={
+                            refreshing ? "animate-spin" : ""
+                        }
+                    />
+
+                    {refreshing
+                        ? t("جاري التحديث...", "Refreshing...")
+                        : t("تحديث البيانات", "Refresh data")}
+                </button>
+            </div>
+
+            {error && (
+                <div className="account-error" role="alert">
+                    {error}
+                </div>
+            )}
+
+            {!canManage && (
+                <div className="dashboard-notice">
+                    <CircleAlert size={20} />
+
+                    <span>
+                        {t(
+                            "صلاحيتك الحالية تسمح بعرض بيانات الشريك دون تعديلها.",
+                            "Your current membership allows viewing partner information without managing it."
+                        )}
+                    </span>
+                </div>
+            )}
+
+            {workspace.organization_public_id && (
+                <section className="account-panel">
+                    <div className="account-panel-heading">
+                        <Building2 size={26} />
+
+                        <div>
+                            <h2>
+                                {t(
+                                    "المؤسسة المرتبطة",
+                                    "Associated organization"
+                                )}
+                            </h2>
+
+                            <p>{workspace.name}</p>
+                        </div>
+                    </div>
+
+                    <Link
+                        className="account-secondary"
+                        to={
+                            `/account/organizations/${workspace.organization_public_id}`
+                        }
+                    >
+                        {t(
+                            "عرض بيانات المؤسسة",
+                            "View organization"
+                        )}
+                    </Link>
+                </section>
+            )}
+
+            <PartnerVerificationPanel
+                key={partner.public_id}
+                partner={partner}
+                activities={activities}
+                canManage={canManage}
+            />
+
+            <PartnerActivityProfiles
+                partnerId={partner.public_id}
+                activities={activities}
+                canManage={canManage}
+            />
+
+            {isExpert && (
+                <ExpertManagementPanel
+                    key={partner.public_id}
+                />
+            )}
+        </div>
+    );
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\routes\AppRouter.jsx
+========================================
+import AdminCatalogManagementPage from "../pages/admin/AdminCatalogManagementPage.jsx";
+import BusinessAccountGuard from "../components/auth/BusinessAccountGuard";
+import LandingPage from "../pages/public/LandingPage";
+import { lazy, Suspense } from "react";
+import {
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
+
+import SystemHealthPage from "../pages/public/SystemHealthPage";
+
+import AuthLayout from "../layouts/AuthLayout";
+import CustomerLayout from "../layouts/CustomerLayout";
+import PartnerLayout from "../layouts/PartnerLayout";
+import EmployeeLayout from "../layouts/EmployeeLayout";
+import AdminLayout from "../layouts/AdminLayout";
+
+import AccountLayout from "../components/account/AccountLayout";
+
+import GuestRoute from "../components/auth/GuestRoute";
+import ProtectedRoute from "../components/auth/ProtectedRoute";
+import LegalConsentGuard from "../components/auth/LegalConsentGuard";
+import PageLoader from "../components/common/PageLoader";
+
+import LoginPage from "../pages/auth/LoginPage";
+import RegisterPage from "../pages/auth/RegisterPage";
+import TwoFactorPage from "../pages/auth/TwoFactorPage";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import VerifyEmailPage from "../pages/auth/VerifyEmailPage";
+import WorkspaceSelectionPage from "../pages/auth/WorkspaceSelectionPage";
+import LegalConsentPage from "../pages/auth/LegalConsentPage";
+
+import AccountSettingsPage from "../pages/account/AccountSettingsPage";
+import ProfilePage from "../pages/account/ProfilePage";
+import SecurityPage from "../pages/account/SecurityPage";
+import PreferencesPage from "../pages/account/PreferencesPage";
+
+import OrganizationsPage from "../pages/organizations/OrganizationsPage";
+import AcceptInvitationPage from "../pages/organizations/AcceptInvitationPage";
+import { invitationPath } from "../utils/organizationInvitation";
+import OrganizationDetailsPage from "../pages/organizations/OrganizationDetailsPage";
+
+import PartnerRegistrationPage from "../pages/partner/PartnerRegistrationPage";
+
+import VerificationRequestsPage from "../pages/verification/VerificationRequestsPage";
+import VerificationDetailsPage from "../pages/verification/VerificationDetailsPage";
+
+import CustomerDashboard from "../pages/customer/CustomerDashboard";
+import PartnerDashboard from "../pages/partner/PartnerDashboard";
+import EmployeeDashboard from "../pages/employee/EmployeeDashboard";
+
+import ForbiddenPage from "../pages/errors/ForbiddenPage";
+import NotFoundPage from "../pages/errors/NotFoundPage";
+
+const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
+const AdminOrganizationsPage = lazy(() => import("../pages/admin/AdminOrganizationsPage"));
+const AdminPartnersPage = lazy(() => import("../pages/admin/AdminPartnersPage"));
+const AdminProductsPage = lazy(() => import("../pages/admin/AdminProductsPage"));
+const AdminVerificationsPage = lazy(() => import("../pages/admin/AdminVerificationsPage"));
+const AdminExpertsPage = lazy(() => import("../pages/admin/AdminExpertsPage"));
+const AdminUsersPage = lazy(() => import("../pages/admin/AdminUsersPage"));
+const AdminRolesPage = lazy(() => import("../pages/admin/AdminRolesPage"));
+const AdminAttendancePage = lazy(() => import("../pages/admin/AdminAttendancePage"));
+const AdminWorkforcePage = lazy(() => import("../pages/admin/AdminWorkforcePage"));
+const CatalogPage = lazy(() => import("../pages/public/CatalogPage"));
+const MarketplaceCartPage = lazy(() => import("../pages/customer/MarketplaceCartPage"));
+const SellerListingsPage = lazy(() => import("../pages/partner/SellerListingsPage"));
+const SellerFulfillmentPage = lazy(() => import("../pages/partner/SellerFulfillmentPage"));
+const SellerReturnsPage = lazy(() => import("../pages/partner/SellerReturnsPage"));
+const MarketplaceSettlementsPage = lazy(() => import("../pages/partner/MarketplaceSettlementsPage"));
+const MarketplaceJournalPage = lazy(() => import("../pages/admin/MarketplaceJournalPage"));
+const ProcurementPage = lazy(() => import("../pages/admin/ProcurementPage"));
+
+const AdminInventoryPage = lazy(() => import("../pages/admin/AdminInventoryPage"));
+
+const AdminAdvancedInventoryPage = lazy(() => import("../pages/admin/AdminAdvancedInventoryPage"));
+
+const AdminAgriculturePage = lazy(() => import('../pages/admin/AdminAgriculturePage'));
+
+const PlantEncyclopediaPage = lazy(() => import('../pages/public/PlantEncyclopediaPage'));
+
+const AgriculturalAiPage = lazy(() => import('../pages/public/AgriculturalAiPage'));
+const AdminAiPage = lazy(() => import('../pages/admin/AdminAiPage'));
+const MyGardenPage = lazy(() => import('../pages/public/MyGardenPage'));
+
+const AdminProjectsPage = lazy(() => import('../pages/admin/AdminProjectsPage'));
+
+const AdminFinancePage = lazy(() => import('../pages/admin/AdminFinancePage'));
+
+const AdminCommissionsPage = lazy(() => import('../pages/admin/AdminCommissionsPage'));
+
+const MarketplaceInvoicesPage = lazy(() => import('../pages/admin/MarketplaceInvoicesPage'));
+
+const AdminOperationsPage = lazy(() => import('../pages/admin/AdminOperationsPage'));
+const OperationsCatalogPage = lazy(() => import('../pages/public/OperationsCatalogPage'));
+const CustomerCarePage = lazy(() => import('../pages/admin/CustomerCarePage'));
+
+const AdminPlatformPage = lazy(() => import('../pages/admin/AdminPlatformPage'));
+const ContentCenterPage = lazy(() => import('../pages/public/ContentCenterPage'));
+const UnifiedFinancePage = lazy(() => import('../pages/admin/UnifiedFinancePage'));
+const AdminModuleCenterPage = lazy(() => import('../pages/admin/AdminModuleCenterPage'));
+const ServiceDirectoryPage = lazy(() => import('../pages/public/ServiceDirectoryPage'));
+
+const GrowingAdvisorPage = lazy(() => import('../pages/public/GrowingAdvisorPage'));
+const AgriculturalServicesPage = lazy(() => import('../pages/public/AgriculturalServicesPage'));
+const AdminAgriculturalOperationsPage = lazy(() => import('../pages/admin/AdminAgriculturalOperationsPage'));
+export default function AppRouter() {
+    return (
+        <Routes>
+    <Route path="/agricultural-services" element={<Suspense fallback={<PageLoader />}><AgriculturalServicesPage /></Suspense>} />
+    <Route path="/growing-advisor" element={<Suspense fallback={<PageLoader />}><GrowingAdvisorPage /></Suspense>} />
+    <Route path="/discover-services" element={<Suspense fallback={<PageLoader />}><ServiceDirectoryPage /></Suspense>} />
+    <Route path="/content-center" element={<Suspense fallback={<PageLoader />}><ContentCenterPage /></Suspense>} />
+    <Route path="/customer-support" element={<Suspense fallback={<PageLoader />}><CustomerCarePage /></Suspense>} />
+    <Route path="/membership-plans" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage /></Suspense>} />
+    <Route path="/equipment-rentals" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage key="equipment" equipment /></Suspense>} />
+    <Route path="/my-garden" element={<Suspense fallback={<PageLoader />}><MyGardenPage /></Suspense>} />
+    <Route path="/agricultural-ai" element={<Suspense fallback={<PageLoader />}><AgriculturalAiPage /></Suspense>} />
+    <Route path="/encyclopedia" element={<Suspense fallback={<PageLoader />}><PlantEncyclopediaPage /></Suspense>} />
+            <Route path="/catalog/:slug?" element={<Suspense fallback={<PageLoader />}><CatalogPage /></Suspense>} />
+            <Route
+                path="/"
+                element={<LandingPage />}
+            />
+
+            <Route
+                path="/system-health"
+                element={<SystemHealthPage />}
+            />
+
+            <Route element={<AuthLayout />}>
+                <Route path={invitationPath} element={<AcceptInvitationPage />} />
+            </Route>
+
+            <Route path="/auth" element={<AuthLayout />}>
+                <Route element={<GuestRoute />}>
+                    <Route path="login" element={<LoginPage />} />
+
+                    <Route path="register" element={<RegisterPage />} />
+
+                    <Route
+                        path="forgot-password"
+                        element={<ForgotPasswordPage />}
+                    />
+
+                    <Route
+                        path="reset-password"
+                        element={<ResetPasswordPage />}
+                    />
+
+                    <Route
+                        path="verify-email"
+                        element={<VerifyEmailPage />}
+                    />
+                </Route>
+
+                <Route
+                    path="two-factor"
+                    element={<TwoFactorPage />}
+                />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
+                <Route
+                    path="/legal/consents"
+                    element={<LegalConsentPage />}
+                />
+
+                <Route element={<LegalConsentGuard />}>
+                    <Route
+                        path="/workspaces"
+                        element={<WorkspaceSelectionPage />}
+                    />
+
+                    {/* Shared account management */}
+
+                    <Route
+                        path="/account"
+                        element={<AccountLayout />}
+                    >
+                        <Route
+                            index
+                            element={<AccountSettingsPage />}
+                        />
+
+                        <Route
+                            path="profile"
+                            element={<ProfilePage />}
+                        />
+
+                        <Route
+                            path="security"
+                            element={<SecurityPage />}
+                        />
+
+                        <Route
+                            path="preferences"
+                            element={<PreferencesPage />}
+                        />
+
+                        <Route
+                            path="organizations"
+                            element={<OrganizationsPage />}
+                        />
+
+                        <Route
+                            path="organizations/:publicId"
+                            element={<OrganizationDetailsPage />}
+                        />
+
+                        <Route element={<BusinessAccountGuard />}><Route
+                            path="partner"
+                            element={<PartnerRegistrationPage />}
+                        /></Route>
+
+                        <Route
+                            path="verification"
+                            element={<VerificationRequestsPage />}
+                        />
+
+                        <Route
+                            path="verification/:publicId"
+                            element={<VerificationDetailsPage />}
+                        />
+                    </Route>
+
+                    {/* Customer workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="customer" />
+                        }
+                    >
+                        <Route
+                            path="/customer"
+                            element={<CustomerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<CustomerDashboard />}
+                            />
+                            <Route path="cart" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                            <Route path="orders" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage history /></Suspense>} />
+                            <Route path="orders/:order" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Partner workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="partner" />
+                        }
+                    >
+                        <Route
+                            path="/partner"
+                            element={<PartnerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<PartnerDashboard />}
+                            />
+                            <Route path="listings" element={<Suspense fallback={<PageLoader />}><SellerListingsPage /></Suspense>} />
+                            <Route path="fulfillment/:order?" element={<Suspense fallback={<PageLoader />}><SellerFulfillmentPage /></Suspense>} />
+                            <Route path="returns" element={<Suspense fallback={<PageLoader />}><SellerReturnsPage /></Suspense>} />
+                            <Route path="settlements" element={<Suspense fallback={<PageLoader />}><MarketplaceSettlementsPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Employee workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="employee" />
+                        }
+                    >
+                        <Route
+                            path="/employee"
+                            element={<EmployeeLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<EmployeeDashboard />}
+                            />
+                        </Route>
+                    </Route>
+
+                    {/* Admin workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute
+                                workspaceType="admin"
+                                requireOperational
+                            />
+                        }
+                    >
+                        <Route
+                            path="/admin"
+                            element={
+                                <Suspense fallback={<PageLoader />}>
+                                    <AdminLayout />
+                                </Suspense>
+                            }
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<AdminDashboard />}
+                            />
+
+                            <Route
+                                path="users"
+                                element={<AdminUsersPage />}
+                            />
+
+                            <Route
+                                path="roles"
+                                element={<AdminRolesPage />}
+                            />
+
+                            <Route path="attendance" element={<AdminAttendancePage />} />
+                            <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProductsPage /></Suspense>} />
+                            <Route path="catalog-management" element={<Suspense fallback={<PageLoader />}><AdminCatalogManagementPage /></Suspense>} />
+    <Route path="nursery" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage nursery /></Suspense>} />
+    <Route path="agricultural-services" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage /></Suspense>} />
+    <Route path="unified-finance" element={<Suspense fallback={<PageLoader />}><UnifiedFinancePage /></Suspense>} />
+    <Route path="modules" element={<Suspense fallback={<PageLoader />}><AdminModuleCenterPage /></Suspense>} />
+                            <Route path="settlements" element={<MarketplaceSettlementsPage finance />} />
+                            <Route path="journal" element={<MarketplaceJournalPage />} />
+    <Route path="finance" element={<Suspense fallback={<PageLoader />}><AdminFinancePage /></Suspense>} />
+    <Route path="commissions" element={<Suspense fallback={<PageLoader />}><AdminCommissionsPage /></Suspense>} />
+    <Route path="invoices" element={<Suspense fallback={<PageLoader />}><MarketplaceInvoicesPage admin /></Suspense>} />
+    <Route path="operations" element={<Suspense fallback={<PageLoader />}><AdminOperationsPage /></Suspense>} />
+    <Route path="customer-care" element={<Suspense fallback={<PageLoader />}><CustomerCarePage admin /></Suspense>} />
+    <Route path="platform" element={<Suspense fallback={<PageLoader />}><AdminPlatformPage /></Suspense>} />
+                            <Route path="procurement" element={<ProcurementPage />} />
+                <Route path="agriculture" element={<AdminAgriculturePage />} />
+    <Route path="ai" element={<Suspense fallback={<PageLoader />}><AdminAiPage /></Suspense>} />
+<Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventoryPage /></Suspense>} />
+<Route path="advanced-inventory" element={<Suspense fallback={<PageLoader />}><AdminAdvancedInventoryPage /></Suspense>} />
+                            <Route path="teams" element={<AdminWorkforcePage key="teams" module="teams" />} />
+    <Route path="projects" element={<Suspense fallback={<PageLoader />}><AdminProjectsPage /></Suspense>} />
+                            <Route path="work-logs" element={<AdminWorkforcePage key="work_logs" module="work_logs" />} />
+
+                            <Route
+                                path="organizations"
+                                element={<AdminOrganizationsPage />}
+                            />
+
+                            <Route
+                                path="partners"
+                                element={<AdminPartnersPage />}
+                            />
+
+                            <Route
+                                path="verifications"
+                                element={<AdminVerificationsPage />}
+                            />
+
+                            <Route
+                                path="experts"
+                                element={<AdminExpertsPage />}
+                            />
+                        </Route>
+                    </Route>
+                </Route>
+            </Route>
+
+            <Route
+                path="/forbidden"
+                element={<ForbiddenPage />}
+            />
+
+            <Route
+                path="*"
+                element={<NotFoundPage />}
+            />
+        </Routes>
+    );
+}
+
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\services\adminDashboardService.js
+========================================
+import api from "./api";
+
+export const adminDashboardService = {
+    async overview() {
+        const response = await api.get(
+            "/admin/dashboard/overview"
+        );
+
+        return response.data.data;
+    },
+};
+
+export default adminDashboardService;
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\styles\admin-dashboard.css
+========================================
+.admin-dashboard {
+    --admin-primary: #2d6a4f;
+    --admin-dark: #1b4332;
+    --admin-muted: #68776e;
+    --admin-border: #e3e9e4;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    width: 100%;
+    color: #26382d;
+}
+
+.admin-dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.admin-dashboard-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--admin-primary);
+    margin-bottom: 8px;
+}
+
+.admin-dashboard-header h1 {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    color: var(--admin-dark);
+    margin: 0 0 8px;
+}
+
+.admin-dashboard-header p {
+    font-size: 14px;
+    color: var(--admin-muted);
+    margin: 0;
+}
+
+.admin-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid #2d6a4f;
+    background: #2d6a4f;
+    color: #fff;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.admin-refresh-button:hover {
+    background: #1b4332;
+}
+
+.admin-refresh-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.admin-last-update {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--admin-muted);
+    font-size: 12px;
+}
+
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.admin-stat-card {
+    --stat-color: #2d6a4f;
+    --stat-background: #e8f5ec;
+
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--admin-border);
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgb(27 67 50 / 4%);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgb(27 67 50 / 7%);
+}
+
+.admin-stat-card.tone-blue {
+    --stat-color: #2563eb;
+    --stat-background: #eff6ff;
+}
+
+.admin-stat-card.tone-purple {
+    --stat-color: #7c3aed;
+    --stat-background: #f5f3ff;
+}
+
+.admin-stat-card.tone-orange {
+    --stat-color: #b45309;
+    --stat-background: #fff7ed;
+}
+
+.admin-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.admin-stat-top > span {
+    color: #66776b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--stat-background);
+    color: var(--stat-color);
+}
+
+.admin-stat-value {
+    display: block;
+    color: #1b4332;
+    font-size: 32px;
+    font-weight: 800;
+    margin-block: 12px 4px;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-stat-description {
+    color: var(--admin-muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.admin-charts-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 20px;
+}
+
+.admin-dashboard-panel {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--admin-border);
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgb(27 67 50 / 4%);
+}
+
+.admin-panel-heading {
+    margin-bottom: 24px;
+}
+
+.admin-panel-heading h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--admin-dark);
+    margin: 0 0 8px;
+}
+
+.admin-panel-heading p {
+    color: var(--admin-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.admin-chart-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-chart-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    padding-top: 15px;
+}
+
+.admin-chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--admin-muted);
+}
+
+.admin-chart-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+}
+
+.admin-chart-empty {
+    min-height: 230px;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--admin-muted);
+    font-size: 13px;
+}
+
+.admin-pending-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-pending-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #edf1ee;
+    font-size: 14px;
+}
+
+.admin-pending-row:last-child {
+    border-bottom: none;
+}
+
+.admin-count-warning,
+.admin-count-neutral {
+    min-width: 36px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.admin-count-warning {
+    background: #fff7e6;
+    color: #b45309;
+}
+
+.admin-count-neutral {
+    background: #f3f4f6;
+    color: #64748b;
+}
+
+.admin-section-heading h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--admin-dark);
+    margin-bottom: 18px;
+}
+
+.admin-dashboard-loading,
+.admin-dashboard-error {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 15px;
+    padding: 24px;
+}
+
+.admin-dashboard-loading {
+    color: #2d6a4f;
+}
+
+.admin-dashboard-error {
+    color: #b91c1c;
+}
+
+@media (max-width: 1200px) {
+    .admin-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-charts-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-dashboard {
+        gap: 16px;
+    }
+
+    .admin-stats-grid {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 14px;
+    }
+
+    .admin-stat-top {
+        align-items: flex-start;
+        flex-direction: column-reverse;
+    }
+
+    .admin-stat-value {
+        font-size: 26px;
+    }
+
+    .admin-dashboard-panel {
+        padding: 16px;
+    }
+
+    .admin-refresh-button {
+        width: 100%;
+    }
+}
+
+========================================
+C:\xampp\htdocs\khadra\frontend\src\styles\dashboard.css
+========================================
+.khadra-dashboard {
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    background: #f5f7f3;
+    color: #24352b;
+}
+
+.dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #1b4332;
+    color: #fff;
+    padding: 24px 18px;
+    z-index: 40;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 12px 28px;
+}
+
+.dashboard-brand svg {
+    color: #95d5b2;
+}
+
+.dashboard-brand strong {
+    display: block;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.dashboard-brand small {
+    color: #95d5b2;
+}
+
+.dashboard-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 16px;
+    margin-bottom: 24px;
+    background: #ffffff0c;
+    border: 1px solid #ffffff18;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-workspace span {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dashboard-workspace small {
+    color: #b7dec7;
+    font-size: 12px;
+}
+
+.dashboard-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-nav a,
+.dashboard-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    text-align: start;
+    font-size: 14px;
+}
+
+.dashboard-nav a:hover {
+    background: #ffffff12;
+}
+
+.dashboard-nav a.active {
+    background: #40916c;
+    color: #fff;
+    font-weight: 600;
+}
+
+.dashboard-sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #ffffff20;
+    padding-top: 18px;
+}
+
+.dashboard-logout {
+    color: #fecaca;
+}
+
+.dashboard-main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 76px;
+    background: #fff;
+    border-bottom: 1px solid #e2e8e4;
+    padding: 16px 28px;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.dashboard-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e5f2e9;
+    color: #2d6a4f;
+    display: grid;
+    place-items: center;
+}
+
+.dashboard-content {
+    padding: 30px;
+    flex: 1;
+}
+
+.dashboard-footer {
+    text-align: center;
+    padding: 22px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.dashboard-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.dashboard-notice svg {
+    flex-shrink: 0;
+}
+
+.dashboard-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(125deg, #1b4332, #40916c);
+}
+
+.dashboard-hero h2 {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.dashboard-hero p {
+    color: #d8f3dc;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.dashboard-hero svg {
+    flex-shrink: 0;
+    color: #95d5b2;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-block: 24px;
+}
+
+.dashboard-card {
+    background: #fff;
+    border: 1px solid #e2e8e4;
+    border-radius: 16px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-card-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: #e5f2e9;
+    color: #2d6a4f;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.dashboard-card-label {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.dashboard-card-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.dashboard-menu,
+.dashboard-close,
+.dashboard-overlay {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .khadra-dashboard {
+        display: block;
+    }
+
+    .dashboard-sidebar {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: min(280px, 85vw);
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform 200ms ease;
+    }
+
+    html[dir="rtl"] .dashboard-sidebar {
+        transform: translateX(100%);
+    }
+
+    .dashboard-sidebar.is-open,
+    html[dir="rtl"] .dashboard-sidebar.is-open {
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .dashboard-menu,
+    .dashboard-close {
+        display: block;
+    }
+
+    .dashboard-close {
+        margin-inline-start: auto;
+    }
+
+    .dashboard-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0006;
+        z-index: 39;
+    }
+
+    .dashboard-header,
+    .dashboard-content {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-user span,
+    .dashboard-hero > svg {
+        display: none;
+    }
+
+    .dashboard-hero {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-sidebar {
+        transition: none;
+    }
+}
+
+
+.dashboard-nav-heading {
+    padding: 20px 12px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #95d5b2;
+    opacity: 0.85;
+}
+
+.dashboard-nav {
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.dashboard-nav a svg {
+    flex-shrink: 0;
+}
+
+.dashboard-user {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.dashboard-user:hover {
+    color: #2d6a4f;
+}
+
+.dashboard-sidebar-footer {
+    flex-shrink: 0;
+}

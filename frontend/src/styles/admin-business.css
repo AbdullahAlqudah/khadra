@@ -1,0 +1,491 @@
+.admin-business {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    color: #1b4332;
+}
+
+.business-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.business-header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.business-header p {
+    color: #718078;
+    margin: 0;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.business-panel {
+    background: #fff;
+    border: 1px solid #e3e9e3;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(27, 67, 50, 0.035);
+    min-width: 0;
+}
+
+.business-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.business-filters input,
+.business-filters select,
+.business-decision textarea {
+    border: 1px solid #dce5de;
+    border-radius: 10px;
+    background: #fcfdfb;
+    color: #1b4332;
+    padding: 12px 14px;
+    font: inherit;
+    outline: none;
+}
+
+.business-filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.business-filters input:focus,
+.business-filters select:focus,
+.business-decision textarea:focus {
+    border-color: #40916c;
+    box-shadow: 0 0 0 3px rgba(64, 145, 108, 0.1);
+}
+
+.business-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: #2d6a4f;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 17px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.business-button:hover:not(:disabled) {
+    background: #1b4332;
+}
+
+.business-button.secondary {
+    background: #fff;
+    border-color: #dce5de;
+    color: #2d6a4f;
+}
+
+.business-button.secondary:hover:not(:disabled) {
+    background: #edf6ef;
+}
+
+.business-button.danger {
+    background: #b91c1c;
+    color: #fff;
+}
+
+.business-button.danger:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+.business-button:disabled,
+.business-icon-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.business-total {
+    font-size: 13px;
+    color: #718078;
+    margin-bottom: 14px;
+}
+
+.business-table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.business-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 13px;
+}
+
+.business-table th {
+    background: #f3f7f3;
+    padding: 15px;
+    color: #2d6a4f;
+    font-weight: 700;
+    text-align: start;
+}
+
+.business-table td {
+    padding: 15px;
+    border-bottom: 1px solid #edf0ed;
+    vertical-align: middle;
+}
+
+.business-table tbody tr:hover {
+    background: #fafcf9;
+}
+
+.business-status {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 5px 11px;
+    background: #edf1ed;
+    color: #53645a;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.business-status.status-active,
+.business-status.status-approved,
+.business-status.status-verified,
+.business-status.status-clean {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.business-status.status-pending,
+.business-status.status-submitted,
+.business-status.status-under_review,
+.business-status.status-changes_requested {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.business-status.status-rejected,
+.business-status.status-suspended,
+.business-status.status-expired {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.business-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.business-empty {
+    padding: 50px 20px;
+    text-align: center;
+    color: #718078;
+}
+
+.business-alert {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.business-alert.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.business-alert.success {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.business-detail-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+}
+
+.business-detail-panel > .business-button {
+    align-self: flex-start;
+}
+
+.business-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e8eee8;
+}
+
+.business-section-heading h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.business-icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 9px;
+    background: #f0f5f0;
+    color: #1b4332;
+    cursor: pointer;
+}
+
+.business-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+
+.business-detail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e8eee8;
+    background: #f9fbf8;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.business-detail-field > span {
+    font-size: 12px;
+    color: #718078;
+}
+
+.business-detail-field > strong {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.business-item,
+.business-activity {
+    padding: 18px;
+    border: 1px solid #e3e9e3;
+    border-radius: 12px;
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.business-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.business-item p,
+.business-activity p {
+    margin: 6px 0;
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.business-activity h4 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.business-activity .business-button {
+    margin-top: 12px;
+}
+
+.business-tags,
+.business-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.business-decision {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #f7faf6;
+    border: 1px solid #e3e9e3;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.business-decision textarea {
+    width: 100%;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.business-detail-panel h3 {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 6px 0;
+}
+
+@media (max-width: 768px) {
+    .business-panel {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .business-header h1 {
+        font-size: 22px;
+    }
+
+    .business-filters {
+        align-items: stretch;
+    }
+
+    .business-filters input,
+    .business-filters select {
+        width: 100%;
+    }
+
+    .business-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .business-actions .business-button {
+        flex: 1;
+    }
+
+    .business-pagination {
+        gap: 8px;
+    }
+}
+/* KHADRA VERIFICATION WORKFLOW */
+
+.kh-verification-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    margin: 16px 0;
+    border: 1px solid rgba(34, 139, 74, 0.25);
+    border-inline-start: 4px solid #228b4a;
+    border-radius: 12px;
+    background: rgba(34, 139, 74, 0.05);
+}
+
+.kh-verification-notice strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.kh-verification-notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.kh-verification-notice .business-actions,
+.kh-verification-notice .business-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.kh-verification-notice .business-button {
+    align-self: flex-start;
+    text-decoration: none;
+}
+
+@media (max-width: 640px) {
+    .kh-verification-notice {
+        padding: 12px;
+    }
+
+    .kh-verification-notice .business-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* KHADRA ADMIN DESIGN SYSTEM */
+
+.business-button {
+    min-height: 40px;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        opacity 150ms ease;
+}
+
+.business-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.business-button:focus-visible {
+    outline: 3px solid #86b99a;
+    outline-offset: 3px;
+}
+
+.business-header {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.business-pagination {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.business-pagination button {
+    min-height: 40px;
+}
+
+.business-header h1,
+.business-header h2 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .business-header {
+        align-items: stretch;
+    }
+
+    .business-pagination {
+        justify-content: center;
+    }
+
+    .business-button {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .business-button {
+        transition: none;
+    }
+}

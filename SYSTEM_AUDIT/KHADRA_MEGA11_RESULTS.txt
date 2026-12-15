@@ -1,0 +1,3011 @@
+
+========== BASELINE PRODUCTION BUILD ==========
+
+> frontend@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+âœ“ 3195 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             0.69 kB â”‚ gzip:   0.37 kB
+dist/assets/poppins-latin-ext-700-normal-cby-RkWa.woff2     5.43 kB
+dist/assets/poppins-latin-ext-500-normal-CK-6C4Hw.woff2     5.48 kB
+dist/assets/poppins-latin-ext-600-normal-CAhIAdZj.woff2     5.52 kB
+dist/assets/poppins-latin-ext-400-normal-by3JarPu.woff2     5.64 kB
+dist/assets/poppins-latin-ext-700-normal-DctTR6Tg.woff      7.32 kB
+dist/assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2       7.33 kB
+dist/assets/poppins-latin-ext-500-normal-CgAe2rWW.woff      7.37 kB
+dist/assets/poppins-latin-ext-600-normal-Df5ffKXP.woff      7.43 kB
+dist/assets/poppins-latin-ext-400-normal-DaBSavcJ.woff      7.46 kB
+dist/assets/cairo-latin-ext-500-normal-DxXN6Mb5.woff2       7.46 kB
+dist/assets/cairo-latin-ext-700-normal-Cscux539.woff2       7.46 kB
+dist/assets/cairo-latin-ext-600-normal-DuRnqffh.woff2       7.48 kB
+dist/assets/poppins-latin-500-normal-C8OXljZJ.woff2         7.74 kB
+dist/assets/poppins-latin-700-normal-Qrb0O0WB.woff2         7.81 kB
+dist/assets/poppins-latin-400-normal-cpxAROuN.woff2         7.88 kB
+dist/assets/poppins-latin-600-normal-zEkxB9Mr.woff2         8.00 kB
+dist/assets/cairo-latin-ext-400-normal-C_BIE9Qe.woff       10.16 kB
+dist/assets/cairo-latin-ext-600-normal-DAfLYaOC.woff       10.24 kB
+dist/assets/cairo-latin-ext-700-normal-htXca11Z.woff       10.25 kB
+dist/assets/cairo-latin-ext-500-normal-De4OTi8O.woff       10.26 kB
+dist/assets/poppins-latin-500-normal-DGXqpDMm.woff         10.37 kB
+dist/assets/poppins-latin-700-normal-BVuQR_eA.woff         10.43 kB
+dist/assets/poppins-latin-400-normal-BOb3E3N0.woff         10.53 kB
+dist/assets/poppins-latin-600-normal-BJdTmd5m.woff         10.60 kB
+dist/assets/cairo-arabic-400-normal-DN15VWMM.woff2         13.29 kB
+dist/assets/cairo-arabic-500-normal-DDl0i4Xv.woff2         13.89 kB
+dist/assets/cairo-arabic-600-normal-rkrvveqO.woff2         13.89 kB
+dist/assets/cairo-arabic-700-normal-D3nDedWX.woff2         13.95 kB
+dist/assets/cairo-latin-400-normal-Dh7otpdh.woff2          15.01 kB
+dist/assets/cairo-latin-500-normal-D-WQsSKQ.woff2          15.23 kB
+dist/assets/cairo-latin-600-normal-mGS0uvCM.woff2          15.28 kB
+dist/assets/cairo-latin-700-normal-C3GYtKbV.woff2          15.28 kB
+dist/assets/cairo-arabic-400-normal-CAYwymWN.woff          16.80 kB
+dist/assets/cairo-arabic-700-normal-CyOqhaeK.woff          17.26 kB
+dist/assets/cairo-arabic-600-normal-B3EOalmC.woff          17.33 kB
+dist/assets/cairo-arabic-500-normal-BADfnM6v.woff          17.34 kB
+dist/assets/cairo-latin-400-normal-b1R3q6Pf.woff           19.48 kB
+dist/assets/cairo-latin-500-normal-DkdkMETP.woff           19.66 kB
+dist/assets/cairo-latin-600-normal-buYOP1M3.woff           19.68 kB
+dist/assets/cairo-latin-700-normal-6fcUy4Rc.woff           19.74 kB
+dist/assets/poppins-devanagari-500-normal-BIdkeU1p.woff2   39.08 kB
+dist/assets/poppins-devanagari-700-normal-O-jipLrW.woff2   39.25 kB
+dist/assets/poppins-devanagari-600-normal-STEjXBNN.woff2   39.29 kB
+dist/assets/poppins-devanagari-400-normal-CJDn6rn8.woff2   39.66 kB
+dist/assets/poppins-devanagari-700-normal-fHs-vx92.woff    52.24 kB
+dist/assets/poppins-devanagari-500-normal-DMPDjHtT.woff    52.42 kB
+dist/assets/poppins-devanagari-600-normal-ClASKHrr.woff    52.56 kB
+dist/assets/poppins-devanagari-400-normal-CqVvlrh5.woff    52.98 kB
+dist/assets/marketplace-lifecycle-BI7UuxkD.css              0.81 kB â”‚ gzip:   0.37 kB
+dist/assets/OperationsCatalogPage-BGuj2LTI.css              1.05 kB â”‚ gzip:   0.46 kB
+dist/assets/MarketplaceCartPage-VZqQU296.css                1.51 kB â”‚ gzip:   0.57 kB
+dist/assets/AdminInventoryPage-DtBZJD47.css                 1.91 kB â”‚ gzip:   0.80 kB
+dist/assets/monetization-B_g5PYvi.css                       1.92 kB â”‚ gzip:   0.79 kB
+dist/assets/AdminFinancePage-532IElaQ.css                   1.99 kB â”‚ gzip:   0.80 kB
+dist/assets/PlantEncyclopediaPage-DMwCAoZ7.css              2.07 kB â”‚ gzip:   0.75 kB
+dist/assets/GrowingAdvisorPage-CPqtk8PF.css                 2.09 kB â”‚ gzip:   0.69 kB
+dist/assets/AgriculturalJourney-Cob6UJlX.css                2.16 kB â”‚ gzip:   0.79 kB
+dist/assets/SellerListingsPage-CdAXLR71.css                 3.40 kB â”‚ gzip:   1.02 kB
+dist/assets/PublicExpertDirectoryPage-Db5FPmYe.css          4.13 kB â”‚ gzip:   1.30 kB
+dist/assets/admin-management-CB4O9Sb5.css                   4.17 kB â”‚ gzip:   1.15 kB
+dist/assets/CatalogPage-D03BKJDZ.css                        4.44 kB â”‚ gzip:   1.35 kB
+dist/assets/AdminProductsPage-BhCNpOUc.css                  4.74 kB â”‚ gzip:   1.45 kB
+dist/assets/AdminDashboard-BPk3rK8j.css                     7.82 kB â”‚ gzip:   1.99 kB
+dist/assets/AdminBusinessPanel-XUwXDkOE.css                 8.25 kB â”‚ gzip:   2.10 kB
+dist/assets/index-DO0kqDmy.css                             94.47 kB â”‚ gzip:  17.83 kB
+dist/assets/AdminExpertsPage-Csm4ME5V.js                    0.17 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminPartnersPage-CgMRdWBy.js                   0.17 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminOrganizationsPage-fDJs8N_T.js              0.18 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminVerificationsPage-CeloIuFn.js              0.18 kB â”‚ gzip:   0.16 kB
+dist/assets/activity-DHQdsmbq.js                            0.26 kB â”‚ gzip:   0.22 kB
+dist/assets/credit-card-C9B9De1m.js                         0.27 kB â”‚ gzip:   0.23 kB
+dist/assets/invoiceMoney-BCz1jFFX.js                        0.47 kB â”‚ gzip:   0.31 kB
+dist/assets/operationsWorkflowService-BCPZwoTq.js           0.50 kB â”‚ gzip:   0.28 kB
+dist/assets/platformService-D-soE091.js                     0.62 kB â”‚ gzip:   0.32 kB
+dist/assets/receipt-D-MW6AY_.js                             0.68 kB â”‚ gzip:   0.30 kB
+dist/assets/adminIdentityService-cTyL-CL-.js                0.71 kB â”‚ gzip:   0.29 kB
+dist/assets/operationsService-l_W6hO0H.js                   0.75 kB â”‚ gzip:   0.33 kB
+dist/assets/marketplace-lifecycle-DI2bd8Tu.js               0.83 kB â”‚ gzip:   0.41 kB
+dist/assets/GrowingJourneyNavigation-CAc5Bu5_.js            0.97 kB â”‚ gzip:   0.57 kB
+dist/assets/paymentManagementService-DzCzRp9Z.js            1.04 kB â”‚ gzip:   0.37 kB
+dist/assets/aiService-DhHlE2MB.js                           1.30 kB â”‚ gzip:   0.59 kB
+dist/assets/marketplacePricing-CeDjVADI.js                  1.45 kB â”‚ gzip:   0.65 kB
+dist/assets/ResourceForm-CwAOI8kt.js                        1.50 kB â”‚ gzip:   0.65 kB
+dist/assets/operationsWorkflow-BmJ9tGa6.js                  1.51 kB â”‚ gzip:   0.75 kB
+dist/assets/adminBusinessService-qdQ3dFaK.js                1.52 kB â”‚ gzip:   0.53 kB
+dist/assets/serviceWorkflow-CH9jAST3.js                     1.84 kB â”‚ gzip:   0.82 kB
+dist/assets/monetization-DniGWlZI.js                        2.07 kB â”‚ gzip:   0.93 kB
+dist/assets/AdminAiPage-D_v70SBj.js                         2.38 kB â”‚ gzip:   1.06 kB
+dist/assets/ServiceDirectoryPage-DYEw-oHc.js                2.69 kB â”‚ gzip:   1.19 kB
+dist/assets/MarketplaceJournalPage-C7liRoxI.js              2.97 kB â”‚ gzip:   1.40 kB
+dist/assets/UnifiedFinancePage-BLnRN4AP.js                  3.15 kB â”‚ gzip:   1.59 kB
+dist/assets/SellerFulfillmentPage-jlydAje9.js               3.90 kB â”‚ gzip:   1.69 kB
+dist/assets/ContentCenterPage-sHR5N7qe.js                   3.90 kB â”‚ gzip:   1.68 kB
+dist/assets/MarketplaceSettlementsPage-CA4hk2Io.js          3.90 kB â”‚ gzip:   1.66 kB
+dist/assets/AdminModuleCenterPage-pHcBadC2.js               4.05 kB â”‚ gzip:   1.67 kB
+dist/assets/SellerReturnsPage-DsT1aXph.js                   4.06 kB â”‚ gzip:   1.81 kB
+dist/assets/AgriculturalJourney-CKtc-_eR.js                 4.11 kB â”‚ gzip:   1.91 kB
+dist/assets/AdminRolesPage-BNXIQW8z.js                      4.74 kB â”‚ gzip:   1.86 kB
+dist/assets/AgriculturalServicesPage-Bww6jNXE.js            5.46 kB â”‚ gzip:   2.15 kB
+dist/assets/AdminCommissionsPage-UXUr_pEj.js                7.43 kB â”‚ gzip:   2.68 kB
+dist/assets/AdminAttendancePage-BWLaCgU6.js                 7.51 kB â”‚ gzip:   2.57 kB
+dist/assets/AdminUsersPage-Chn1UnJP.js                      7.60 kB â”‚ gzip:   2.62 kB
+dist/assets/ServicesHubPage-CtBOCiaU.js                     7.82 kB â”‚ gzip:   2.97 kB
+dist/assets/PublicExpertDirectoryPage-DLDuP9y5.js           8.22 kB â”‚ gzip:   3.10 kB
+dist/assets/AgriculturalAiPage-nO20q2j9.js                  8.47 kB â”‚ gzip:   3.02 kB
+dist/assets/SellerListingsPage-BiSUbaYr.js                  8.98 kB â”‚ gzip:   3.63 kB
+dist/assets/MarketplaceInvoicesPage-C6eza4-X.js             9.29 kB â”‚ gzip:   3.07 kB
+dist/assets/AdminAgriculturalOperationsPage-DNEHlgx7.js     9.60 kB â”‚ gzip:   3.42 kB
+dist/assets/AdminWorkforcePage-C33m6Mrj.js                  9.86 kB â”‚ gzip:   3.44 kB
+dist/assets/AdminProjectsPage-CQRLAceE.js                  10.45 kB â”‚ gzip:   3.86 kB
+dist/assets/AdminPlatformPage-CcGv2icC.js                  10.66 kB â”‚ gzip:   3.87 kB
+dist/assets/AdminOperationsPage-DlHzTX-i.js                11.05 kB â”‚ gzip:   4.06 kB
+dist/assets/GrowingAdvisorPage-Cvw87pe4.js                 11.18 kB â”‚ gzip:   4.41 kB
+dist/assets/CustomerCarePage-CJEU1Hwv.js                   11.46 kB â”‚ gzip:   4.24 kB
+dist/assets/CatalogPage-CjxnteUP.js                        12.67 kB â”‚ gzip:   4.61 kB
+dist/assets/PlantEncyclopediaPage-D3odV6YI.js              12.89 kB â”‚ gzip:   4.92 kB
+dist/assets/ProcurementPage-BiOTFfDB.js                    13.90 kB â”‚ gzip:   4.31 kB
+dist/assets/AdminAdvancedInventoryPage-BF7Jsaj5.js         13.92 kB â”‚ gzip:   4.16 kB
+dist/assets/MyGardenPage-CNPxHyal.js                       14.37 kB â”‚ gzip:   4.46 kB
+dist/assets/MarketplaceCartPage-CHvIE85F.js                20.27 kB â”‚ gzip:   6.47 kB
+dist/assets/AdminProductsPage-B3AIsdLE.js                  22.40 kB â”‚ gzip:   6.33 kB
+dist/assets/AdminAgriculturePage-eTOI6U4m.js               22.44 kB â”‚ gzip:   6.80 kB
+dist/assets/OperationsCatalogPage-H-8JjRYc.js              22.88 kB â”‚ gzip:   6.37 kB
+dist/assets/AdminBusinessPanel-DsHILasZ.js                 25.38 kB â”‚ gzip:   6.90 kB
+dist/assets/AdminFinancePage-C41Js9Aa.js                   37.99 kB â”‚ gzip:  10.50 kB
+dist/assets/AdminInventoryPage-nDmnOvAE.js                 38.75 kB â”‚ gzip:   9.71 kB
+dist/assets/AdminDashboard-C0M-Cpdb.js                    469.90 kB â”‚ gzip: 132.50 kB
+dist/assets/index-B_HOe91k.js                             741.56 kB â”‚ gzip: 216.05 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+âœ“ built in 547ms
+
+EXIT CODE: 0
+
+========== BEFORE OPTIMIZATION ==========
+ENTRY BYTES: 741560
+LARGEST CHUNK: index-B_HOe91k.js
+LARGEST CHUNK BYTES: 741560
+TOTAL JS BYTES: 1673460
+JS CHUNKS: 63
+index-B_HOe91k.js: 741.56 kB
+AdminDashboard-C0M-Cpdb.js: 469.9 kB
+AdminInventoryPage-nDmnOvAE.js: 38.75 kB
+AdminFinancePage-C41Js9Aa.js: 37.99 kB
+AdminBusinessPanel-DsHILasZ.js: 25.39 kB
+OperationsCatalogPage-H-8JjRYc.js: 22.88 kB
+AdminAgriculturePage-eTOI6U4m.js: 22.45 kB
+AdminProductsPage-B3AIsdLE.js: 22.41 kB
+MarketplaceCartPage-CHvIE85F.js: 20.28 kB
+MyGardenPage-CNPxHyal.js: 14.38 kB
+AdminAdvancedInventoryPage-BF7Jsaj5.js: 13.93 kB
+ProcurementPage-BiOTFfDB.js: 13.9 kB
+PlantEncyclopediaPage-D3odV6YI.js: 12.89 kB
+CatalogPage-CjxnteUP.js: 12.67 kB
+CustomerCarePage-CJEU1Hwv.js: 11.46 kB
+
+========== ORIGINAL VITE CONFIG ==========
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+})
+
+========== OPTIMIZED PRODUCTION BUILD ==========
+
+> frontend@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+âœ“ 3195 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             1.55 kB â”‚ gzip:   0.56 kB
+dist/assets/poppins-latin-ext-700-normal-cby-RkWa.woff2     5.43 kB
+dist/assets/poppins-latin-ext-500-normal-CK-6C4Hw.woff2     5.48 kB
+dist/assets/poppins-latin-ext-600-normal-CAhIAdZj.woff2     5.52 kB
+dist/assets/poppins-latin-ext-400-normal-by3JarPu.woff2     5.64 kB
+dist/assets/poppins-latin-ext-700-normal-DctTR6Tg.woff      7.32 kB
+dist/assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2       7.33 kB
+dist/assets/poppins-latin-ext-500-normal-CgAe2rWW.woff      7.37 kB
+dist/assets/poppins-latin-ext-600-normal-Df5ffKXP.woff      7.43 kB
+dist/assets/poppins-latin-ext-400-normal-DaBSavcJ.woff      7.46 kB
+dist/assets/cairo-latin-ext-500-normal-DxXN6Mb5.woff2       7.46 kB
+dist/assets/cairo-latin-ext-700-normal-Cscux539.woff2       7.46 kB
+dist/assets/cairo-latin-ext-600-normal-DuRnqffh.woff2       7.48 kB
+dist/assets/poppins-latin-500-normal-C8OXljZJ.woff2         7.74 kB
+dist/assets/poppins-latin-700-normal-Qrb0O0WB.woff2         7.81 kB
+dist/assets/poppins-latin-400-normal-cpxAROuN.woff2         7.88 kB
+dist/assets/poppins-latin-600-normal-zEkxB9Mr.woff2         8.00 kB
+dist/assets/cairo-latin-ext-400-normal-C_BIE9Qe.woff       10.16 kB
+dist/assets/cairo-latin-ext-600-normal-DAfLYaOC.woff       10.24 kB
+dist/assets/cairo-latin-ext-700-normal-htXca11Z.woff       10.25 kB
+dist/assets/cairo-latin-ext-500-normal-De4OTi8O.woff       10.26 kB
+dist/assets/poppins-latin-500-normal-DGXqpDMm.woff         10.37 kB
+dist/assets/poppins-latin-700-normal-BVuQR_eA.woff         10.43 kB
+dist/assets/poppins-latin-400-normal-BOb3E3N0.woff         10.53 kB
+dist/assets/poppins-latin-600-normal-BJdTmd5m.woff         10.60 kB
+dist/assets/cairo-arabic-400-normal-DN15VWMM.woff2         13.29 kB
+dist/assets/cairo-arabic-500-normal-DDl0i4Xv.woff2         13.89 kB
+dist/assets/cairo-arabic-600-normal-rkrvveqO.woff2         13.89 kB
+dist/assets/cairo-arabic-700-normal-D3nDedWX.woff2         13.95 kB
+dist/assets/cairo-latin-400-normal-Dh7otpdh.woff2          15.01 kB
+dist/assets/cairo-latin-500-normal-D-WQsSKQ.woff2          15.23 kB
+dist/assets/cairo-latin-600-normal-mGS0uvCM.woff2          15.28 kB
+dist/assets/cairo-latin-700-normal-C3GYtKbV.woff2          15.28 kB
+dist/assets/cairo-arabic-400-normal-CAYwymWN.woff          16.80 kB
+dist/assets/cairo-arabic-700-normal-CyOqhaeK.woff          17.26 kB
+dist/assets/cairo-arabic-600-normal-B3EOalmC.woff          17.33 kB
+dist/assets/cairo-arabic-500-normal-BADfnM6v.woff          17.34 kB
+dist/assets/cairo-latin-400-normal-b1R3q6Pf.woff           19.48 kB
+dist/assets/cairo-latin-500-normal-DkdkMETP.woff           19.66 kB
+dist/assets/cairo-latin-600-normal-buYOP1M3.woff           19.68 kB
+dist/assets/cairo-latin-700-normal-6fcUy4Rc.woff           19.74 kB
+dist/assets/poppins-devanagari-500-normal-BIdkeU1p.woff2   39.08 kB
+dist/assets/poppins-devanagari-700-normal-O-jipLrW.woff2   39.25 kB
+dist/assets/poppins-devanagari-600-normal-STEjXBNN.woff2   39.29 kB
+dist/assets/poppins-devanagari-400-normal-CJDn6rn8.woff2   39.66 kB
+dist/assets/poppins-devanagari-700-normal-fHs-vx92.woff    52.24 kB
+dist/assets/poppins-devanagari-500-normal-DMPDjHtT.woff    52.42 kB
+dist/assets/poppins-devanagari-600-normal-ClASKHrr.woff    52.56 kB
+dist/assets/poppins-devanagari-400-normal-CqVvlrh5.woff    52.98 kB
+dist/assets/marketplace-lifecycle-BI7UuxkD.css              0.81 kB â”‚ gzip:   0.37 kB
+dist/assets/OperationsCatalogPage-BGuj2LTI.css              1.05 kB â”‚ gzip:   0.46 kB
+dist/assets/MarketplaceCartPage-VZqQU296.css                1.51 kB â”‚ gzip:   0.57 kB
+dist/assets/AdminInventoryPage-DtBZJD47.css                 1.91 kB â”‚ gzip:   0.80 kB
+dist/assets/monetization-B_g5PYvi.css                       1.92 kB â”‚ gzip:   0.79 kB
+dist/assets/AdminFinancePage-532IElaQ.css                   1.99 kB â”‚ gzip:   0.80 kB
+dist/assets/PlantEncyclopediaPage-DMwCAoZ7.css              2.07 kB â”‚ gzip:   0.75 kB
+dist/assets/GrowingAdvisorPage-CPqtk8PF.css                 2.09 kB â”‚ gzip:   0.69 kB
+dist/assets/AgriculturalJourney-Cob6UJlX.css                2.16 kB â”‚ gzip:   0.79 kB
+dist/assets/SellerListingsPage-CdAXLR71.css                 3.40 kB â”‚ gzip:   1.02 kB
+dist/assets/PublicExpertDirectoryPage-Db5FPmYe.css          4.13 kB â”‚ gzip:   1.30 kB
+dist/assets/admin-management-CB4O9Sb5.css                   4.17 kB â”‚ gzip:   1.15 kB
+dist/assets/CatalogPage-D03BKJDZ.css                        4.44 kB â”‚ gzip:   1.35 kB
+dist/assets/AdminProductsPage-BhCNpOUc.css                  4.74 kB â”‚ gzip:   1.45 kB
+dist/assets/AdminDashboard-BPk3rK8j.css                     7.82 kB â”‚ gzip:   1.99 kB
+dist/assets/AdminBusinessPanel-XUwXDkOE.css                 8.25 kB â”‚ gzip:   2.10 kB
+dist/assets/index-DO0kqDmy.css                             94.47 kB â”‚ gzip:  17.83 kB
+dist/assets/csrfService-B1Zp8Z87.js                         0.14 kB â”‚ gzip:   0.14 kB
+dist/assets/AdminExpertsPage-xUGaYLnC.js                    0.17 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminPartnersPage-df_QZCvQ.js                   0.17 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminOrganizationsPage-q5gjnSCD.js              0.18 kB â”‚ gzip:   0.16 kB
+dist/assets/AdminVerificationsPage-CzNcSNqG.js              0.18 kB â”‚ gzip:   0.16 kB
+dist/assets/activity-DVkbMlEZ.js                            0.27 kB â”‚ gzip:   0.22 kB
+dist/assets/credit-card-BYZkVZ-0.js                         0.28 kB â”‚ gzip:   0.23 kB
+dist/assets/invoiceMoney-BCz1jFFX.js                        0.47 kB â”‚ gzip:   0.31 kB
+dist/assets/operationsWorkflowService-BMEP-SAR.js           0.53 kB â”‚ gzip:   0.30 kB
+dist/assets/api-C_4jjAkw.js                                 0.54 kB â”‚ gzip:   0.32 kB
+dist/assets/platformService-QJYvkm27.js                     0.65 kB â”‚ gzip:   0.34 kB
+dist/assets/receipt-CcY7cfDu.js                             0.69 kB â”‚ gzip:   0.31 kB
+dist/assets/adminIdentityService-B3GwLA5K.js                0.74 kB â”‚ gzip:   0.30 kB
+dist/assets/rolldown-runtime-BLXQ4ufn.js                    0.77 kB â”‚ gzip:   0.44 kB
+dist/assets/operationsService-hsLgSXtm.js                   0.78 kB â”‚ gzip:   0.35 kB
+dist/assets/marketplace-lifecycle-DI2bd8Tu.js               0.83 kB â”‚ gzip:   0.41 kB
+dist/assets/paymentManagementService-DKyg23OZ.js            1.07 kB â”‚ gzip:   0.39 kB
+dist/assets/GrowingJourneyNavigation-CcH1gjDf.js            1.10 kB â”‚ gzip:   0.62 kB
+dist/assets/aiService-CSzlL8sq.js                           1.33 kB â”‚ gzip:   0.61 kB
+dist/assets/marketplacePricing-CeDjVADI.js                  1.45 kB â”‚ gzip:   0.65 kB
+dist/assets/operationsWorkflow-BmJ9tGa6.js                  1.51 kB â”‚ gzip:   0.75 kB
+dist/assets/adminBusinessService-BaVt-qMc.js                1.55 kB â”‚ gzip:   0.55 kB
+dist/assets/ResourceForm-B060aPnB.js                        1.55 kB â”‚ gzip:   0.68 kB
+dist/assets/serviceWorkflow-DpSFjDKF.js                     1.87 kB â”‚ gzip:   0.84 kB
+dist/assets/monetization-BzhdEgGL.js                        2.07 kB â”‚ gzip:   0.93 kB
+dist/assets/AdminAiPage-BZUtIbLS.js                         2.50 kB â”‚ gzip:   1.11 kB
+dist/assets/ServiceDirectoryPage-Dg4Ioi4p.js                2.81 kB â”‚ gzip:   1.24 kB
+dist/assets/MarketplaceJournalPage-BwGhXEJs.js              3.21 kB â”‚ gzip:   1.51 kB
+dist/assets/createLucideIcon-B64D_wXy.js                    3.29 kB â”‚ gzip:   1.59 kB
+dist/assets/UnifiedFinancePage-CP6gX-jt.js                  3.30 kB â”‚ gzip:   1.65 kB
+dist/assets/workspaceStore-2Mk5ZQa2.js                      3.42 kB â”‚ gzip:   1.56 kB
+dist/assets/ContentCenterPage-C1G7JHYz.js                   4.11 kB â”‚ gzip:   1.77 kB
+dist/assets/SellerFulfillmentPage-BwV8TPnt.js               4.13 kB â”‚ gzip:   1.79 kB
+dist/assets/MarketplaceSettlementsPage-CWagsaar.js          4.14 kB â”‚ gzip:   1.76 kB
+dist/assets/AdminModuleCenterPage-DEMA2il7.js               4.22 kB â”‚ gzip:   1.75 kB
+dist/assets/AgriculturalJourney-CsGPhlOm.js                 4.27 kB â”‚ gzip:   1.99 kB
+dist/assets/SellerReturnsPage-Dt4ce1LU.js                   4.30 kB â”‚ gzip:   1.92 kB
+dist/assets/AdminRolesPage-DLeQNCQ1.js                      4.95 kB â”‚ gzip:   1.96 kB
+dist/assets/AgriculturalServicesPage-C8g8A1_u.js            5.62 kB â”‚ gzip:   2.22 kB
+dist/assets/AdminCommissionsPage-B9PcUVXX.js                7.67 kB â”‚ gzip:   2.80 kB
+dist/assets/AdminAttendancePage-_gUmV5Gd.js                 7.75 kB â”‚ gzip:   2.68 kB
+dist/assets/AdminUsersPage-CmAM9Ue8.js                      7.81 kB â”‚ gzip:   2.72 kB
+dist/assets/ServicesHubPage-BjMa9jxl.js                     8.03 kB â”‚ gzip:   3.07 kB
+dist/assets/PublicExpertDirectoryPage-DIr5BX5y.js           8.50 kB â”‚ gzip:   3.21 kB
+dist/assets/AgriculturalAiPage-BFWkoK6w.js                  8.67 kB â”‚ gzip:   3.11 kB
+dist/assets/SellerListingsPage-CBgWmilD.js                  9.27 kB â”‚ gzip:   3.75 kB
+dist/assets/MarketplaceInvoicesPage-hSKuAM-V.js             9.53 kB â”‚ gzip:   3.16 kB
+dist/assets/AdminAgriculturalOperationsPage-D4XYmS2h.js     9.77 kB â”‚ gzip:   3.49 kB
+dist/assets/AdminWorkforcePage-BsSnsBxJ.js                 10.11 kB â”‚ gzip:   3.55 kB
+dist/assets/AdminProjectsPage-k_yz9bzi.js                  10.73 kB â”‚ gzip:   3.98 kB
+dist/assets/AdminPlatformPage-C_CmsGyY.js                  10.82 kB â”‚ gzip:   3.93 kB
+dist/assets/AdminOperationsPage-tcfjbzoT.js                11.21 kB â”‚ gzip:   4.13 kB
+dist/assets/GrowingAdvisorPage-BpU33Wrl.js                 11.46 kB â”‚ gzip:   4.54 kB
+dist/assets/CustomerCarePage-DatvH20J.js                   11.69 kB â”‚ gzip:   4.34 kB
+dist/assets/CatalogPage-BPxsBOmy.js                        12.93 kB â”‚ gzip:   4.72 kB
+dist/assets/PlantEncyclopediaPage-BmR2Mfo1.js              13.16 kB â”‚ gzip:   5.03 kB
+dist/assets/AdminAdvancedInventoryPage-sFaTpDmQ.js         14.13 kB â”‚ gzip:   4.26 kB
+dist/assets/ProcurementPage-B5hoWWdv.js                    14.21 kB â”‚ gzip:   4.44 kB
+dist/assets/MyGardenPage-4Cnv_BKY.js                       14.57 kB â”‚ gzip:   4.54 kB
+dist/assets/MarketplaceCartPage-CYMQfAJa.js                20.55 kB â”‚ gzip:   6.57 kB
+dist/assets/AdminAgriculturePage-DFjIPhUI.js               22.64 kB â”‚ gzip:   6.87 kB
+dist/assets/AdminProductsPage-DJD5zdWe.js                  22.68 kB â”‚ gzip:   6.47 kB
+dist/assets/OperationsCatalogPage-DzINptf_.js              23.07 kB â”‚ gzip:   6.47 kB
+dist/assets/AdminBusinessPanel-D992OPPz.js                 25.59 kB â”‚ gzip:   6.99 kB
+dist/assets/vendor-query-Tg5tOSzT.js                       35.30 kB â”‚ gzip:  10.35 kB
+dist/assets/AdminFinancePage-DzbssuGb.js                   38.21 kB â”‚ gzip:  10.62 kB
+dist/assets/AdminInventoryPage-BbmUDVXi.js                 39.02 kB â”‚ gzip:   9.85 kB
+dist/assets/vendor-routing-Cwaw8pIN.js                     39.51 kB â”‚ gzip:  14.18 kB
+dist/assets/vendor-localization-CQvcYxiD.js                55.57 kB â”‚ gzip:  18.15 kB
+dist/assets/vendor-http-COOgfA9d.js                        57.37 kB â”‚ gzip:  21.27 kB
+dist/assets/vendor-react-D0RUMPTR.js                      218.23 kB â”‚ gzip:  68.15 kB
+dist/assets/index-D-XTNsKw.js                             328.38 kB â”‚ gzip:  83.53 kB
+dist/assets/AdminDashboard-DBoABLGr.js                    470.21 kB â”‚ gzip: 132.68 kB
+
+âœ“ built in 642ms
+
+EXIT CODE: 0
+
+========== AFTER OPTIMIZATION ==========
+ENTRY BYTES: 328385
+LARGEST CHUNK: AdminDashboard-DBoABLGr.js
+LARGEST CHUNK BYTES: 470218
+TOTAL JS BYTES: 1683841
+JS CHUNKS: 73
+AdminDashboard-DBoABLGr.js: 470.22 kB
+index-D-XTNsKw.js: 328.38 kB
+vendor-react-D0RUMPTR.js: 218.24 kB
+vendor-http-COOgfA9d.js: 57.38 kB
+vendor-localization-CQvcYxiD.js: 55.57 kB
+vendor-routing-Cwaw8pIN.js: 39.51 kB
+AdminInventoryPage-BbmUDVXi.js: 39.02 kB
+AdminFinancePage-DzbssuGb.js: 38.22 kB
+vendor-query-Tg5tOSzT.js: 35.3 kB
+AdminBusinessPanel-D992OPPz.js: 25.6 kB
+OperationsCatalogPage-DzINptf_.js: 23.08 kB
+AdminProductsPage-DJD5zdWe.js: 22.68 kB
+AdminAgriculturePage-DFjIPhUI.js: 22.64 kB
+MarketplaceCartPage-CYMQfAJa.js: 20.56 kB
+MyGardenPage-4Cnv_BKY.js: 14.57 kB
+ENTRY REDUCTION: 55.72%
+
+========== FRONTEND LINT ==========
+
+> frontend@0.0.0 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 91ms on 338 files with 104 rules using 12 threads.
+
+EXIT CODE: 0
+
+========== MAIN FRONTEND TESTS ==========
+
+ RUN  v5.1.2 C:/xampp/htdocs/khadra/frontend
+
+ âœ“ src/tests/invoiceMoney.test.js (12 tests) 32ms
+ âœ“ src/components/finance/InvoiceDocument.test.jsx (4 tests) 31ms
+ âœ“ src/components/ui/ActionToast.test.jsx (2 tests) 124ms
+ âœ“ src/tests/marketplaceSettlement.test.jsx (1 test) 283ms
+ âœ“ src/tests/catalog.test.jsx (1 test) 599ms
+   âœ“ searches published listings and opens localized product details 594ms
+ âœ“ src/tests/marketplaceJournal.test.jsx (1 test) 625ms
+   âœ“ filters journal entries by order and renders the debit and credit sides 622ms
+ âœ“ src/components/customerCare/careConfig.test.js (6 tests) 8ms
+ âœ“ src/tests/adminAttendance.test.jsx (2 tests) 830ms
+   âœ“ attendance administration (2)
+     âœ“ requires a reason, submits the decision, and refreshes records 713ms
+ âœ“ src/tests/procurement.test.jsx (1 test) 882ms
+   âœ“ records a partial receipt against the selected purchase order 878ms
+ âœ“ src/components/platform/platformConfig.test.js (6 tests) 9ms
+ âœ“ src/tests/invitationJourney.test.jsx (1 test) 1207ms
+   âœ“ preserves an emailed invitation through login and MFA for explicit acceptance 1192ms
+ âœ“ src/tests/businessNavigation.test.js (17 tests) 14ms
+ âœ“ src/tests/adminWorkforce.test.jsx (2 tests) 1540ms
+   âœ“ creates a team with the selected organization's department 956ms
+   âœ“ rejects the selected employee's pending work log with a reason 579ms
+ âœ“ src/tests/authStore.test.js (7 tests) 14ms
+ âœ“ src/tests/controlCharacters.test.js (12 tests) 7ms
+ âœ“ src/tests/marketplaceCart.test.jsx (4 tests) 2058ms
+   âœ“ reuses the checkout key after a lost response and displays the pending order 524ms
+   âœ“ requests a return for a delivered item and refreshes its decision state 474ms
+   âœ“ saves the delivery destination for a paid order 967ms
+ âœ“ src/tests/orderPaymentState.test.js (10 tests) 5ms
+ âœ“ src/components/operations/operationsConfig.test.js (6 tests) 5ms
+ âœ“ src/components/agriculture/serviceWorkflow.test.js (12 tests) 7ms
+ âœ“ src/tests/apiErrors.test.js (6 tests) 4ms
+ âœ“ src/tests/translations.test.js (4 tests) 10ms
+ âœ“ src/components/integration/formatMoney.test.js (6 tests) 4ms
+ âœ“ src/tests/organizationInvitation.test.js (2 tests) 5ms
+
+ Test Files  23 passed (23)
+      Tests  125 passed (125)
+   Start at  15:37:18
+   Duration  4.78s (environment 55%, tests 19%, setup 13%, import 10%, worker 1%, transform 1%)
+
+Environment  jsdom was created 23 times Â· 24.35s total, 55% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+EXIT CODE: 0
+
+========== ADDITIONAL FRONTEND TESTS ==========
+
+ RUN  v5.1.2 C:/xampp/htdocs/khadra/frontend
+
+ âœ“ src/utils/erpActionCenter.test.mjs (10 tests) 5ms
+ âœ“ src/utils/experienceRules.test.mjs (18 tests) 7ms
+ âœ“ src/utils/accountNavigation.test.mjs (11 tests) 5ms
+ âœ“ src/utils/operationsWorkflow.test.mjs (10 tests) 5ms
+ âœ“ src/utils/walletMoney.test.mjs (7 tests) 8ms
+ âœ“ src/utils/workspaceAccessRules.test.mjs (24 tests) 9ms
+ âœ“ src/utils/customerJourneyRules.test.mjs (16 tests) 5ms
+
+ Test Files  7 passed (7)
+      Tests  96 passed (96)
+   Start at  15:37:24
+   Duration  239ms (import 39%, transform 27%, tests 17%, worker 16%, environment 1%)
+
+
+EXIT CODE: 0
+
+========== PRODUCTION ENTRY ==========
+<!doctype html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+
+        <meta
+            name="description"
+            content="KHADRA - Integrated Intelligent Agricultural Platform"
+        />
+
+        <meta
+            name="theme-color"
+            content="#1B4332"
+        />
+
+        <title>KHADRA | Ø®Ø¶Ø±Ø§Ø¡</title>
+      <script type="module" crossorigin src="/assets/index-D-XTNsKw.js"></script>
+      <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BLXQ4ufn.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-react-D0RUMPTR.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-localization-CQvcYxiD.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-query-Tg5tOSzT.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-routing-Cwaw8pIN.js">
+      <link rel="modulepreload" crossorigin href="/assets/vendor-http-COOgfA9d.js">
+      <link rel="modulepreload" crossorigin href="/assets/api-C_4jjAkw.js">
+      <link rel="modulepreload" crossorigin href="/assets/workspaceStore-2Mk5ZQa2.js">
+      <link rel="modulepreload" crossorigin href="/assets/csrfService-B1Zp8Z87.js">
+      <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-B64D_wXy.js">
+      <link rel="stylesheet" crossorigin href="/assets/index-DO0kqDmy.css">
+    </head>
+
+    <body>
+        <div id="root"></div>
+
+    </body>
+</html>
+ASSET VERIFIED: assets/index-D-XTNsKw.js
+ASSET VERIFIED: assets/rolldown-runtime-BLXQ4ufn.js
+ASSET VERIFIED: assets/vendor-react-D0RUMPTR.js
+ASSET VERIFIED: assets/vendor-localization-CQvcYxiD.js
+ASSET VERIFIED: assets/vendor-query-Tg5tOSzT.js
+ASSET VERIFIED: assets/vendor-routing-Cwaw8pIN.js
+ASSET VERIFIED: assets/vendor-http-COOgfA9d.js
+ASSET VERIFIED: assets/api-C_4jjAkw.js
+ASSET VERIFIED: assets/workspaceStore-2Mk5ZQa2.js
+ASSET VERIFIED: assets/csrfService-B1Zp8Z87.js
+ASSET VERIFIED: assets/createLucideIcon-B64D_wXy.js
+ASSET VERIFIED: assets/index-DO0kqDmy.css
+
+========== TEST DATABASE SAFETY CHECK ==========
+
+
+ENVIRONMENT: testing
+DATABASE: khadra_testing
+
+EXIT CODE: 0
+
+========== COMPLETE LARAVEL REGRESSION ==========
+
+
+
+
+
+
+
+   PASS  Tests\Unit\AccountNotificationLinksTest
+  âœ“ password reset email targets theâ€¦ 0.14s  
+  âœ“ invitation email keeps its tokenâ€¦ 0.02s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\AdminDashboardAccessTest
+  âœ“ dashboard permission is required  0.04s  
+  âœ“ admin only sees authorized sectiâ€¦ 0.02s  
+  âœ“ workforce requires both permissiâ€¦ 0.02s  
+  âœ“ customer cannot access admin secâ€¦ 0.02s  
+  âœ“ super admin can access known secâ€¦ 0.02s  
+
+
+
+   PASS  Tests\Unit\AdminDashboardRestrictedDataTest
+  âœ“ restricted sections do not queryâ€¦ 0.04s  
+
+   PASS  Tests\Unit\AgriculturalServiceWorkflowTest
+  âœ“ requested service can receive quote
+  âœ“ quoted service can receive revised quote
+  âœ“ accepted service cannot receive new quote
+  âœ“ customer can cancel requested service
+  âœ“ customer can cancel quoted service
+  âœ“ completed service cannot be cancelled
+  âœ“ only offered quote can be accepted
+  âœ“ cancelled request cannot accept quote
+  âœ“ accepted request can be scheduled
+  âœ“ scheduled request can start
+  âœ“ in progress request can complete
+  âœ“ workflow cannot skip states
+  âœ“ unknown action is rejected
+  âœ“ terminal states are recognized
+  âœ“ service cannot start early
+  âœ“ service can start on scheduled date
+  âœ“ missing schedule is rejected
+
+   NOTI  Tests\Unit\AiRequestPolicyTest
+  âœ“ message validation
+  âœ“ languages
+  âœ“ operations
+  âœ“ usage limits
+  ! invalid images are rejected â†’ geâ€¦ 0.01s  
+
+   PASS  Tests\Unit\AppointmentBookingPolicyTest
+  âœ“ accepted request can receive proposal
+  âœ“ unaccepted request cannot receive proposal
+  âœ“ proposed appointment can receive response
+  âœ“ confirmed appointment cannot be confirmed again
+  âœ“ completed request cannot receive response
+  âœ“ confirmed appointment can be cancelled
+  âœ“ in progress service cannot be cancelled
+  âœ“ terminal appointment cannot be cancelled
+  âœ“ customer can read own appointment
+  âœ“ expert can read assigned appointment
+  âœ“ unrelated user cannot read appointment
+  âœ“ administrator can read appointment
+  âœ“ only assigned expert can respond
+  âœ“ confirmed in progress appointment can complete
+  âœ“ proposed appointment cannot complete
+
+   PASS  Tests\Unit\AppointmentConsentPolicyTest
+  âœ“ customer role
+  âœ“ expert role
+  âœ“ unrelated user has no role
+  âœ“ self booking has no role
+  âœ“ no responses remain proposed
+  âœ“ customer approval alone is insufficient
+  âœ“ expert approval alone is insufficient
+  âœ“ both approvals confirm appointment
+  âœ“ customer can decline
+  âœ“ expert can decline
+  âœ“ invalid decision is rejected
+
+   PASS  Tests\Unit\AppointmentEventContextTest
+  âœ“ default context is empty
+  âœ“ context is available during operation
+  âœ“ context is restored after exception
+  âœ“ nested context restores parent
+  âœ“ context returns operation result
+
+   PASS  Tests\Unit\AppointmentEventPolicyTest
+  âœ“ customer acceptance event
+  âœ“ customer decline event
+  âœ“ expert acceptance event
+  âœ“ expert decline event
+  âœ“ invalid role is rejected
+  âœ“ invalid decision is rejected
+  âœ“ proposal event
+  âœ“ confirmation event
+  âœ“ cancellation event
+  âœ“ completion event
+  âœ“ unchanged status has no event
+  âœ“ unknown status has no event
+  âœ“ system event notifies both participants
+  âœ“ customer action notifies expert
+  âœ“ expert action notifies customer
+  âœ“ duplicate recipients are removed
+  âœ“ invalid recipient is excluded
+
+   PASS  Tests\Unit\AppointmentExpirationPolicyTest
+  âœ“ future proposal is not expired
+  âœ“ proposal expires at start boundary
+  âœ“ past proposal is expired
+  âœ“ confirmed appointment does not expire
+  âœ“ expired proposal releases availability
+  âœ“ future proposal blocks availability
+  âœ“ confirmed appointment blocks availability
+  âœ“ terminal states do not block availability
+  âœ“ expiration respects timezone offsets
+
+   PASS  Tests\Unit\AppointmentLifecycleTest
+  âœ“ proposed can be confirmed
+  âœ“ proposed can be declined
+  âœ“ proposed can be cancelled
+  âœ“ confirmed can be completed
+  âœ“ confirmed can be cancelled
+  âœ“ proposed cannot skip confirmation
+  âœ“ completed is terminal
+  âœ“ cancelled is terminal
+  âœ“ declined is terminal
+  âœ“ proposed blocks availability
+  âœ“ confirmed blocks availability
+  âœ“ terminal states release availability
+  âœ“ invalid transition throws
+  âœ“ unknown status throws
+
+   PASS  Tests\Unit\AppointmentWindowTest
+  âœ“ valid duration
+  âœ“ overlapping appointments
+  âœ“ adjacent appointments do not overlap
+  âœ“ contained appointment overlaps
+  âœ“ equal appointments overlap
+  âœ“ reversed dates are rejected
+  âœ“ zero duration is rejected
+  âœ“ short duration is rejected
+  âœ“ excessive duration is rejected
+  âœ“ timezone normalization
+  âœ“ future appointment
+  âœ“ start time boundary
+  âœ“ midnight crossing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  âœ“ self approval is denied           0.03s  
+  âœ“ suspended user is denied          0.02s  
+  âœ“ unverified user is denied         0.02s  
+  âœ“ request assigned to another userâ€¦ 0.02s  
+  âœ“ organization scope requires orgaâ€¦ 0.02s  
+  âœ“ unknown scope is denied           0.02s  
+  âœ“ missing role and permission areâ€¦  0.02s  
+  âœ“ missing scoped permission is denâ€¦ 0.03s  
+  âœ“ correct scoped role can approve   0.03s  
+  âœ“ wrong organization permission isâ€¦ 0.02s  
+
+   PASS  Tests\Unit\BatchAllocationLifecycleTest
+  âœ“ held can be consumed
+  âœ“ held can be released
+  âœ“ held can expire
+  âœ“ consumption retry is allowed
+  âœ“ consumed cannot be released
+  âœ“ expired cannot be consumed
+  âœ“ released cannot be held again
+  âœ“ unknown status is rejected
+  âœ“ available quantity
+  âœ“ overallocation is rejected
+  âœ“ negative quantity is rejected
+  âœ“ exact reservation allocation
+  âœ“ partial allocation is invalid
+  âœ“ excess allocation is invalid
+  âœ“ empty allocation is invalid
+  âœ“ non integer quantity is invalid
+
+   PASS  Tests\Unit\BatchPostingPolicyTest
+  âœ“ adjustment policy with data set "untracked addition"
+  âœ“ adjustment policy with data set "untracked deduction"
+  âœ“ adjustment policy with data set "negative stock"
+  âœ“ adjustment policy with data set "reserved stock protected"
+  âœ“ adjustment policy with data set "tracked direct addition blocked"
+  âœ“ adjustment policy with data set "tracked direct deduction blocked"
+  âœ“ adjustment policy with data set "batch-aware deduction"
+  âœ“ adjustment policy with data set "batch-aware addition"
+  âœ“ adjustment policy with data set "depleted batch history protected"
+  âœ“ adjustment policy with data set "invalid reservation balance"
+  âœ“ adjustment policy with data set "negative reservation"
+  âœ“ adjustment policy with data set "negative batch total"
+  âœ“ adjustment policy with data set "maximum stock exceeded"
+  âœ“ adjustment policy with data set "exact reserved quantity remains"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\CommerceIntegratedSettlementTest
+  âœ“ commission is calculated after râ€¦ 0.02s  
+  âœ“ zero commission                   0.02s  
+  âœ“ full refund has no remaining proâ€¦ 0.02s  
+  âœ“ full commission is balanced       0.02s  
+  âœ“ calculated settlements satisfy iâ€¦ 0.02s  
+  âœ“ excess refund is rejected         0.02s  
+  âœ“ invalid commission is rejected    0.02s  
+
+   PASS  Tests\Unit\CommerceIntegrityRulesTest
+  âœ“ full refund is allowed
+  âœ“ partial refund is allowed
+  âœ“ excess refund is rejected
+  âœ“ duplicate full refund is rejected
+  âœ“ negative refund is rejected
+  âœ“ zero refund is rejected
+  âœ“ invalid capture is rejected
+  âœ“ invalid refund history is rejected
+  âœ“ balanced settlement
+  âœ“ incorrect settlement is rejected
+  âœ“ negative settlement is rejected
+  âœ“ commission cannot exceed gross
+  âœ“ zero fee settlement is balanced
+  âœ“ balanced journal
+  âœ“ unbalanced journal
+  âœ“ empty journal is invalid
+  âœ“ zero journal is invalid
+  âœ“ integer amounts are summed
+  âœ“ negative amount is rejected
+  âœ“ decimal amount is rejected
+  âœ“ numeric string is rejected
+  âœ“ integer overflow is rejected
+
+   PASS  Tests\Unit\DisabledAiProviderTest
+  âœ“ provider is unavailable
+  âœ“ chat does not generate fake response
+  âœ“ diagnosis does not generate fake result
+
+   PASS  Tests\Unit\ExampleTest
+  âœ“ that true is true
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ExpertProfileEligibilityContractTest
+  âœ“ ineligible expert is not operatiâ€¦ 0.02s  
+  âœ“ eligible expert is operational    0.02s  
+  âœ“ private expert is hidden          0.02s  
+  âœ“ unverified expert is hidden       0.02s  
+  âœ“ suspended expert is hidden        0.02s  
+  âœ“ directory uses central publicatiâ€¦ 0.02s  
+  âœ“ online consultation uses centralâ€¦ 0.02s  
+  âœ“ field consultation uses centralâ€¦  0.02s  
+  âœ“ disabled consultation modes areâ€¦  0.02s  
+  âœ“ missing user is rejected          0.02s  
+
+   PASS  Tests\Unit\FefoAllocationPolicyTest
+  âœ“ earliest expiry first
+  âœ“ expired batches are excluded
+  âœ“ non expiring batches are last
+  âœ“ unavailable batches are excluded
+  âœ“ insufficient quantity throws
+  âœ“ duplicate batch is rejected
+  âœ“ zero request is rejected
+  âœ“ equal expiry uses stable id order
+  âœ“ expiry today is eligible
+
+   PASS  Tests\Unit\FoundingPartnerEligibilityTest
+  âœ“ eligible partner can activate benefit
+  âœ“ inactive partners are rejected
+  âœ“ unverified partners are rejected
+  âœ“ eligible activity is required
+  âœ“ benefit cannot be activated twice
+  âœ“ founding period is ninety days
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\GeminiProviderTest
+  âœ“ provider requires api key         0.02s  
+  âœ“ provider requires valid model     0.02s  
+  âœ“ manager resolves gemini           0.02s  
+  âœ“ disabled configuration is preserâ€¦ 0.02s  
+  âœ“ image processing is disabled byâ€¦  0.02s  
+  âœ“ image capability can be enabled   0.02s  
+  âœ“ successful chat response          0.04s  
+  âœ“ provider rejects incomplete respâ€¦ 0.02s  
+  âœ“ provider rejects empty response   0.02s  
+  âœ“ provider handles rate limit       0.02s  
+
+   PASS  Tests\Unit\InventoryIntegrityRulesTest
+  âœ“ empty stock is valid
+  âœ“ reserved stock is valid
+  âœ“ negative reserved is invalid
+  âœ“ reserved cannot exceed stock
+  âœ“ negative stock is invalid
+  âœ“ stock limit is enforced
+  âœ“ available stock excludes reservations
+  âœ“ invalid balance cannot return availability
+  âœ“ available stock can be transferred
+  âœ“ reserved stock cannot be transferred
+  âœ“ zero transfer is invalid
+  âœ“ partial acceptance is valid
+  âœ“ full rejection is valid
+  âœ“ receipt must balance
+  âœ“ negative receipt is invalid
+  âœ“ zero receipt is invalid
+  âœ“ partial order receipt is valid
+  âœ“ over receipt is invalid
+  âœ“ complete receipt is valid
+
+   PASS  Tests\Unit\InvoiceAmountsTest
+  âœ“ exact minor unit calculation
+  âœ“ invoice total
+  âœ“ credit note remaining amount
+  âœ“ full credit is supported
+  âœ“ credit cannot exceed invoice
+  âœ“ negative price is rejected
+  âœ“ zero quantity is rejected
+  âœ“ integer overflow is rejected
+  âœ“ total overflow is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MarketplaceSettlementCalculatorTest
+  âœ“ normal settlement                 0.02s  
+  âœ“ founding partner zero commission  0.03s  
+  âœ“ full refund                       0.02s  
+  âœ“ half up rounding                  0.02s  
+  âœ“ maximum commission rate           0.02s  
+  âœ“ large amount does not overflow    0.02s  
+  âœ“ invalid gross is rejected         0.02s  
+  âœ“ excessive refund is rejected      0.02s  
+  âœ“ negative refund is rejected       0.02s  
+  âœ“ negative commission is rejected   0.02s  
+  âœ“ excessive commission is rejected  0.02s  
+  âœ“ settlement balances               0.02s  
+
+   PASS  Tests\Unit\MonetizationCommissionTest
+  âœ“ calculation with data set #0
+  âœ“ calculation with data set #1
+  âœ“ calculation with data set #2
+  âœ“ calculation with data set #3
+  âœ“ calculation with data set #4
+  âœ“ calculation with data set #5
+  âœ“ calculation with data set #6
+  âœ“ founding boundary with data set #0
+  âœ“ founding boundary with data set #1
+  âœ“ founding boundary with data set #2
+  âœ“ founding boundary with data set #3
+  âœ“ founding boundary with data set #4
+  âœ“ invalid rate
+  âœ“ negative amount
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\MonetizationSubscriptionTest
+  âœ“ billing period with data set #0   0.02s  
+  âœ“ billing period with data set #1   0.02s  
+  âœ“ billing period with data set #2   0.02s  
+  âœ“ billing period with data set #3   0.02s  
+  âœ“ invalid interval                  0.02s  
+  âœ“ feature snapshot                  0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.02s  
+  âœ“ invalid snapshot with data set #â€¦ 0.03s  
+  âœ“ zero limit                        0.02s  
+  âœ“ expiry boundary                   0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\OpenAiProviderTest
+  âœ“ provider requires credentials     0.03s  
+  âœ“ disabled provider remains disablâ€¦ 0.02s  
+  âœ“ manager resolves openai provider  0.02s  
+  âœ“ images are disabled by default    0.02s  
+  âœ“ chat validates and returns respoâ€¦ 0.02s  
+  âœ“ empty provider response is rejecâ€¦ 0.02s  
+  âœ“ provider failure is handled       0.02s  
+
+   PASS  Tests\Unit\OperationalPriorityTest
+  âœ“ zero findings are clear
+  âœ“ critical finding
+  âœ“ warning finding
+  âœ“ information finding
+  âœ“ negative count is rejected
+  âœ“ invalid severity is rejected
+  âœ“ summary counts finding types
+
+   PASS  Tests\Unit\OperationsPaymentPolicyTest
+  âœ“ free pending subscription
+  âœ“ paid pending subscription
+  âœ“ active paid subscription requires verification
+  âœ“ free active subscription
+  âœ“ paid rental is not verified
+  âœ“ active paid rental requires review
+  âœ“ closed rental
+  âœ“ negative amount is invalid
+  âœ“ fractional minor amount is invalid
+  âœ“ unknown resource is invalid
+  âœ“ unknown status requires review
+  âœ“ large amount is not converted to float
+  âœ“ no unverified payment methods
+
+   PASS  Tests\Unit\OrderPaymentReconciliationTest
+  âœ“ valid transfer is eligible
+  âœ“ paid order is rejected
+  âœ“ expired order is rejected
+  âœ“ wrong customer is rejected
+  âœ“ unmatched transfer is rejected
+  âœ“ missing review is rejected
+  âœ“ self review is rejected
+  âœ“ wrong amount is rejected
+  âœ“ wrong currency is rejected
+  âœ“ duplicate capture is rejected
+  âœ“ pending payment is rejected
+
+   PASS  Tests\Unit\OrderPaymentStateTest
+  âœ“ available sandbox
+  âœ“ disabled sandbox
+  âœ“ expired order
+  âœ“ closed order
+  âœ“ transfer blocks sandbox
+  âœ“ pending sandbox can resume
+  âœ“ duplicate attempts block payment
+  âœ“ sandbox capture is not real revenue
+  âœ“ paid without capture requires review
+  âœ“ external capture requires verification
+  âœ“ captured pending order is blocked
+  âœ“ transfer and attempt conflict
+
+   PASS  Tests\Unit\PartnerCommissionBoundaryTest
+  âœ“ before founding start uses normal rate
+  âœ“ founding start is inclusive
+  âœ“ last second before expiry is free
+  âœ“ exact expiry restores commission
+  âœ“ revocation restores commission immediately
+  âœ“ default rate is restored when no custom rate exists
+  âœ“ explicit zero custom rate is preserved
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  âœ“ active founding partner pays no commission
+  âœ“ expired benefit uses default rate
+  âœ“ expired benefit uses custom rate
+  âœ“ revoked benefit uses normal rate
+  âœ“ benefit does not apply before activation
+  âœ“ founding benefit overrides custom rate
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\PaymentFoundationTest
+  âœ“ exact amount and currency         0.02s  
+  âœ“ invalid amounts are rejected      0.02s  
+  âœ“ refund limits                     0.02s  
+  âœ“ disabled gateway                  0.02s  
+  âœ“ unknown gateway                   0.02s  
+  âœ“ stripe requires credentials       0.02s  
+  âœ“ unimplemented gateway stays disaâ€¦ 0.02s  
+  âœ“ valid webhook signature           0.02s  
+  âœ“ invalid webhook signature         0.02s  
+  âœ“ expired webhook                   0.02s  
+  âœ“ modified webhook payload          0.02s  
+  âœ“ transfer reference normalization  0.02s  
+  âœ“ invalid transfer reference        0.02s  
+
+   PASS  Tests\Unit\PlantCompatibilityEngineTest
+  âœ“ matching conditions
+  âœ“ outside range reduces score
+  âœ“ missing information reduces coverage
+  âœ“ no measurements have no score
+  âœ“ season crossing calendar year
+  âœ“ normal season
+
+   PASS  Tests\Unit\PlantCompatibilityIntegrityTest
+  âœ“ all matching conditions
+  âœ“ missing conditions are not assumed
+  âœ“ missing profile reduces coverage
+  âœ“ reversed range is unknown
+  âœ“ invalid values are not coerced to zero
+  âœ“ invalid ph is rejected
+  âœ“ outside range is not unknown
+  âœ“ numeric database strings are supported
+  âœ“ normal season boundaries
+  âœ“ cross year season
+  âœ“ invalid months are rejected
+
+   PASS  Tests\Unit\PlatformManagementTest
+  âœ“ draft content can be published
+  âœ“ archived content cannot skip draft
+  âœ“ verified record cannot be rejected
+  âœ“ initiative cannot skip activation
+  âœ“ no data does not mean success
+  âœ“ consumption limit exceeded
+  âœ“ open consumption period is not final
+  âœ“ minimum target achieved
+  âœ“ minimum target not achieved
+  âœ“ internal records are not public content
+
+   PASS  Tests\Unit\QualityWorkflowTest
+  âœ“ inspection requires start before result
+  âœ“ active inspection can fail
+  âœ“ corrective action requires resolution
+  âœ“ resolved action can be verified
+  âœ“ claim cannot skip review
+  âœ“ approved claim can be resolved
+  âœ“ closed ticket cannot transition
+  âœ“ feedback can be moderated
+  âœ“ unknown resource is rejected
+
+   PASS  Tests\Unit\ReceiptIntegrityRulesTest
+  âœ“ partial receipt is valid
+  âœ“ full rejection is valid
+  âœ“ unbalanced receipt is invalid
+  âœ“ over receipt is invalid
+  âœ“ exact remaining quantity is valid
+  âœ“ invalid previous progress is rejected
+  âœ“ zero receipt is invalid
+  âœ“ batch number requires tracking
+  âœ“ expiration requires tracking
+  âœ“ manufacture date requires tracking
+  âœ“ untracked receipt
+  âœ“ generated batch reference
+  âœ“ supplier batch number is preserved
+  âœ“ movement reference is lowercase
+  âœ“ different lines have different keys
+
+   PASS  Tests\Unit\ReceiptQualityPolicyTest
+  âœ“ fully accepted
+  âœ“ fully rejected
+  âœ“ partially accepted
+  âœ“ invalid totals
+  âœ“ negative quantities
+  âœ“ zero received is invalid
+  âœ“ empty rate is not zero
+  âœ“ valid percentage
+  âœ“ invalid percentage
+
+   PASS  Tests\Unit\ReceiptTrackingPolicyTest
+  âœ“ tracking policy with data set "first tracked receipt"
+  âœ“ tracking policy with data set "existing tracked stock"
+  âœ“ tracking policy with data set "mixed stock rejected"
+  âœ“ tracking policy with data set "legacy reservation rejected"
+  âœ“ tracking policy with data set "allocated reservation allowed"
+  âœ“ tracking policy with data set "zero receipt rejected"
+  âœ“ tracking policy with data set "negative receipt rejected"
+  âœ“ tracking policy with data set "invalid resulting balance"
+  âœ“ tracking policy with data set "excess reservation"
+  âœ“ tracking policy with data set "negative allocation"
+  âœ“ tracking policy with data set "negative batch quantity"
+  âœ“ tracking policy with data set "excess allocated quantity"
+
+   PASS  Tests\Unit\RentalRulesTest
+  âœ“ same day rental
+  âœ“ inclusive rental period
+  âœ“ exact rental amount
+  âœ“ shared boundary is overlap
+  âœ“ separate periods do not overlap
+  âœ“ invalid period is rejected
+  âœ“ amount overflow is rejected
+  âœ“ free rental is supported
+
+   PASS  Tests\Unit\ServiceQuotationRulesTest
+  âœ“ three decimal currency
+  âœ“ two decimal currency
+  âœ“ zero decimal currency
+  âœ“ zero amount is rejected
+  âœ“ negative amount is rejected
+  âœ“ exponential notation is rejected
+  âœ“ invalid currency precision is rejected
+  âœ“ trailing zeroes do not change precision
+  âœ“ invalid amounts are rejected
+  âœ“ amount length is bounded
+
+   PASS  Tests\Unit\StripeEventPolicyTest
+  âœ“ supported event is received
+  âœ“ unsupported event is ignored
+  âœ“ invalid event id is rejected
+  âœ“ invalid live mode is rejected
+  âœ“ invalid payment object is rejected
+  âœ“ invalid payment id is rejected
+  âœ“ missing object is rejected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Unit\StripePaymentClientTest
+  âœ“ create intent uses idempotency kâ€¦ 0.02s  
+  âœ“ retrieve intent                   0.02s  
+  âœ“ valid capture                     0.02s  
+  âœ“ wrong amount is rejected          0.02s  
+  âœ“ test mode cannot confirm live paâ€¦ 0.02s  
+  âœ“ pending payment is not capture    0.02s  
+  âœ“ stripe not exposed to checkout yâ€¦ 0.02s  
+  âœ“ provider failure                  0.02s  
+
+   PASS  Tests\Unit\SubscriptionLifecycleTest
+  âœ“ transition with data set #0
+  âœ“ transition with data set #1
+  âœ“ transition with data set #2
+  âœ“ transition with data set #3
+  âœ“ transition with data set #4
+  âœ“ transition with data set #5
+  âœ“ transition with data set #6
+  âœ“ transition with data set #7
+  âœ“ transition with data set #8
+  âœ“ transition with data set #9
+  âœ“ transition with data set #10
+  âœ“ transition with data set #11
+  âœ“ transition with data set #12
+  âœ“ transition with data set #13
+
+   PASS  Tests\Unit\TransferOwnershipTest
+  âœ“ actor and customer are distinct
+  âœ“ wrong customer is denied
+  âœ“ wrong order is denied
+  âœ“ legacy unverified binding is denied
+  âœ“ independent reviewer is allowed
+  âœ“ submitter cannot approve
+  âœ“ previous reviewer cannot approve
+  âœ“ missing previous reviewer is denied
+  âœ“ reference fingerprint named arguments
+
+   PASS  Tests\Unit\TransferReconciliationTest
+  âœ“ valid statement matches
+  âœ“ wrong amount is rejected
+  âœ“ wrong currency is rejected
+  âœ“ wrong account is rejected
+  âœ“ wrong reference is rejected
+  âœ“ pending statement is rejected
+  âœ“ debit is not collection
+  âœ“ missing bank reference is rejected
+  âœ“ transfer lifecycle
+  âœ“ unreconciled transfer is not revenue
+
+   PASS  Tests\Unit\WalletBalanceReplayTest
+  âœ“ credit replays correctly
+  âœ“ debit replays correctly
+  âœ“ full debit is allowed
+  âœ“ wrong recorded balance is rejected
+  âœ“ negative balance is rejected
+  âœ“ invalid direction is rejected
+  âœ“ zero entry is rejected
+  âœ“ limit is enforced
+
+   PASS  Tests\Unit\WalletLedgerTest
+  âœ“ transfer preserves total balance
+  âœ“ full balance can be transferred
+  âœ“ insufficient balance is rejected
+  âœ“ zero amount is rejected
+  âœ“ negative amount is rejected
+  âœ“ negative balance is rejected
+  âœ“ balance limit is enforced
+  âœ“ compatible accounts are allowed
+  âœ“ cross currency transfer is rejected
+  âœ“ live account is rejected
+  âœ“ frozen account is rejected
+  âœ“ same account is rejected
+  âœ“ operation digest is deterministic
+  âœ“ changed amount changes digest
+
+   PASS  Tests\Unit\WorkforceIntegrityRulesTest
+  âœ“ valid closed period
+  âœ“ open period
+  âœ“ reversed period is invalid
+  âœ“ invalid calendar date
+  âœ“ leap date
+  âœ“ adjacent periods do not overlap
+  âœ“ shared end date overlaps
+  âœ“ open periods overlap
+  âœ“ invalid period throws
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AdministrativeRateLimitIsolationTest
+  âœ“ report routes keep security andâ€¦  0.02s  
+  âœ“ report budgets are independent    0.05s  
+  âœ“ report requests do not consume wâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentRouteTest
+  âœ“ all appointment routes are regisâ€¦ 0.02s  
+  âœ“ all appointment routes require aâ€¦ 0.02s  
+  âœ“ admin routes preserve two factorâ€¦ 0.02s  
+  âœ“ no appointment mutation uses get  0.02s  
+  âœ“ customer consent route is registâ€¦ 0.02s  
+  âœ“ expert consent route is preserveâ€¦ 0.02s  
+  âœ“ appointment route names are uniqâ€¦ 0.02s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AgriculturalAppointmentSchemaTest
+  âœ“ appointment table exists          0.03s  
+  âœ“ required columns exist            0.04s  
+  âœ“ foreign keys exist                0.07s  
+  âœ“ schedule index exists             0.02s  
+  âœ“ internal identifiers are hidden   0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentAuditRouteTest
+  âœ“ audit route exists                0.03s  
+  âœ“ audit requires authentication     0.02s  
+  âœ“ audit requires super admin        0.02s  
+  âœ“ audit preserves two factor autheâ€¦ 0.02s  
+  âœ“ audit is read only                0.02s  
+  âœ“ audit uses sensitive no cache     0.02s  
+  âœ“ audit service is resolvable       0.02s  
+  âœ“ observer is resolvable            0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpertDirectoryRouteTest
+  âœ“ directory route exists            0.02s  
+  âœ“ directory is read only            0.02s  
+  âœ“ directory requires authenticatioâ€¦ 0.02s  
+  âœ“ directory requires active accounâ€¦ 0.02s  
+  âœ“ directory requires super admin    0.02s  
+  âœ“ directory preserves admin 2fa     0.02s  
+  âœ“ directory requires secure sessioâ€¦ 0.02s  
+  âœ“ directory disables sensitive cacâ€¦ 0.02s  
+  âœ“ directory service is resolvable   0.02s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentExpirationScheduleTest
+  âœ“ expiration service is resolvable  0.02s  
+  âœ“ expiration command is registered  0.05s  
+  âœ“ expiration command is scheduledâ€¦  0.02s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentNotificationRouteTest
+  âœ“ three notification routes exist   0.02s  
+  âœ“ notification routes are authentiâ€¦ 0.02s  
+  âœ“ notification mutations use post   0.02s  
+  âœ“ notification services are resolvâ€¦ 0.02s  
+  âœ“ notification route names are uniâ€¦ 0.02s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentObserverTransactionTest
+  âœ“ creation requires transaction     0.03s  
+  âœ“ status update requires transactiâ€¦ 0.02s  
+  âœ“ unchanged status does not requirâ€¦ 0.02s  
+  âœ“ creation is allowed inside transâ€¦ 0.03s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentSynchronizationSafetyTest
+  âœ“ context is shared in current scoâ€¦ 0.02s  
+  âœ“ cancellation requires transactioâ€¦ 0.02s  
+  âœ“ expiration requires transaction   0.03s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AppointmentTransactionGuardTest
+  âœ“ conflict check requires transactâ€¦ 0.02s  
+  âœ“ cancellation requires transactioâ€¦ 0.02s  
+  âœ“ expiration requires transaction   0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\AtomicBatchReservationTest
+  âœ“ safe database                     0.02s  
+  âœ“ reservation service resolves      0.02s  
+  âœ“ allocation requires transaction   0.02s  
+  âœ“ resolution requires transaction   0.02s  
+  âœ“ monitor report structure          0.06s  
+  âœ“ monitor status is valid           0.04s  
+  âœ“ monitor does not modify stock     0.06s  
+  âœ“ monitor route is protected        0.02s  
+  âœ“ monitor command exists            0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\LoginTest
+  âœ“ active user can login             0.10s  
+  âœ“ invalid password is rejected      0.04s  
+  âœ“ unknown email is rejected         0.04s  
+  âœ“ suspended user cannot login       0.03s  
+  âœ“ pending user cannot login         0.05s  
+  âœ“ login requires email              0.04s  
+  âœ“ login requires password           0.05s  
+  âœ“ invalid email format is rejected  0.05s  
+  âœ“ two factor user requires challenâ€¦ 0.06s  
+  âœ“ successful login updates last loâ€¦ 0.07s  
+  âœ“ successful login creates securitâ€¦ 0.07s  
+  âœ“ failed login creates security evâ€¦ 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\SessionSecurityTest
+  âœ“ guest cannot access me endpoint   0.05s  
+  âœ“ authenticated user can access me  0.06s  
+  âœ“ login creates security fingerpriâ€¦ 0.06s  
+  âœ“ logout terminates session         0.07s  
+  âœ“ security version change invalidaâ€¦ 0.07s  
+  âœ“ password change invalidates sessâ€¦ 0.07s  
+  âœ“ suspended account loses sessionâ€¦  0.07s  
+  âœ“ sensitive response is not cacheaâ€¦ 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorChallengeTest
+  âœ“ valid otp completes login         0.09s  
+  âœ“ challenge requires pending login  0.04s  
+  âœ“ invalid otp is rejected           0.06s  
+  âœ“ expired challenge is rejected     0.07s  
+  âœ“ password change invalidates chalâ€¦ 0.07s  
+  âœ“ security version change invalidaâ€¦ 0.06s  
+  âœ“ suspended user cannot complete câ€¦ 0.07s  
+  âœ“ recovery code completes login     0.09s  
+  âœ“ recovery code cannot be reused    0.08s  
+  âœ“ otp cannot be reused              0.05s  
+  âœ“ challenge requires authenticatioâ€¦ 0.05s  
+  âœ“ otp and recovery code cannot beâ€¦  0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Authentication\TwoFactorManagementTest
+  âœ“ guest cannot access two factor sâ€¦ 0.06s  
+  âœ“ two factor is disabled by defaulâ€¦ 0.08s  
+  âœ“ user can start two factor setup   0.08s  
+  âœ“ setup requires correct password   0.06s  
+  âœ“ user can confirm two factor setuâ€¦ 0.09s  
+  âœ“ expired setup cannot be confirmeâ€¦ 0.10s  
+  âœ“ two factor secret is encrypted    0.06s  
+  âœ“ user can disable two factor       0.12s  
+  âœ“ user can regenerate recovery codâ€¦ 0.12s  
+  âœ“ setup response cannot be cached   0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\BatchAllocationPersistenceTest
+  âœ“ safe database                     0.02s  
+  âœ“ allocation table exists           0.04s  
+  âœ“ required columns exist            0.05s  
+  âœ“ unique allocation index exists    0.05s  
+  âœ“ audit report structure            0.06s  
+  âœ“ audit is read only                0.05s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\BusinessOperationsReportTest
+  âœ“ quality uses receipt line counts  0.05s  
+  âœ“ report matches posted receipts    0.05s  
+  âœ“ business report structure         0.11s  
+  âœ“ admin report requires two factor  0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CommerceFinancialMonitorTest
+  âœ“ monitor route exists              0.02s  
+  âœ“ monitor requires authentication   0.02s  
+  âœ“ monitor requires super admin      0.02s  
+  âœ“ monitor requires two factor       0.02s  
+  âœ“ monitor disables sensitive cachiâ€¦ 0.02s  
+  âœ“ monitor is read only              0.02s  
+  âœ“ monitor command is registered     0.02s  
+  âœ“ monitor is scheduled hourly       0.02s  
+  âœ“ monitor service resolves          0.02s  
+  âœ“ monitor reports real database coâ€¦ 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CommerceFinancialReconciliationTest
+  âœ“ command is registered             0.05s  
+  âœ“ reconciliation service is resolvâ€¦ 0.04s  
+  âœ“ report contains financial sectioâ€¦ 0.07s  
+  âœ“ report health matches violations  0.07s  
+  âœ“ reconciliation does not change fâ€¦ 0.08s  
+  âœ“ existing journal reconciliationâ€¦  0.07s  
+  âœ“ report counts match database      0.06s  
+
+
+
+
+
+   PASS  Tests\Feature\CommerceIntegrityCommandTest
+  âœ“ integrity command is registered   0.03s  
+  âœ“ audit service is resolvable       0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Commerce\CatalogInventoryTest
+  âœ“ procurement approval partial recâ€¦ 0.36s  
+  âœ“ journal reconciliation backfillsâ€¦ 0.11s  
+  âœ“ seller offers customer scope priâ€¦ 1.15s  
+  âœ“ admin publishes a product and prâ€¦ 0.17s  
+  âœ“ catalog only exposes published pâ€¦ 0.06s  
+  âœ“ adjustment and reservation retriâ€¦ 0.07s  
+  âœ“ insufficient hold leaves no partâ€¦ 0.05s  
+  âœ“ expired hold cannot be consumedâ€¦  0.07s  
+  âœ“ service cannot change another orâ€¦ 0.05s  
+  âœ“ database rejects a balance assocâ€¦ 0.09s  
+  âœ“ stock transfer moves quantity beâ€¦ 0.06s  
+  âœ“ stock transfer retry does not duâ€¦ 0.08s  
+  âœ“ stock transfer cannot move reserâ€¦ 0.07s  
+  âœ“ stock transfer rejects cross orgâ€¦ 0.06s  
+  âœ“ procurement request requires appâ€¦ 0.07s  
+  âœ“ procurement invalid quantity isâ€¦  0.04s  
+  âœ“ procurement request is organizatâ€¦ 0.05s  
+  âœ“ procurement order rejects invaliâ€¦ 0.05s  
+  âœ“ procurement receipt rejects invaâ€¦ 0.05s  
+  âœ“ advanced inventory can create waâ€¦ 0.05s  
+  âœ“ advanced inventory rejects dupliâ€¦ 0.05s  
+  âœ“ advanced inventory location is oâ€¦ 0.06s  
+  âœ“ advanced inventory can deactivatâ€¦ 0.05s  
+  âœ“ advanced inventory issue and retâ€¦ 0.09s  
+
+
+
+   PASS  Tests\Feature\Commerce\StockConcurrencyTest
+  âœ“ two workers cannot hold the sameâ€¦ 0.56s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\CoreFactoriesTest
+  âœ“ organization factory              0.10s  
+  âœ“ membership factory                0.12s  
+  âœ“ customer factory                  0.11s  
+  âœ“ partner factory                   0.09s  
+  âœ“ partner activity factory          0.08s  
+  âœ“ department factory                0.08s  
+  âœ“ position factory                  0.09s  
+  âœ“ employee factory                  0.10s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Customers\CustomerModelTest
+  âœ“ individual customer can be creatâ€¦ 0.04s  
+  âœ“ organization customer can be creâ€¦ 0.03s  
+  âœ“ customer uses public route key    0.06s  
+  âœ“ customer status is recognized     0.04s  
+  âœ“ customer cannot have two owners   0.05s  
+  âœ“ customer cannot exist without owâ€¦ 0.04s  
+  âœ“ individual requires user owner    0.05s  
+  âœ“ organization requires organizatiâ€¦ 0.04s  
+  âœ“ unknown customer type is rejecteâ€¦ 0.05s  
+  âœ“ user cannot have duplicate custoâ€¦ 0.06s  
+  âœ“ organization cannot have duplicaâ€¦ 0.05s  
+  âœ“ customer number must be unique    0.03s  
+  âœ“ sensitive customer attributes arâ€¦ 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Database\DatabaseIntegrityTest
+  âœ“ correct database is connected     0.04s  
+  âœ“ foreign key checks are enabled    0.03s  
+  âœ“ duplicate user email is rejected  0.05s  
+  âœ“ duplicate public id is rejected   0.05s  
+  âœ“ invalid foreign key is rejected   0.04s  
+  âœ“ invalid sequence padding is rejeâ€¦ 0.05s  
+  âœ“ transaction can be rolled back    0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpActionCenterTest
+  âœ“ report structure                  0.23s  
+  âœ“ stock counts match database       0.17s  
+  âœ“ expired batch counts match detaiâ€¦ 0.17s  
+  âœ“ stock details are paginated       0.03s  
+  âœ“ unknown stock filter is rejected  0.02s  
+  âœ“ action center is read only        0.12s  
+  âœ“ routes require full security      0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpIntegrationIntegrityTest
+  âœ“ receipt batch requires transactiâ€¦ 0.02s  
+  âœ“ procurement audit executes        0.05s  
+  âœ“ batch audit returns warnings      0.05s  
+  âœ“ operational metrics use actual dâ€¦ 0.02s  
+  âœ“ combined audit contains new metrâ€¦ 0.05s  
+  âœ“ batch audit is read only          0.04s  
+  âœ“ procurement audit is read only    0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpOperationsTest
+  âœ“ safe database                     0.02s  
+  âœ“ operations report structure       0.09s  
+  âœ“ procurement quantities reconcile  0.04s  
+  âœ“ quality rates                     0.03s  
+  âœ“ tracking health matches violatioâ€¦ 0.03s  
+  âœ“ operations is read only           0.08s  
+  âœ“ operations route security         0.02s  
+  âœ“ operations command registered     0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\ErpReadinessTest
+  âœ“ safe database                     0.02s  
+  âœ“ services resolve                  0.02s  
+  âœ“ all modules are reported          0.06s  
+  âœ“ overall health matches modules    0.08s  
+  âœ“ readiness is read only            0.08s  
+  âœ“ readiness route is protected      0.02s  
+  âœ“ command registered                0.02s  
+
+
+
+   PASS  Tests\Feature\ExampleTest
+  âœ“ the application returns a succesâ€¦ 0.03s  
+
+
+
+
+
+   PASS  Tests\Feature\ExternalPaymentRouteTest
+  âœ“ stripe webhook route exists       0.03s  
+  âœ“ payment monitor requires admin sâ€¦ 0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\FinancialReadinessTest
+  âœ“ report does not enable live postâ€¦ 0.03s  
+  âœ“ all payment providers are reportâ€¦ 0.03s  
+  âœ“ health matches violation counts   0.05s  
+  âœ“ pending subscriptions match dataâ€¦ 0.04s  
+  âœ“ missing subscription is not discâ€¦ 0.04s  
+  âœ“ wallet history audit is read onlâ€¦ 0.04s  
+  âœ“ financial admin route is protectâ€¦ 0.02s  
+  âœ“ subscription readiness route isâ€¦  0.02s  
+
+
+
+
+
+   PASS  Tests\Feature\HealthApiTest
+  âœ“ health api returns operational sâ€¦ 0.02s  
+  âœ“ health api returns degraded statâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\IdentityRelationshipsTest
+  âœ“ user can have preferences         0.03s  
+  âœ“ user preferences casts are correâ€¦ 0.04s  
+  âœ“ user can have security settings   0.05s  
+  âœ“ two factor secret is encrypted    0.04s  
+  âœ“ recovery codes are encrypted      0.02s  
+  âœ“ two factor is disabled without câ€¦ 0.04s  
+  âœ“ two factor is enabled after confâ€¦ 0.04s  
+  âœ“ security secrets are hidden       0.04s  
+  âœ“ security attributes are protecteâ€¦ 0.05s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\PrivateMediaScanTest
+  âœ“ clean file becomes available andâ€¦ 0.08s  
+  âœ“ flagged file stays quarantined    0.05s  
+  âœ“ scanner outage keeps file pendinâ€¦ 0.04s  
+  âœ“ mismatched checksum fails withouâ€¦ 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Identity\UserModelTest
+  âœ“ user can be created               0.03s  
+  âœ“ user can be retrieved             0.05s  
+  âœ“ public id is generated automaticâ€¦ 0.02s  
+  âœ“ public ids are unique             0.05s  
+  âœ“ user uses public id as route key  0.03s  
+  âœ“ password is automatically hashed  0.04s  
+  âœ“ password is hidden from serializâ€¦ 0.04s  
+  âœ“ sensitive attributes are not filâ€¦ 0.04s  
+  âœ“ allowed attributes are fillable   0.05s  
+  âœ“ active user is recognized         0.06s  
+  âœ“ pending user is recognized        0.05s  
+  âœ“ user can be soft deleted          0.06s  
+  âœ“ soft deleted user can be restoreâ€¦ 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\InventoryIntegrityAuditTest
+  âœ“ route exists                      0.02s  
+  âœ“ route requires authentication     0.02s  
+  âœ“ route requires super admin        0.02s  
+  âœ“ route requires two factor         0.02s  
+  âœ“ route prevents sensitive caching  0.04s  
+  âœ“ route is read only                0.04s  
+  âœ“ command is registered             0.03s  
+  âœ“ command is scheduled              0.02s  
+  âœ“ report uses actual database counâ€¦ 0.07s  
+  âœ“ report health matches violations  0.03s  
+  âœ“ audit does not modify records     0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\LogisticsCustomerCareSecurityTest
+  âœ“ database is isolated              0.03s  
+  âœ“ customer care routes require autâ€¦ 0.02s  
+  âœ“ admin customer care preserves seâ€¦ 0.02s  
+  âœ“ delivery history is read only anâ€¦ 0.02s  
+  âœ“ operations audit is protected     0.02s  
+  âœ“ guest cannot read customer tickeâ€¦ 0.02s  
+  âœ“ guest cannot read admin tickets   0.03s  
+  âœ“ guest cannot read delivery histoâ€¦ 0.03s  
+  âœ“ guest cannot access operations aâ€¦ 0.03s  
+  âœ“ customer care mutations do not uâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\MonetizationIntegrationTest
+  âœ“ safe database                     0.04s  
+  âœ“ report                            0.05s  
+  âœ“ missing user has no entitlements  0.04s  
+  âœ“ admin route security              0.02s  
+  âœ“ entitlements route security       0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\OperationsWorkflowAuditTest
+  âœ“ audit structure                   0.03s  
+  âœ“ overdue rentals match database    0.05s  
+  âœ“ audit does not modify deliveries  0.04s  
+  âœ“ missing equipment returns not foâ€¦ 0.04s  
+  âœ“ missing rental cannot be cancellâ€¦ 0.05s  
+  âœ“ customer routes require authentiâ€¦ 0.02s  
+  âœ“ admin routes require two factorâ€¦  0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationInvitationTest
+  âœ“ invitation can be created         0.03s  
+  âœ“ invitation relationships work     0.05s  
+  âœ“ pending invitation is valid       0.04s  
+  âœ“ expired invitation is invalid     0.05s  
+  âœ“ accepted invitation is invalid    0.05s  
+  âœ“ revoked invitation is invalid     0.04s  
+  âœ“ token hash is hidden              0.04s  
+  âœ“ duplicate token hash is rejected  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationMembershipTest
+  âœ“ membership relationships work     0.04s  
+  âœ“ user can join multiple organizatâ€¦ 0.06s  
+  âœ“ organization can have multiple uâ€¦ 0.05s  
+  âœ“ only active organizations are reâ€¦ 0.05s  
+  âœ“ only active members are returned  0.05s  
+  âœ“ duplicate membership is rejected  0.05s  
+  âœ“ membership can identify inviter   0.03s  
+  âœ“ membership status helpers work    0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationModelTest
+  âœ“ organization can be created       0.03s  
+  âœ“ organization has valid public id  0.04s  
+  âœ“ organization belongs to country   0.03s  
+  âœ“ active organization is recognizeâ€¦ 0.04s  
+  âœ“ pending organization is recognizâ€¦ 0.05s  
+  âœ“ sensitive attributes are protectâ€¦ 0.03s  
+  âœ“ organization can be soft deleted  0.04s  
+  âœ“ organization can be restored      0.05s  
+  âœ“ duplicate registration is rejectâ€¦ 0.06s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  âœ“ partner activity relationships wâ€¦ 0.08s  
+  âœ“ partner can have multiple activiâ€¦ 0.05s  
+  âœ“ activity can have multiple partnâ€¦ 0.06s  
+  âœ“ duplicate partner activity is reâ€¦ 0.04s  
+  âœ“ duplicate activity code is rejecâ€¦ 0.04s  
+  âœ“ active activity relationship filâ€¦ 0.06s  
+  âœ“ activity approval relationship wâ€¦ 0.04s  
+  âœ“ activity status helpers work      0.03s  
+  âœ“ supplier activity is recognized   0.03s  
+  âœ“ supplier without profile cannotâ€¦  0.03s  
+  âœ“ expired license prevents operatiâ€¦ 0.05s  
+  âœ“ pending approval prevents operatâ€¦ 0.03s  
+  âœ“ suspended activity cannot operatâ€¦ 0.03s  
+  âœ“ approved marketplace activity caâ€¦ 0.05s  
+  âœ“ inactive activity definition preâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  âœ“ individual partner can be createâ€¦ 0.05s  
+  âœ“ organization partner can be creaâ€¦ 0.04s  
+  âœ“ partner has valid public id       0.05s  
+  âœ“ active verified partner is recogâ€¦ 0.05s  
+  âœ“ user can be customer and partner  0.04s  
+  âœ“ organization can be customer andâ€¦ 0.05s  
+  âœ“ partner cannot have two owners    0.05s  
+  âœ“ partner cannot exist without ownâ€¦ 0.04s  
+  âœ“ individual partner requires user  0.05s  
+  âœ“ organization partner requires orâ€¦ 0.03s  
+  âœ“ unknown partner type is rejected  0.05s  
+  âœ“ duplicate user partner is rejectâ€¦ 0.07s  
+  âœ“ duplicate organization partner iâ€¦ 0.05s  
+  âœ“ duplicate partner number is rejeâ€¦ 0.06s  
+  âœ“ sensitive partner attributes areâ€¦ 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerProfileTest
+  âœ“ supplier profile relationships wâ€¦ 0.06s  
+  âœ“ supplier with valid profile canâ€¦  0.06s  
+  âœ“ supplier profile casts work       0.03s  
+  âœ“ nursery profile relationships woâ€¦ 0.05s  
+  âœ“ nursery without profile cannot oâ€¦ 0.03s  
+  âœ“ nursery profile casts work        0.05s  
+  âœ“ service provider profile relatioâ€¦ 0.04s  
+  âœ“ service provider without profileâ€¦ 0.03s  
+  âœ“ service provider casts work       0.02s  
+  âœ“ supplier profile rejects wrong aâ€¦ 0.05s  
+  âœ“ nursery profile rejects wrong acâ€¦ 0.05s  
+  âœ“ service profile rejects wrong acâ€¦ 0.03s  
+  âœ“ duplicate supplier profile is reâ€¦ 0.03s  
+  âœ“ duplicate nursery profile is rejâ€¦ 0.05s  
+  âœ“ duplicate service profile is rejâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentAvailabilityTest
+  âœ“ disabled methods are not exposed  0.03s  
+  âœ“ sandbox is explicitly simulation  0.03s  
+  âœ“ configured stripe is not yet avaâ€¦ 0.02s  
+  âœ“ transfer cannot be started by coâ€¦ 0.02s  
+  âœ“ payment methods route is authentâ€¦ 0.02s  
+  âœ“ unknown provider is unavailable   0.03s  
+  âœ“ wallet is unavailable             0.02s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PaymentDatabaseIntegrationTest
+  âœ“ external payment table exists     0.03s  
+  âœ“ transfer table exists             0.04s  
+  âœ“ external event duplicate is prevâ€¦ 0.06s  
+  âœ“ payment monitors are readable     0.04s  
+
+
+
+   PASS  Tests\Feature\PaymentReconciliationRouteTest
+  âœ“ reconciliation route is read onlâ€¦ 0.03s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\PublicExpertDirectoryContractTest
+  âœ“ guest can access directory        0.04s  
+  âœ“ invalid consultation mode is rejâ€¦ 0.04s  
+  âœ“ page size is bounded              0.03s  
+  âœ“ invalid public id is rejected     0.03s  
+  âœ“ search length is bounded          0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Security\AdminRouteProtectionTest
+  âœ“ admin api routes are registered   0.03s  
+  âœ“ admin api routes require authentâ€¦ 0.03s  
+  âœ“ admin api routes require two facâ€¦ 0.02s  
+  âœ“ admin api routes require activeâ€¦  0.02s  
+  âœ“ admin api routes require sessionâ€¦ 0.02s  
+  âœ“ admin api routes disable sensitiâ€¦ 0.03s  
+  âœ“ admin api routes require roles oâ€¦ 0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\SubscriptionLifecycleIntegrationTest
+  âœ“ safe database                     0.02s  
+  âœ“ expiry is idempotent for missingâ€¦ 0.04s  
+  âœ“ renewal service resolves          0.02s  
+  âœ“ financial report is not fake revâ€¦ 0.04s  
+  âœ“ report is read only               0.05s  
+  âœ“ financial route requires two facâ€¦ 0.02s  
+  âœ“ renewal route is authenticated    0.02s  
+  âœ“ expiration command registered     0.02s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\TransferApiSecurityTest
+  âœ“ admin routes require full securiâ€¦ 0.02s  
+  âœ“ customer routes require authentiâ€¦ 0.03s  
+  âœ“ customer response hides internalâ€¦ 0.03s  
+  âœ“ admin response contains review fâ€¦ 0.02s  
+  âœ“ transfer review service is resolâ€¦ 0.02s  
+
+
+
+
+
+   PASS  Tests\Feature\TransferAuditIntegrationTest
+  âœ“ customer binding schema exists    0.04s  
+  âœ“ history route is protected        0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\TransferIntegrityTest
+  âœ“ integrity report has expected seâ€¦ 0.06s  
+  âœ“ report health matches violationâ€¦  0.06s  
+  âœ“ audit counts match database       0.04s  
+  âœ“ audit does not modify transfer râ€¦ 0.05s  
+  âœ“ audit route requires full adminâ€¦  0.03s  
+  âœ“ audit command is registered       0.02s  
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WalletIntegrationTest
+  âœ“ wallet schema exists              0.05s  
+  âœ“ disabled wallet cannot post       0.03s  
+  âœ“ wallet integrity report is readaâ€¦ 0.05s  
+  âœ“ wallet read service resolves      0.02s  
+  âœ“ wallet routes are authenticatedâ€¦  0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\WorkforceOperationalMonitorTest
+  âœ“ safe database                     0.03s  
+  âœ“ monitor resolves                  0.03s  
+  âœ“ fefo planner resolves             0.02s  
+  âœ“ monitor report structure          0.08s  
+  âœ“ health matches findings           0.06s  
+  âœ“ pending compensation count        0.07s  
+  âœ“ monitor is read only              0.07s  
+  âœ“ monitor route is protected        0.03s  
+  âœ“ console command exists            0.04s  
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AdminTeamApiTest
+  âœ“ admin can create team add memberâ€¦ 0.14s  
+  âœ“ team membership rejects cross orâ€¦ 0.08s  
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AdminWorkLogApiTest
+  âœ“ admin can submit and approve a câ€¦ 0.15s  
+  âœ“ cross organization team and emplâ€¦ 0.08s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceApiTest
+  âœ“ guest cannot access attendance    0.06s  
+  âœ“ admin without two factor is blocâ€¦ 0.09s  
+  âœ“ admin without permission cannotâ€¦  0.07s  
+  âœ“ admin with view permission can lâ€¦ 0.11s  
+  âœ“ admin with create permission canâ€¦ 0.10s  
+  âœ“ admin with update permission canâ€¦ 0.10s  
+  âœ“ admin with approval permission câ€¦ 0.07s  
+  âœ“ admin with approval permission câ€¦ 0.12s  
+  âœ“ attendance decisions require appâ€¦ 0.11s  
+  âœ“ admin cannot access employee froâ€¦ 0.12s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceServiceTest
+  âœ“ attendance can be checked in      0.12s  
+  âœ“ duplicate check in is rejected    0.05s  
+  âœ“ check in requires working scheduâ€¦ 0.05s  
+  âœ“ current punch cannot use a futurâ€¦ 0.11s  
+  âœ“ overnight schedule can be used aâ€¦ 0.09s  
+  âœ“ check out calculates worked andâ€¦  0.07s  
+  âœ“ attendance cannot be checked outâ€¦ 0.06s  
+  âœ“ attendance index can filter recoâ€¦ 0.07s  
+  âœ“ employee from another organizatiâ€¦ 0.04s  
+  âœ“ completed attendance can be apprâ€¦ 0.09s  
+  âœ“ completed attendance can be rejeâ€¦ 0.06s  
+  âœ“ attendance without checkout cannâ€¦ 0.08s  
+  âœ“ attendance cannot be approved twâ€¦ 0.09s  
+  âœ“ rejected attendance cannot be apâ€¦ 0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\DepartmentPositionTest
+  âœ“ department can be created         0.06s  
+  âœ“ department can have children      0.06s  
+  âœ“ active departments are filtered   0.04s  
+  âœ“ root departments are filtered     0.04s  
+  âœ“ duplicate department code is rejâ€¦ 0.03s  
+  âœ“ department code can exist in difâ€¦ 0.05s  
+  âœ“ position relationships work       0.03s  
+  âœ“ active positions are filtered     0.03s  
+  âœ“ managerial position is recognizeâ€¦ 0.04s  
+  âœ“ duplicate position code is rejecâ€¦ 0.05s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationApiTest
+  âœ“ guest cannot access compensationâ€¦ 0.04s  
+  âœ“ admin without two factor is blocâ€¦ 0.06s  
+  âœ“ admin without permission cannotâ€¦  0.06s  
+  âœ“ admin with view permission can lâ€¦ 0.09s  
+  âœ“ admin with create permission canâ€¦ 0.06s  
+  âœ“ admin with update permission canâ€¦ 0.11s  
+  âœ“ admin with approve permission caâ€¦ 0.13s  
+  âœ“ admin cannot access employee froâ€¦ 0.10s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationServiceTest
+  âœ“ compensation can be created as pâ€¦ 0.08s  
+  âœ“ inactive currency is rejected     0.04s  
+  âœ“ overlapping compensation periodâ€¦  0.06s  
+  âœ“ pending compensation can be updaâ€¦ 0.08s  
+  âœ“ approved compensation cannot beâ€¦  0.08s  
+  âœ“ pending compensation can be apprâ€¦ 0.08s  
+  âœ“ already approved compensation caâ€¦ 0.05s  
+  âœ“ compensation index can filter peâ€¦ 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeModelTest
+  âœ“ employee can be created           0.05s  
+  âœ“ employee belongs to membership    0.05s  
+  âœ“ organization can have employees   0.04s  
+  âœ“ user can retrieve employee profiâ€¦ 0.05s  
+  âœ“ active employee is operational    0.04s  
+  âœ“ suspended employee is not operatâ€¦ 0.06s  
+  âœ“ active employees are filtered     0.05s  
+  âœ“ future employee is not operationâ€¦ 0.08s  
+  âœ“ duplicate employee membership isâ€¦ 0.04s  
+  âœ“ termination before hire date isâ€¦  0.05s  
+  âœ“ probation before hire date is reâ€¦ 0.06s  
+  âœ“ termination reason is hidden      0.08s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftApiTest
+  âœ“ guest cannot access shifts        0.05s  
+  âœ“ admin without permission cannotâ€¦  0.13s  
+  âœ“ admin can list and show shifts    0.08s  
+  âœ“ admin can create shift            0.08s  
+  âœ“ admin can update shift            0.08s  
+  âœ“ admin can change shift status     0.10s  
+  âœ“ admin cannot access shift from aâ€¦ 0.08s  
+  âœ“ invalid shift data is rejected    0.09s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftServiceTest
+  âœ“ shift can be created              0.05s  
+  âœ“ shift can be retrieved            0.03s  
+  âœ“ shift can be updated              0.06s  
+  âœ“ shift can be deactivated          0.05s  
+  âœ“ shift can be activated            0.03s  
+  âœ“ shift index supports search andâ€¦  0.03s  
+  âœ“ overnight shift can be created    0.04s  
+  âœ“ invalid overnight times are rejeâ€¦ 0.04s  
+  âœ“ break cannot equal shift duratioâ€¦ 0.04s  
+  âœ“ shift from another organizationâ€¦  0.05s  
+
+  Tests:    1 notice, 1032 passed (4143 assertions)
+  Duration: 28.96s
+
+
+EXIT CODE: 0
+
+========== API INTEGRITY ==========
+TOTAL ROUTES: 412
+ISOLATED REPORT ROUTES: 15
+ADMIN REPORT SECURITY: PASSED
+
+========== GIT DIFF VALIDATION ==========
+warning: in the working copy of 'backend/.env.example', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'backend/routes/api.php', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'frontend/.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/src/routes/AppRouter.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/vite.config.js', LF will be replaced by CRLF the next time Git touches it
+
+EXIT CODE: 0
+EMPTY SOURCE FILES: 0
+BUSINESS SOURCE FILES: 34
+
+========== FINAL STATUS ==========
+ENTRY BEFORE: 741560 bytes
+ENTRY AFTER: 328385 bytes
+ENTRY REDUCTION: 55.72%
+TOTAL JS BEFORE: 1673460 bytes
+TOTAL JS AFTER: 1683841 bytes
+LARGEST CHUNK AFTER: 470218 bytes
+BACKUP: C:\xampp\khadra-backups\MEGA11-20261207-153715
+PRODUCTION DATABASE: NOT MIGRATED
+ADMIN 2FA: UNCHANGED
+RATE LIMITS: PRESERVED
+BROWSER VERIFICATION: PENDING
+MEGA 11 COMPLETED

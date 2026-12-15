@@ -1,0 +1,238 @@
+.expert-management-stack,
+.expert-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.expert-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.expert-toolbar h3,
+.expert-form h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1b4332;
+}
+
+.expert-toolbar p,
+.expert-toolbar small {
+    color: #66766c;
+    font-size: 13px;
+}
+
+.expert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.expert-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.expert-field.full {
+    grid-column: 1 / -1;
+}
+
+.expert-field > span,
+.expert-field > strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1b4332;
+}
+
+.expert-field input,
+.expert-field select,
+.expert-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px;
+    border: 1px solid #dbe5dc;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #243b2c;
+    font: inherit;
+}
+
+.expert-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.expert-field input:focus,
+.expert-field select:focus,
+.expert-field textarea:focus {
+    outline: 2px solid #95d5b2;
+    border-color: #40916c;
+}
+
+.expert-grid:disabled input,
+.expert-grid:disabled select,
+.expert-grid:disabled textarea {
+    background: #f7f9f7;
+    color: #66766c;
+}
+
+.expert-specializations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.expert-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    background: #fafcf9;
+    border: 1px solid #e1e8e2;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #1b4332;
+}
+
+.expert-checkbox input {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    flex-shrink: 0;
+    accent-color: #2d6a4f;
+}
+
+.expert-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.expert-actions button,
+.expert-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.expert-confirmation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    color: #92400e;
+}
+
+.expert-confirmation svg {
+    flex-shrink: 0;
+}
+
+.expert-confirmation p {
+    margin: 8px 0 14px;
+    font-size: 14px;
+}
+
+.expert-qualification-form {
+    padding: 20px;
+    background: #f6fbf7;
+    border: 1px solid #95d5b2;
+    border-radius: 12px;
+}
+
+.expert-qualification-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+    background: #fafcf9;
+}
+
+.expert-qualification-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.expert-qualification-meta > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #e1e8e2;
+    border-radius: 8px;
+}
+
+.expert-qualification-meta small {
+    color: #66766c;
+    font-size: 12px;
+}
+
+.expert-qualification-meta strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1b4332;
+    overflow-wrap: anywhere;
+}
+
+.expert-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #edf3ee;
+    color: #2d6a4f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.expert-publication-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f0f8f2;
+    border: 1px solid #dbe5dc;
+    border-radius: 10px;
+    color: #1b4332;
+}
+
+.expert-publication-status p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #66766c;
+}
+
+@media (max-width: 640px) {
+    .expert-grid,
+    .expert-specializations {
+        grid-template-columns: 1fr;
+    }
+
+    .expert-qualification-card,
+    .expert-qualification-form {
+        padding: 14px;
+    }
+
+    .expert-actions button {
+        flex: 1;
+    }
+}

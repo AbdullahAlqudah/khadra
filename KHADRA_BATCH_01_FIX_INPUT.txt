@@ -1,0 +1,2947 @@
+﻿
+===== VERIFICATION TARGETS =====
+
+
+Illuminate\Support\Collection {#6872
+  #items: array:4 [
+    0 => {#6867
+      +"id": 1
+      +"code": "identity"
+      +"user_id": 36
+      +"organization_id": null
+      +"partner_id": null
+      +"partner_activity_id": null
+      +"status": "approved"
+      +"expires_at": null
+    }
+    1 => {#6865
+      +"id": 2
+      +"code": "partner_verification"
+      +"user_id": null
+      +"organization_id": null
+      +"partner_id": 4
+      +"partner_activity_id": null
+      +"status": "draft"
+      +"expires_at": null
+    }
+    2 => {#6869
+      +"id": 3
+      +"code": "identity"
+      +"user_id": 36
+      +"organization_id": null
+      +"partner_id": null
+      +"partner_activity_id": null
+      +"status": "draft"
+      +"expires_at": null
+    }
+    3 => {#6866
+      +"id": 4
+      +"code": "partner_verification"
+      +"user_id": null
+      +"organization_id": null
+      +"partner_id": 5
+      +"partner_activity_id": null
+      +"status": "approved"
+      +"expires_at": null
+    }
+  ]
+  #escapeWhenCastingToString: false
+} // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+
+===== PARTNERS =====
+
+
+Illuminate\Support\Collection {#6877
+  #items: array:18 [
+    0 => Illuminate\Support\Collection {#6793
+      #items: array:7 [
+        "id" => 1
+        "public_id" => "01M8KMZ4WSY0BX7Z0DCKEC8Z54"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 4
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    1 => Illuminate\Support\Collection {#6856
+      #items: array:7 [
+        "id" => 2
+        "public_id" => "01M8KMZ5AGG5AT40QZPT5F1WWP"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 5
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    2 => Illuminate\Support\Collection {#6855
+      #items: array:7 [
+        "id" => 3
+        "public_id" => "01M8KMZ5RDCKVEW3FT679DNJJE"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 6
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    3 => Illuminate\Support\Collection {#6854
+      #items: array:7 [
+        "id" => 4
+        "public_id" => "01M8KMZ65PX34X81B60D0KS29R"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 7
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    4 => Illuminate\Support\Collection {#6853
+      #items: array:7 [
+        "id" => 5
+        "public_id" => "01M8KMZ6K7TB9NFYV3F34C3Y2Q"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 8
+        "status" => "pending"
+        "verification_status" => "verified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    5 => Illuminate\Support\Collection {#6852
+      #items: array:7 [
+        "id" => 6
+        "public_id" => "01M8KMZ70QCR8VK8BNAZQT6KVQ"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 9
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    6 => Illuminate\Support\Collection {#6851
+      #items: array:7 [
+        "id" => 7
+        "public_id" => "01M8KMZ7EQ8RMVN465X7Z94CA2"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 10
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    7 => Illuminate\Support\Collection {#6850
+      #items: array:7 [
+        "id" => 8
+        "public_id" => "01M8KMZ7XK1G7FXHQKCYTAD5HB"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 11
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    8 => Illuminate\Support\Collection {#6849
+      #items: array:7 [
+        "id" => 9
+        "public_id" => "01M8KMZ8BRB8M0XX1BSDC4PQCV"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 12
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    9 => Illuminate\Support\Collection {#6887
+      #items: array:7 [
+        "id" => 10
+        "public_id" => "01M8KMZ8SG86RF9AJ6K2T96T7W"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 13
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    10 => Illuminate\Support\Collection {#6795
+      #items: array:7 [
+        "id" => 11
+        "public_id" => "01M8KMZ98542TWNRKE0RFN1244"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 14
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    11 => Illuminate\Support\Collection {#6888
+      #items: array:7 [
+        "id" => 12
+        "public_id" => "01M8KMZ9NWKAVJWAYX35GZBZT2"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 15
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    12 => Illuminate\Support\Collection {#6889
+      #items: array:7 [
+        "id" => 13
+        "public_id" => "01M8KMZA2JXV56B9NN8TW2AH15"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 16
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    13 => Illuminate\Support\Collection {#6890
+      #items: array:7 [
+        "id" => 14
+        "public_id" => "01M8KMZAF7V8YGTZPA5GFBMERC"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 17
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    14 => Illuminate\Support\Collection {#6891
+      #items: array:7 [
+        "id" => 15
+        "public_id" => "01M8KMZAX3B7WTMG1SG8B6RC6G"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 18
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    15 => Illuminate\Support\Collection {#6892
+      #items: array:7 [
+        "id" => 16
+        "public_id" => "01M8KMZBAPH8XMYTDAFSAKSKSG"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 19
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    16 => Illuminate\Support\Collection {#6893
+      #items: array:7 [
+        "id" => 17
+        "public_id" => "01M8KMZBQXE9X60GMDT0FYASYX"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 20
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+    17 => Illuminate\Support\Collection {#6894
+      #items: array:7 [
+        "id" => 18
+        "public_id" => "01M8KMZC4XXQZH6G401DW5Z1GW"
+        "partner_type" => "organization"
+        "user_id" => null
+        "organization_id" => 21
+        "status" => "pending"
+        "verification_status" => "unverified"
+      ]
+      #escapeWhenCastingToString: false
+    }
+  ]
+  #escapeWhenCastingToString: false
+} // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+
+===== PARTNER ACTIVITIES =====
+
+
+Illuminate\Support\Collection {#6840
+  #items: array:41 [
+    0 => {#6838
+      +"id": 1
+      +"partner_id": 1
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    1 => {#6837
+      +"id": 2
+      +"partner_id": 1
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    2 => {#6834
+      +"id": 3
+      +"partner_id": 2
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    3 => {#6833
+      +"id": 4
+      +"partner_id": 2
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    4 => {#6832
+      +"id": 5
+      +"partner_id": 3
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    5 => {#6831
+      +"id": 6
+      +"partner_id": 3
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    6 => {#6830
+      +"id": 7
+      +"partner_id": 4
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    7 => {#6829
+      +"id": 8
+      +"partner_id": 4
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    8 => {#6828
+      +"id": 9
+      +"partner_id": 5
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    9 => {#6827
+      +"id": 10
+      +"partner_id": 5
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    10 => {#6849
+      +"id": 11
+      +"partner_id": 6
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    11 => {#6850
+      +"id": 12
+      +"partner_id": 6
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    12 => {#6795
+      +"id": 13
+      +"partner_id": 7
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    13 => {#6851
+      +"id": 14
+      +"partner_id": 7
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    14 => {#6852
+      +"id": 15
+      +"partner_id": 8
+      +"activity_id": 2
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    15 => {#6853
+      +"id": 16
+      +"partner_id": 8
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    16 => {#6854
+      +"id": 17
+      +"partner_id": 9
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    17 => {#6855
+      +"id": 18
+      +"partner_id": 9
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    18 => {#6856
+      +"id": 19
+      +"partner_id": 10
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    19 => {#6857
+      +"id": 20
+      +"partner_id": 10
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    20 => {#6858
+      +"id": 21
+      +"partner_id": 11
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    21 => {#6859
+      +"id": 22
+      +"partner_id": 11
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    22 => {#6860
+      +"id": 23
+      +"partner_id": 12
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    23 => {#6861
+      +"id": 24
+      +"partner_id": 12
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    24 => {#6862
+      +"id": 25
+      +"partner_id": 13
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    25 => {#6863
+      +"id": 26
+      +"partner_id": 13
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    26 => {#6864
+      +"id": 27
+      +"partner_id": 14
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    27 => {#6865
+      +"id": 28
+      +"partner_id": 14
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    28 => {#6866
+      +"id": 29
+      +"partner_id": 15
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    29 => {#6867
+      +"id": 30
+      +"partner_id": 15
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    30 => {#6868
+      +"id": 31
+      +"partner_id": 16
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    31 => {#6869
+      +"id": 32
+      +"partner_id": 16
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    32 => {#6870
+      +"id": 33
+      +"partner_id": 17
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    33 => {#6871
+      +"id": 34
+      +"partner_id": 17
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    34 => {#6872
+      +"id": 35
+      +"partner_id": 18
+      +"activity_id": 1
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    35 => {#6873
+      +"id": 36
+      +"partner_id": 18
+      +"activity_id": 4
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    36 => {#6874
+      +"id": 37
+      +"partner_id": 9
+      +"activity_id": 3
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    37 => {#6875
+      +"id": 38
+      +"partner_id": 10
+      +"activity_id": 3
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    38 => {#6876
+      +"id": 39
+      +"partner_id": 11
+      +"activity_id": 3
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    39 => {#6877
+      +"id": 40
+      +"partner_id": 12
+      +"activity_id": 3
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+    40 => {#6878
+      +"id": 41
+      +"partner_id": 13
+      +"activity_id": 3
+      +"status": "inactive"
+      +"verification_status": "unverified"
+    }
+  ]
+  #escapeWhenCastingToString: false
+} // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+
+===== ORGANIZATION SERVICES =====
+
+===== C:\xampp\htdocs\khadra\backend\app\Modules\Organizations\Http\Controllers\AdminOrganizationController.php =====
+<?php
+
+namespace App\Modules\Organizations\Http\Controllers;
+
+use App\Shared\Http\Responses\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class AdminOrganizationController
+{
+    public function index(Request $request): JsonResponse
+    {
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:150'],
+            'status' => ['nullable', 'string', 'max:50'],
+            'verification_status' => ['nullable', 'string', 'max:50'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+
+        $organizations = DB::table('organizations')
+            ->whereNull('deleted_at')
+            ->select([
+                'public_id',
+                'legal_name',
+                'commercial_name',
+                'registration_number',
+                'organization_kind',
+                'business_email',
+                'business_phone',
+                'status',
+                'verification_status',
+                'created_at',
+            ])
+            ->when(
+                $filters['search'] ?? null,
+                function ($query, $search) {
+                    $query->where(function ($query) use ($search) {
+                        $query
+                            ->where('legal_name', 'like', "%{$search}%")
+                            ->orWhere('commercial_name', 'like', "%{$search}%")
+                            ->orWhere('registration_number', 'like', "%{$search}%");
+                    });
+                }
+            )
+            ->when(
+                $filters['status'] ?? null,
+                fn ($query, $status) =>
+                    $query->where('status', $status)
+            )
+            ->when(
+                $filters['verification_status'] ?? null,
+                fn ($query, $status) =>
+                    $query->where('verification_status', $status)
+            )
+            ->orderByDesc('id')
+            ->paginate(20);
+
+        return ApiResponse::success(
+            $organizations->items(),
+            'Organizations retrieved successfully.',
+            200,
+            [
+                'current_page' => $organizations->currentPage(),
+                'last_page' => $organizations->lastPage(),
+                'per_page' => $organizations->perPage(),
+                'total' => $organizations->total(),
+            ]
+        );
+    }
+
+    public function show(string $publicId): JsonResponse
+    {
+        $organization = DB::table('organizations')
+            ->where('public_id', $publicId)
+            ->whereNull('deleted_at')
+            ->first();
+
+        abort_unless($organization, 404);
+
+        $members = DB::table('organization_members as members')
+            ->join('users', 'users.id', '=', 'members.user_id')
+            ->where('members.organization_id', $organization->id)
+            ->where('members.status', 'active')
+            ->whereNull('members.left_at')
+            ->whereNull('users.deleted_at')
+            ->select([
+                'users.public_id',
+                'users.name',
+                'users.email',
+                'members.membership_role',
+                'members.status',
+                'members.joined_at',
+            ])
+            ->orderBy('members.id')
+            ->paginate(20);
+
+        unset($organization->id);
+
+        return ApiResponse::success([
+            'organization' => $organization,
+            'members' => $members,
+        ]);
+    }
+}
+
+===== C:\xampp\htdocs\khadra\backend\app\Modules\Organizations\Http\Controllers\OrganizationActivationController.php =====
+<?php
+
+namespace App\Modules\Organizations\Http\Controllers;
+
+use App\Modules\Organizations\Services\OrganizationActivationService;
+use App\Shared\Http\Responses\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class OrganizationActivationController
+{
+    public function __construct(
+        private readonly OrganizationActivationService $activation
+    ) {}
+
+    public function activate(
+        Request $request,
+        string $publicId
+    ): JsonResponse {
+        return ApiResponse::success(
+            $this->activation->activate(
+                $request,
+                $request->user(),
+                $publicId
+            ),
+            'Organization activated successfully.'
+        );
+    }
+}
+
+===== C:\xampp\htdocs\khadra\backend\app\Modules\Organizations\Services\OrganizationActivationService.php =====
+<?php
+
+namespace App\Modules\Organizations\Services;
+
+use App\Models\User;
+use App\Modules\Identity\Services\SessionSecurityService;
+use App\Shared\Services\Security\SecurityEventService;
+use Illuminate\Database\Query\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class OrganizationActivationService
+{
+    public function __construct(
+        private readonly SessionSecurityService $sessionSecurity,
+        private readonly SecurityEventService $securityEvents
+    ) {}
+
+    public function activate(
+        Request $request,
+        User $actor,
+        string $publicId
+    ): array {
+        return DB::transaction(function () use (
+            $request,
+            $actor,
+            $publicId
+        ): array {
+            $actor = User::query()
+                ->whereKey($actor->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_unless(
+                $actor->isActive()
+                    && $actor->email_verified_at !== null
+                    && $actor->hasAnyRole(['admin', 'super_admin'])
+                    && $actor->can('organizations.approve')
+                    && $this->sessionSecurity->isValid(
+                        $request,
+                        $actor
+                    ),
+                403
+            );
+
+            $organization = DB::table('organizations')
+                ->where('public_id', $publicId)
+                ->whereNull('deleted_at')
+                ->lockForUpdate()
+                ->first();
+
+            abort_unless($organization, 404);
+
+            $isMember = DB::table('organization_members')
+                ->where(
+                    'organization_id',
+                    $organization->id
+                )
+                ->where('user_id', $actor->id)
+                ->where('status', 'active')
+                ->whereNull('left_at')
+                ->exists();
+
+            abort_if(
+                $isMember,
+                403,
+                'Organization conflict of interest.'
+            );
+
+            if (!in_array(
+                $organization->status,
+                ['pending', 'active'],
+                true
+            )) {
+                throw ValidationException::withMessages([
+                    'organization' =>
+                    'Organization cannot be activated.',
+                ]);
+            }
+
+            $hasVerification = DB::table(
+                'verification_requests as requests'
+            )
+                ->join(
+                    'verification_types as types',
+                    'types.id',
+                    '=',
+                    'requests.verification_type_id'
+                )
+                ->where(
+                    'requests.organization_id',
+                    $organization->id
+                )
+                ->where(
+                    'types.code',
+                    'organization_registration'
+                )
+                ->where('types.is_active', true)
+                ->where('requests.status', 'approved')
+                ->where(function (Builder $query): void {
+                    $query->whereNull('requests.expires_at')
+                        ->orWhere(
+                            'requests.expires_at',
+                            '>',
+                            now()
+                        );
+                })
+                ->exists();
+
+            if (
+                $organization->verification_status !== 'verified'
+                || !$hasVerification
+            ) {
+                throw ValidationException::withMessages([
+                    'verification' =>
+                    'Valid organization verification is required.',
+                ]);
+            }
+
+            $hasActiveOwner = DB::table(
+                'organization_members as members'
+            )
+                ->join(
+                    'users',
+                    'users.id',
+                    '=',
+                    'members.user_id'
+                )
+                ->where(
+                    'members.organization_id',
+                    $organization->id
+                )
+                ->where('members.membership_role', 'owner')
+                ->where('members.status', 'active')
+                ->whereNull('members.left_at')
+                ->where('users.status', 'active')
+                ->whereNotNull('users.email_verified_at')
+                ->whereNull('users.deleted_at')
+                ->exists();
+
+            if (!$hasActiveOwner) {
+                throw ValidationException::withMessages([
+                    'owner' =>
+                    'An active verified owner is required.',
+                ]);
+            }
+
+            if ($organization->status !== 'active') {
+                DB::table('organizations')
+                    ->where('id', $organization->id)
+                    ->update([
+                        'status' => 'active',
+                        'updated_at' => now(),
+                    ]);
+
+                $this->securityEvents->record(
+                    $request,
+                    'organization.activated',
+                    'high',
+                    'success',
+                    $actor
+                );
+            }
+
+            return [
+                'public_id' => $organization->public_id,
+                'legal_name' => $organization->legal_name,
+                'status' => 'active',
+                'verification_status' => 'verified',
+            ];
+        }, 3);
+    }
+}
+
+===== VERIFICATION TYPES =====
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class VerificationTypeSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $types = [
+
+            [
+                'identity',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ù‡ÙˆÙŠØ©',
+                'Identity Verification',
+                'user',
+                false,
+            ],
+
+            [
+                'organization_registration',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©',
+                'Organization Registration',
+                'organization',
+                false,
+            ],
+
+            [
+                'partner_verification',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø´Ø±ÙŠÙƒ',
+                'Partner Verification',
+                'partner',
+                false,
+            ],
+
+            [
+                'supplier_license',
+                'ØªØ±Ø®ÙŠØµ Ø§Ù„Ù…ÙˆØ±Ø¯',
+                'Supplier License',
+                'partner_activity',
+                true,
+            ],
+
+            [
+                'nursery_license',
+                'ØªØ±Ø®ÙŠØµ Ø§Ù„Ù…Ø´ØªÙ„',
+                'Nursery License',
+                'partner_activity',
+                true,
+            ],
+
+            [
+                'service_provider_license',
+                'ØªØ±Ø®ÙŠØµ Ù…Ù‚Ø¯Ù… Ø§Ù„Ø®Ø¯Ù…Ø§Øª',
+                'Service Provider License',
+                'partner_activity',
+                true,
+            ],
+
+            [
+                'marketplace_seller_verification',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø¨Ø§Ø¦Ø¹',
+                'Marketplace Seller Verification',
+                'partner_activity',
+                false,
+            ],
+
+            [
+                'agricultural_expert_verification',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ø®Ø¨ÙŠØ± Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠ',
+                'Agricultural Expert Verification',
+                'partner_activity',
+                false,
+            ],
+
+            [
+                'professional_qualification',
+                'Ø§Ù„ØªØ­Ù‚Ù‚ Ù…Ù† Ø§Ù„Ù…Ø¤Ù‡Ù„Ø§Øª Ø§Ù„Ù…Ù‡Ù†ÙŠØ©',
+                'Professional Qualification',
+                'user',
+                false,
+            ],
+        ];
+
+        foreach ($types as [
+            $code,
+            $ar,
+            $en,
+            $target,
+            $expiry
+        ]) {
+            if (DB::table('verification_types')
+                ->where('code', $code)
+                ->exists()) {
+                continue;
+            }
+
+            DB::table('verification_types')->insert([
+                'code' => $code,
+                'name_ar' => $ar,
+                'name_en' => $en,
+                'target_type' => $target,
+                'requires_expiry_date' => $expiry,
+                'requires_manual_review' => true,
+                'is_active' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+    }
+}
+
+===== FRONTEND =====
+
+===== src/components/admin/AdminBusinessPanel.jsx =====
+import ActionToast from "../ui/ActionToast";
+import ConfirmDialog from "../ui/ConfirmDialog";
+import { useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import AdminDetailsModal from "./AdminDetailsModal";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
+import { RefreshCw, Search, X } from "lucide-react";
+
+import useAuthStore from "../../stores/authStore";
+import adminBusinessService from "../../services/adminBusinessService";
+
+import "../../styles/admin-management.css";
+import "../../styles/admin-business.css";
+
+const service = adminBusinessService;
+
+const configurations = {
+    organizations: {
+        title: ["Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª", "Organizations Management"],
+        description: [
+            "Ø¹Ø±Ø¶ Ø§Ù„Ù…Ø¤Ø³Ø³Ø§Øª ÙˆÙ…Ø±Ø§Ø¬Ø¹Ø© Ø¨ÙŠØ§Ù†Ø§ØªÙ‡Ø§ ÙˆØªÙØ¹ÙŠÙ„Ù‡Ø§.",
+            "Manage organizations, review details and activate accounts.",
+        ],
+        permission: "organizations",
+        list: service.organizations,
+        detail: service.organization,
+        search: true,
+        statuses: ["pending", "active", "suspended"],
+        columns: [
+            ["legal_name", "Ø§Ù„Ø§Ø³Ù… Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠ", "Legal name"],
+            ["commercial_name", "Ø§Ù„Ø§Ø³Ù… Ø§Ù„ØªØ¬Ø§Ø±ÙŠ", "Commercial name"],
+            ["organization_kind", "Ø§Ù„Ù†ÙˆØ¹", "Type"],
+            ["status", "Ø§Ù„Ø­Ø§Ù„Ø©", "Status"],
+            ["verification_status", "Ø§Ù„ØªØ­Ù‚Ù‚", "Verification"],
+        ],
+    },
+
+    partners: {
+        title: ["Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„Ø´Ø±ÙƒØ§Ø¡", "Partners Management"],
+        description: [
+            "Ø¥Ø¯Ø§Ø±Ø© Ø­Ø³Ø§Ø¨Ø§Øª Ø§Ù„Ø´Ø±ÙƒØ§Ø¡ ÙˆØ§Ù„Ø£Ù†Ø´Ø·Ø© Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø©.",
+            "Manage partner accounts and approved activities.",
+        ],
+        permission: "partners",
+        list: service.partners,
+        detail: service.partner,
+        search: true,
+        statuses: ["pending", "active", "suspended"],
+        columns: [
+            ["partner_number", "Ø±Ù‚Ù… Ø§Ù„Ø´Ø±ÙŠÙƒ", "Partner number"],
+            ["name", "Ø§Ù„Ø§Ø³Ù…", "Name"],
+            ["partner_type", "Ø§Ù„Ù†ÙˆØ¹", "Type"],
+            ["status", "Ø§Ù„Ø­Ø§Ù„Ø©", "Status"],
+            ["verification_status", "Ø§Ù„ØªØ­Ù‚Ù‚", "Verification"],
+        ],
+    },
+
+    verifications: {
+        title: ["Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ­Ù‚Ù‚", "Verification Requests"],
+        description: [
+            "Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª ÙˆØ§ØªØ®Ø§Ø° Ù‚Ø±Ø§Ø±Ø§Øª Ø§Ù„Ø§Ø¹ØªÙ…Ø§Ø¯.",
+            "Review documents and record verification decisions.",
+        ],
+        permission: "verifications",
+        list: service.verifications,
+        detail: service.verification,
+        search: false,
+        statuses: [
+            "submitted",
+            "under_review",
+            "changes_requested",
+            "approved",
+            "rejected",
+            "cancelled",
+            "expired",
+        ],
+        columns: [
+            ["target_name", "\u0627\u0644\u062c\u0647\u0629", "Target name"],
+            ["request_number", "Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨", "Request number"],
+            ["verification_type", "Ù†ÙˆØ¹ Ø§Ù„ØªØ­Ù‚Ù‚", "Verification type"],
+            ["target_type", "Ù†ÙˆØ¹ Ø§Ù„Ø­Ø³Ø§Ø¨", "Target type"],
+            ["status", "Ø§Ù„Ø­Ø§Ù„Ø©", "Status"],
+            ["submitted_at", "ØªØ§Ø±ÙŠØ® Ø§Ù„ØªÙ‚Ø¯ÙŠÙ…", "Submitted at"],
+        ],
+    },
+
+    experts: {
+        title: ["Ø§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„Ø®Ø¨Ø±Ø§Ø¡", "Expert Approvals"],
+        description: [
+            "Ù…Ø±Ø§Ø¬Ø¹Ø© ÙˆØ§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„Ø®Ø¨Ø±Ø§Ø¡ Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠÙŠÙ† Ø§Ù„Ù…Ø¤Ù‡Ù„ÙŠÙ†.",
+            "Review and approve qualified agricultural experts.",
+        ],
+        permission: "verifications",
+        list: service.experts,
+        search: false,
+        statuses: [],
+        columns: [
+            ["name", "Ø§Ù„Ø§Ø³Ù…", "Name"],
+            ["professional_title", "Ø§Ù„Ù…Ø³Ù…Ù‰ Ø§Ù„Ù…Ù‡Ù†ÙŠ", "Professional title"],
+            ["years_of_experience", "Ø³Ù†ÙˆØ§Øª Ø§Ù„Ø®Ø¨Ø±Ø©", "Experience"],
+            ["verification_status", "Ø§Ù„ØªØ­Ù‚Ù‚", "Verification"],
+            ["status", "Ø§Ù„Ø­Ø§Ù„Ø©", "Status"],
+        ],
+    },
+};
+
+const translations = {
+    active: "Ù†Ø´Ø·",
+    pending: "Ù‚ÙŠØ¯ Ø§Ù„Ø§Ù†ØªØ¸Ø§Ø±",
+    inactive: "ØºÙŠØ± Ù†Ø´Ø·",
+    suspended: "Ù…ÙˆÙ‚ÙˆÙ",
+    verified: "Ù…ÙˆØ«Ù‚",
+    unverified: "ØºÙŠØ± Ù…ÙˆØ«Ù‚",
+    submitted: "Ù…Ù‚Ø¯Ù…",
+    under_review: "Ù‚ÙŠØ¯ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©",
+    changes_requested: "Ù…Ø·Ù„ÙˆØ¨ ØªØ¹Ø¯ÙŠÙ„Ø§Øª",
+    approved: "Ù…Ø¹ØªÙ…Ø¯",
+    rejected: "Ù…Ø±ÙÙˆØ¶",
+    cancelled: "Ù…Ù„ØºÙ‰",
+    expired: "Ù…Ù†ØªÙ‡ÙŠ Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ©",
+    individual: "ÙØ±Ø¯",
+    organization: "Ù…Ø¤Ø³Ø³Ø©",
+    company: "Ø´Ø±ÙƒØ©",
+    user: "Ù…Ø³ØªØ®Ø¯Ù…",
+    partner: "Ø´Ø±ÙŠÙƒ",
+    partner_activity: "Ù†Ø´Ø§Ø· Ø´Ø±ÙŠÙƒ",
+    identity: "Ø§Ù„Ù‡ÙˆÙŠØ© Ø§Ù„Ø´Ø®ØµÙŠØ©",
+    organization_registration: "ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©",
+    partner_verification: "ØªÙˆØ«ÙŠÙ‚ Ø§Ù„Ø´Ø±ÙŠÙƒ",
+    supplier_license: "Ø±Ø®ØµØ© Ø§Ù„Ù…ÙˆØ±Ø¯",
+    nursery_license: "Ø±Ø®ØµØ© Ø§Ù„Ù…Ø´ØªÙ„",
+    service_provider_license: "Ø±Ø®ØµØ© Ù…Ù‚Ø¯Ù… Ø§Ù„Ø®Ø¯Ù…Ø©",
+    marketplace_seller_verification: "ØªÙˆØ«ÙŠÙ‚ Ø§Ù„Ø¨Ø§Ø¦Ø¹",
+    agricultural_expert_verification: "ØªÙˆØ«ÙŠÙ‚ Ø§Ù„Ø®Ø¨ÙŠØ± Ø§Ù„Ø²Ø±Ø§Ø¹ÙŠ",
+    professional_qualification: "Ø§Ù„Ù…Ø¤Ù‡Ù„ Ø§Ù„Ù…Ù‡Ù†ÙŠ",
+    clean: "Ø¢Ù…Ù†",
+    owner: "Ù…Ø§Ù„Ùƒ",
+    manager: "Ù…Ø¯ÙŠØ±",
+    member: "Ø¹Ø¶Ùˆ",
+};
+
+const labels = {
+    public_id: ["Ø§Ù„Ù…Ø¹Ø±Ù Ø§Ù„Ø¹Ø§Ù…", "Public ID"],
+    legal_name: ["Ø§Ù„Ø§Ø³Ù… Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠ", "Legal name"],
+    commercial_name: ["Ø§Ù„Ø§Ø³Ù… Ø§Ù„ØªØ¬Ø§Ø±ÙŠ", "Commercial name"],
+    registration_number: ["Ø±Ù‚Ù… Ø§Ù„ØªØ³Ø¬ÙŠÙ„", "Registration number"],
+    tax_number: ["Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø¶Ø±ÙŠØ¨ÙŠ", "Tax number"],
+    legal_structure: ["Ø§Ù„Ù‡ÙŠÙƒÙ„ Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠ", "Legal structure"],
+    country_id: ["Ø§Ù„Ø¯ÙˆÙ„Ø© (Ø§Ù„Ù…Ø¹Ø±Ù)", "Country ID"],
+    business_email: ["Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ", "Business email"],
+    business_phone: ["Ø§Ù„Ù‡Ø§ØªÙ", "Business phone"],
+    organization_kind: ["Ù†ÙˆØ¹ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©", "Organization kind"],
+    status: ["Ø§Ù„Ø­Ø§Ù„Ø©", "Status"],
+    verification_status: ["Ø­Ø§Ù„Ø© Ø§Ù„ØªØ­Ù‚Ù‚", "Verification status"],
+    created_at: ["ØªØ§Ø±ÙŠØ® Ø§Ù„Ø¥Ù†Ø´Ø§Ø¡", "Created at"],
+    updated_at: ["Ø¢Ø®Ø± ØªØ­Ø¯ÙŠØ«", "Updated at"],
+    partner_number: ["Ø±Ù‚Ù… Ø§Ù„Ø´Ø±ÙŠÙƒ", "Partner number"],
+    partner_type: ["Ù†ÙˆØ¹ Ø§Ù„Ø´Ø±ÙŠÙƒ", "Partner type"],
+    individual_name: ["Ø§Ø³Ù… Ø§Ù„Ø´Ø±ÙŠÙƒ", "Individual name"],
+    individual_email: ["Ø§Ù„Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¥Ù„ÙƒØªØ±ÙˆÙ†ÙŠ", "Email"],
+    organization_name: ["Ø§Ø³Ù… Ø§Ù„Ù…Ø¤Ø³Ø³Ø©", "Organization name"],
+    organization_public_id: ["Ù…Ø¹Ø±Ù Ø§Ù„Ù…Ø¤Ø³Ø³Ø©", "Organization ID"],
+    verified_at: ["ØªØ§Ø±ÙŠØ® Ø§Ù„ØªÙˆØ«ÙŠÙ‚", "Verified at"],
+    request_number: ["Ø±Ù‚Ù… Ø§Ù„Ø·Ù„Ø¨", "Request number"],
+    verification_type: ["Ù†ÙˆØ¹ Ø§Ù„ØªØ­Ù‚Ù‚", "Verification type"],
+    target_type: ["Ù†ÙˆØ¹ Ø§Ù„Ø­Ø³Ø§Ø¨", "Target type"],
+    applicant_notes: ["Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ù…Ù‚Ø¯Ù… Ø§Ù„Ø·Ù„Ø¨", "Applicant notes"],
+    submitted_at: ["ØªØ§Ø±ÙŠØ® Ø§Ù„ØªÙ‚Ø¯ÙŠÙ…", "Submitted at"],
+    resolved_at: ["ØªØ§Ø±ÙŠØ® Ø§Ù„Ù‚Ø±Ø§Ø±", "Resolved at"],
+    expires_at: ["ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ù†ØªÙ‡Ø§Ø¡", "Expires at"],
+};
+
+function normalizePage(data) {
+    return {
+        items: data?.items || data?.data || [],
+        currentPage:
+            data?.meta?.current_page ||
+            data?.current_page ||
+            1,
+        lastPage:
+            data?.meta?.last_page ||
+            data?.last_page ||
+            1,
+        total:
+            data?.meta?.total ??
+            data?.total ??
+            0,
+    };
+}
+
+function errorMessage(error) {
+    const data = error?.response?.data;
+
+    const errors = Object.values(data?.errors || {})
+        .flat()
+        .filter(Boolean);
+
+    return (
+        errors.join(" â€” ") ||
+        data?.message ||
+        error?.message ||
+        "Request failed."
+    );
+}
+
+export default function AdminBusinessPanel({ module }) {
+    const config = configurations[module];
+    const [urlParams] = useSearchParams();
+
+    const targetType = module === "verifications"
+        ? urlParams.get("target_type") : null;
+
+    const targetPublicId = module === "verifications"
+        ? urlParams.get("target_public_id") : null;
+
+    const verificationLink = (type, id) =>
+        `/admin/verifications?${new URLSearchParams({
+            target_type: type,
+            target_public_id: id
+        }).toString()}`;
+
+    const { i18n } = useTranslation();
+    const ar = i18n.language.startsWith("ar");
+
+    const t = (arabic, english) => ar ? arabic : english;
+
+    const user = useAuthStore((state) => state.user);
+
+    const queryClient = useQueryClient();
+
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [appliedSearch, setAppliedSearch] = useState("");
+    const [status, setStatus] = useState("");
+    const [selected, setSelected] = useState(null);
+    const [notes, setNotes] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [feedback, setFeedback] = useState(null);
+    const [pendingAction, setPendingAction] = useState(null);
+    const [memberPage, setMemberPage] = useState(1);
+
+    const roles = (user?.roles || []).map(
+        (role) => typeof role === "string" ? role : role.name
+    );
+
+    const permissions = (user?.permissions || []).map(
+        (permission) =>
+            typeof permission === "string"
+                ? permission
+                : permission.name
+    );
+
+    const superAdmin = roles.includes("super_admin");
+
+    const canView =
+        superAdmin ||
+        permissions.includes(`${config.permission}.view`);
+
+    const canApprove =
+        superAdmin ||
+        permissions.includes(`${config.permission}.approve`);
+
+    const listQuery = useQuery({
+        queryKey: [
+            "admin",
+            module,
+            page,
+            appliedSearch,
+            status,
+            targetType,
+            targetPublicId,
+        ],
+        queryFn: () =>
+            config.list({
+                page,
+                ...(config.search && appliedSearch
+                    ? { search: appliedSearch }
+                    : {}),
+                ...(status ? { status } : {}),
+                ...(targetType && targetPublicId
+                    ? {
+                        target_type: targetType,
+                        target_public_id: targetPublicId
+                    }
+                    : {}),
+            }),
+        enabled: canView,
+    });
+
+    const detailQuery = useQuery({
+        queryKey: [
+            "admin",
+            module,
+            "detail",
+            selected,
+            memberPage,
+        ],
+        queryFn: () =>
+            config.detail(selected, { page: memberPage }),
+        enabled:
+            canView &&
+            Boolean(selected) &&
+            Boolean(config.detail),
+    });
+
+    const result = normalizePage(listQuery.data);
+
+    const detail = detailQuery.data;
+
+    const verification = detail?.request;
+
+    const documents = detail?.documents || [];
+
+    const assignedToMe =
+        verification?.assigned_to_me === true;
+
+    const documentsReady =
+        documents.length > 0 &&
+        documents.every(
+            (document) =>
+                document.scan_status === "clean" &&
+                document.status !== "rejected"
+        );
+
+    function display(value) {
+        if (value === null || value === undefined || value === "") {
+            return "â€”";
+        }
+
+        if (typeof value === "boolean") {
+            return value ? t("Ù†Ø¹Ù…", "Yes") : t("Ù„Ø§", "No");
+        }
+
+        if (typeof value === "object") {
+            return JSON.stringify(value);
+        }
+
+        return ar
+            ? translations[value] || String(value)
+            : String(value).replaceAll("_", " ");
+    }
+
+    function cellValue(row, key) {
+        if (module === "partners" && key === "name") {
+            return (
+                row.commercial_name ||
+                row.organization_name ||
+                row.individual_name
+            );
+        }
+
+        if (key === "professional_title") {
+            return ar
+                ? row.professional_title_ar || row.professional_title_en
+                : row.professional_title_en || row.professional_title_ar;
+        }
+
+        return row[key];
+    }
+
+    function statusBadge(value) {
+        return (
+            <span className={`business-status status-${value || "unknown"}`}>
+                {display(value)}
+            </span>
+        );
+    }
+
+    function openDetails(publicId) {
+        setSelected(publicId);
+        setMemberPage(1);
+        setNotes("");
+        setFeedback(null);
+    }
+
+    function closeDetails() {
+        if (busy) return;
+
+        setSelected(null);
+        setNotes("");
+        setFeedback(null);
+    }
+
+    async function refresh() {
+        await Promise.all([
+            queryClient.invalidateQueries({
+                queryKey: ["admin", module],
+            }),
+            queryClient.invalidateQueries({
+                queryKey: ["admin", "dashboard"],
+            }),
+        ]);
+    }
+
+    async function execute(action, confirmation) {
+        if (!canApprove || busy) return;
+
+        if (confirmation) {
+            setPendingAction({ action, message: confirmation });
+            return;
+        }
+
+        setBusy(true);
+        setFeedback(null);
+
+        try {
+            await action();
+            await refresh();
+
+            setFeedback({
+                type: "success",
+                message: t(
+                    "ØªÙ… ØªÙ†ÙÙŠØ° Ø§Ù„Ø¹Ù…Ù„ÙŠØ© Ø¨Ù†Ø¬Ø§Ø­.",
+                    "Operation completed successfully."
+                ),
+            });
+        } catch (error) {
+            setFeedback({
+                type: "error",
+                message: errorMessage(error),
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    async function decide(decision) {
+        if (!assignedToMe) return;
+
+        if (decision !== "approved" && !notes.trim()) {
+            setFeedback({
+                type: "error",
+                message: t(
+                    "ÙŠØ¬Ø¨ ÙƒØªØ§Ø¨Ø© Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ù‚Ø±Ø§Ø±.",
+                    "Decision notes are required."
+                ),
+            });
+
+            return;
+        }
+
+        await execute(
+            () =>
+                service.decideVerification(selected, {
+                    decision,
+                    notes: notes.trim() || null,
+                }),
+            t(
+                "Ù‡Ù„ Ø£Ù†Øª Ù…ØªØ£ÙƒØ¯ Ù…Ù† ØªØ³Ø¬ÙŠÙ„ Ù‡Ø°Ø§ Ø§Ù„Ù‚Ø±Ø§Ø±ØŸ",
+                "Are you sure you want to record this decision?"
+            )
+        );
+    }
+
+    async function downloadDocument(document) {
+        if (!canApprove || !assignedToMe || busy) return;
+
+        setBusy(true);
+        setFeedback(null);
+
+        try {
+            const blob = await service.downloadVerificationDocument(
+                selected,
+                document.public_id
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = window.document.createElement("a");
+
+            link.href = url;
+            link.download = document.original_name || "document";
+
+            window.document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+            setFeedback({
+                type: "error",
+                message: errorMessage(error),
+            });
+        } finally {
+            setBusy(false);
+        }
+    }
+
+    function renderDetails(record) {
+        if (!record) return null;
+
+        return (
+            <div className="business-details-grid">
+                {Object.entries(record)
+                    .filter(([key]) => labels[key])
+                    .map(([key, value]) => (
+                        <div className="business-detail-field" key={key}>
+                            <span>{t(...labels[key])}</span>
+
+                            <strong>
+                                {key.includes("status")
+                                    ? statusBadge(value)
+                                    : display(value)}
+                            </strong>
+                        </div>
+                    ))}
+            </div>
+        );
+    }
+
+    if (!canView) {
+        return (
+            <div className="business-panel">
+                <div className="business-alert error">
+                    {t(
+                        "Ù„Ø§ ØªÙ…ØªÙ„Ùƒ ØµÙ„Ø§Ø­ÙŠØ© Ø§Ù„ÙˆØµÙˆÙ„ Ù„Ù‡Ø°Ù‡ Ø§Ù„ØµÙØ­Ø©.",
+                        "You do not have permission to access this page."
+                    )}
+                </div>
+            </div>
+        );
+    }
+
+    const feedbackToast = (
+        <ActionToast
+            message={feedback?.message}
+            type={feedback?.type}
+            ar={ar}
+            insideDialog={Boolean(selected)}
+            onClose={() => setFeedback(null)}
+        />
+    );
+
+    return (
+        <div className="admin-management admin-business">
+            {!selected && feedbackToast}
+
+            {pendingAction && (
+                <ConfirmDialog
+                    title={t("ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø¹Ù…Ù„ÙŠØ©", "Confirm action")}
+                    ar={ar}
+                    busy={busy}
+                    onCancel={() => setPendingAction(null)}
+                >
+                    <p>{pendingAction.message}</p>
+
+                    <div className="business-actions">
+                        <button
+                            type="button"
+                            className="business-button"
+                            disabled={busy}
+                            onClick={() => {
+                                const action = pendingAction.action;
+                                setPendingAction(null);
+                                execute(action);
+                            }}
+                        >
+                            {t("ØªØ£ÙƒÙŠØ¯ Ø§Ù„Ø¹Ù…Ù„ÙŠØ©", "Confirm action")}
+                        </button>
+
+                        <button
+                            type="button"
+                            className="business-button secondary"
+                            onClick={() => setPendingAction(null)}
+                        >
+                            {t("Ø±Ø¬ÙˆØ¹", "Back")}
+                        </button>
+                    </div>
+                </ConfirmDialog>
+            )}
+            <header className="business-header">
+                <div>
+                    <h1>{t(...config.title)}</h1>
+                    <p>{t(...config.description)}</p>
+                </div>
+
+                <button
+                    type="button"
+                    className="business-button secondary"
+                    disabled={listQuery.isFetching || busy}
+                    onClick={refresh}
+                >
+                    <RefreshCw size={17} />
+                    {t("ØªØ­Ø¯ÙŠØ«", "Refresh")}
+                </button>
+            </header>
+
+            
+
+            <section className="business-panel">
+                <form
+                    className="business-filters"
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        setPage(1);
+                        setAppliedSearch(search.trim());
+                    }}
+                >
+                    {config.search && (
+                        <>
+                            <input
+                                value={search}
+                                maxLength={150}
+                                placeholder={t("Ø¨Ø­Ø«...", "Search...")}
+                                onChange={(event) =>
+                                    setSearch(event.target.value)
+                                }
+                            />
+
+                            <button
+                                type="submit"
+                                className="business-button"
+                            >
+                                <Search size={16} />
+                                {t("Ø¨Ø­Ø«", "Search")}
+                            </button>
+                        </>
+                    )}
+
+                    {config.statuses.length > 0 && (
+                        <select
+                            value={status}
+                            onChange={(event) => {
+                                setPage(1);
+                                setStatus(event.target.value);
+                            }}
+                        >
+                            <option value="">
+                                {t("Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø­Ø§Ù„Ø§Øª", "All statuses")}
+                            </option>
+
+                            {config.statuses.map((value) => (
+                                <option key={value} value={value}>
+                                    {display(value)}
+                                </option>
+                            ))}
+                        </select>
+                    )}
+                </form>
+
+                <div className="business-total">
+                    {t("Ø¥Ø¬Ù…Ø§Ù„ÙŠ Ø§Ù„Ù†ØªØ§Ø¦Ø¬", "Total results")}: {result.total}
+                </div>
+
+                {listQuery.isPending ? (
+                    <div className="business-empty">
+                        {t("Ø¬Ø§Ø±ÙŠ Ø§Ù„ØªØ­Ù…ÙŠÙ„...", "Loading...")}
+                    </div>
+                ) : listQuery.isError ? (
+                    <div className="business-alert error">
+                        {errorMessage(listQuery.error)}
+                    </div>
+                ) : result.items.length === 0 ? (
+                    <div className="business-empty">
+                        {t("Ù„Ø§ ØªÙˆØ¬Ø¯ Ù†ØªØ§Ø¦Ø¬.", "No records found.")}
+                    </div>
+                ) : (
+                    <div className="business-table-wrapper">
+                        <table className="business-table">
+                            <thead>
+                                <tr>
+                                    {config.columns.map(([key, arabic, english]) => (
+                                        <th key={key}>{t(arabic, english)}</th>
+                                    ))}
+
+                                    <th>{t("Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª", "Actions")}</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {result.items.map((row) => (
+                                    <tr key={row.public_id}>
+                                        {config.columns.map(([key]) => (
+                                            <td key={key}>
+                                                {key.includes("status")
+                                                    ? statusBadge(row[key])
+                                                    : display(cellValue(row, key))}
+                                            </td>
+                                        ))}
+
+                                        <td>
+                                            {module === "experts" ? (
+                                                canApprove && (
+                                                    <button
+                                                        type="button"
+                                                        className="business-button"
+                                                        disabled={busy}
+                                                        onClick={() =>
+                                                            execute(
+                                                                () => service.approveExpert(row.public_id),
+                                                                t(
+                                                                    "Ù‡Ù„ ØªØ±ÙŠØ¯ Ø§Ø¹ØªÙ…Ø§Ø¯ Ù‡Ø°Ø§ Ø§Ù„Ø®Ø¨ÙŠØ±ØŸ",
+                                                                    "Approve this expert?"
+                                                                )
+                                                            )
+                                                        }
+                                                    >
+                                                        {t("Ø§Ø¹ØªÙ…Ø§Ø¯", "Approve")}
+                                                    </button>
+                                                )
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    className="business-button secondary"
+                                                    disabled={busy}
+                                                    onClick={() => openDetails(row.public_id)}
+                                                >
+                                                    {t("Ø§Ù„ØªÙØ§ØµÙŠÙ„", "Details")}
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
+
+                <div className="business-pagination">
+                    <button
+                        type="button"
+                        className="business-button secondary"
+                        disabled={page <= 1 || listQuery.isFetching}
+                        onClick={() => setPage((value) => value - 1)}
+                    >
+                        {t("Ø§Ù„Ø³Ø§Ø¨Ù‚", "Previous")}
+                    </button>
+
+                    <span>{result.currentPage} / {result.lastPage}</span>
+
+                    <button
+                        type="button"
+                        className="business-button secondary"
+                        disabled={page >= result.lastPage || listQuery.isFetching}
+                        onClick={() => setPage((value) => value + 1)}
+                    >
+                        {t("Ø§Ù„ØªØ§Ù„ÙŠ", "Next")}
+                    </button>
+                </div>
+            </section>
+
+            {selected && (
+                <AdminDetailsModal
+                    title={t("Ø§Ù„ØªÙØ§ØµÙŠÙ„", "Details")}
+                    onClose={closeDetails}
+                    busy={busy}
+                    dir={ar ? "rtl" : "ltr"}
+                >
+                {feedbackToast}
+                <section className="business-panel business-detail-panel">
+                    <div className="business-section-heading">
+                        <h2>{t("Ø§Ù„ØªÙØ§ØµÙŠÙ„", "Details")}</h2>
+
+                        <button
+                            type="button"
+                            className="business-icon-button"
+                            aria-label={t("Ø¥ØºÙ„Ø§Ù‚", "Close")}
+                            disabled={busy}
+                            onClick={closeDetails}
+                        >
+                            <X size={22} />
+                        </button>
+                    </div>
+
+                    
+
+                    {detailQuery.isPending ? (
+                        <div className="business-empty">
+                            {t("Ø¬Ø§Ø±ÙŠ ØªØ­Ù…ÙŠÙ„ Ø§Ù„ØªÙØ§ØµÙŠÙ„...", "Loading details...")}
+                        </div>
+                    ) : detailQuery.isError ? (
+                        <div className="business-alert error">
+                            {errorMessage(detailQuery.error)}
+                        </div>
+                    ) : (
+                        <>
+                            {module === "organizations" && (
+                                <>
+                                    {renderDetails(detail?.organization)}
+
+                                    {detail?.organization?.verification_status !== "verified" && (
+                                        <div className="kh-verification-notice">
+                                            <strong>
+                                                {t("Ø§Ù„Ù…Ø¤Ø³Ø³Ø© ØºÙŠØ± Ù…ÙˆØ«Ù‚Ø©", "Organization not verified")}
+                                            </strong>
+
+                                            {t(
+                                                "ÙŠØ¬Ø¨ Ø§Ø¹ØªÙ…Ø§Ø¯ Ø·Ù„Ø¨ ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø© Ù‚Ø¨Ù„ ØªÙØ¹ÙŠÙ„Ù‡Ø§.",
+                                                "Approve the organization registration request before activation."
+                                            )}
+
+                                            {canApprove && (
+                                                <div className="kh-activation-actions">
+                                                    <button
+                                                        type="button"
+                                                        className="business-button"
+                                                        disabled
+                                                    >
+                                                        {t("ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©", "Activate organization")}
+                                                    </button>
+                                                </div>
+                                            )}
+
+                                            <Link to={verificationLink("organization", selected)}>
+                                                {t("Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ­Ù‚Ù‚", "Verification requests")}
+                                            </Link>
+                                        </div>
+                                    )}
+
+                                    {canApprove &&
+                                        detail?.organization?.status === "pending" &&
+                                        detail?.organization?.verification_status === "verified" && (
+                                            <button
+                                                type="button"
+                                                className="business-button"
+                                                disabled={busy}
+                                                onClick={() =>
+                                                    execute(
+                                                        () => service.activateOrganization(selected),
+                                                        t(
+                                                            "Ù‡Ù„ ØªØ±ÙŠØ¯ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©ØŸ",
+                                                            "Activate this organization?"
+                                                        )
+                                                    )
+                                                }
+                                            >
+                                                {t("ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù…Ø¤Ø³Ø³Ø©", "Activate organization")}
+                                            </button>
+                                        )}
+
+                                    <h3>{t("Ø§Ù„Ø£Ø¹Ø¶Ø§Ø¡", "Members")}</h3>
+
+                                    {(detail?.members?.data || []).map((member) => (
+                                        <div className="business-item" key={member.public_id}>
+                                            <div>
+                                                <strong>{member.name}</strong>
+                                                <p>{member.email}</p>
+                                            </div>
+
+                                            {statusBadge(member.membership_role)}
+                                        </div>
+                                    ))}
+
+                                    <div className="business-pagination">
+                                        <button
+                                            type="button"
+                                            className="business-button secondary"
+                                            disabled={memberPage <= 1 || busy}
+                                            onClick={() => setMemberPage((value) => value - 1)}
+                                        >
+                                            {t("Ø§Ù„Ø³Ø§Ø¨Ù‚", "Previous")}
+                                        </button>
+
+                                        <span>
+                                            {memberPage} / {detail?.members?.last_page || 1}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            className="business-button secondary"
+                                            disabled={
+                                                busy ||
+                                                memberPage >= (detail?.members?.last_page || 1)
+                                            }
+                                            onClick={() => setMemberPage((value) => value + 1)}
+                                        >
+                                            {t("Ø§Ù„ØªØ§Ù„ÙŠ", "Next")}
+                                        </button>
+                                    </div>
+                                </>
+                            )}
+
+                            {module === "partners" && (
+                                <>
+                                    {renderDetails(detail?.partner)}
+
+{detail?.partner?.organization_public_id && (
+    <div className="kh-verification-notice">
+        <strong>
+            {t(
+                "\u0627\u0644\u0645\u0624\u0633\u0633\u0629 \u0627\u0644\u0645\u0631\u062a\u0628\u0637\u0629",
+                "Linked organization"
+            )}
+        </strong>
+        <p>{detail.partner.organization_name}</p>
+        <Link to={verificationLink(
+            "organization",
+            detail.partner.organization_public_id
+        )}>
+            {t(
+                "\u0637\u0644\u0628\u0627\u062a \u062a\u0648\u062b\u064a\u0642 \u0627\u0644\u0645\u0624\u0633\u0633\u0629",
+                "Organization verification requests"
+            )}
+        </Link>
+        <div>
+            <Link to="/admin/organizations">
+                {t(
+                    "\u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0624\u0633\u0633\u0627\u062a",
+                    "Manage organizations"
+                )}
+            </Link>
+        </div>
+    </div>
+)}
+
+<Link to={verificationLink("partner", selected)}>
+    {t(
+        "\u0637\u0644\u0628\u0627\u062a \u062a\u0648\u062b\u064a\u0642 \u0647\u0630\u0627 \u0627\u0644\u0634\u0631\u064a\u0643",
+        "This partner's verification requests"
+    )}
+</Link>
+
+                                    {detail?.partner?.verification_status !== "verified" && (
+                                        <div className="kh-verification-notice">
+                                            <strong>
+                                                {t("Ø§Ù„Ø´Ø±ÙŠÙƒ ØºÙŠØ± Ù…ÙˆØ«Ù‚", "Partner not verified")}
+                                            </strong>
+
+                                            {t(
+                                                "ÙŠØ¬Ø¨ Ø§Ø¹ØªÙ…Ø§Ø¯ Ø·Ù„Ø¨ ØªÙˆØ«ÙŠÙ‚ Ø§Ù„Ø´Ø±ÙŠÙƒ ÙˆØ§Ø³ØªÙƒÙ…Ø§Ù„ Ù…ØªØ·Ù„Ø¨Ø§Øª Ø§Ù„Ù…Ø¤Ø³Ø³Ø© Ù‚Ø¨Ù„ Ø§Ù„ØªÙØ¹ÙŠÙ„.",
+                                                "Partner verification and organization requirements must be completed before activation."
+                                            )}
+
+                                            {canApprove && (
+                                                <div className="kh-activation-actions">
+                                                    <button
+                                                        type="button"
+                                                        className="business-button"
+                                                        disabled
+                                                    >
+                                                        {t("ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø´Ø±ÙŠÙƒ", "Activate partner")}
+                                                    </button>
+                                                </div>
+                                            )}
+
+                                            <Link to={verificationLink("partner", selected)}>
+                                                {t("Ù…Ø±Ø§Ø¬Ø¹Ø© Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ­Ù‚Ù‚", "Review verification requests")}
+                                            </Link>
+                                        </div>
+                                    )}
+
+                                    {canApprove &&
+                                        detail?.partner?.status === "pending" &&
+                                        detail?.partner?.verification_status === "verified" && (
+                                            <button
+                                                type="button"
+                                                className="business-button"
+                                                disabled={busy}
+                                                onClick={() =>
+                                                    execute(
+                                                        () => service.activatePartner(selected),
+                                                        t(
+                                                            "Ù‡Ù„ ØªØ±ÙŠØ¯ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø´Ø±ÙŠÙƒØŸ",
+                                                            "Activate this partner?"
+                                                        )
+                                                    )
+                                                }
+                                            >
+                                                {t("ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø´Ø±ÙŠÙƒ", "Activate partner")}
+                                            </button>
+                                        )}
+
+                                    <h3>{t("Ø£Ù†Ø´Ø·Ø© Ø§Ù„Ø´Ø±ÙŠÙƒ", "Partner activities")}</h3>
+
+                                    {(detail?.activities || []).map((activity) => (
+                                        <div className="business-activity" key={activity.public_id}>
+                                            <h4>
+                                                {ar ? activity.name_ar : activity.name_en}
+                                            </h4>
+
+                                            <div className="business-tags">
+                                                {statusBadge(activity.status)}
+                                                {statusBadge(activity.verification_status)}
+                                                {statusBadge(activity.approval_status)}
+                                            </div>
+
+                                            <p>
+                                                {t("Ø§Ù†ØªÙ‡Ø§Ø¡ Ø§Ù„Ø±Ø®ØµØ©", "License expiry")}:{" "}
+                                                {display(activity.license_expires_at)}
+                                            </p>
+
+                                            {canApprove &&
+                                                activity.approval_status === "pending" &&
+                                                (
+                                                    detail?.partner?.status !== "active" ||
+                                                    activity.verification_status !== "verified" ||
+                                                    Boolean(activity.suspended_at)
+                                                ) && (
+                                                    <div className="kh-verification-notice">
+                                                        <strong>
+                                                            {t("Ù…ØªØ·Ù„Ø¨Ø§Øª ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù†Ø´Ø§Ø·", "Activity activation requirements")}
+                                                        </strong>
+
+                                                        {detail?.partner?.status !== "active" && (
+                                                            <p>{t("ÙŠØ¬Ø¨ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ø´Ø±ÙŠÙƒ Ø£ÙˆÙ„Ø§.", "Activate the partner first.")}</p>
+                                                        )}
+
+                                                        {activity.verification_status !== "verified" && (
+                                                            <p>{t("ÙŠØ¬Ø¨ ØªÙˆØ«ÙŠÙ‚ Ø§Ù„Ù†Ø´Ø§Ø· ÙˆØ§Ù„Ø±Ø®ØµØ© Ø§Ù„Ù…Ø·Ù„ÙˆØ¨Ø©.", "Verify the activity and required license.")}</p>
+                                                        )}
+
+                                                        {activity.suspended_at && (
+                                                            <p>{t("Ø§Ù„Ù†Ø´Ø§Ø· Ù…ÙˆÙ‚ÙˆÙ.", "Activity is suspended.")}</p>
+                                                        )}
+
+                                                        <button
+                                                            type="button"
+                                                            className="business-button"
+                                                            disabled
+                                                        >
+                                                            {t("Ø§Ø¹ØªÙ…Ø§Ø¯ ÙˆØªÙØ¹ÙŠÙ„ Ø§Ù„Ù†Ø´Ø§Ø·", "Approve and activate")}
+                                                        </button>
+
+                                                        <div>
+                                                            <Link to={verificationLink("partner_activity", activity.public_id)}>
+                                                                {t("Ø·Ù„Ø¨Ø§Øª Ø§Ù„ØªØ­Ù‚Ù‚", "Verification requests")}
+                                                            </Link>
+                                                        </div>
+                                                    </div>
+                                                )}
+
+                                            {activity.suspension_reason && (
+                                                <p>{activity.suspension_reason}</p>
+                                            )}
+
+                                            {canApprove &&
+                                                detail?.partner?.status === "active" &&
+                                                activity.verification_status === "verified" &&
+                                                activity.approval_status === "pending" &&
+                                                !activity.suspended_at && (
+                                                    <button
+                                                        type="button"
+                                                        className="business-button"
+                                                        disabled={busy}
+                                                        onClick={() =>
+                                                            execute(
+                                                                () => service.activateActivity(
+                                                                    selected,
+                                                                    activity.public_id
+                                                                ),
+                                                                t(
+                                                                    "Ù‡Ù„ ØªØ±ÙŠØ¯ ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù†Ø´Ø§Ø·ØŸ",
+                                                                    "Activate this activity?"
+                                                                )
+                                                            )
+                                                        }
+                                                    >
+                                                        {t("Ø§Ø¹ØªÙ…Ø§Ø¯ ÙˆØªÙØ¹ÙŠÙ„ Ø§Ù„Ù†Ø´Ø§Ø·", "Approve and activate")}
+                                                    </button>
+                                                )}
+                                        </div>
+                                    ))}
+                                </>
+                            )}
+
+                            {module === "verifications" && (
+                                <>
+                                    {renderDetails(verification)}
+
+                                    {verification && (
+                                        <div className="kh-verification-notice">
+                                            <strong>
+                                                {t("Ø­Ø§Ù„Ø© Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„Ø·Ù„Ø¨", "Review workflow")}
+                                            </strong>
+
+                                            {!canApprove ? (
+                                                <p>
+                                                    {t("Ù„Ø§ ØªÙ…ØªÙ„Ùƒ ØµÙ„Ø§Ø­ÙŠØ© Ø§ØªØ®Ø§Ø° Ø§Ù„Ù‚Ø±Ø§Ø±.", "You do not have approval permission.")}
+                                                </p>
+                                            ) : verification.status === "submitted" ? (
+                                                <p>
+                                                    {t("Ø§Ø³ØªÙ„Ù… Ø§Ù„Ø·Ù„Ø¨ Ù„Ù„Ù…Ø±Ø§Ø¬Ø¹Ø© Ø­ØªÙ‰ ØªØ¸Ù‡Ø± Ø¥Ø¬Ø±Ø§Ø¡Ø§Øª Ø§Ù„Ø§Ø¹ØªÙ…Ø§Ø¯ ÙˆØ§Ù„Ø±ÙØ¶.", "Claim the request to access approval and rejection actions.")}
+                                                </p>
+                                            ) : verification.status === "under_review" && !assignedToMe ? (
+                                                <p>
+                                                    {t("Ø§Ù„Ø·Ù„Ø¨ Ù…Ø³Ù†Ø¯ Ø¥Ù„Ù‰ Ù…Ø±Ø§Ø¬Ø¹ Ø¢Ø®Ø±.", "The request is assigned to another reviewer.")}
+                                                </p>
+                                            ) : verification.status === "under_review" ? (
+                                                <p>
+                                                    {t("Ø±Ø§Ø¬Ø¹ Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª Ø«Ù… Ø³Ø¬Ù„ Ø§Ù„Ù‚Ø±Ø§Ø±.", "Review the documents and record your decision.")}
+                                                </p>
+                                            ) : (
+                                                <p>
+                                                    {t("Ø­Ø§Ù„Ø© Ø§Ù„Ø·Ù„Ø¨ Ø§Ù„Ø­Ø§Ù„ÙŠØ©", "Current request status")}: {display(verification.status)}
+                                                </p>
+                                            )}
+                                        </div>
+                                    )}
+
+                                    {canApprove && verification?.status === "submitted" && (
+                                        <button
+                                            type="button"
+                                            className="business-button"
+                                            disabled={busy}
+                                            onClick={() =>
+                                                execute(
+                                                    () => service.claimVerification(selected),
+                                                    t(
+                                                        "Ù‡Ù„ ØªØ±ÙŠØ¯ Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ø·Ù„Ø¨ Ù„Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©ØŸ",
+                                                        "Claim this request for review?"
+                                                    )
+                                                )
+                                            }
+                                        >
+                                            {t("Ø§Ø³ØªÙ„Ø§Ù… Ù„Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©", "Claim request")}
+                                        </button>
+                                    )}
+
+                                    <h3>{t("Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª", "Documents")}</h3>
+
+                                    {documents.length === 0 && (
+                                        <p>{t("Ù„Ø§ ØªÙˆØ¬Ø¯ Ù…Ø³ØªÙ†Ø¯Ø§Øª.", "No documents.")}</p>
+                                    )}
+
+                                    {documents.map((document) => (
+                                        <div className="business-item" key={document.public_id}>
+                                            <div>
+                                                <strong>{document.original_name}</strong>
+
+                                                <p>{display(document.document_type)}</p>
+
+                                                <p>
+                                                    {t("Ø¬Ù‡Ø© Ø§Ù„Ø¥ØµØ¯Ø§Ø±", "Issuer")}:{" "}
+                                                    {display(document.issuing_authority)}
+                                                </p>
+
+                                                <p>
+                                                    {t("ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ù†ØªÙ‡Ø§Ø¡", "Expiry")}:{" "}
+                                                    {display(document.expires_at)}
+                                                </p>
+
+                                                <div className="business-tags">
+                                                    {statusBadge(document.status)}
+                                                    {statusBadge(document.scan_status)}
+                                                </div>
+                                            </div>
+
+                                            {canApprove &&
+                                                assignedToMe &&
+                                                document.scan_status === "clean" && (
+                                                    <button
+                                                        type="button"
+                                                        className="business-button secondary"
+                                                        disabled={busy}
+                                                        onClick={() => downloadDocument(document)}
+                                                    >
+                                                        {t("ØªØ­Ù…ÙŠÙ„", "Download")}
+                                                    </button>
+                                                )}
+                                        </div>
+                                    ))}
+
+                                    {canApprove &&
+                                        assignedToMe &&
+                                        verification?.status === "under_review" && (
+                                            <div className="business-decision">
+                                                <h3>{t("Ù‚Ø±Ø§Ø± Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©", "Review decision")}</h3>
+
+                                                <textarea
+                                                    rows={5}
+                                                    maxLength={5000}
+                                                    value={notes}
+                                                    disabled={busy}
+                                                    placeholder={t(
+                                                        "Ø§ÙƒØªØ¨ Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø©...",
+                                                        "Enter review notes..."
+                                                    )}
+                                                    onChange={(event) => setNotes(event.target.value)}
+                                                />
+
+                                                {!documentsReady && (
+                                                    <div className="business-alert error">
+                                                        {t(
+                                                            "Ø§Ù„Ù…Ø³ØªÙ†Ø¯Ø§Øª ØºÙŠØ± Ø¬Ø§Ù‡Ø²Ø© Ù„Ù„Ø§Ø¹ØªÙ…Ø§Ø¯ Ø§Ù„Ø£Ù…Ù†ÙŠ.",
+                                                            "Documents have not passed the required checks."
+                                                        )}
+                                                    </div>
+                                                )}
+
+                                                <div className="business-actions">
+                                                    <button
+                                                        type="button"
+                                                        className="business-button"
+                                                        disabled={busy || !documentsReady}
+                                                        onClick={() => decide("approved")}
+                                                    >
+                                                        {t("Ø§Ø¹ØªÙ…Ø§Ø¯", "Approve")}
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className="business-button secondary"
+                                                        disabled={busy}
+                                                        onClick={() => decide("changes_requested")}
+                                                    >
+                                                        {t("Ø·Ù„Ø¨ ØªØ¹Ø¯ÙŠÙ„Ø§Øª", "Request changes")}
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className="business-button danger"
+                                                        disabled={busy}
+                                                        onClick={() => decide("rejected")}
+                                                    >
+                                                        {t("Ø±ÙØ¶", "Reject")}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        )}
+
+                                    {canApprove &&
+                                        verification?.status === "under_review" &&
+                                        (assignedToMe || superAdmin) && (
+                                            <button
+                                                type="button"
+                                                className="business-button secondary"
+                                                disabled={busy}
+                                                onClick={() =>
+                                                    execute(
+                                                        () => service.releaseVerification(selected),
+                                                        t(
+                                                            "Ù‡Ù„ ØªØ±ÙŠØ¯ ØªØ­Ø±ÙŠØ± Ø§Ù„Ø·Ù„Ø¨ Ù…Ù† Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹ØŸ",
+                                                            "Release the assigned reviewer?"
+                                                        )
+                                                    )
+                                                }
+                                            >
+                                                {t("ØªØ­Ø±ÙŠØ± Ø§Ù„Ø·Ù„Ø¨", "Release request")}
+                                            </button>
+                                        )}
+
+                                    <h3>{t("Ø³Ø¬Ù„ Ø§Ù„Ù…Ø±Ø§Ø¬Ø¹Ø§Øª", "Review history")}</h3>
+
+                                    {(detail?.reviews || []).map((review, index) => (
+                                        <div className="business-item" key={index}>
+                                            <div>
+                                                {statusBadge(review.decision)}
+                                                <p>{display(review.notes)}</p>
+                                                <small>{display(review.reviewed_at)}</small>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </>
+                            )}
+                        </>
+                    )}
+                </section>
+                </AdminDetailsModal>
+            )}
+        </div>
+    );
+}
+
+===== src/services/adminBusinessService.js =====
+import api from "./api";
+import { initializeCsrf } from "./csrfService";
+
+async function get(url, params = {}) {
+    const response = await api.get(url, { params });
+
+    return response.data.data;
+}
+
+async function paginate(url, params = {}) {
+    const response = await api.get(url, { params });
+
+    const data = response.data.data;
+
+    if (Array.isArray(data)) {
+        return {
+            items: data,
+            meta: response.data.meta,
+        };
+    }
+
+    return {
+        items: data?.data || data?.items || [],
+        meta: data?.meta || {
+            current_page: data?.current_page,
+            last_page: data?.last_page,
+            per_page: data?.per_page,
+            total: data?.total,
+        },
+    };
+}
+
+async function post(url, payload = {}) {
+    await initializeCsrf();
+
+    const response = await api.post(url, payload);
+
+    return response.data.data;
+}
+
+export const adminBusinessService = {
+
+    // Organizations
+
+    organizations(params = {}) {
+        return paginate("/admin/organizations", params);
+    },
+
+    organization(publicId, params = {}) {
+        return get(`/admin/organizations/${publicId}`, params);
+    },
+
+    activateOrganization(publicId) {
+        return post(
+            `/admin/organizations/${publicId}/activate`
+        );
+    },
+
+    // Partners
+
+    partners(params = {}) {
+        return paginate("/admin/partners", params);
+    },
+
+    partner(publicId) {
+        return get(`/admin/partners/${publicId}`);
+    },
+
+    activatePartner(publicId) {
+        return post(
+            `/admin/partners/${publicId}/activate`
+        );
+    },
+
+    activateActivity(partnerId, activityId) {
+        return post(
+            `/admin/partners/${partnerId}/activities/${activityId}/activate`
+        );
+    },
+
+    // Expert Approvals
+
+    experts(params = {}) {
+        return paginate("/admin/expert-profiles", params);
+    },
+
+    approveExpert(publicId) {
+        return post(
+            `/admin/expert-profiles/${publicId}/approve`
+        );
+    },
+
+    // Verification Administration
+
+    verifications(params = {}) {
+        return get(
+            "/admin/verification/requests",
+            params
+        );
+    },
+
+    verification(publicId) {
+        return get(
+            `/admin/verification/requests/${publicId}`
+        );
+    },
+
+    claimVerification(publicId) {
+        return post(
+            `/admin/verification/requests/${publicId}/claim`
+        );
+    },
+
+    releaseVerification(publicId) {
+        return post(
+            `/admin/verification/requests/${publicId}/release`
+        );
+    },
+
+    decideVerification(publicId, payload) {
+        return post(
+            `/admin/verification/requests/${publicId}/decision`,
+            payload
+        );
+    },
+
+    async downloadVerificationDocument(
+        publicId,
+        documentId
+    ) {
+        const response = await api.get(
+            `/admin/verification/requests/${publicId}/documents/${documentId}/download`,
+            {
+                responseType: "blob",
+            }
+        );
+
+        return response.data;
+    },
+};
+
+export default adminBusinessService;
+
+===== src/services/verificationService.js =====
+import api from "./api";
+import initializeCsrf from "./csrfService";
+
+const base = "/verification/requests";
+
+const requestPath = (publicId) =>
+    `${base}/${encodeURIComponent(publicId)}`;
+
+async function mutate(method, url, data) {
+    await initializeCsrf();
+
+    const response = await api.request({
+        method,
+        url,
+        data,
+    });
+
+    return response.data.data;
+}
+
+export const verificationService = {
+    async list(cursor = null) {
+        const response = await api.get(base, {
+            params: cursor ? { cursor } : {},
+        });
+
+        return response.data.data;
+    },
+
+    async types() {
+        const response = await api.get(
+            "/verification/types"
+        );
+
+        return response.data.data;
+    },
+
+    async show(publicId) {
+        const response = await api.get(
+            requestPath(publicId)
+        );
+
+        return response.data.data;
+    },
+
+    create(payload) {
+        return mutate("post", base, {
+            verification_type: payload.verification_type,
+
+            target_type: payload.target_type,
+
+            target_public_id: payload.target_public_id,
+
+            applicant_notes:
+                payload.applicant_notes?.trim() || null,
+        });
+    },
+
+    submit(publicId) {
+        return mutate(
+            "post",
+            `${requestPath(publicId)}/submit`
+        );
+    },
+
+    cancel(publicId) {
+        return mutate(
+            "post",
+            `${requestPath(publicId)}/cancel`
+        );
+    },
+
+    async documents(publicId) {
+        const response = await api.get(
+            `${requestPath(publicId)}/documents`
+        );
+
+        return response.data.data;
+    },
+
+    uploadDocument(publicId, payload) {
+        const form = new FormData();
+
+        const allowedFields = [
+            "file",
+            "document_type",
+            "document_number",
+            "issuing_authority",
+            "issued_at",
+            "expires_at",
+        ];
+
+        for (const field of allowedFields) {
+            const value = payload[field];
+
+            if (
+                value !== undefined &&
+                value !== null &&
+                value !== ""
+            ) {
+                form.append(field, value);
+            }
+        }
+
+        return mutate(
+            "post",
+            `${requestPath(publicId)}/documents`,
+            form
+        );
+    },
+
+    removeDocument(publicId, documentId) {
+        return mutate(
+            "delete",
+            `${requestPath(publicId)}/documents/${encodeURIComponent(documentId)}`
+        );
+    },
+
+    async downloadDocument(publicId, documentId) {
+        const response = await api.get(
+            `${requestPath(publicId)}/documents/${encodeURIComponent(documentId)}/download`,
+            {
+                responseType: "blob",
+            }
+        );
+
+        return response.data;
+    },
+};
+
+export default verificationService;
+
+===== src/routes/AppRouter.jsx =====
+import AdminCatalogManagementPage from "../pages/admin/AdminCatalogManagementPage.jsx";
+import BusinessAccountGuard from "../components/auth/BusinessAccountGuard";
+import LandingPage from "../pages/public/LandingPage";
+import { lazy, Suspense } from "react";
+import {
+    Routes,
+    Route,
+    Navigate,
+} from "react-router-dom";
+
+import SystemHealthPage from "../pages/public/SystemHealthPage";
+
+import AuthLayout from "../layouts/AuthLayout";
+import CustomerLayout from "../layouts/CustomerLayout";
+import PartnerLayout from "../layouts/PartnerLayout";
+import EmployeeLayout from "../layouts/EmployeeLayout";
+import AdminLayout from "../layouts/AdminLayout";
+
+import AccountLayout from "../components/account/AccountLayout";
+
+import GuestRoute from "../components/auth/GuestRoute";
+import ProtectedRoute from "../components/auth/ProtectedRoute";
+import LegalConsentGuard from "../components/auth/LegalConsentGuard";
+import PageLoader from "../components/common/PageLoader";
+
+import LoginPage from "../pages/auth/LoginPage";
+import RegisterPage from "../pages/auth/RegisterPage";
+import TwoFactorPage from "../pages/auth/TwoFactorPage";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import VerifyEmailPage from "../pages/auth/VerifyEmailPage";
+import WorkspaceSelectionPage from "../pages/auth/WorkspaceSelectionPage";
+import LegalConsentPage from "../pages/auth/LegalConsentPage";
+
+import AccountSettingsPage from "../pages/account/AccountSettingsPage";
+import ProfilePage from "../pages/account/ProfilePage";
+import SecurityPage from "../pages/account/SecurityPage";
+import PreferencesPage from "../pages/account/PreferencesPage";
+
+import OrganizationsPage from "../pages/organizations/OrganizationsPage";
+import AcceptInvitationPage from "../pages/organizations/AcceptInvitationPage";
+import { invitationPath } from "../utils/organizationInvitation";
+import OrganizationDetailsPage from "../pages/organizations/OrganizationDetailsPage";
+
+import PartnerRegistrationPage from "../pages/partner/PartnerRegistrationPage";
+
+import VerificationRequestsPage from "../pages/verification/VerificationRequestsPage";
+import VerificationDetailsPage from "../pages/verification/VerificationDetailsPage";
+
+import CustomerDashboard from "../pages/customer/CustomerDashboard";
+import PartnerDashboard from "../pages/partner/PartnerDashboard";
+import EmployeeDashboard from "../pages/employee/EmployeeDashboard";
+
+import ForbiddenPage from "../pages/errors/ForbiddenPage";
+import NotFoundPage from "../pages/errors/NotFoundPage";
+
+const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
+const AdminOrganizationsPage = lazy(() => import("../pages/admin/AdminOrganizationsPage"));
+const AdminPartnersPage = lazy(() => import("../pages/admin/AdminPartnersPage"));
+const AdminProductsPage = lazy(() => import("../pages/admin/AdminProductsPage"));
+const AdminVerificationsPage = lazy(() => import("../pages/admin/AdminVerificationsPage"));
+const AdminExpertsPage = lazy(() => import("../pages/admin/AdminExpertsPage"));
+const AdminUsersPage = lazy(() => import("../pages/admin/AdminUsersPage"));
+const AdminRolesPage = lazy(() => import("../pages/admin/AdminRolesPage"));
+const AdminAttendancePage = lazy(() => import("../pages/admin/AdminAttendancePage"));
+const AdminWorkforcePage = lazy(() => import("../pages/admin/AdminWorkforcePage"));
+const CatalogPage = lazy(() => import("../pages/public/CatalogPage"));
+const MarketplaceCartPage = lazy(() => import("../pages/customer/MarketplaceCartPage"));
+const SellerListingsPage = lazy(() => import("../pages/partner/SellerListingsPage"));
+const SellerFulfillmentPage = lazy(() => import("../pages/partner/SellerFulfillmentPage"));
+const SellerReturnsPage = lazy(() => import("../pages/partner/SellerReturnsPage"));
+const MarketplaceSettlementsPage = lazy(() => import("../pages/partner/MarketplaceSettlementsPage"));
+const MarketplaceJournalPage = lazy(() => import("../pages/admin/MarketplaceJournalPage"));
+const ProcurementPage = lazy(() => import("../pages/admin/ProcurementPage"));
+
+const AdminInventoryPage = lazy(() => import("../pages/admin/AdminInventoryPage"));
+
+const AdminAdvancedInventoryPage = lazy(() => import("../pages/admin/AdminAdvancedInventoryPage"));
+
+const AdminAgriculturePage = lazy(() => import('../pages/admin/AdminAgriculturePage'));
+
+const PlantEncyclopediaPage = lazy(() => import('../pages/public/PlantEncyclopediaPage'));
+
+const AgriculturalAiPage = lazy(() => import('../pages/public/AgriculturalAiPage'));
+const AdminAiPage = lazy(() => import('../pages/admin/AdminAiPage'));
+const MyGardenPage = lazy(() => import('../pages/public/MyGardenPage'));
+
+const AdminProjectsPage = lazy(() => import('../pages/admin/AdminProjectsPage'));
+
+const AdminFinancePage = lazy(() => import('../pages/admin/AdminFinancePage'));
+
+const AdminCommissionsPage = lazy(() => import('../pages/admin/AdminCommissionsPage'));
+
+const MarketplaceInvoicesPage = lazy(() => import('../pages/admin/MarketplaceInvoicesPage'));
+
+const AdminOperationsPage = lazy(() => import('../pages/admin/AdminOperationsPage'));
+const OperationsCatalogPage = lazy(() => import('../pages/public/OperationsCatalogPage'));
+const CustomerCarePage = lazy(() => import('../pages/admin/CustomerCarePage'));
+
+const AdminPlatformPage = lazy(() => import('../pages/admin/AdminPlatformPage'));
+const ContentCenterPage = lazy(() => import('../pages/public/ContentCenterPage'));
+const UnifiedFinancePage = lazy(() => import('../pages/admin/UnifiedFinancePage'));
+const AdminModuleCenterPage = lazy(() => import('../pages/admin/AdminModuleCenterPage'));
+const ServiceDirectoryPage = lazy(() => import('../pages/public/ServiceDirectoryPage'));
+
+const GrowingAdvisorPage = lazy(() => import('../pages/public/GrowingAdvisorPage'));
+const AgriculturalServicesPage = lazy(() => import('../pages/public/AgriculturalServicesPage'));
+const AdminAgriculturalOperationsPage = lazy(() => import('../pages/admin/AdminAgriculturalOperationsPage'));
+export default function AppRouter() {
+    return (
+        <Routes>
+    <Route path="/agricultural-services" element={<Suspense fallback={<PageLoader />}><AgriculturalServicesPage /></Suspense>} />
+    <Route path="/growing-advisor" element={<Suspense fallback={<PageLoader />}><GrowingAdvisorPage /></Suspense>} />
+    <Route path="/discover-services" element={<Suspense fallback={<PageLoader />}><ServiceDirectoryPage /></Suspense>} />
+    <Route path="/content-center" element={<Suspense fallback={<PageLoader />}><ContentCenterPage /></Suspense>} />
+    <Route path="/customer-support" element={<Suspense fallback={<PageLoader />}><CustomerCarePage /></Suspense>} />
+    <Route path="/membership-plans" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage /></Suspense>} />
+    <Route path="/equipment-rentals" element={<Suspense fallback={<PageLoader />}><OperationsCatalogPage key="equipment" equipment /></Suspense>} />
+    <Route path="/my-garden" element={<Suspense fallback={<PageLoader />}><MyGardenPage /></Suspense>} />
+    <Route path="/agricultural-ai" element={<Suspense fallback={<PageLoader />}><AgriculturalAiPage /></Suspense>} />
+    <Route path="/encyclopedia" element={<Suspense fallback={<PageLoader />}><PlantEncyclopediaPage /></Suspense>} />
+            <Route path="/catalog/:slug?" element={<Suspense fallback={<PageLoader />}><CatalogPage /></Suspense>} />
+            <Route
+                path="/"
+                element={<LandingPage />}
+            />
+
+            <Route
+                path="/system-health"
+                element={<SystemHealthPage />}
+            />
+
+            <Route element={<AuthLayout />}>
+                <Route path={invitationPath} element={<AcceptInvitationPage />} />
+            </Route>
+
+            <Route path="/auth" element={<AuthLayout />}>
+                <Route element={<GuestRoute />}>
+                    <Route path="login" element={<LoginPage />} />
+
+                    <Route path="register" element={<RegisterPage />} />
+
+                    <Route
+                        path="forgot-password"
+                        element={<ForgotPasswordPage />}
+                    />
+
+                    <Route
+                        path="reset-password"
+                        element={<ResetPasswordPage />}
+                    />
+
+                    <Route
+                        path="verify-email"
+                        element={<VerifyEmailPage />}
+                    />
+                </Route>
+
+                <Route
+                    path="two-factor"
+                    element={<TwoFactorPage />}
+                />
+            </Route>
+
+            <Route element={<ProtectedRoute />}>
+                <Route
+                    path="/legal/consents"
+                    element={<LegalConsentPage />}
+                />
+
+                <Route element={<LegalConsentGuard />}>
+                    <Route
+                        path="/workspaces"
+                        element={<WorkspaceSelectionPage />}
+                    />
+
+                    {/* Shared account management */}
+
+                    <Route
+                        path="/account"
+                        element={<AccountLayout />}
+                    >
+                        <Route
+                            index
+                            element={<AccountSettingsPage />}
+                        />
+
+                        <Route
+                            path="profile"
+                            element={<ProfilePage />}
+                        />
+
+                        <Route
+                            path="security"
+                            element={<SecurityPage />}
+                        />
+
+                        <Route
+                            path="preferences"
+                            element={<PreferencesPage />}
+                        />
+
+                        <Route
+                            path="organizations"
+                            element={<OrganizationsPage />}
+                        />
+
+                        <Route
+                            path="organizations/:publicId"
+                            element={<OrganizationDetailsPage />}
+                        />
+
+                        <Route element={<BusinessAccountGuard />}><Route
+                            path="partner"
+                            element={<PartnerRegistrationPage />}
+                        /></Route>
+
+                        <Route
+                            path="verification"
+                            element={<VerificationRequestsPage />}
+                        />
+
+                        <Route
+                            path="verification/:publicId"
+                            element={<VerificationDetailsPage />}
+                        />
+                    </Route>
+
+                    {/* Customer workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="customer" />
+                        }
+                    >
+                        <Route
+                            path="/customer"
+                            element={<CustomerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<CustomerDashboard />}
+                            />
+                            <Route path="cart" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                            <Route path="orders" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage history /></Suspense>} />
+                            <Route path="orders/:order" element={<Suspense fallback={<PageLoader />}><MarketplaceCartPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Partner workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="partner" />
+                        }
+                    >
+                        <Route
+                            path="/partner"
+                            element={<PartnerLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<PartnerDashboard />}
+                            />
+                            <Route path="listings" element={<Suspense fallback={<PageLoader />}><SellerListingsPage /></Suspense>} />
+                            <Route path="fulfillment/:order?" element={<Suspense fallback={<PageLoader />}><SellerFulfillmentPage /></Suspense>} />
+                            <Route path="returns" element={<Suspense fallback={<PageLoader />}><SellerReturnsPage /></Suspense>} />
+                            <Route path="settlements" element={<Suspense fallback={<PageLoader />}><MarketplaceSettlementsPage /></Suspense>} />
+                        </Route>
+                    </Route>
+
+                    {/* Employee workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute workspaceType="employee" />
+                        }
+                    >
+                        <Route
+                            path="/employee"
+                            element={<EmployeeLayout />}
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<EmployeeDashboard />}
+                            />
+                        </Route>
+                    </Route>
+
+                    {/* Admin workspace */}
+
+                    <Route
+                        element={
+                            <ProtectedRoute
+                                workspaceType="admin"
+                                requireOperational
+                            />
+                        }
+                    >
+                        <Route
+                            path="/admin"
+                            element={
+                                <Suspense fallback={<PageLoader />}>
+                                    <AdminLayout />
+                                </Suspense>
+                            }
+                        >
+                            <Route
+                                index
+                                element={
+                                    <Navigate to="dashboard" replace />
+                                }
+                            />
+
+                            <Route
+                                path="dashboard"
+                                element={<AdminDashboard />}
+                            />
+
+                            <Route
+                                path="users"
+                                element={<AdminUsersPage />}
+                            />
+
+                            <Route
+                                path="roles"
+                                element={<AdminRolesPage />}
+                            />
+
+                            <Route path="attendance" element={<AdminAttendancePage />} />
+                            <Route path="products" element={<Suspense fallback={<PageLoader />}><AdminProductsPage /></Suspense>} />
+                            <Route path="catalog-management" element={<Suspense fallback={<PageLoader />}><AdminCatalogManagementPage /></Suspense>} />
+    <Route path="nursery" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage nursery /></Suspense>} />
+    <Route path="agricultural-services" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage /></Suspense>} />
+    <Route path="unified-finance" element={<Suspense fallback={<PageLoader />}><UnifiedFinancePage /></Suspense>} />
+    <Route path="modules" element={<Suspense fallback={<PageLoader />}><AdminModuleCenterPage /></Suspense>} />
+                            <Route path="settlements" element={<MarketplaceSettlementsPage finance />} />
+                            <Route path="journal" element={<MarketplaceJournalPage />} />
+    <Route path="finance" element={<Suspense fallback={<PageLoader />}><AdminFinancePage /></Suspense>} />
+    <Route path="commissions" element={<Suspense fallback={<PageLoader />}><AdminCommissionsPage /></Suspense>} />
+    <Route path="invoices" element={<Suspense fallback={<PageLoader />}><MarketplaceInvoicesPage admin /></Suspense>} />
+    <Route path="operations" element={<Suspense fallback={<PageLoader />}><AdminOperationsPage /></Suspense>} />
+    <Route path="customer-care" element={<Suspense fallback={<PageLoader />}><CustomerCarePage admin /></Suspense>} />
+    <Route path="platform" element={<Suspense fallback={<PageLoader />}><AdminPlatformPage /></Suspense>} />
+                            <Route path="procurement" element={<ProcurementPage />} />
+                <Route path="agriculture" element={<AdminAgriculturePage />} />
+    <Route path="ai" element={<Suspense fallback={<PageLoader />}><AdminAiPage /></Suspense>} />
+<Route path="inventory" element={<Suspense fallback={<PageLoader />}><AdminInventoryPage /></Suspense>} />
+<Route path="advanced-inventory" element={<Suspense fallback={<PageLoader />}><AdminAdvancedInventoryPage /></Suspense>} />
+                            <Route path="teams" element={<AdminWorkforcePage key="teams" module="teams" />} />
+    <Route path="projects" element={<Suspense fallback={<PageLoader />}><AdminProjectsPage /></Suspense>} />
+                            <Route path="work-logs" element={<AdminWorkforcePage key="work_logs" module="work_logs" />} />
+
+                            <Route
+                                path="organizations"
+                                element={<AdminOrganizationsPage />}
+                            />
+
+                            <Route
+                                path="partners"
+                                element={<AdminPartnersPage />}
+                            />
+
+                            <Route
+                                path="verifications"
+                                element={<AdminVerificationsPage />}
+                            />
+
+                            <Route
+                                path="experts"
+                                element={<AdminExpertsPage />}
+                            />
+                        </Route>
+                    </Route>
+                </Route>
+            </Route>
+
+            <Route
+                path="/forbidden"
+                element={<ForbiddenPage />}
+            />
+
+            <Route
+                path="*"
+                element={<NotFoundPage />}
+            />
+        </Routes>
+    );
+}

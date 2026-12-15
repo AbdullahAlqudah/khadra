@@ -1,0 +1,4 @@
+C:\xampp\htdocs\khadra\backend\tests\Feature\Commerce\CatalogInventoryTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\MarketplaceSettlementCalculatorTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\OrderPaymentReconciliationTest.php
+C:\xampp\htdocs\khadra\backend\tests\Unit\OrderPaymentStateTest.php

@@ -218,7 +218,7 @@ export default function SystemHealthPage() {
                 </section>
 
                 <footer className="mt-16 border-t border-green-200 py-6 text-center text-sm text-gray-500">
-                    © {new Date().getFullYear()} KHADRA — خضراء
+                    © {2026} KHADRA — خضراء
                 </footer>
 
             </div>

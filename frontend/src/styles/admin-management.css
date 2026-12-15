@@ -1,0 +1,316 @@
+.admin-management {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    color: #26382d;
+}
+
+.management-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.management-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #1b4332;
+}
+
+.management-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1b4332;
+}
+
+.management-header p {
+    color: #68776e;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.management-panel,
+.management-filters {
+    padding: 22px;
+    border: 1px solid #e1e8e2;
+    border-radius: 14px;
+    background: white;
+}
+
+.management-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+}
+
+.management-filters input,
+.management-filters select,
+.management-search {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #dce5de;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+}
+
+.management-button,
+.management-secondary,
+.management-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.management-button {
+    background: #2d6a4f;
+    color: white;
+}
+
+.management-secondary {
+    background: #f0f6f2;
+    color: #2d6a4f;
+    border-color: #dce5de;
+}
+
+.management-danger {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.admin-management button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.management-table-wrapper {
+    overflow-x: auto;
+}
+
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.management-table th,
+.management-table td {
+    padding: 15px 12px;
+    text-align: start;
+    border-bottom: 1px solid #edf1ee;
+}
+
+.management-table th {
+    background: #f7f9f7;
+    color: #1b4332;
+    white-space: nowrap;
+}
+
+.management-table td small {
+    display: block;
+    margin-top: 4px;
+    color: #68776e;
+}
+
+.management-actions,
+.management-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.management-tags span {
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: #edf5ef;
+    color: #2d6a4f;
+    font-size: 11px;
+}
+
+.management-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #f3f4f6;
+}
+
+.management-status.active {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.management-status.pending {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.management-status.suspended {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.management-error,
+.management-success,
+.management-confirmation {
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.management-error {
+    color: #991b1b;
+    background: #fef2f2;
+}
+
+.management-success {
+    color: #166534;
+    background: #ecfdf5;
+}
+
+.management-confirmation {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+}
+
+.management-confirmation h3 {
+    font-weight: 700;
+}
+
+.management-confirmation p {
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+.management-loading {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    color: #2d6a4f;
+}
+
+.management-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.management-details div {
+    padding: 12px;
+    background: #f7f9f7;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.management-details dt {
+    font-size: 12px;
+    color: #68776e;
+}
+
+.management-details dd {
+    margin-top: 5px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.management-role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.management-role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 18px;
+    border: 1px solid #e1e8e2;
+    border-radius: 12px;
+    background: #fff;
+    color: #2d6a4f;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.management-role-card.selected {
+    background: #eaf5ee;
+    border-color: #2d6a4f;
+}
+
+.management-role-card small {
+    color: #68776e;
+}
+
+.management-search {
+    margin: 20px 0;
+}
+
+.management-permission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.management-permission-group {
+    padding: 15px;
+    border: 1px solid #e1e8e2;
+    border-radius: 10px;
+}
+
+.management-permission-group h3 {
+    font-weight: 700;
+    color: #1b4332;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+}
+
+.management-permission-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 9px 0;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.management-permission-group input {
+    accent-color: #2d6a4f;
+}
+
+@media (max-width: 1000px) {
+    .management-role-grid,
+    .management-permission-grid,
+    .management-details,
+    .management-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .management-role-grid,
+    .management-permission-grid,
+    .management-details,
+    .management-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .management-panel {
+        padding: 14px;
+    }
+}

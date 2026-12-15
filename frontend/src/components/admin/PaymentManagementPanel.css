@@ -1,0 +1,164 @@
+.kpm-panel {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1rem, 2vw, 1.75rem);
+    border: 1px solid #dbe5dd;
+    border-radius: 16px;
+    background: #fff;
+    color: #172c20;
+    margin-block: 1.25rem;
+}
+
+.kpm-panel h2,
+.kpm-panel h3,
+.kpm-panel h4,
+.kpm-panel p {
+    margin: 0;
+}
+
+.kpm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.kpm-muted {
+    color: #65766b;
+    font-size: .875rem;
+}
+
+.kpm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: .85rem;
+}
+
+.kpm-metric {
+    display: grid;
+    gap: .65rem;
+    padding: 1.1rem;
+    background: #f6f9f6;
+    border: 1px solid #e1eae2;
+    border-radius: 12px;
+}
+
+.kpm-metric span {
+    color: #516458;
+    font-size: .85rem;
+}
+
+.kpm-metric strong {
+    font-size: 1.75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpm-notice {
+    padding: .9rem 1rem;
+    border-inline-start: 3px solid #b68a38;
+    background: #fff9ed;
+    color: #785619;
+    border-radius: 6px;
+    font-size: .875rem;
+    line-height: 1.65;
+}
+
+.kpm-error {
+    color: #a32121;
+    font-size: .875rem;
+}
+
+.kpm-table-wrap {
+    overflow-x: auto;
+}
+
+.kpm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .875rem;
+}
+
+.kpm-table th,
+.kpm-table td {
+    text-align: start;
+    padding: .85rem;
+    border-bottom: 1px solid #e5ebe6;
+}
+
+.kpm-table th {
+    background: #f5f8f5;
+    white-space: nowrap;
+}
+
+.kpm-actions {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+
+.kpm-panel button {
+    border: 1px solid #cad9cd;
+    background: #f4f8f4;
+    color: #244c31;
+    padding: .55rem .85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+}
+
+.kpm-panel button:hover:not(:disabled) {
+    background: #e3efe5;
+}
+
+.kpm-panel button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.kpm-panel input,
+.kpm-panel select,
+.kpm-panel textarea {
+    border: 1px solid #cbd9ce;
+    border-radius: 8px;
+    padding: .65rem .8rem;
+    color: #172c20;
+    background: #fff;
+    font: inherit;
+}
+
+.kpm-panel :focus-visible {
+    outline: 2px solid #337a4a;
+    outline-offset: 2px;
+}
+
+.kpm-form {
+    display: grid;
+    gap: .85rem;
+    padding: 1.25rem;
+    border: 1px solid #dbe5dd;
+    border-radius: 12px;
+    background: #f8faf8;
+}
+
+.kpm-form label {
+    display: grid;
+    gap: .4rem;
+    font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+    .kpm-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .kpm-panel {
+        padding: .85rem;
+    }
+
+    .kpm-metric {
+        padding: .85rem;
+    }
+}

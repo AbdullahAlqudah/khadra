@@ -1,0 +1,34 @@
+DATABASE CONNECTION : PASSED
+DATABASE INSPECTION : PASSED
+MIGRATIONS : PASSED
+SCHEDULER : PASSED
+FAILED_JOBS : PASSED
+ROUTES : PASSED
+ARTISAN_COMMANDS : PASSED
+HELP_khadra_batch_allocation_integrity : PASSED
+HELP_khadra_business_operations : PASSED
+HELP_khadra_commerce_integrity : PASSED
+HELP_khadra_commerce_monitor : PASSED
+HELP_khadra_erp_operations : PASSED
+HELP_khadra_erp_readiness : PASSED
+HELP_khadra_financial_readiness : PASSED
+HELP_khadra_inventory_integrity : PASSED
+HELP_khadra_monetization_integrity : PASSED
+HELP_khadra_operations_workflow_audit : PASSED
+HELP_khadra_transfer_integrity : PASSED
+HELP_khadra_transfer_monitor : PASSED
+HELP_khadra_wallet_history_audit : PASSED
+HELP_khadra_wallet_integrity : PASSED
+HELP_khadra_workforce_integrity : PASSED
+FRONTEND_LINT : PASSED
+FRONTEND_TESTS : PASSED
+FRONTEND_BUILD : PASSED
+EMPTY SOURCE FILES : 0
+GIT_DIFF_CHECK : PASSED
+GIT_STATUS : PASSED
+
+DATABASE TABLES : 211
+SOURCE FILES EXPORTED : 499
+DATABASE : READ ONLY
+ADMIN 2FA : PRESERVED
+APPLICATION SOURCE : UNCHANGED

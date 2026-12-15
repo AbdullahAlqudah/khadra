@@ -1,0 +1,13 @@
+[Unit]
+Description=KHADRA Laravel scheduled commands
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=khadra
+Group=khadra
+WorkingDirectory=/srv/khadra/current/backend
+ExecStart=/usr/bin/php artisan schedule:run
+TimeoutStartSec=900
+NoNewPrivileges=true
+PrivateTmp=true

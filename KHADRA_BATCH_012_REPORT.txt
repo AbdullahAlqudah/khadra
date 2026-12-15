@@ -1,0 +1,2174 @@
+﻿
+===== ORGANIZATION AND PARTNER STATUS =====
+
+
+Illuminate\Support\Collection {#6872
+  #items: array:18 [
+    0 => {#6867
+      +"partner_id": 1
+      +"partner_public_id": "01M8KMZ4WSY0BX7Z0DCKEC8Z54"
+      +"organization_public_id": "01M8KMZ4W75YEW7H8RN65S30MC"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪º┘ä╪▓┘è╪¬┘ê┘å╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    1 => {#6865
+      +"partner_id": 2
+      +"partner_public_id": "01M8KMZ5AGG5AT40QZPT5F1WWP"
+      +"organization_public_id": "01M8KMZ5A0W0VJRN8DDR3R4FDY"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪º┘ä╪▒╪¿┘è╪╣ ╪º┘ä╪ú╪«╪╢╪▒ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    2 => {#6869
+      +"partner_id": 3
+      +"partner_public_id": "01M8KMZ5RDCKVEW3FT679DNJJE"
+      +"organization_public_id": "01M8KMZ5QWYZVYF1Q5FS3S9SKV"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪¼╪¿╪º┘ä ╪╣╪¼┘ä┘ê┘å - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    3 => {#6866
+      +"partner_id": 4
+      +"partner_public_id": "01M8KMZ65PX34X81B60D0KS29R"
+      +"organization_public_id": "01M8KMZ655WE3SZ5QDTSDX1FKA"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪º┘ä┘è╪º╪│┘à┘è┘å - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    4 => {#6863
+      +"partner_id": 5
+      +"partner_public_id": "01M8KMZ6K7TB9NFYV3F34C3Y2Q"
+      +"organization_public_id": "01M8KMZ6JT8Q4YTMAM0MEMJ6B0"
+      +"legal_name": "┘à╪┤╪¬┘ä ┘ê╪º╪»┘è ╪º┘ä╪ú╪▒╪»┘å - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "verified"
+    }
+    5 => {#6862
+      +"partner_id": 6
+      +"partner_public_id": "01M8KMZ70QCR8VK8BNAZQT6KVQ"
+      +"organization_public_id": "01M8KMZ704AWHWE00AWNJEPMWA"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪º┘ä╪¿╪│╪¬╪º┘å - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    6 => {#6864
+      +"partner_id": 7
+      +"partner_public_id": "01M8KMZ7EQ8RMVN465X7Z94CA2"
+      +"organization_public_id": "01M8KMZ7E72VEGV1JK3R775SBA"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪¼╪░┘ê╪▒ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    7 => {#6861
+      +"partner_id": 8
+      +"partner_public_id": "01M8KMZ7XK1G7FXHQKCYTAD5HB"
+      +"organization_public_id": "01M8KMZ7X2RWXEJX2CM7JW8C6A"
+      +"legal_name": "┘à╪┤╪¬┘ä ╪¡╪»╪º╪ª┘é ╪º┘ä╪┤┘à╪º┘ä - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    8 => {#6860
+      +"partner_id": 9
+      +"partner_public_id": "01M8KMZ8BRB8M0XX1BSDC4PQCV"
+      +"organization_public_id": "01M8KMZ8BABJ60Z0SW03YJBE7X"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪│┘å╪º╪¿┘ä ╪º┘ä╪▓╪▒╪º╪╣┘è╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    9 => {#6859
+      +"partner_id": 10
+      +"partner_public_id": "01M8KMZ8SG86RF9AJ6K2T96T7W"
+      +"organization_public_id": "01M8KMZ8RT0PEK2MQE8F0Z5EXY"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪ú╪▒╪╢ ╪º┘ä╪«╪╢╪▒╪º╪í - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    10 => {#6858
+      +"partner_id": 11
+      +"partner_public_id": "01M8KMZ98542TWNRKE0RFN1244"
+      +"organization_public_id": "01M8KMZ97DZCSKST46VRXTDGGH"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪▒┘è ╪º┘ä╪¡╪»┘è╪½ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    11 => {#6857
+      +"partner_id": 12
+      +"partner_public_id": "01M8KMZ9NWKAVJWAYX35GZBZT2"
+      +"organization_public_id": "01M8KMZ9NGHCCMSZZW2D8V2973"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪¿╪░┘ê╪▒ ╪º┘ä╪╣╪▒╪¿┘è╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    12 => {#6856
+      +"partner_id": 13
+      +"partner_public_id": "01M8KMZA2JXV56B9NN8TW2AH15"
+      +"organization_public_id": "01M8KMZA27ZBWCVZK1CE6GAA1T"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪¬╪▒╪¿╪⌐ ╪º┘ä╪«╪╡╪¿╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    13 => {#6855
+      +"partner_id": 14
+      +"partner_public_id": "01M8KMZAF7V8YGTZPA5GFBMERC"
+      +"organization_public_id": "01M8KMZAESEH6TKFPACZXN4VAM"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪¡┘é┘ê┘ä ╪º┘ä╪▓╪▒╪º╪╣┘è╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    14 => {#6854
+      +"partner_id": 15
+      +"partner_public_id": "01M8KMZAX3B7WTMG1SG8B6RC6G"
+      +"organization_public_id": "01M8KMZAWHWTCN27QYB9CSBFXN"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪ú╪»┘ê╪º╪¬ ╪º┘ä┘à╪▓╪º╪▒╪╣ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    15 => {#6853
+      +"partner_id": 16
+      +"partner_public_id": "01M8KMZBAPH8XMYTDAFSAKSKSG"
+      +"organization_public_id": "01M8KMZBA6VX7JSMZN68TAYHD9"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä╪ú╪║╪╡╪º┘å - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    16 => {#6852
+      +"partner_id": 17
+      +"partner_public_id": "01M8KMZBQXE9X60GMDT0FYASYX"
+      +"organization_public_id": "01M8KMZBQCE5S7TF3A7E4RZ6K3"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ╪º┘ä┘ê╪º╪¡╪⌐ ╪º┘ä╪▓╪▒╪º╪╣┘è╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+    17 => {#6851
+      +"partner_id": 18
+      +"partner_public_id": "01M8KMZC4XXQZH6G401DW5Z1GW"
+      +"organization_public_id": "01M8KMZC4FSMFBAHB303MTXC8H"
+      +"legal_name": "╪┤╪▒┘â╪⌐ ┘å┘à┘ê ╪º┘ä╪▓╪▒╪º╪╣┘è╪⌐ - ╪¬╪¼╪▒┘è╪¿┘è"
+      +"organization_status": "pending"
+      +"organization_verification": "unverified"
+      +"partner_status": "pending"
+      +"partner_verification": "unverified"
+    }
+  ]
+  #escapeWhenCastingToString: false
+} // vendor\psy\psysh\src\ExecutionClosure.php(41) : eval()'d code:1
+
+===== VERIFICATION ROUTES =====
+
+
+
+  GET|HEAD   api/v1/admin/verification/requests api.v1.admin.verificatioΓÇª
+  GET|HEAD   api/v1/admin/verification/requests/{publicId} api.v1.admin.ΓÇª
+  POST       api/v1/admin/verification/requests/{publicId}/claim api.v1.ΓÇª
+  POST       api/v1/admin/verification/requests/{publicId}/decision api.ΓÇª
+  GET|HEAD   api/v1/admin/verification/requests/{publicId}/documents/{documentPublicId}/download api.v1.admin.verification.documents.download ΓÇ║ App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentManagementCoΓÇª
+  POST       api/v1/admin/verification/requests/{publicId}/release api.vΓÇª
+  POST       api/v1/qualifications/{publicId}/verification api.v1.qualifΓÇª
+  GET|HEAD   api/v1/verification/requests api.v1.verification.requests.iΓÇª
+  POST       api/v1/verification/requests api.v1.verification.requests.sΓÇª
+  GET|HEAD   api/v1/verification/requests/{publicId} api.v1.verificationΓÇª
+  POST       api/v1/verification/requests/{publicId}/cancel api.v1.verifΓÇª
+  GET|HEAD   api/v1/verification/requests/{publicId}/documents api.v1.veΓÇª
+  POST       api/v1/verification/requests/{publicId}/documents api.v1.veΓÇª
+  DELETE     api/v1/verification/requests/{publicId}/documents/{documentPublicId} api.v1.verification.documents.destroy ΓÇ║ App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentManagementControllΓÇª
+  GET|HEAD   api/v1/verification/requests/{publicId}/documents/{documentPublicId}/download api.v1.verification.documents.download ΓÇ║ App\Modules\Identity\Verification\Http\Controllers\VerificationDocumentΓÇª
+  POST       api/v1/verification/requests/{publicId}/submit api.v1.verifΓÇª
+  GET|HEAD   api/v1/verification/types api.v1.verification.types ΓÇ║ App\MΓÇª
+
+                                                      Showing [17] routes
+
+
+===== ORGANIZATION ROUTES =====
+
+
+
+  GET|HEAD  api/v1/admin/advanced-inventory/organizations/{organization}/batches api.v1.admin.advanced-inventory.batches.index ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvancedInventoryControlleΓÇª
+  GET|HEAD  api/v1/admin/advanced-inventory/organizations/{organization}/documents/{resource} api.v1.admin.advanced-inventory.documents.index ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvancedInvΓÇª
+  POST      api/v1/admin/advanced-inventory/organizations/{organization}/documents/{resource} api.v1.admin.advanced-inventory.documents.store ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvancedInvΓÇª
+  GET|HEAD  api/v1/admin/advanced-inventory/organizations/{organization}/documents/{resource}/{document} api.v1.admin.advanced-inventory.documents.show ΓÇ║ App\Modules\Inventory\Http\ControllersΓÇª
+  POST      api/v1/admin/advanced-inventory/organizations/{organization}/documents/{resource}/{document}/cancel api.v1.admin.advanced-inventory.documents.cancel ΓÇ║ App\Modules\Inventory\Http\ControΓÇª
+  POST      api/v1/admin/advanced-inventory/organizations/{organization}/documents/{resource}/{document}/post api.v1.admin.advanced-inventory.documents.post ΓÇ║ App\Modules\Inventory\Http\ControΓÇª
+  GET|HEAD  api/v1/admin/advanced-inventory/organizations/{organization}/warehouses api.v1.admin.advanced-inventory.warehouses.index ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvancedInventoryControlleΓÇª
+  GET|HEAD  api/v1/admin/advanced-inventory/organizations/{organization}/warehouses/{warehouse}/locations api.v1.admin.advanced-inventory.locations.index ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvΓÇª
+  POST      api/v1/admin/advanced-inventory/organizations/{organization}/warehouses/{warehouse}/locations api.v1.admin.advanced-inventory.locations.store ΓÇ║ App\Modules\Inventory\Http\Controllers\AdvanceΓÇª
+  PUT       api/v1/admin/advanced-inventory/organizations/{organization}/warehouses/{warehouse}/locations/{location} api.v1.admin.advanced-inventory.locations.update ΓÇ║ App\Modules\Inventory\Http\ControlleΓÇª
+  PATCH     api/v1/admin/advanced-inventory/organizations/{organization}/warehouses/{warehouse}/locations/{location}/status api.v1.admin.advanced-inventory.locations.status ΓÇ║ App\Modules\Inventory\Http\CoΓÇª
+  GET|HEAD  api/v1/admin/inventory/organizations/{organization}/balances api.v1.admin.inventory.balances.index ΓÇ║ App\Modules\Inventory\Http\Controllers\AdminInventoryController@indeΓÇª
+  POST      api/v1/admin/inventory/organizations/{organization}/balances api.v1.admin.inventory.balances.store ΓÇ║ App\Modules\Inventory\Http\Controllers\AdminInventoryController@storeBalancΓÇª
+  POST      api/v1/admin/inventory/organizations/{organization}/balances/{balance}/adjustments api.v1.admin.inventory.balances.adjust ΓÇ║ App\Modules\Inventory\Http\Controllers\AdminInvΓÇª
+  GET|HEAD  api/v1/admin/inventory/organizations/{organization}/transfers api.v1.admin.inventory.transfers.index ΓÇ║ App\Modules\Inventory\Http\Controllers\StockTransferController@indΓÇª
+  POST      api/v1/admin/inventory/organizations/{organization}/transfers api.v1.admin.inventory.transfers.store ΓÇ║ App\Modules\Inventory\Http\Controllers\StockTransferController@stoΓÇª
+  POST      api/v1/admin/inventory/organizations/{organization}/warehouses api.v1.admin.inventory.warehouses.store ΓÇ║ App\Modules\Inventory\Http\Controllers\AdminInventoryController@storeWarehoΓÇª
+  GET|HEAD  api/v1/admin/organizations api.v1.admin.organizations.index ΓÇª
+  GET|HEAD  api/v1/admin/organizations/{publicId} api.v1.admin.organizatΓÇª
+  POST      api/v1/admin/organizations/{publicId}/activate api.v1.admin.ΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/options api.v1.admin.procurement.options ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@optioΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/orders api.v1.admin.procurement.orders.index ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@orderΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/orders api.v1.admin.procurement.orders.store ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@createOrdeΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/orders/{purchaseOrder} api.v1.admin.procurement.orders.show ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementConΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/orders/{purchaseOrder}/cancel api.v1.admin.procurement.orders.cancel ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcuremeΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/orders/{purchaseOrder}/issue api.v1.admin.procurement.orders.issue ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcuremeΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/receipts api.v1.admin.procurement.receipts.index ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@receiΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/receipts api.v1.admin.procurement.receipts.store ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@receΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/receipts/{goodsReceipt} api.v1.admin.procurement.receipts.show ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementContΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/requests api.v1.admin.procurement.requests.index ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@requeΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/requests api.v1.admin.procurement.requests.store ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementController@createRequΓÇª
+  GET|HEAD  api/v1/admin/procurement/organizations/{organization}/requests/{purchaseRequest} api.v1.admin.procurement.requests.show ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcurementCΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/requests/{purchaseRequest}/cancel api.v1.admin.procurement.requests.cancel ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcureΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/requests/{purchaseRequest}/decision api.v1.admin.procurement.requests.decision ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcuΓÇª
+  POST      api/v1/admin/procurement/organizations/{organization}/requests/{purchaseRequest}/submit api.v1.admin.procurement.requests.submit ΓÇ║ App\Modules\Procurement\Http\Controllers\AdminProcureΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments api.v1.admin.workforce.employee-assignments.index ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments api.v1.admin.workforce.employee-assignments.store ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId} api.v1.admin.workforce.employee-assignments.show ΓÇ║ App\Modules\Workforce\Http\ΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId} api.v1.admin.workforce.employee-assignments.update ΓÇ║ App\Modules\Workforce\Http\CoΓÇª
+  PATCH     api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/assignments/{assignmentId}/end api.v1.admin.workforce.employee-assignments.end ΓÇ║ App\Modules\Workforce\ΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance api.v1.admin.workforce.employee-attendance.index ΓÇ║ App\Modules\Workforce\Http\ControlleΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/check-in api.v1.admin.workforce.employee-attendance.check-in ΓÇ║ App\Modules\Workforce\Http\CoΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId} api.v1.admin.workforce.employee-attendance.show ΓÇ║ App\Modules\WorkforcΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/approve api.v1.admin.workforce.employee-attendance.approve ΓÇ║ App\Modules\WorΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/check-out api.v1.admin.workforce.employee-attendance.check-out ΓÇ║ App\Modules\WoΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/attendance/{attendanceId}/reject api.v1.admin.workforce.employee-attendance.reject ΓÇ║ App\Modules\WorΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations api.v1.admin.workforce.employee-compensations.index ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations api.v1.admin.workforce.employee-compensations.store ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId} api.v1.admin.workforce.employee-compensations.show ΓÇ║ App\Modules\Workforce\HttΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId} api.v1.admin.workforce.employee-compensations.update ΓÇ║ App\Modules\Workforce\Http\ΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/compensations/{compensationId}/approve api.v1.admin.workforce.employee-compensations.approve ΓÇ║ App\Modules\WorkforcΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents api.v1.admin.workforce.employee-documents.index ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents api.v1.admin.workforce.employee-documents.store ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId} api.v1.admin.workforce.employee-documents.show ΓÇ║ App\Modules\Workforce\Http\CoΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId} api.v1.admin.workforce.employee-documents.update ΓÇ║ App\Modules\Workforce\Http\ContΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/documents/{documentId}/download api.v1.admin.workforce.employee-documents.download ΓÇ║ App\Modules\Workforce\HtΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules api.v1.admin.workforce.employee-schedules.index ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules api.v1.admin.workforce.employee-schedules.store ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmiΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId} api.v1.admin.workforce.employee-schedules.show ΓÇ║ App\Modules\Workforce\Http\CoΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId} api.v1.admin.workforce.employee-schedules.update ΓÇ║ App\Modules\Workforce\Http\ContΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/employees/{employeePublicId}/schedules/{scheduleId}/cancel api.v1.admin.workforce.employee-schedules.cancel ΓÇ║ App\Modules\Workforce\HtΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/shifts api.v1.admin.workforce.shifts.index ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminShiftControlleΓÇª
+  POST      api/v1/admin/workforce/organizations/{organizationPublicId}/shifts api.v1.admin.workforce.shifts.store ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminShiftControlleΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId} api.v1.admin.workforce.shifts.show ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminShiΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId} api.v1.admin.workforce.shifts.update ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminShiftΓÇª
+  PATCH     api/v1/admin/workforce/organizations/{organizationPublicId}/shifts/{shiftId}/status api.v1.admin.workforce.shifts.status ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminShifΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs api.v1.admin.workforce.work-logs.index ΓÇ║ App\Modules\Workforce\Http\Controllers\AdmΓÇª
+  POST      api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs api.v1.admin.workforce.work-logs.store ΓÇ║ App\Modules\Workforce\Http\Controllers\AdΓÇª
+  PUT       api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog} api.v1.admin.workforce.work-logs.update ΓÇ║ App\Modules\Workforce\Http\ContΓÇª
+  POST      api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog}/decision api.v1.admin.workforce.work-logs.decision ΓÇ║ App\Modules\Workforce\HtΓÇª
+  POST      api/v1/admin/workforce/organizations/{organization}/employees/{employeePublicId}/work-logs/{workLog}/submit api.v1.admin.workforce.work-logs.submit ΓÇ║ App\Modules\Workforce\HttpΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organization}/teams apΓÇª
+  POST      api/v1/admin/workforce/organizations/{organization}/teams apΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organization}/teams/departments api.v1.admin.workforce.teams.departments ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminTeamController@dΓÇª
+  GET|HEAD  api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members api.v1.admin.workforce.teams.members.index ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdminTΓÇª
+  POST      api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members api.v1.admin.workforce.teams.members.join ΓÇ║ App\Modules\Workforce\Http\Controllers\Admin\AdmΓÇª
+  PATCH     api/v1/admin/workforce/organizations/{organization}/teams/{teamPublicId}/members/{memberId}/end api.v1.admin.workforce.teams.members.end ΓÇ║ App\Modules\Workforce\Http\ContrΓÇª
+  GET|HEAD  api/v1/organizations api.v1.organizations.index ΓÇ║ App\ModuleΓÇª
+  POST      api/v1/organizations api.v1.organizations.store ΓÇ║ App\ModuleΓÇª
+  POST      api/v1/organizations/invitations/accept api.v1.organizationsΓÇª
+  GET|HEAD  api/v1/organizations/{organizationPublicId}/approvals/review-queue api.v1.organizations.approvals.review-queue ΓÇ║ App\Shared\Http\Controllers\Approvals\OrganizationApprovalController@reviΓÇª
+  GET|HEAD  api/v1/organizations/{organizationPublicId}/approvals/{publicId} api.v1.organizations.approvals.show ΓÇ║ App\Shared\Http\Controllers\Approvals\OrganizationApprovalControllerΓÇª
+  POST      api/v1/organizations/{organizationPublicId}/approvals/{publicId}/decision api.v1.organizations.approvals.decision ΓÇ║ App\Shared\Http\Controllers\Approvals\OrganizationApprovalConΓÇª
+  GET|HEAD  api/v1/organizations/{publicId} api.v1.organizations.show ΓÇ║ ΓÇª
+  PATCH     api/v1/organizations/{publicId} api.v1.organizations.update ΓÇª
+  GET|HEAD  api/v1/organizations/{publicId}/invitations api.v1.organizatΓÇª
+  POST      api/v1/organizations/{publicId}/invitations api.v1.organizatΓÇª
+  DELETE    api/v1/organizations/{publicId}/invitations/{invitationPublicId} api.v1.organizations.invitations.revoke ΓÇ║ App\Modules\Organizations\Http\Controllers\OrganizationMembershipController@rΓÇª
+  GET|HEAD  api/v1/organizations/{publicId}/members api.v1.organizationsΓÇª
+  DELETE    api/v1/organizations/{publicId}/members/{memberPublicId} apiΓÇª
+  PATCH     api/v1/organizations/{publicId}/members/{memberPublicId}/role api.v1.organizations.members.update-role ΓÇ║ App\Modules\Organizations\Http\Controllers\OrganizationMembershipController@updateRoΓÇª
+
+                                                      Showing [91] routes
+
+
+===== PARTNER ROUTES =====
+
+
+
+  GET|HEAD   api/v1/admin/partners api.v1.admin.partners.index ΓÇ║ App\ModΓÇª
+  POST       api/v1/admin/partners/{partnerPublicId}/activities/{activityPublicId}/activate api.v1.admin.partners.activities.activate ΓÇ║ App\Modules\Partners\Http\Controllers\PartnerActivationControlΓÇª
+  GET|HEAD   api/v1/admin/partners/{publicId} api.v1.admin.partners.showΓÇª
+  POST       api/v1/admin/partners/{publicId}/activate api.v1.admin.partΓÇª
+  GET|HEAD   api/v1/partners/{partnerPublicId}/activities/{activityPublicId}/profiles/{profileType} api.v1.partners.activity-profiles.show ΓÇ║ App\Modules\Partners\Http\Controllers\PartnerAcΓÇª
+  PATCH      api/v1/partners/{partnerPublicId}/activities/{activityPublicId}/profiles/{profileType} api.v1.partners.activity-profiles.update ΓÇ║ App\Modules\Partners\Http\Controllers\PartnerActiΓÇª
+
+                                                       Showing [6] routes
+
+
+===== VERIFICATION FILTER IMPLEMENTATION =====
+<?php
+
+namespace App\Modules\Identity\Verification\Services;
+
+use App\Models\User;
+use App\Modules\Identity\Services\SessionSecurityService;
+use App\Shared\Services\Security\SecurityEventService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+
+class VerificationReviewService
+{
+    public function __construct(
+        private readonly SessionSecurityService $sessionSecurity,
+        private readonly SecurityEventService $securityEvents
+    ) {}
+
+    public function index(
+        User $actor,
+        ?string $status = null,
+        ?string $targetType = null,
+        ?string $targetPublicId = null
+    )
+    {
+        abort_unless(
+            $actor->can('verifications.view'),
+            403
+        );
+
+        $targets = [
+            'user' => ['users', 'user_id'],
+            'organization' => ['organizations', 'organization_id'],
+            'partner' => ['partners', 'partner_id'],
+            'partner_activity' => ['partner_activities', 'partner_activity_id'],
+        ];
+
+        $targetColumn = null;
+        $targetId = null;
+
+        if ($targetType !== null || $targetPublicId !== null) {
+            abort_unless(
+                isset($targets[$targetType]) && $targetPublicId,
+                422
+            );
+
+            [$table, $targetColumn] = $targets[$targetType];
+
+            $targetId = DB::table($table)
+                ->where('public_id', $targetPublicId)
+                ->value('id');
+
+            abort_unless($targetId !== null, 404);
+        }
+
+        return DB::table('verification_requests as requests')
+            ->join(
+                'verification_types as types',
+                'types.id',
+                '=',
+                'requests.verification_type_id'
+            )
+            ->leftJoin('users as target_user', 'target_user.id', '=', 'requests.user_id')
+            ->leftJoin('organizations as target_org', 'target_org.id', '=', 'requests.organization_id')
+            ->leftJoin('partners as target_partner', 'target_partner.id', '=', 'requests.partner_id')
+            ->leftJoin('partner_activities as target_activity', 'target_activity.id', '=', 'requests.partner_activity_id')
+            ->leftJoin('partners as activity_partner', 'activity_partner.id', '=', 'target_activity.partner_id')
+            ->leftJoin('organizations as partner_org', 'partner_org.id', '=', 'target_partner.organization_id')
+            ->leftJoin('organizations as activity_org', 'activity_org.id', '=', 'activity_partner.organization_id')
+            ->leftJoin('users as partner_user', 'partner_user.id', '=', 'target_partner.user_id')
+            ->leftJoin('users as activity_user', 'activity_user.id', '=', 'activity_partner.user_id')
+            ->whereNotNull('requests.submitted_at')
+            ->when(
+                $targetColumn !== null,
+                fn ($query) => $query
+                    ->where("requests.{$targetColumn}", $targetId)
+                    ->where('types.target_type', $targetType)
+            )
+            ->when(
+                $status,
+                fn ($query) => $query->where(
+                    'requests.status',
+                    $status
+                )
+            )
+            ->select([
+                'requests.public_id',
+                'requests.request_number',
+                'types.code as verification_type',
+                'types.target_type',
+                DB::raw("COALESCE(target_org.legal_name, partner_org.legal_name, activity_org.legal_name, target_user.name, partner_user.name, activity_user.name, target_partner.partner_number, activity_partner.partner_number) as target_name"),
+                'requests.status',
+                'requests.submitted_at',
+                'requests.resolved_at',
+                'requests.expires_at',
+            ])
+            ->orderByDesc('requests.submitted_at')
+            ->paginate(20);
+    }
+
+    public function show(
+        User $actor,
+        string $publicId
+    ): array {
+        abort_unless(
+            $actor->can('verifications.view'),
+            403
+        );
+
+        $verification = $this->find($publicId);
+
+        abort_if(
+            $verification->submitted_at === null,
+            404
+        );
+
+        $documents = DB::table(
+            'verification_documents as documents'
+        )
+            ->join(
+                'media_files as media',
+                'media.id',
+                '=',
+                'documents.media_file_id'
+            )
+            ->where(
+                'documents.verification_request_id',
+                $verification->id
+            )
+            ->whereNull('media.deleted_at')
+            ->select([
+                'documents.public_id',
+                'documents.document_type',
+                'documents.issuing_authority',
+                'documents.issued_at',
+                'documents.expires_at',
+                'documents.status',
+                'documents.review_notes',
+                'media.original_name',
+                'media.mime_type',
+                'media.scan_status',
+            ])
+            ->get();
+
+        $reviews = DB::table('verification_reviews')
+            ->where(
+                'verification_request_id',
+                $verification->id
+            )
+            ->select([
+                'decision',
+                'previous_status',
+                'new_status',
+                'notes',
+                'reviewed_at',
+            ])
+            ->orderBy('id')
+            ->get();
+
+        return [
+            'request' => array_merge(
+                $this->response($verification),
+                [
+                    'assigned_to_me' =>
+                        (int) $verification->assigned_to_user_id
+                        === (int) $actor->id,
+                ]
+            ),
+            'documents' => $documents,
+            'reviews' => $reviews,
+        ];
+    }
+
+    public function claim(
+        Request $request,
+        User $actor,
+        string $publicId
+    ): array {
+        return DB::transaction(function () use (
+            $request,
+            $actor,
+            $publicId
+        ) {
+            $actor = $this->authorizeReviewer(
+                $request,
+                $actor
+            );
+
+            $verification = $this->find(
+                $publicId,
+                true
+            );
+
+            $this->preventSelfReview(
+                $actor,
+                $verification
+            );
+
+            if ($verification->status !== 'submitted') {
+                throw ValidationException::withMessages([
+                    'status' => 'Request is not awaiting review.',
+                ]);
+            }
+
+            DB::table('verification_requests')
+                ->where('id', $verification->id)
+                ->update([
+                    'assigned_to_user_id' => $actor->id,
+                    'status' => 'under_review',
+                    'updated_at' => now(),
+                ]);
+
+            $this->securityEvents->record(
+                $request,
+                'verification.review.started',
+                'info',
+                'success',
+                $actor
+            );
+
+            return $this->response(
+                $this->find($publicId)
+            );
+
+        }, 3);
+    }
+
+    public function decide(
+        Request $request,
+        User $actor,
+        string $publicId,
+        array $data
+    ): array {
+        return DB::transaction(function () use (
+            $request,
+            $actor,
+            $publicId,
+            $data
+        ) {
+            $actor = $this->authorizeReviewer(
+                $request,
+                $actor
+            );
+
+            $verification = $this->find(
+                $publicId,
+                true
+            );
+
+            $this->preventSelfReview(
+                $actor,
+                $verification
+            );
+
+            abort_unless(
+                (int) $verification->assigned_to_user_id
+                    === (int) $actor->id,
+                403
+            );
+
+            if ($verification->status !== 'under_review') {
+                throw ValidationException::withMessages([
+                    'status' => 'Request is not under review.',
+                ]);
+            }
+
+            $decision = $data['decision'];
+
+            $notes = $data['notes'] ?? null;
+
+            $expiresAt = null;
+
+            if ($decision === 'approved') {
+                $expiresAt = $this->validateDocuments(
+                    $verification
+                );
+
+                $this->applyApproval(
+                    $verification,
+                    $expiresAt
+                );
+            }
+
+            DB::table('verification_requests')
+                ->where('id', $verification->id)
+                ->update([
+                    'status' => $decision,
+
+                    'expires_at' => $expiresAt,
+
+                    'resolved_at' =>
+                        $decision === 'changes_requested'
+                            ? null
+                            : now(),
+
+                    'updated_at' => now(),
+                ]);
+
+            DB::table('verification_reviews')->insert([
+                'verification_request_id' =>
+                    $verification->id,
+
+                'reviewer_user_id' => $actor->id,
+
+                'decision' => $decision,
+
+                'previous_status' =>
+                    $verification->status,
+
+                'new_status' => $decision,
+
+                'notes' => $notes,
+
+                'reviewed_at' => now(),
+
+                'created_at' => now(),
+
+                'updated_at' => now(),
+            ]);
+
+            $this->securityEvents->record(
+                $request,
+                'verification.request.' . $decision,
+                'info',
+                'success',
+                $actor
+            );
+
+            return $this->response(
+                $this->find($publicId)
+            );
+
+        }, 3);
+    }
+
+    private function authorizeReviewer(
+        Request $request,
+        User $actor
+    ): User {
+        $actor = User::query()
+            ->whereKey($actor->id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        abort_unless(
+            $actor->isActive()
+            && $actor->email_verified_at !== null
+            && $actor->can('verifications.approve')
+            && $this->sessionSecurity->isValid(
+                $request,
+                $actor
+            ),
+            403
+        );
+
+        return $actor;
+    }
+
+    private function preventSelfReview(
+        User $actor,
+        object $verification
+    ): void {
+        abort_if(
+            (int) $verification->submitted_by_user_id
+                === (int) $actor->id,
+            403,
+            'Self-review is prohibited.'
+        );
+
+        abort_if(
+            (int) $verification->user_id
+                === (int) $actor->id,
+            403,
+            'Self-review is prohibited.'
+        );
+
+        $organizationId =
+            $verification->organization_id;
+
+        $partnerId = $verification->partner_id;
+
+        if ($verification->partner_activity_id) {
+            $partnerId = DB::table('partner_activities')
+                ->where(
+                    'id',
+                    $verification->partner_activity_id
+                )
+                ->value('partner_id');
+        }
+
+        if ($partnerId) {
+            $partner = DB::table('partners')
+                ->where('id', $partnerId)
+                ->first();
+
+            abort_unless($partner, 404);
+
+            abort_if(
+                (int) $partner->user_id
+                    === (int) $actor->id,
+                403,
+                'Self-review is prohibited.'
+            );
+
+            $organizationId =
+                $partner->organization_id;
+        }
+
+        if ($organizationId) {
+            $isMember = DB::table(
+                'organization_members'
+            )
+                ->where(
+                    'organization_id',
+                    $organizationId
+                )
+                ->where('user_id', $actor->id)
+                ->where('status', 'active')
+                ->whereNull('left_at')
+                ->exists();
+
+            abort_if(
+                $isMember,
+                403,
+                'Organization members cannot review their own organization.'
+            );
+        }
+    }
+
+    private function validateDocuments(
+        object $verification
+    ): ?string {
+        $documents = DB::table(
+            'verification_documents as documents'
+        )
+            ->join(
+                'media_files as media',
+                'media.id',
+                '=',
+                'documents.media_file_id'
+            )
+            ->where(
+                'documents.verification_request_id',
+                $verification->id
+            )
+            ->select([
+                'documents.expires_at',
+                'documents.status as document_status',
+                'media.scan_status',
+                'media.status as media_status',
+                'media.visibility',
+                'media.deleted_at',
+            ])
+            ->lockForUpdate()
+            ->get();
+
+        if ($documents->isEmpty()) {
+            throw ValidationException::withMessages([
+                'documents' => 'Documents are required.',
+            ]);
+        }
+
+        foreach ($documents as $document) {
+            if (
+                $document->scan_status !== 'clean'
+                || $document->media_status !== 'active'
+                || $document->visibility !== 'private'
+                || $document->deleted_at !== null
+                || $document->document_status === 'rejected'
+            ) {
+                throw ValidationException::withMessages([
+                    'documents' =>
+                        'All documents must be valid and pass security scanning.',
+                ]);
+            }
+
+            if (
+                $document->expires_at !== null
+                && $document->expires_at
+                    < now()->toDateString()
+            ) {
+                throw ValidationException::withMessages([
+                    'documents' => 'A document has expired.',
+                ]);
+            }
+        }
+
+        $expiry = $documents
+            ->pluck('expires_at')
+            ->filter()
+            ->sort()
+            ->first();
+
+        if (
+            $verification->requires_expiry_date
+            && !$expiry
+        ) {
+            throw ValidationException::withMessages([
+                'documents' => 'Expiry date is required.',
+            ]);
+        }
+
+        return $expiry
+            ? \Illuminate\Support\Carbon::parse($expiry)
+                ->endOfDay()
+                ->toDateTimeString()
+            : null;
+    }
+
+    private function applyApproval(
+        object $verification,
+        ?string $expiresAt
+    ): void {
+        switch ($verification->verification_type) {
+            case 'organization_registration':
+
+                DB::table('organizations')
+                    ->where(
+                        'id',
+                        $verification->organization_id
+                    )
+                    ->whereNull('deleted_at')
+                    ->update([
+                        'verification_status' => 'verified',
+                        'updated_at' => now(),
+                    ]);
+
+                break;
+
+            case 'partner_verification':
+
+                DB::table('partners')
+                    ->where(
+                        'id',
+                        $verification->partner_id
+                    )
+                    ->update([
+                        'verification_status' => 'verified',
+                        'verified_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+
+                break;
+
+            case 'supplier_license':
+            case 'nursery_license':
+            case 'service_provider_license':
+            case 'marketplace_seller_verification':
+            case 'agricultural_expert_verification':
+
+                DB::table('partner_activities')
+                    ->where(
+                        'id',
+                        $verification->partner_activity_id
+                    )
+                    ->update([
+                        'verification_status' => 'verified',
+                        'license_expires_at' => $expiresAt,
+                        'updated_at' => now(),
+                    ]);
+
+                break;
+
+            case 'professional_qualification':
+
+                $qualifications = DB::table(
+                    'professional_qualifications'
+                )
+                    ->where(
+                        'verification_request_id',
+                        $verification->id
+                    )
+                    ->where(
+                        'user_id',
+                        $verification->user_id
+                    );
+
+                if ($qualifications->count() !== 1) {
+                    throw ValidationException::withMessages([
+                        'qualification' =>
+                            'Exactly one linked qualification is required.',
+                    ]);
+                }
+
+                $qualifications->update([
+                    'verification_status' => 'verified',
+                    'updated_at' => now(),
+                ]);
+
+                break;
+
+            case 'identity':
+
+                // Identity approval is recorded on
+                // the verification request itself.
+
+                break;
+
+            default:
+
+                throw ValidationException::withMessages([
+                    'verification_type' =>
+                        'Unsupported verification type.',
+                ]);
+        }
+
+        DB::table('verification_documents')
+            ->where(
+                'verification_request_id',
+                $verification->id
+            )
+            ->update([
+                'status' => 'approved',
+                'updated_at' => now(),
+            ]);
+    }
+
+    private function find(
+        string $publicId,
+        bool $lock = false
+    ): object {
+        $query = DB::table(
+            'verification_requests as requests'
+        )
+            ->join(
+                'verification_types as types',
+                'types.id',
+                '=',
+                'requests.verification_type_id'
+            )
+            ->where('requests.public_id', $publicId)
+            ->select([
+                'requests.*',
+                'types.code as verification_type',
+                'types.target_type',
+                'types.requires_expiry_date',
+            ]);
+
+        if ($lock) {
+            $query->lockForUpdate();
+        }
+
+        $verification = $query->first();
+
+        abort_unless($verification, 404);
+
+        return $verification;
+    }
+
+    private function response(
+        object $verification
+    ): array {
+        return [
+            'public_id' => $verification->public_id,
+
+            'request_number' =>
+                $verification->request_number,
+
+            'verification_type' =>
+                $verification->verification_type,
+
+            'target_type' => $verification->target_type,
+
+            'status' => $verification->status,
+
+            'applicant_notes' =>
+                $verification->applicant_notes,
+
+            'submitted_at' => $verification->submitted_at,
+
+            'resolved_at' => $verification->resolved_at,
+
+            'expires_at' => $verification->expires_at,
+        ];
+    }
+}
+
+===== ORGANIZATION VERIFICATION TESTS =====
+
+
+
+
+
+
+
+   PASS  Tests\Unit\ApprovalAuthorizationTest
+  Γ£ô organization scope requires organization                        0.11s  
+  Γ£ô wrong organization permission is denied                         0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Commerce\CatalogInventoryTest
+  Γ£ô admin publishes a product and provisions and adjusts organizatΓÇª 0.17s  
+  Γ£ô service cannot change another organizations balance             0.04s  
+  Γ£ô database rejects a balance associating different organizations  0.02s  
+  Γ£ô stock transfer rejects cross organization balance               0.04s  
+  Γ£ô procurement request is organization scoped                      0.04s  
+  Γ£ô advanced inventory location is organization scoped              0.03s  
+
+
+
+   PASS  Tests\Feature\CoreFactoriesTest
+  Γ£ô organization factory                                            0.09s  
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Customers\CustomerModelTest
+  Γ£ô organization customer can be created                            0.02s  
+  Γ£ô organization requires organization owner                        0.04s  
+  Γ£ô organization cannot have duplicate customer profiles            0.02s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationInvitationTest
+  Γ£ô invitation can be created                                       0.04s  
+  Γ£ô invitation relationships work                                   0.05s  
+  Γ£ô pending invitation is valid                                     0.03s  
+  Γ£ô expired invitation is invalid                                   0.03s  
+  Γ£ô accepted invitation is invalid                                  0.04s  
+  Γ£ô revoked invitation is invalid                                   0.05s  
+  Γ£ô token hash is hidden                                            0.03s  
+  Γ£ô duplicate token hash is rejected                                0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationMembershipTest
+  Γ£ô membership relationships work                                   0.03s  
+  Γ£ô user can join multiple organizations                            0.04s  
+  Γ£ô organization can have multiple users                            0.05s  
+  Γ£ô only active organizations are returned                          0.02s  
+  Γ£ô only active members are returned                                0.05s  
+  Γ£ô duplicate membership is rejected                                0.05s  
+  Γ£ô membership can identify inviter                                 0.03s  
+  Γ£ô membership status helpers work                                  0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Organizations\OrganizationModelTest
+  Γ£ô organization can be created                                     0.03s  
+  Γ£ô organization has valid public id                                0.03s  
+  Γ£ô organization belongs to country                                 0.03s  
+  Γ£ô active organization is recognized                               0.03s  
+  Γ£ô pending organization is recognized                              0.04s  
+  Γ£ô sensitive attributes are protected                              0.03s  
+  Γ£ô organization can be soft deleted                                0.02s  
+  Γ£ô organization can be restored                                    0.03s  
+  Γ£ô duplicate registration is rejected                              0.03s  
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  Γ£ô organization partner can be created                             0.04s  
+  Γ£ô organization can be customer and partner                        0.03s  
+  Γ£ô organization partner requires organization                      0.04s  
+  Γ£ô duplicate organization partner is rejected                      0.03s  
+
+
+
+   PASS  Tests\Feature\Workforce\AdminTeamApiTest
+  Γ£ô team membership rejects cross organization employees and missiΓÇª 0.11s  
+
+
+
+   PASS  Tests\Feature\Workforce\AdminWorkLogApiTest
+  Γ£ô cross organization team and employee are rejected               0.08s  
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceApiTest
+  Γ£ô admin cannot access employee from another organization          0.08s  
+
+
+
+   PASS  Tests\Feature\Workforce\AttendanceServiceTest
+  Γ£ô employee from another organization is not accessible            0.03s  
+
+
+
+   PASS  Tests\Feature\Workforce\DepartmentPositionTest
+  Γ£ô department code can exist in different organizations            0.05s  
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeCompensationApiTest
+  Γ£ô admin cannot access employee from another organization          0.05s  
+
+
+
+   PASS  Tests\Feature\Workforce\EmployeeModelTest
+  Γ£ô organization can have employees                                 0.06s  
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftApiTest
+  Γ£ô admin cannot access shift from another organization             0.08s  
+
+
+
+   PASS  Tests\Feature\Workforce\ShiftServiceTest
+  Γ£ô shift from another organization is not accessible               0.02s  
+
+  Tests:    50 passed (123 assertions)
+  Duration: 2.43s
+
+EXIT CODE: 0
+
+===== PARTNER TESTS =====
+
+
+
+   PASS  Tests\Unit\PartnerCommissionServiceTest
+  Γ£ô active founding partner pays no commission                      0.02s  
+  Γ£ô expired benefit uses default rate
+  Γ£ô expired benefit uses custom rate
+  Γ£ô revoked benefit uses normal rate
+  Γ£ô benefit does not apply before activation
+  Γ£ô founding benefit overrides custom rate
+
+
+
+
+
+   PASS  Tests\Feature\CoreFactoriesTest
+  Γ£ô partner factory                                                 0.26s  
+  Γ£ô partner activity factory                                        0.07s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerActivityTest
+  Γ£ô partner activity relationships work                             0.04s  
+  Γ£ô partner can have multiple activities                            0.03s  
+  Γ£ô activity can have multiple partners                             0.03s  
+  Γ£ô duplicate partner activity is rejected                          0.03s  
+  Γ£ô duplicate activity code is rejected                             0.02s  
+  Γ£ô active activity relationship filters records                    0.05s  
+  Γ£ô activity approval relationship works                            0.03s  
+  Γ£ô activity status helpers work                                    0.03s  
+  Γ£ô supplier activity is recognized                                 0.03s  
+  Γ£ô supplier without profile cannot operate                         0.03s  
+  Γ£ô expired license prevents operation                              0.02s  
+  Γ£ô pending approval prevents operation                             0.02s  
+  Γ£ô suspended activity cannot operate                               0.03s  
+  Γ£ô approved marketplace activity can operate                       0.04s  
+  Γ£ô inactive activity definition prevents operation                 0.04s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerModelTest
+  Γ£ô individual partner can be created                               0.03s  
+  Γ£ô organization partner can be created                             0.02s  
+  Γ£ô partner has valid public id                                     0.04s  
+  Γ£ô active verified partner is recognized                           0.03s  
+  Γ£ô user can be customer and partner                                0.04s  
+  Γ£ô organization can be customer and partner                        0.03s  
+  Γ£ô partner cannot have two owners                                  0.03s  
+  Γ£ô partner cannot exist without owner                              0.02s  
+  Γ£ô individual partner requires user                                0.04s  
+  Γ£ô organization partner requires organization                      0.02s  
+  Γ£ô unknown partner type is rejected                                0.02s  
+  Γ£ô duplicate user partner is rejected                              0.02s  
+  Γ£ô duplicate organization partner is rejected                      0.04s  
+  Γ£ô duplicate partner number is rejected                            0.03s  
+  Γ£ô sensitive partner attributes are protected                      0.03s  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   PASS  Tests\Feature\Partners\PartnerProfileTest
+  Γ£ô supplier profile relationships work                             0.03s  
+  Γ£ô supplier with valid profile can operate                         0.03s  
+  Γ£ô supplier profile casts work                                     0.02s  
+  Γ£ô nursery profile relationships work                              0.03s  
+  Γ£ô nursery without profile cannot operate                          0.04s  
+  Γ£ô nursery profile casts work                                      0.04s  
+  Γ£ô service provider profile relationships work                     0.03s  
+  Γ£ô service provider without profile cannot operate                 0.03s  
+  Γ£ô service provider casts work                                     0.02s  
+  Γ£ô supplier profile rejects wrong activity type                    0.04s  
+  Γ£ô nursery profile rejects wrong activity type                     0.02s  
+  Γ£ô service profile rejects wrong activity type                     0.03s  
+  Γ£ô duplicate supplier profile is rejected                          0.03s  
+  Γ£ô duplicate nursery profile is rejected                           0.03s  
+  Γ£ô duplicate service profile is rejected                           0.02s  
+
+  Tests:    53 passed (119 assertions)
+  Duration: 1.84s
+
+EXIT CODE: 0
+
+===== VERIFICATION TESTS =====
+
+
+
+   INFO  No tests found.
+
+EXIT CODE: 0
+
+===== FRONTEND ACTIVATION CONTROLS =====
+
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:558:                    onCancel={() => setPendingAction(null)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:559:                >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:560:                    <p>{pendingAction.message}</p>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:561:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:562:                    <div className="business-actions">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:563:                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:564:                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:565:                            className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:566:                            disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:567:                            onClick={() => {
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:568:                                const action = pendingAction.action;
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:569:                                setPendingAction(null);
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:570:                                execute(action);
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:571:                            }}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:572:                        >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:573:                            {t("تأكيد العملية", "Confirm action")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:574:                        </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:575:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:576:                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:577:                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:578:                            className="business-button secondary"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:611:                <div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:612:                    <h1>{t(...config.title)}</h1>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:613:                    <p>{t(...config.description)}</p>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:614:                </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:615:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:616:                <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:617:                    type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:618:                    className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:619:                    disabled={listQuery.isFetching || busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:620:                    onClick={refresh}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:621:                >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:622:                    <RefreshCw size={17} />
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:623:                    {t("تحديث", "Refresh")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:624:                </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:625:            </header>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:626:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:627:            
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:628:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:629:            <section className="business-panel">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:630:                <form
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:631:                    className="business-filters"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:718:                                        ))}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:719:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:720:                                        <td>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:721:                                            {module === "experts" ? (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:722:                                                canApprove && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:723:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:724:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:725:                                                        className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:726:                                                        disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:727:                                                        onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:728:                                                            execute(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:729:                                                                () => service.approveExpert(row.public_id),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:730:                                                                t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:731:                                                                    "هل تريد اعتماد هذا الخبير؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:732:                                                                    "Approve this expert?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:733:                                                                )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:734:                                                            )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:735:                                                        }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:736:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:737:                                                        {t("اعتماد", "Approve")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:738:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:739:                                                )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:740:                                            ) : (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:741:                                                <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:742:                                                    type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:743:                                                    className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:744:                                                    disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:745:                                                    onClick={() => openDetails(row.public_id)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:746:                                                >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:747:                                                    {t("التفاصيل", "Details")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:748:                                                </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:749:                                            )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:750:                                        </td>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:751:                                    </tr>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:752:                                ))}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:753:                            </tbody>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:754:                        </table>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:755:                    </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:756:                )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:757:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:758:                <div className="business-pagination">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:759:                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:760:                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:761:                        className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:762:                        disabled={page <= 1 || listQuery.isFetching}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:763:                        onClick={() => setPage((value) => value - 1)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:764:                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:765:                        {t("السابق", "Previous")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:766:                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:767:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:768:                    <span>{result.currentPage} / {result.lastPage}</span>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:769:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:770:                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:771:                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:772:                        className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:773:                        disabled={page >= result.lastPage || listQuery.isFetching}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:774:                        onClick={() => setPage((value) => value + 1)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:775:                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:776:                        {t("التالي", "Next")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:777:                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:778:                </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:779:            </section>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:780:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:781:            {selected && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:782:                <AdminDetailsModal
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:783:                    title={t("التفاصيل", "Details")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:784:                    onClose={closeDetails}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:785:                    busy={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:789:                <section className="business-panel business-detail-panel">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:790:                    <div className="business-section-heading">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:791:                        <h2>{t("التفاصيل", "Details")}</h2>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:792:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:793:                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:794:                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:795:                            className="business-icon-button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:796:                            aria-label={t("إغلاق", "Close")}
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:797:                            disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:798:                            onClick={closeDetails}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:799:                        >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:800:                            <X size={22} />
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:801:                        </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:802:                    </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:803:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:804:                    
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:805:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:806:                    {detailQuery.isPending ? (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:807:                        <div className="business-empty">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:808:                            {t("جاري تحميل التفاصيل...", "Loading details...")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:809:                        </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:847:                                    )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:848:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:849:                                    {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:850:                                        detail?.organization?.status === "pending" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:851:                                        detail?.organization?.verification_status === "verified" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:852:                                            <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:853:                                                type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:854:                                                className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:855:                                                disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:856:                                                onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:857:                                                    execute(
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:858:                                                        () => service.activateOrganization(selected),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:859:                                                        t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:860:                                                            "هل تريد تفعيل المؤسسة؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:861:                                                            "Activate this organization?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:862:                                                        )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:863:                                                    )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:864:                                                }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:865:                                            >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:866:                                                {t("تفعيل المؤسسة", "Activate organization")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:867:                                            </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:868:                                        )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:869:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:870:                                    <h3>{t("الأعضاء", "Members")}</h3>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:879:                                            {statusBadge(member.membership_role)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:880:                                        </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:881:                                    ))}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:882:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:883:                                    <div className="business-pagination">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:884:                                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:885:                                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:886:                                            className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:887:                                            disabled={memberPage <= 1 || busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:888:                                            onClick={() => setMemberPage((value) => value - 1)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:889:                                        >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:890:                                            {t("السابق", "Previous")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:891:                                        </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:892:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:893:                                        <span>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:894:                                            {memberPage} / {detail?.members?.last_page || 1}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:895:                                        </span>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:896:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:897:                                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:898:                                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:899:                                            className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:900:                                            disabled={
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:901:                                                busy ||
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:902:                                                memberPage >= (detail?.members?.last_page || 1)
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:903:                                            }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:904:                                            onClick={() => setMemberPage((value) => value + 1)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:905:                                        >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:906:                                            {t("التالي", "Next")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:907:                                        </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:908:                                    </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:909:                                </>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:910:                            )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:911:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:912:                            {module === "partners" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1034:                                    )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1035:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1036:                                    {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1037:                                        detail?.partner?.status === "pending" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1038:                                        detail?.partner?.verification_status === "verified" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1039:                                            <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1040:                                                type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1041:                                                className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1042:                                                disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1043:                                                onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1044:                                                    execute(
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1045:                                                        () => service.activatePartner(selected),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1046:                                                        t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1047:                                                            "هل تريد تفعيل الشريك؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1048:                                                            "Activate this partner?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1049:                                                        )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1050:                                                    )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1051:                                                }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1052:                                            >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1053:                                                {t("تفعيل الشريك", "Activate partner")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1054:                                            </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1055:                                        )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1056:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1057:                                    <h3>{t("أنشطة الشريك", "Partner activities")}</h3>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1120:                                            {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1121:                                                detail?.partner?.status === "active" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1122:                                                activity.verification_status === "verified" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1123:                                                activity.approval_status === "pending" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1124:                                                !activity.suspended_at && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1125:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1126:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1127:                                                        className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1128:                                                        disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1129:                                                        onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1130:                                                            execute(
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1131:                                                                () => service.activateActivity(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1132:                                                                    selected,
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1133:                                                                    activity.public_id
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1134:                                                                ),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1135:                                                                t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1136:                                                                    "هل تريد تفعيل النشاط؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1137:                                                                    "Activate this activity?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1138:                                                                )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1139:                                                            )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1140:                                                        }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1141:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1142:                                                        {t("اعتماد وتفعيل النشاط", "Approve and activate")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1143:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1180:                                            )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1181:                                        </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1182:                                    )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1183:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1184:                                    {canApprove && verification?.status === "submitted" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1185:                                        <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1186:                                            type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1187:                                            className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1188:                                            disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1189:                                            onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1190:                                                execute(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1191:                                                    () => service.claimVerification(selected),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1192:                                                    t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1193:                                                        "هل تريد استلام الطلب للمراجعة؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1194:                                                        "Claim this request for review?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1195:                                                    )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1196:                                                )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1197:                                            }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1198:                                        >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1199:                                            {t("استلام للمراجعة", "Claim request")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1200:                                        </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1230:                                            </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1231:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1232:                                            {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1233:                                                assignedToMe &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1234:                                                document.scan_status === "clean" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1235:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1236:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1237:                                                        className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1238:                                                        disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1239:                                                        onClick={() => downloadDocument(document)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1240:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1241:                                                        {t("تحميل", "Download")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1242:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1243:                                                )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1244:                                        </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1245:                                    ))}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1246:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1247:                                    {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1248:                                        assignedToMe &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1249:                                        verification?.status === "under_review" && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1250:                                            <div className="business-decision">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1251:                                                <h3>{t("قرار المراجعة", "Review decision")}</h3>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1252:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1253:                                                <textarea
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1254:                                                    rows={5}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1255:                                                    maxLength={5000}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1256:                                                    value={notes}
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1257:                                                    disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1258:                                                    placeholder={t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1259:                                                        "اكتب ملاحظات المراجعة...",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1260:                                                        "Enter review notes..."
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1261:                                                    )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1262:                                                    onChange={(event) => setNotes(event.target.value)}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1263:                                                />
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1264:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1265:                                                {!documentsReady && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1266:                                                    <div className="business-alert error">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1267:                                                        {t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1268:                                                            "المستندات غير جاهزة للاعتماد الأمني.",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1269:                                                            "Documents have not passed the required checks."
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1270:                                                        )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1271:                                                    </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1272:                                                )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1273:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1274:                                                <div className="business-actions">
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1275:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1276:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1277:                                                        className="business-button"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1278:                                                        disabled={busy || !documentsReady}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1279:                                                        onClick={() => decide("approved")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1280:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1281:                                                        {t("اعتماد", "Approve")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1282:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1283:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1284:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1285:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1286:                                                        className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1287:                                                        disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1288:                                                        onClick={() => decide("changes_requested")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1289:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1290:                                                        {t("طلب تعديلات", "Request changes")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1291:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1292:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1293:                                                    <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1294:                                                        type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1295:                                                        className="business-button danger"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1296:                                                        disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1297:                                                        onClick={() => decide("rejected")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1298:                                                    >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1299:                                                        {t("رفض", "Reject")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1300:                                                    </button>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1301:                                                </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1302:                                            </div>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1303:                                        )}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1304:
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1305:                                    {canApprove &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1306:                                        verification?.status === "under_review" &&
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1307:                                        (assignedToMe || superAdmin) && (
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1308:                                            <button
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1309:                                                type="button"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1310:                                                className="business-button secondary"
+> C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1311:                                                disabled={busy}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1312:                                                onClick={() =>
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1313:                                                    execute(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1314:                                                        () => service.releaseVerification(selected),
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1315:                                                        t(
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1316:                                                            "هل تريد تحرير الطلب من المراجع؟",
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1317:                                                            "Release the assigned reviewer?"
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1318:                                                        )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1319:                                                    )
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1320:                                                }
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1321:                                            >
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1322:                                                {t("تحرير الطلب", "Release request")}
+  C:\xampp\htdocs\khadra\frontend\src\components\admin\AdminBusinessPanel.jsx:1323:                                            </button>
+
+===== FRONTEND BUILD =====
+
+> frontend@0.0.0 lint
+> oxlint
+
+
+  ! react(only-export-components): Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components.
+   ,-[src/components/finance/InvoiceDocument.jsx:4:17]
+ 3 | 
+ 4 | export function formatMinor(value, currency, decimals) {
+   :                 ^^^^^^^^^^^
+ 5 |     try {
+   `----
+
+  ! react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders
+    ,-[src/pages/auth/RegisterPage.jsx:47:9]
+ 43 | 
+ 44 |     useEffect(() => {
+    :     ^^^^|^^^^
+    :         `-- This is the containing effect
+ 45 |         let cancelled = false;
+ 46 | 
+ 47 |         setPoliciesLoading(true);
+    :         ^^^^^^^^^|^^^^^^^^
+    :                  `-- Avoid calling setState() directly within an effect
+ 48 |         setPoliciesError(null);
+    `----
+  help: Effects should synchronize React with external systems. Calling setState synchronously inside an effect starts another render and is usually unnecessary. Derive the value during render, initialize state directly, or update it from the event that caused the change. Use an effect only when synchronizing with an external system.
+  note: React Compiler skipped optimizing this component or hook. Additional guidance: https://react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect
+
+Found 2 warnings and 0 errors.
+Finished in 92ms on 202 files with 104 rules using 12 threads.
+LINT EXIT CODE: 0
+
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+Γ£ô 3083 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             0.69 kB Γöé gzip:   0.37 kB
+dist/assets/poppins-latin-ext-700-normal-cby-RkWa.woff2     5.43 kB
+dist/assets/poppins-latin-ext-500-normal-CK-6C4Hw.woff2     5.48 kB
+dist/assets/poppins-latin-ext-600-normal-CAhIAdZj.woff2     5.52 kB
+dist/assets/poppins-latin-ext-400-normal-by3JarPu.woff2     5.64 kB
+dist/assets/poppins-latin-ext-700-normal-DctTR6Tg.woff      7.32 kB
+dist/assets/cairo-latin-ext-400-normal-xCL67Y2R.woff2       7.33 kB
+dist/assets/poppins-latin-ext-500-normal-CgAe2rWW.woff      7.37 kB
+dist/assets/poppins-latin-ext-600-normal-Df5ffKXP.woff      7.43 kB
+dist/assets/poppins-latin-ext-400-normal-DaBSavcJ.woff      7.46 kB
+dist/assets/cairo-latin-ext-500-normal-DxXN6Mb5.woff2       7.46 kB
+dist/assets/cairo-latin-ext-700-normal-Cscux539.woff2       7.46 kB
+dist/assets/cairo-latin-ext-600-normal-DuRnqffh.woff2       7.48 kB
+dist/assets/poppins-latin-500-normal-C8OXljZJ.woff2         7.74 kB
+dist/assets/poppins-latin-700-normal-Qrb0O0WB.woff2         7.81 kB
+dist/assets/poppins-latin-400-normal-cpxAROuN.woff2         7.88 kB
+dist/assets/poppins-latin-600-normal-zEkxB9Mr.woff2         8.00 kB
+dist/assets/cairo-latin-ext-400-normal-C_BIE9Qe.woff       10.16 kB
+dist/assets/cairo-latin-ext-600-normal-DAfLYaOC.woff       10.24 kB
+dist/assets/cairo-latin-ext-700-normal-htXca11Z.woff       10.25 kB
+dist/assets/cairo-latin-ext-500-normal-De4OTi8O.woff       10.26 kB
+dist/assets/poppins-latin-500-normal-DGXqpDMm.woff         10.37 kB
+dist/assets/poppins-latin-700-normal-BVuQR_eA.woff         10.43 kB
+dist/assets/poppins-latin-400-normal-BOb3E3N0.woff         10.53 kB
+dist/assets/poppins-latin-600-normal-BJdTmd5m.woff         10.60 kB
+dist/assets/cairo-arabic-400-normal-DN15VWMM.woff2         13.29 kB
+dist/assets/cairo-arabic-500-normal-DDl0i4Xv.woff2         13.89 kB
+dist/assets/cairo-arabic-600-normal-rkrvveqO.woff2         13.89 kB
+dist/assets/cairo-arabic-700-normal-D3nDedWX.woff2         13.95 kB
+dist/assets/cairo-latin-400-normal-Dh7otpdh.woff2          15.01 kB
+dist/assets/cairo-latin-500-normal-D-WQsSKQ.woff2          15.23 kB
+dist/assets/cairo-latin-600-normal-mGS0uvCM.woff2          15.28 kB
+dist/assets/cairo-latin-700-normal-C3GYtKbV.woff2          15.28 kB
+dist/assets/cairo-arabic-400-normal-CAYwymWN.woff          16.80 kB
+dist/assets/cairo-arabic-700-normal-CyOqhaeK.woff          17.26 kB
+dist/assets/cairo-arabic-600-normal-B3EOalmC.woff          17.33 kB
+dist/assets/cairo-arabic-500-normal-BADfnM6v.woff          17.34 kB
+dist/assets/cairo-latin-400-normal-b1R3q6Pf.woff           19.48 kB
+dist/assets/cairo-latin-500-normal-DkdkMETP.woff           19.66 kB
+dist/assets/cairo-latin-600-normal-buYOP1M3.woff           19.68 kB
+dist/assets/cairo-latin-700-normal-6fcUy4Rc.woff           19.74 kB
+dist/assets/poppins-devanagari-500-normal-BIdkeU1p.woff2   39.08 kB
+dist/assets/poppins-devanagari-700-normal-O-jipLrW.woff2   39.25 kB
+dist/assets/poppins-devanagari-600-normal-STEjXBNN.woff2   39.29 kB
+dist/assets/poppins-devanagari-400-normal-CJDn6rn8.woff2   39.66 kB
+dist/assets/poppins-devanagari-700-normal-fHs-vx92.woff    52.24 kB
+dist/assets/poppins-devanagari-500-normal-DMPDjHtT.woff    52.42 kB
+dist/assets/poppins-devanagari-600-normal-ClASKHrr.woff    52.56 kB
+dist/assets/poppins-devanagari-400-normal-CqVvlrh5.woff    52.98 kB
+dist/assets/CatalogPage-RmWc00Ej.css                        3.19 kB Γöé gzip:   1.05 kB
+dist/assets/admin-management-CB4O9Sb5.css                   4.17 kB Γöé gzip:   1.15 kB
+dist/assets/AdminDashboard-kkscwh57.css                     4.42 kB Γöé gzip:   1.25 kB
+dist/assets/AdminProductsPage-BhCNpOUc.css                  4.74 kB Γöé gzip:   1.45 kB
+dist/assets/AdminBusinessPanel-BkewROAx.css                 7.62 kB Γöé gzip:   1.97 kB
+dist/assets/index-CxyLqUwt.css                             81.88 kB Γöé gzip:  15.39 kB
+dist/assets/AdminExpertsPage-phm4V5_C.js                    0.17 kB Γöé gzip:   0.16 kB
+dist/assets/AdminPartnersPage-Bm8_aznP.js                   0.17 kB Γöé gzip:   0.16 kB
+dist/assets/AdminOrganizationsPage-DxikHPEw.js              0.18 kB Γöé gzip:   0.16 kB
+dist/assets/AdminVerificationsPage-DzVvozHh.js              0.18 kB Γöé gzip:   0.16 kB
+dist/assets/activity-BHj5d-Nf.js                            0.26 kB Γöé gzip:   0.22 kB
+dist/assets/platformService-Ba7KdhDe.js                     0.62 kB Γöé gzip:   0.32 kB
+dist/assets/receipt-CnDmeNz8.js                             0.68 kB Γöé gzip:   0.30 kB
+dist/assets/adminIdentityService-DIdqUvEV.js                0.71 kB Γöé gzip:   0.28 kB
+dist/assets/operationsService-Ch7-S9ID.js                   0.75 kB Γöé gzip:   0.33 kB
+dist/assets/aiService-C6h7gVw3.js                           1.30 kB Γöé gzip:   0.59 kB
+dist/assets/ResourceForm-D3sZz0dr.js                        1.50 kB Γöé gzip:   0.65 kB
+dist/assets/adminBusinessService-C8gImA9A.js                1.52 kB Γöé gzip:   0.52 kB
+dist/assets/AdminAiPage-BaYSQXQp.js                         2.38 kB Γöé gzip:   1.06 kB
+dist/assets/ServiceDirectoryPage-T1fJjuNd.js                2.95 kB Γöé gzip:   1.23 kB
+dist/assets/MarketplaceJournalPage-DbmEL9zU.js              2.97 kB Γöé gzip:   1.40 kB
+dist/assets/UnifiedFinancePage-B-eqXUzs.js                  3.15 kB Γöé gzip:   1.58 kB
+dist/assets/SellerListingsPage-xUEk9zCe.js                  3.30 kB Γöé gzip:   1.59 kB
+dist/assets/SellerReturnsPage-BCStLHho.js                   3.31 kB Γöé gzip:   1.53 kB
+dist/assets/SellerFulfillmentPage-BS8ZQhVD.js               3.32 kB Γöé gzip:   1.45 kB
+dist/assets/MarketplaceSettlementsPage-CKu-ReLr.js          3.38 kB Γöé gzip:   1.45 kB
+dist/assets/AdminModuleCenterPage-CIDI8VQZ.js               3.68 kB Γöé gzip:   1.51 kB
+dist/assets/ContentCenterPage-n8XqAjEH.js                   3.90 kB Γöé gzip:   1.68 kB
+dist/assets/MarketplaceInvoicesPage-Bb-GIENw.js             4.59 kB Γöé gzip:   1.80 kB
+dist/assets/OperationsCatalogPage-DkkEwGsU.js               4.67 kB Γöé gzip:   2.06 kB
+dist/assets/AdminRolesPage-DSvSy5pY.js                      4.74 kB Γöé gzip:   1.86 kB
+dist/assets/serviceWorkflow-CbpTed3A.js                     4.77 kB Γöé gzip:   2.00 kB
+dist/assets/InvoiceDocument-D7nwZALL.js                     5.15 kB Γöé gzip:   1.91 kB
+dist/assets/AgriculturalServicesPage-p8UkyoeX.js            5.27 kB Γöé gzip:   2.07 kB
+dist/assets/GrowingAdvisorPage-D4BDegSz.js                  6.41 kB Γöé gzip:   2.71 kB
+dist/assets/AdminCommissionsPage-Bko_g6wQ.js                7.43 kB Γöé gzip:   2.68 kB
+dist/assets/AdminAttendancePage-ysf6TBIR.js                 7.51 kB Γöé gzip:   2.57 kB
+dist/assets/AdminUsersPage-IOOAn3Io.js                      7.60 kB Γöé gzip:   2.62 kB
+dist/assets/PlantEncyclopediaPage-BnL4Hpbo.js               7.79 kB Γöé gzip:   3.01 kB
+dist/assets/AdminInventoryPage-C7LOwjLK.js                  8.40 kB Γöé gzip:   2.64 kB
+dist/assets/AdminOperationsPage-DbwI9u1o.js                 8.41 kB Γöé gzip:   3.28 kB
+dist/assets/AgriculturalAiPage-6rN8YsCl.js                  8.47 kB Γöé gzip:   3.02 kB
+dist/assets/CatalogPage-DWwjWyWA.js                         9.04 kB Γöé gzip:   3.53 kB
+dist/assets/AdminAgriculturalOperationsPage-CpeHxLK2.js     9.52 kB Γöé gzip:   3.39 kB
+dist/assets/AdminWorkforcePage-BLM2_J4L.js                  9.86 kB Γöé gzip:   3.44 kB
+dist/assets/AdminProjectsPage-CU9rFfGr.js                  10.45 kB Γöé gzip:   3.86 kB
+dist/assets/AdminPlatformPage-CfkWHTtm.js                  10.66 kB Γöé gzip:   3.87 kB
+dist/assets/AdminFinancePage-Cod_Cm2s.js                   10.67 kB Γöé gzip:   3.65 kB
+dist/assets/CustomerCarePage-Ci_hg3AG.js                   11.46 kB Γöé gzip:   4.23 kB
+dist/assets/MarketplaceCartPage-CP4C1fb2.js                12.02 kB Γöé gzip:   3.86 kB
+dist/assets/ProcurementPage-D8vzSES7.js                    13.90 kB Γöé gzip:   4.29 kB
+dist/assets/AdminAdvancedInventoryPage-BmaJgduU.js         13.92 kB Γöé gzip:   4.17 kB
+dist/assets/MyGardenPage-CaIRjjf4.js                       14.21 kB Γöé gzip:   4.39 kB
+dist/assets/AdminProductsPage-BknTHYtc.js                  22.40 kB Γöé gzip:   6.34 kB
+dist/assets/AdminAgriculturePage-D_VctT0v.js               22.44 kB Γöé gzip:   6.78 kB
+dist/assets/AdminBusinessPanel-D65GclEJ.js                 25.15 kB Γöé gzip:   6.88 kB
+dist/assets/AdminDashboard-Cl2o_uS3.js                    445.76 kB Γöé gzip: 126.11 kB
+dist/assets/index-DHCywp3Y.js                             693.85 kB Γöé gzip: 201.85 kB
+
+
+===== FRONTEND LINT =====
+ 
+ >   f r o n t e n d @ 0 . 0 . 0   l i n t  
+ >   o x l i n t  
+  
+  
+     !   r e a c t ( o n l y - e x p o r t - c o m p o n e n t s ) :   F a s t   r e f r e s h   o n l y   w o r k s   w h e n   a   f i l e   o n l y   e x p o r t s   c o m p o n e n t s .   U s e   a   n e w   f i l e   t o   s h a r e   c o n s t a n t s   o r   f u n c t i o n s   b e t w e e n   c o m p o n e n t s .  
+       , - [ s r c / c o m p o n e n t s / f i n a n c e / I n v o i c e D o c u m e n t . j s x : 4 : 1 7 ]  
+   3   |    
+   4   |   e x p o r t   f u n c t i o n   f o r m a t M i n o r ( v a l u e ,   c u r r e n c y ,   d e c i m a l s )   {  
+       :                                   ^ ^ ^ ^ ^ ^ ^ ^ ^ ^ ^  
+   5   |           t r y   {  
+       ` - - - -  
+  
+     !   r e a c t ( s e t - s t a t e - i n - e f f e c t ) :   C a l l i n g   s e t S t a t e   s y n c h r o n o u s l y   w i t h i n   a n   e f f e c t   c a n   t r i g g e r   c a s c a d i n g   r e n d e r s  
+         , - [ s r c / p a g e s / a u t h / R e g i s t e r P a g e . j s x : 4 7 : 9 ]  
+   4 3   |    
+   4 4   |           u s e E f f e c t ( ( )   = >   {  
+         :           ^ ^ ^ ^ | ^ ^ ^ ^  
+         :                   ` - -   T h i s   i s   t h e   c o n t a i n i n g   e f f e c t  
+   4 5   |                   l e t   c a n c e l l e d   =   f a l s e ;  
+   4 6   |    
+   4 7   |                   s e t P o l i c i e s L o a d i n g ( t r u e ) ;  
+         :                   ^ ^ ^ ^ ^ ^ ^ ^ ^ | ^ ^ ^ ^ ^ ^ ^ ^  
+         :                                     ` - -   A v o i d   c a l l i n g   s e t S t a t e ( )   d i r e c t l y   w i t h i n   a n   e f f e c t  
+   4 8   |                   s e t P o l i c i e s E r r o r ( n u l l ) ;  
+         ` - - - -  
+     h e l p :   E f f e c t s   s h o u l d   s y n c h r o n i z e   R e a c t   w i t h   e x t e r n a l   s y s t e m s .   C a l l i n g   s e t S t a t e   s y n c h r o n o u s l y   i n s i d e   a n   e f f e c t   s t a r t s   a n o t h e r   r e n d e r   a n d   i s   u s u a l l y   u n n e c e s s a r y .   D e r i v e   t h e   v a l u e   d u r i n g   r e n d e r ,   i n i t i a l i z e   s t a t e   d i r e c t l y ,   o r   u p d a t e   i t   f r o m   t h e   e v e n t   t h a t   c a u s e d   t h e   c h a n g e .   U s e   a n   e f f e c t   o n l y   w h e n   s y n c h r o n i z i n g   w i t h   a n   e x t e r n a l   s y s t e m .  
+     n o t e :   R e a c t   C o m p i l e r   s k i p p e d   o p t i m i z i n g   t h i s   c o m p o n e n t   o r   h o o k .   A d d i t i o n a l   g u i d a n c e :   h t t p s : / / r e a c t . d e v / r e f e r e n c e / e s l i n t - p l u g i n - r e a c t - h o o k s / l i n t s / s e t - s t a t e - i n - e f f e c t  
+  
+ F o u n d   2   w a r n i n g s   a n d   0   e r r o r s .  
+ F i n i s h e d   i n   1 2 1 m s   o n   2 0 2   f i l e s   w i t h   1 0 4   r u l e s   u s i n g   1 2   t h r e a d s .  
+ EXIT CODE: 0
+
+===== FRONTEND BUILD =====
+ 
+ >   f r o n t e n d @ 0 . 0 . 0   b u i l d  
+ >   v i t e   b u i l d  
+  
+  [ 3 6 m v i t e   v 8 . 4 . 0    [ 3 2 m b u i l d i n g   c l i e n t   e n v i r o n m e n t   f o r   p r o d u c t i o n . . .  [ 3 6 m  [ 3 9 m  
+ t r a n s f o r m i n g . . .  
+ �� �   3 0 8 3   m o d u l e s   t r a n s f o r m e d .  
+ r e n d e r i n g   c h u n k s . . .  
+ c o m p u t i n g   g z i p   s i z e . . .  
+ d i s t / i n d e x . h t m l                                                                                           0 . 6 9   k B   �� �   g z i p :       0 . 3 7   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 7 0 0 - n o r m a l - c b y - R k W a . w o f f 2           5 . 4 3   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 5 0 0 - n o r m a l - C K - 6 C 4 H w . w o f f 2           5 . 4 8   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 6 0 0 - n o r m a l - C A h I A d Z j . w o f f 2           5 . 5 2   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 4 0 0 - n o r m a l - b y 3 J a r P u . w o f f 2           5 . 6 4   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 7 0 0 - n o r m a l - D c t T R 6 T g . w o f f             7 . 3 2   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 4 0 0 - n o r m a l - x C L 6 7 Y 2 R . w o f f 2               7 . 3 3   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 5 0 0 - n o r m a l - C g A e 2 r W W . w o f f             7 . 3 7   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 6 0 0 - n o r m a l - D f 5 f f K X P . w o f f             7 . 4 3   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - e x t - 4 0 0 - n o r m a l - D a B S a v c J . w o f f             7 . 4 6   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 5 0 0 - n o r m a l - D x X N 6 M b 5 . w o f f 2               7 . 4 6   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 7 0 0 - n o r m a l - C s c u x 5 3 9 . w o f f 2               7 . 4 6   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 6 0 0 - n o r m a l - D u R n q f f h . w o f f 2               7 . 4 8   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 5 0 0 - n o r m a l - C 8 O X l j Z J . w o f f 2                   7 . 7 4   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 7 0 0 - n o r m a l - Q r b 0 O 0 W B . w o f f 2                   7 . 8 1   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 4 0 0 - n o r m a l - c p x A R O u N . w o f f 2                   7 . 8 8   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 6 0 0 - n o r m a l - z E k x B 9 M r . w o f f 2                   8 . 0 0   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 4 0 0 - n o r m a l - C _ B I E 9 Q e . w o f f               1 0 . 1 6   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 6 0 0 - n o r m a l - D A f L Y a O C . w o f f               1 0 . 2 4   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 7 0 0 - n o r m a l - h t X c a 1 1 Z . w o f f               1 0 . 2 5   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - e x t - 5 0 0 - n o r m a l - D e 4 O T i 8 O . w o f f               1 0 . 2 6   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 5 0 0 - n o r m a l - D G X q p D M m . w o f f                   1 0 . 3 7   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 7 0 0 - n o r m a l - B V u Q R _ e A . w o f f                   1 0 . 4 3   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 4 0 0 - n o r m a l - B O b 3 E 3 N 0 . w o f f                   1 0 . 5 3   k B  
+ d i s t / a s s e t s / p o p p i n s - l a t i n - 6 0 0 - n o r m a l - B J d T m d 5 m . w o f f                   1 0 . 6 0   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 4 0 0 - n o r m a l - D N 1 5 V W M M . w o f f 2                   1 3 . 2 9   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 5 0 0 - n o r m a l - D D l 0 i 4 X v . w o f f 2                   1 3 . 8 9   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 6 0 0 - n o r m a l - r k r v v e q O . w o f f 2                   1 3 . 8 9   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 7 0 0 - n o r m a l - D 3 n D e d W X . w o f f 2                   1 3 . 9 5   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 4 0 0 - n o r m a l - D h 7 o t p d h . w o f f 2                     1 5 . 0 1   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 5 0 0 - n o r m a l - D - W Q s S K Q . w o f f 2                     1 5 . 2 3   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 6 0 0 - n o r m a l - m G S 0 u v C M . w o f f 2                     1 5 . 2 8   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 7 0 0 - n o r m a l - C 3 G Y t K b V . w o f f 2                     1 5 . 2 8   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 4 0 0 - n o r m a l - C A Y w y m W N . w o f f                     1 6 . 8 0   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 7 0 0 - n o r m a l - C y O q h a e K . w o f f                     1 7 . 2 6   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 6 0 0 - n o r m a l - B 3 E O a l m C . w o f f                     1 7 . 3 3   k B  
+ d i s t / a s s e t s / c a i r o - a r a b i c - 5 0 0 - n o r m a l - B A D f n M 6 v . w o f f                     1 7 . 3 4   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 4 0 0 - n o r m a l - b 1 R 3 q 6 P f . w o f f                       1 9 . 4 8   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 5 0 0 - n o r m a l - D k d k M E T P . w o f f                       1 9 . 6 6   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 6 0 0 - n o r m a l - b u Y O P 1 M 3 . w o f f                       1 9 . 6 8   k B  
+ d i s t / a s s e t s / c a i r o - l a t i n - 7 0 0 - n o r m a l - 6 f c U y 4 R c . w o f f                       1 9 . 7 4   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 5 0 0 - n o r m a l - B I d k e U 1 p . w o f f 2       3 9 . 0 8   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 7 0 0 - n o r m a l - O - j i p L r W . w o f f 2       3 9 . 2 5   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 6 0 0 - n o r m a l - S T E j X B N N . w o f f 2       3 9 . 2 9   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 4 0 0 - n o r m a l - C J D n 6 r n 8 . w o f f 2       3 9 . 6 6   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 7 0 0 - n o r m a l - f H s - v x 9 2 . w o f f         5 2 . 2 4   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 5 0 0 - n o r m a l - D M P D j H t T . w o f f         5 2 . 4 2   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 6 0 0 - n o r m a l - C l A S K H r r . w o f f         5 2 . 5 6   k B  
+ d i s t / a s s e t s / p o p p i n s - d e v a n a g a r i - 4 0 0 - n o r m a l - C q V v l r h 5 . w o f f         5 2 . 9 8   k B  
+ d i s t / a s s e t s / C a t a l o g P a g e - R m W c 0 0 E j . c s s                                                 3 . 1 9   k B   �� �   g z i p :       1 . 0 5   k B  
+ d i s t / a s s e t s / a d m i n - m a n a g e m e n t - C B 4 O 9 S b 5 . c s s                                       4 . 1 7   k B   �� �   g z i p :       1 . 1 5   k B  
+ d i s t / a s s e t s / A d m i n D a s h b o a r d - k k s c w h 5 7 . c s s                                           4 . 4 2   k B   �� �   g z i p :       1 . 2 5   k B  
+ d i s t / a s s e t s / A d m i n P r o d u c t s P a g e - B h C N p O U c . c s s                                     4 . 7 4   k B   �� �   g z i p :       1 . 4 5   k B  
+ d i s t / a s s e t s / A d m i n B u s i n e s s P a n e l - B k e w R O A x . c s s                                   7 . 6 2   k B   �� �   g z i p :       1 . 9 7   k B  
+ d i s t / a s s e t s / i n d e x - C x y L q U w t . c s s                                                           8 1 . 8 8   k B   �� �   g z i p :     1 5 . 3 9   k B  
+ d i s t / a s s e t s / A d m i n E x p e r t s P a g e - p h m 4 V 5 _ C . j s                                         0 . 1 7   k B   �� �   g z i p :       0 . 1 6   k B  
+ d i s t / a s s e t s / A d m i n P a r t n e r s P a g e - B m 8 _ a z n P . j s                                       0 . 1 7   k B   �� �   g z i p :       0 . 1 6   k B  
+ d i s t / a s s e t s / A d m i n O r g a n i z a t i o n s P a g e - D x i k H P E w . j s                             0 . 1 8   k B   �� �   g z i p :       0 . 1 6   k B  
+ d i s t / a s s e t s / A d m i n V e r i f i c a t i o n s P a g e - D z V v o z H h . j s                             0 . 1 8   k B   �� �   g z i p :       0 . 1 6   k B  
+ d i s t / a s s e t s / a c t i v i t y - B H j 5 d - N f . j s                                                         0 . 2 6   k B   �� �   g z i p :       0 . 2 2   k B  
+ d i s t / a s s e t s / p l a t f o r m S e r v i c e - B a 7 K d h D e . j s                                           0 . 6 2   k B   �� �   g z i p :       0 . 3 2   k B  
+ d i s t / a s s e t s / r e c e i p t - C n D m e N z 8 . j s                                                           0 . 6 8   k B   �� �   g z i p :       0 . 3 0   k B  
+ d i s t / a s s e t s / a d m i n I d e n t i t y S e r v i c e - D I d q U v E V . j s                                 0 . 7 1   k B   �� �   g z i p :       0 . 2 8   k B  
+ d i s t / a s s e t s / o p e r a t i o n s S e r v i c e - C h 7 - S 9 I D . j s                                       0 . 7 5   k B   �� �   g z i p :       0 . 3 3   k B  
+ d i s t / a s s e t s / a i S e r v i c e - C 6 h 7 g V w 3 . j s                                                       1 . 3 0   k B   �� �   g z i p :       0 . 5 9   k B  
+ d i s t / a s s e t s / R e s o u r c e F o r m - D 3 s Z z 0 d r . j s                                                 1 . 5 0   k B   �� �   g z i p :       0 . 6 5   k B  
+ d i s t / a s s e t s / a d m i n B u s i n e s s S e r v i c e - C 8 g I m A 9 A . j s                                 1 . 5 2   k B   �� �   g z i p :       0 . 5 2   k B  
+ d i s t / a s s e t s / A d m i n A i P a g e - B a Y S Q X Q p . j s                                                   2 . 3 8   k B   �� �   g z i p :       1 . 0 6   k B  
+ d i s t / a s s e t s / S e r v i c e D i r e c t o r y P a g e - T 1 f J j u N d . j s                                 2 . 9 5   k B   �� �   g z i p :       1 . 2 3   k B  
+ d i s t / a s s e t s / M a r k e t p l a c e J o u r n a l P a g e - D b m E L 9 z U . j s                             2 . 9 7   k B   �� �   g z i p :       1 . 4 0   k B  
+ d i s t / a s s e t s / U n i f i e d F i n a n c e P a g e - B - e q X U z s . j s                                     3 . 1 5   k B   �� �   g z i p :       1 . 5 8   k B  
+ d i s t / a s s e t s / S e l l e r L i s t i n g s P a g e - x U E k 9 z C e . j s                                     3 . 3 0   k B   �� �   g z i p :       1 . 5 9   k B  
+ d i s t / a s s e t s / S e l l e r R e t u r n s P a g e - B C S t L H h o . j s                                       3 . 3 1   k B   �� �   g z i p :       1 . 5 3   k B  
+ d i s t / a s s e t s / S e l l e r F u l f i l l m e n t P a g e - B S 8 Z Q h V D . j s                               3 . 3 2   k B   �� �   g z i p :       1 . 4 5   k B  
+ d i s t / a s s e t s / M a r k e t p l a c e S e t t l e m e n t s P a g e - C K u - R e L r . j s                     3 . 3 8   k B   �� �   g z i p :       1 . 4 5   k B  
+ d i s t / a s s e t s / A d m i n M o d u l e C e n t e r P a g e - C I D I 8 V Q Z . j s                               3 . 6 8   k B   �� �   g z i p :       1 . 5 1   k B  
+ d i s t / a s s e t s / C o n t e n t C e n t e r P a g e - n 8 X q A j E H . j s                                       3 . 9 0   k B   �� �   g z i p :       1 . 6 8   k B  
+ d i s t / a s s e t s / M a r k e t p l a c e I n v o i c e s P a g e - B b - G I E N w . j s                           4 . 5 9   k B   �� �   g z i p :       1 . 8 0   k B  
+ d i s t / a s s e t s / O p e r a t i o n s C a t a l o g P a g e - D k k E w G s U . j s                               4 . 6 7   k B   �� �   g z i p :       2 . 0 6   k B  
+ d i s t / a s s e t s / A d m i n R o l e s P a g e - D S v S y 5 p Y . j s                                             4 . 7 4   k B   �� �   g z i p :       1 . 8 6   k B  
+ d i s t / a s s e t s / s e r v i c e W o r k f l o w - C b p T e d 3 A . j s                                           4 . 7 7   k B   �� �   g z i p :       2 . 0 0   k B  
+ d i s t / a s s e t s / I n v o i c e D o c u m e n t - D 7 n w Z A L L . j s                                           5 . 1 5   k B   �� �   g z i p :       1 . 9 1   k B  
+ d i s t / a s s e t s / A g r i c u l t u r a l S e r v i c e s P a g e - p 8 U k y o e X . j s                         5 . 2 7   k B   �� �   g z i p :       2 . 0 7   k B  
+ d i s t / a s s e t s / G r o w i n g A d v i s o r P a g e - D 4 B D e g S z . j s                                     6 . 4 1   k B   �� �   g z i p :       2 . 7 1   k B  
+ d i s t / a s s e t s / A d m i n C o m m i s s i o n s P a g e - B k o _ g 6 w Q . j s                                 7 . 4 3   k B   �� �   g z i p :       2 . 6 8   k B  
+ d i s t / a s s e t s / A d m i n A t t e n d a n c e P a g e - y s f 6 T B I R . j s                                   7 . 5 1   k B   �� �   g z i p :       2 . 5 7   k B  
+ d i s t / a s s e t s / A d m i n U s e r s P a g e - I O O A n 3 I o . j s                                             7 . 6 0   k B   �� �   g z i p :       2 . 6 2   k B  
+ d i s t / a s s e t s / P l a n t E n c y c l o p e d i a P a g e - B n L 4 H p b o . j s                               7 . 7 9   k B   �� �   g z i p :       3 . 0 1   k B  
+ d i s t / a s s e t s / A d m i n I n v e n t o r y P a g e - C 7 L O w j L K . j s                                     8 . 4 0   k B   �� �   g z i p :       2 . 6 4   k B  
+ d i s t / a s s e t s / A d m i n O p e r a t i o n s P a g e - D b w I 9 u 1 o . j s                                   8 . 4 1   k B   �� �   g z i p :       3 . 2 8   k B  
+ d i s t / a s s e t s / A g r i c u l t u r a l A i P a g e - 6 r N 8 Y s C l . j s                                     8 . 4 7   k B   �� �   g z i p :       3 . 0 2   k B  
+ d i s t / a s s e t s / C a t a l o g P a g e - D W w j W y W A . j s                                                   9 . 0 4   k B   �� �   g z i p :       3 . 5 3   k B  
+ d i s t / a s s e t s / A d m i n A g r i c u l t u r a l O p e r a t i o n s P a g e - C p e H x L K 2 . j s           9 . 5 2   k B   �� �   g z i p :       3 . 3 9   k B  
+ d i s t / a s s e t s / A d m i n W o r k f o r c e P a g e - B L M 2 _ J 4 L . j s                                     9 . 8 6   k B   �� �   g z i p :       3 . 4 4   k B  
+ d i s t / a s s e t s / A d m i n P r o j e c t s P a g e - C U 9 r F f G r . j s                                     1 0 . 4 5   k B   �� �   g z i p :       3 . 8 6   k B  
+ d i s t / a s s e t s / A d m i n P l a t f o r m P a g e - C f k W H T t m . j s                                     1 0 . 6 6   k B   �� �   g z i p :       3 . 8 7   k B  
+ d i s t / a s s e t s / A d m i n F i n a n c e P a g e - C o d _ C m 2 s . j s                                       1 0 . 6 7   k B   �� �   g z i p :       3 . 6 5   k B  
+ d i s t / a s s e t s / C u s t o m e r C a r e P a g e - C i _ h g 3 A G . j s                                       1 1 . 4 6   k B   �� �   g z i p :       4 . 2 3   k B  
+ d i s t / a s s e t s / M a r k e t p l a c e C a r t P a g e - C P 4 C 1 f b 2 . j s                                 1 2 . 0 2   k B   �� �   g z i p :       3 . 8 6   k B  
+ d i s t / a s s e t s / P r o c u r e m e n t P a g e - D 8 v z S E S 7 . j s                                         1 3 . 9 0   k B   �� �   g z i p :       4 . 2 9   k B  
+ d i s t / a s s e t s / A d m i n A d v a n c e d I n v e n t o r y P a g e - B m a J g d u U . j s                   1 3 . 9 2   k B   �� �   g z i p :       4 . 1 7   k B  
+ d i s t / a s s e t s / M y G a r d e n P a g e - C a I R j j f 4 . j s                                               1 4 . 2 1   k B   �� �   g z i p :       4 . 3 9   k B  
+ d i s t / a s s e t s / A d m i n P r o d u c t s P a g e - B k n T H Y t c . j s                                     2 2 . 4 0   k B   �� �   g z i p :       6 . 3 4   k B  
+ d i s t / a s s e t s / A d m i n A g r i c u l t u r e P a g e - D _ V c t T 0 v . j s                               2 2 . 4 4   k B   �� �   g z i p :       6 . 7 8   k B  
+ d i s t / a s s e t s / A d m i n B u s i n e s s P a n e l - D 6 5 G c l E J . j s                                   2 5 . 1 5   k B   �� �   g z i p :       6 . 8 8   k B  
+ d i s t / a s s e t s / A d m i n D a s h b o a r d - C l 2 o _ u S 3 . j s                                         4 4 5 . 7 6   k B   �� �   g z i p :   1 2 6 . 1 1   k B  
+ d i s t / a s s e t s / i n d e x - D H C y w p 3 Y . j s                                                           6 9 3 . 8 5   k B   �� �   g z i p :   2 0 1 . 8 5   k B  
+  
+  [ 3 3 m [ p l u g i n   b u i l t i n : v i t e - r e p o r t e r ]    
+ ( ! )   S o m e   c h u n k s   a r e   l a r g e r   t h a n   5 0 0   k B   a f t e r   m i n i f i c a t i o n .   C o n s i d e r :  
+ -   U s i n g   d y n a m i c   i m p o r t ( )   t o   c o d e - s p l i t   t h e   a p p l i c a t i o n  
+ -   U s e   b u i l d . r o l l d o w n O p t i o n s . o u t p u t . c o d e S p l i t t i n g   t o   i m p r o v e   c h u n k i n g :   h t t p s : / / r o l l d o w n . r s / r e f e r e n c e / O u t p u t O p t i o n s . c o d e S p l i t t i n g  
+ -   A d j u s t   c h u n k   s i z e   l i m i t   f o r   t h i s   w a r n i n g   v i a   b u i l d . c h u n k S i z e W a r n i n g L i m i t .  [ 3 9 m  
+  [ 3 2 m �� �   b u i l t   i n   4 6 6 m s  [ 3 9 m  
+ EXIT CODE: 0
+
+===== FRONTEND PACKAGE =====
+{  
+     " n a m e " :   " f r o n t e n d " ,  
+     " p r i v a t e " :   t r u e ,  
+     " v e r s i o n " :   " 0 . 0 . 0 " ,  
+     " t y p e " :   " m o d u l e " ,  
+     " s c r i p t s " :   {  
+         " d e v " :   " v i t e " ,  
+         " b u i l d " :   " v i t e   b u i l d " ,  
+         " l i n t " :   " o x l i n t " ,  
+         " p r e v i e w " :   " v i t e   p r e v i e w " ,  
+         " t e s t " :   " v i t e s t   r u n " ,  
+         " t e s t : w a t c h " :   " v i t e s t " ,  
+         " t e s t : v e r b o s e " :   " v i t e s t   r u n   - - r e p o r t e r = v e r b o s e "  
+     } ,  
+     " d e p e n d e n c i e s " :   {  
+         " @ f o n t s o u r c e / c a i r o " :   " ^ 5 . 3 . 0 " ,  
+         " @ f o n t s o u r c e / p o p p i n s " :   " ^ 5 . 3 . 0 " ,  
+         " @ h o o k f o r m / r e s o l v e r s " :   " ^ 7 . 0 . 9 " ,  
+         " @ t a i l w i n d c s s / v i t e " :   " ^ 4 . 3 . 5 " ,  
+         " @ t a n s t a c k / r e a c t - q u e r y " :   " ^ 5 . 1 0 8 . 4 " ,  
+         " a x i o s " :   " ^ 1 . 2 1 . 1 " ,  
+         " c l s x " :   " ^ 2 . 1 . 1 " ,  
+         " i 1 8 n e x t " :   " ^ 2 7 . 2 . 9 " ,  
+         " l u c i d e - r e a c t " :   " ^ 1 . 8 1 . 0 " ,  
+         " r e a c t " :   " ^ 1 9 . 3 . 1 " ,  
+         " r e a c t - d o m " :   " ^ 1 9 . 3 . 1 " ,  
+         " r e a c t - h o o k - f o r m " :   " ^ 7 . 9 2 . 0 " ,  
+         " r e a c t - i 1 8 n e x t " :   " ^ 1 8 . 0 . 3 " ,  
+         " r e a c t - r o u t e r - d o m " :   " ^ 7 . 1 8 . 7 " ,  
+         " r e c h a r t s " :   " ^ 3 . 1 1 . 1 " ,  
+         " s o n n e r " :   " ^ 2 . 0 . 8 " ,  
+         " t a i l w i n d - m e r g e " :   " ^ 3 . 7 . 1 " ,  
+         " t a i l w i n d c s s " :   " ^ 4 . 3 . 5 " ,  
+         " z o d " :   " ^ 4 . 6 . 7 " ,  
+         " z u s t a n d " :   " ^ 5 . 1 . 0 "  
+     } ,  
+     " d e v D e p e n d e n c i e s " :   {  
+         " @ t e s t i n g - l i b r a r y / j e s t - d o m " :   " ^ 8 . 0 . 0 " ,  
+         " @ t e s t i n g - l i b r a r y / r e a c t " :   " ^ 1 6 . 3 . 3 " ,  
+         " @ t e s t i n g - l i b r a r y / u s e r - e v e n t " :   " ^ 1 4 . 6 . 1 3 " ,  
+         " @ t y p e s / r e a c t " :   " ^ 1 9 . 3 . 0 " ,  
+         " @ t y p e s / r e a c t - d o m " :   " ^ 1 9 . 3 . 0 " ,  
+         " @ v i t e j s / p l u g i n - r e a c t " :   " ^ 6 . 3 . 0 " ,  
+         " j s d o m " :   " ^ 3 1 . 0 . 1 " ,  
+         " o x l i n t " :   " ^ 1 . 9 4 . 0 " ,  
+         " v i t e " :   " ^ 8 . 4 . 0 " ,  
+         " v i t e s t " :   " ^ 5 . 1 . 2 "  
+     }  
+ }  
+ EXIT CODE: 0
+
+===== LARAVEL CACHE =====
+ 
+  
+  
+       I N F O     C l e a r i n g   c a c h e d   b o o t s t r a p   f i l e s .      
+  
+     c o n f i g   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   0 . 9 7 m s   D O N E  
+     c a c h e   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   2 . 4 8 m s   D O N E  
+     c o m p i l e d   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   1 . 4 3 m s   D O N E  
+     e v e n t s   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   0 . 4 9 m s   D O N E  
+     r o u t e s   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   0 . 9 1 m s   D O N E  
+     v i e w s   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   4 . 2 9 m s   D O N E  
+  
+ EXIT CODE: 0
+
+===== MIGRATION STATUS =====
+ 
+  
+  
+     M i g r a t i o n   n a m e   . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   B a t c h   /   S t a t u s      
+     0 0 0 1 _ 0 1 _ 0 1 _ 0 0 0 0 0 0 _ c r e a t e _ u s e r s _ t a b l e   . . . . . . . . . . . . . . . . . . . . . . . . . .   [ 1 ]   R a n      
+     0 0 0 1 _ 0 1 _ 0 1 _ 0 0 0 0 0 1 _ c r e a t e _ c a c h e _ t a b l e   . . . . . . . . . . . . . . . . . . . . . . . . . .   [ 1 ]   R a n      
+     0 0 0 1 _ 0 1 _ 0 1 _ 0 0 0 0 0 2 _ c r e a t e _ j o b s _ t a b l e   . . . . . . . . . . . . . . . . . . . . . . . . . . .   [ 1 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 8 4 3 1 6 _ u p g r a d e _ u s e r s _ f o r _ k h a d r a _ i d e n t i t y   . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 8 4 3 1 7 _ c r e a t e _ p e r s o n a l _ a c c e s s _ t o k e n s _ t a b l e   . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 9 5 6 1 2 _ c r e a t e _ g e o g r a p h y _ t a b l e s   . . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 9 5 6 1 2 _ c r e a t e _ m e a s u r e m e n t _ t a b l e s   . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 9 5 6 1 2 _ c r e a t e _ r e f e r e n c e _ d a t a _ t a b l e s   . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 1 9 5 9 4 6 _ c r e a t e _ o r g a n i z a t i o n _ t a b l e s   . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 0 0 0 6 _ c r e a t e _ u s e r _ s e t t i n g s _ t a b l e s   . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 0 2 1 2 _ c r e a t e _ p e r m i s s i o n _ t a b l e s   . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 3 8 _ c r e a t e _ c u s t o m e r _ p a r t n e r _ t a b l e s   . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 3 9 _ c r e a t e _ b u s i n e s s _ a c t i v i t y _ t a b l e s   . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 4 0 _ c r e a t e _ a u t h o r i z a t i o n _ s c o p e s _ t a b l e   . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 4 1 _ c r e a t e _ a d d r e s s _ t a b l e s   . . . . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 4 2 _ c r e a t e _ b r a n c h _ t a b l e s   . . . . . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 4 3 _ c r e a t e _ m e d i a _ t a b l e s   . . . . . . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 1 2 4 4 _ a d d _ a v a t a r _ f o r e i g n _ k e y _ t o _ u s e r s _ t a b l e   . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 3 1 2 _ c r e a t e _ v e r i f i c a t i o n _ t a b l e s   . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 3 1 4 _ c r e a t e _ p r o f e s s i o n a l _ p r o f i l e _ t a b l e s   . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 3 1 6 _ c r e a t e _ p a r t n e r _ p r o f i l e _ t a b l e s   . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 6 2 1 _ c r e a t e _ d e p a r t m e n t _ p o s i t i o n _ t a b l e s   . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 6 2 4 _ c r e a t e _ e m p l o y e e _ t a b l e s   . . . . . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 6 2 6 _ c r e a t e _ w o r k f o r c e _ t e a m _ t a b l e s   . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 2 6 2 8 _ c r e a t e _ w o r k f o r c e _ a t t e n d a n c e _ t a b l e s   . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 1 4 _ c r e a t e _ s y s t e m _ s e t t i n g s _ t a b l e   . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 1 6 _ c r e a t e _ n o t i f i c a t i o n s _ t a b l e   . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 1 9 _ c r e a t e _ l e g a l _ p o l i c y _ t a b l e s   . . . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 2 1 _ c r e a t e _ a p p r o v a l _ w o r k f l o w _ t a b l e s   . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 2 3 _ c r e a t e _ a u d i t _ s e c u r i t y _ t a b l e s   . . . . . . . . . . . . . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 6 _ 2 0 3 1 2 5 _ c r e a t e _ t r a n s a c t i o n _ i n f r a s t r u c t u r e _ t a b l e s   . . . .   [ 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 7 _ 1 0 2 5 1 1 _ a d d _ l a s t _ u s e d _ t o t p _ s t e p _ t o _ u s e r _ s e c u r i t y _ s e t t i n g s _ t a b l e     [ 3 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 7 _ 1 0 3 9 5 4 _ a d d _ s e c u r i t y _ l i f e c y c l e _ f i e l d s _ t o _ u s e r _ s e c u r i t y _ s e t t i n g s _ t a b l e     [ 4 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 7 _ 1 1 0 2 3 5 _ a d d _ m e m b e r s h i p _ r o l e _ t o _ o r g a n i z a t i o n _ m e m b e r s _ t a b l e     [ 5 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 2 0 0 0 0 _ c r e a t e _ c a t a l o g _ a n d _ i n v e n t o r y _ f o u n d a t i o n   . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 3 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ c h e c k o u t _ t a b l e s   . . . . . . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 4 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ p a y m e n t _ t a b l e s   . . . . . . . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 5 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ s h i p m e n t s   . . . . . . . . . . . . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 6 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ r e t u r n s   . . . . . . . . . . . . . . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 7 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ s e t t l e m e n t s   . . . . . . . . . . . . . .   [ 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 8 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ j o u r n a l   . . . . . . . . . . . . . . . . . .   [ 7 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 8 0 0 0 0 _ c r e a t e _ s t o c k _ t r a n s f e r s _ t a b l e   . . . . . . . . . . . . . . . .   [ 7 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 9 0 0 0 0 _ c r e a t e _ p r o c u r e m e n t _ o r d e r s _ a n d _ r e c e i p t s   . . . . . .   [ 8 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 9 0 0 0 0 _ c r e a t e _ p r o c u r e m e n t _ p r e v i e w _ a r c h i v e   . . . . . . . . . .   [ 9 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 1 9 0 0 0 0 _ c r e a t e _ p r o c u r e m e n t _ t a b l e s   . . . . . . . . . . . . . . . . . .   [ 1 0 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 2 0 0 0 0 0 _ c r e a t e _ a d v a n c e d _ i n v e n t o r y _ t a b l e s   . . . . . . . . . . .   [ 1 0 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 2 1 0 0 0 0 _ c r e a t e _ a g r i c u l t u r a l _ k n o w l e d g e _ t a b l e s   . . . . . . .   [ 1 0 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 2 2 0 0 0 0 _ c r e a t e _ g r o w i n g _ a d v i s o r _ s e s s i o n s _ t a b l e   . . . . . .   [ 1 1 ]   R a n      
+     2 0 2 6 _ 1 1 _ 2 9 _ 2 3 0 0 0 0 _ c r e a t e _ a i _ i n f r a s t r u c t u r e _ t a b l e s   . . . . . . . . . . . .   [ 1 1 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 0 0 0 0 0 _ c r e a t e _ g a r d e n _ m a n a g e m e n t _ t a b l e s   . . . . . . . . . . . .   [ 1 2 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 1 0 0 0 0 _ c r e a t e _ s e r v i c e s _ a n d _ n u r s e r y _ t a b l e s   . . . . . . . . .   [ 1 3 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 2 0 0 0 0 _ c r e a t e _ a g r i c u l t u r a l _ p r o j e c t s _ t a b l e s   . . . . . . . .   [ 1 3 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 4 0 0 0 0 _ c r e a t e _ p a r t n e r _ c o m m i s s i o n _ p o l i c i e s _ t a b l e   . . .   [ 1 4 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 5 0 0 0 0 _ c r e a t e _ m a r k e t p l a c e _ i n v o i c e s _ t a b l e   . . . . . . . . . .   [ 1 5 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 6 0 0 0 0 _ c r e a t e _ s u b s c r i p t i o n _ l o g i s t i c s _ e q u i p m e n t _ t a b l e s     [ 1 6 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 7 0 0 0 0 _ c r e a t e _ q u a l i t y _ w a r r a n t y _ c r m _ t a b l e s   . . . . . . . . .   [ 1 7 ]   R a n      
+     2 0 2 6 _ 1 1 _ 3 0 _ 0 8 0 0 0 0 _ c r e a t e _ c o r p o r a t e _ s u s t a i n a b i l i t y _ c o n t e n t _ t a b l e s     [ 1 8 ]   R a n      
+     2 0 2 6 _ 1 2 _ 0 4 _ 1 5 0 0 0 0 _ c r e a t e _ p r o d u c t _ s p e c i f i c a t i o n _ t a b l e s   . . . . . . . .   [ 1 9 ]   R a n      
+  
+ EXIT CODE: 0
+CSS UPDATE: PASSED
+
+===== BATCH 01.2 COMPLETED =====

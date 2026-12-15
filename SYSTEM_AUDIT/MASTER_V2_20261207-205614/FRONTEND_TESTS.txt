@@ -1,0 +1,49 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/xampp/htdocs/khadra/frontend[39m
+
+ [32m✓[39m src/components/finance/InvoiceDocument.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+ [32m✓[39m src/tests/invoiceMoney.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 71[2mms[22m[39m
+ [32m✓[39m src/components/ui/ActionToast.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[32m 154[2mms[22m[39m
+ [32m✓[39m src/tests/marketplaceSettlement.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 463[2mms[22m[39m
+   [33m[2m✓[22m[39m requires confirmation and displays the reconciled seller balance[33m 455[2mms[22m[39m
+ [32m✓[39m src/tests/catalog.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 906[2mms[22m[39m
+   [33m[2m✓[22m[39m searches published listings and opens localized product details[33m 899[2mms[22m[39m
+ [32m✓[39m src/tests/marketplaceJournal.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 861[2mms[22m[39m
+   [33m[2m✓[22m[39m filters journal entries by order and renders the debit and credit sides[33m 855[2mms[22m[39m
+ [32m✓[39m src/tests/procurement.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 1037[2mms[22m[39m
+   [33m[2m✓[22m[39m records a partial receipt against the selected purchase order[33m 1032[2mms[22m[39m
+ [32m✓[39m src/tests/adminAttendance.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1127[2mms[22m[39m
+   [32m✓[39m attendance administration [2m(2)[22m
+     [33m[2m✓[22m[39m enforces the page's read permissions before loading organizations[33m 301[2mms[22m[39m
+     [33m[2m✓[22m[39m requires a reason, submits the decision, and refreshes records[33m 820[2mms[22m[39m
+ [32m✓[39m src/tests/invitationJourney.test.jsx [2m([22m[2m1 test[22m[2m)[22m[33m 1330[2mms[22m[39m
+   [33m[2m✓[22m[39m preserves an emailed invitation through login and MFA for explicit acceptance[33m 1324[2mms[22m[39m
+ [32m✓[39m src/components/agriculture/serviceWorkflow.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m src/tests/businessNavigation.test.js [2m([22m[2m17 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m src/tests/adminWorkforce.test.jsx [2m([22m[2m2 tests[22m[2m)[22m[33m 1722[2mms[22m[39m
+   [33m[2m✓[22m[39m creates a team with the selected organization's department[33m 1134[2mms[22m[39m
+   [33m[2m✓[22m[39m rejects the selected employee's pending work log with a reason[33m 583[2mms[22m[39m
+ [32m✓[39m src/tests/orderPaymentState.test.js [2m([22m[2m10 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/tests/marketplaceCart.test.jsx [2m([22m[2m4 tests[22m[2m)[22m[33m 2168[2mms[22m[39m
+   [33m[2m✓[22m[39m reuses the checkout key after a lost response and displays the pending order[33m 720[2mms[22m[39m
+   [33m[2m✓[22m[39m requests a return for a delivered item and refreshes its decision state[33m 457[2mms[22m[39m
+   [33m[2m✓[22m[39m saves the delivery destination for a paid order[33m 892[2mms[22m[39m
+ [32m✓[39m src/components/platform/platformConfig.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/tests/authStore.test.js [2m([22m[2m7 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m src/components/operations/operationsConfig.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m src/tests/controlCharacters.test.js [2m([22m[2m12 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m src/components/integration/formatMoney.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/components/customerCare/careConfig.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/tests/organizationInvitation.test.js [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/tests/apiErrors.test.js [2m([22m[2m6 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/tests/translations.test.js [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m      Tests [22m [1m[32m125 passed[39m[22m[90m (125)[39m
+[2m   Start at [22m 21:20:54
+[2m   Duration [22m 7.41s[2m (environment 58%, tests 15%, setup 14%, import 11%, transform 1%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 23 times[39m[2m · 39.30s total, 58% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+

@@ -1,0 +1,135 @@
+
+
+ENVIRONMENT: local
+DATABASE: khadra
+QUEUE DRIVER: database
+
+TABLE: users
+COUNT: 77
+status
+[
+    {
+        "status": "active",
+        "total": 77
+    }
+]
+
+TABLE: organizations
+COUNT: 19
+status
+[
+    {
+        "status": "active",
+        "total": 1
+    },
+    {
+        "status": "pending",
+        "total": 18
+    }
+]
+verification_status
+[
+    {
+        "verification_status": "unverified",
+        "total": 19
+    }
+]
+
+TABLE: partners
+COUNT: 19
+status
+[
+    {
+        "status": "pending",
+        "total": 19
+    }
+]
+verification_status
+[
+    {
+        "verification_status": "unverified",
+        "total": 18
+    },
+    {
+        "verification_status": "verified",
+        "total": 1
+    }
+]
+
+TABLE: verification_requests
+COUNT: 5
+status
+[
+    {
+        "status": "approved",
+        "total": 2
+    },
+    {
+        "status": "draft",
+        "total": 3
+    }
+]
+
+TABLE: verification_documents
+COUNT: 6
+status
+[
+    {
+        "status": "approved",
+        "total": 2
+    },
+    {
+        "status": "pending",
+        "total": 4
+    }
+]
+
+TABLE: jobs
+COUNT: 0
+queue
+[]
+
+TABLE: failed_jobs
+COUNT: 0
+queue
+[]
+
+TABLE: marketplace_orders
+COUNT: 0
+status
+[]
+
+TABLE: equipment_rentals
+COUNT: 0
+status
+[]
+
+TABLE: logistics_deliveries
+COUNT: 0
+status
+[]
+
+TABLE: support_tickets
+COUNT: 0
+status
+[]
+
+TABLE: employees
+COUNT: 23
+status
+[
+    {
+        "status": "active",
+        "total": 23
+    }
+]
+
+TABLE: purchase_orders
+COUNT: 0
+status
+[]
+
+TABLE: goods_receipts
+COUNT: 0
+status
+[]
