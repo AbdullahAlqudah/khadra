@@ -11,9 +11,9 @@ final class ErpActionCenterService
     ) {
     }
 
-    public function inspect(): array
+    public function inspect(bool $includeProcurement = false): array
     {
-        return DB::transaction(function (): array {
+        return DB::transaction(function () use ($includeProcurement): array {
             $today = now('UTC')->toDateString();
 
             $inventory = app(
@@ -126,6 +126,24 @@ final class ErpActionCenterService
                     'unit' => 'records',
                 ],
             ];
+
+            if ($includeProcurement) {
+                $procurement = app(
+                    \App\Modules\Procurement\Services\ProcurementOperationsService::class
+                )->overview(null, false);
+
+                foreach ($procurement['counts'] as $code => $count) {
+                    $findings[] = [
+                        'code' => 'procurement_'.$code,
+                        'module' => 'procurement',
+                        'count' => $count,
+                        'severity' => $code === 'draft_orders'
+                            ? 'information'
+                            : 'warning',
+                        'unit' => 'records',
+                    ];
+                }
+            }
 
             foreach ($findings as &$finding) {
                 $finding['priority'] = $this->policy->priority(

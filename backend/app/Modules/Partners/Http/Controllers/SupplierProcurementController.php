@@ -102,6 +102,41 @@ final class SupplierProcurementController
         ]);
     }
 
+    public function qualityClaims(
+        Request $request,
+        string $publicId,
+        \App\Modules\Procurement\Services\ProcurementQualityClaimService $service
+    ) {
+        $data = $request->validate([
+            'page' => ['sometimes', 'integer', 'min:1', 'max:100000'],
+        ]);
+
+        return response()->json([
+            'data' => $service->supplierClaims(
+                $this->supplierId($request),
+                $publicId,
+                (int) ($data['page'] ?? 1)
+            ),
+        ]);
+    }
+
+    public function respondToClaim(
+        Request $request,
+        string $publicId,
+        string $claim,
+        \App\Modules\Procurement\Services\ProcurementQualityClaimService $service
+    ) {
+        return response()->json([
+            'data' => $service->respond(
+                $this->supplierId($request),
+                (int) $request->user()->id,
+                $publicId,
+                $claim,
+                $request->all()
+            ),
+        ]);
+    }
+
     public function catalog(Request $request)
     {
         $this->supplierId($request);

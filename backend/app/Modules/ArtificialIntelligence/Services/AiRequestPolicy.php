@@ -60,7 +60,13 @@ final class AiRequestPolicy
             return false;
         }
 
-        $image = @getimagesizefromstring($bytes);
+        set_error_handler(static fn (): bool => true, E_WARNING | E_NOTICE);
+
+        try {
+            $image = getimagesizefromstring($bytes);
+        } finally {
+            restore_error_handler();
+        }
 
         return is_array($image)
             && ($image['mime'] ?? null) === $mime

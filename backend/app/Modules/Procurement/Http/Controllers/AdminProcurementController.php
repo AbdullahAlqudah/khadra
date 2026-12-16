@@ -38,6 +38,24 @@ class AdminProcurementController
         )]);
     }
 
+    public function supplierProductOptions(Request $request, string $organization): JsonResponse
+    {
+        $data = $request->validate([
+            'purchase_request_public_id' => ['required', 'ulid'],
+            'supplier_profile_id' => ['required', 'integer', 'min:1'],
+            'currency_id' => ['required', 'integer', 'min:1'],
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        return response()->json(['data' => $this->orders->supplierProductOptions(
+            $this->organizationId($organization),
+            $data['purchase_request_public_id'],
+            (int) $data['supplier_profile_id'],
+            (int) $data['currency_id'],
+            trim($data['search'] ?? '')
+        )]);
+    }
+
     public function showRequest(
         string $organization,
         string $purchaseRequest

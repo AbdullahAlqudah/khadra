@@ -2,6 +2,29 @@
 
 ## Current evidence
 
+### WAMP development checkpoint — December 16, 2026
+
+MEGA39.1 passed with 1204 backend tests, 4513 assertions,
+256 frontend tests, lint and production build.
+
+The active development environment is WampServer, PHP 8.4.28
+and MariaDB 11.4 on port 3307. Application and test databases
+remain isolated.
+
+The procurement lifecycle now includes supplier product mapping,
+managed stock reservations, goods receipt traceability, accepted
+goods valuation, independently reviewed external payment records,
+payable settlement and a payment review queue.
+
+MEGA40 adds a replenishment planning and purchase request draft
+workflow, together with organization-scoped supplier performance.
+
+Live financial posting remains disabled.
+
+The checklist and historical environment findings below are
+retained as historical planning evidence, not current completion
+percentages.
+
 The comprehensive December 4 audit is in [COMPREHENSIVE_PROGRESS_REPORT.md](COMPREHENSIVE_PROGRESS_REPORT.md). It found 337 API routes, 349 discovered Laravel tests, 64 passing unit tests and 74 passing React tests. Database-dependent checks remain blocked by MariaDB connection refusal. The report separates runtime evidence, historical results and source-only findings.
 
 The phase checklist below records the initial planning baseline. The December 4, 2026 recovery batch counted 336 registered API routes and 349 discoverable backend tests. The 64-test backend unit suite passed. Inspection found 194 table-definition files on disk in each of `khadra` and `khadra_testing`. SQL table and record counts, migration status, database integration tests, and authenticated journeys remain blocked by the Aria privilege-table startup failure. See the [deployment guide](DEPLOYMENT_GUIDE.md#xampp-mariadb-recovery), the [historical execution checkpoint](AUTONOMOUS_EXECUTION_STATUS.md), and the [requirements traceability matrix](REQUIREMENTS_TRACEABILITY.md).

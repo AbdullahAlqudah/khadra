@@ -32,6 +32,7 @@ final class SupplierPurchaseOrderService
             'orders.ordered_at',
             'orders.created_at',
             'currencies.code as currency',
+            'currencies.decimal_places as currency_decimal_places',
         ];
     }
 
@@ -94,11 +95,75 @@ final class SupplierPurchaseOrderService
                 'line.line_total',
             ]);
 
+        $reservations = DB::table('supplier_order_reservations as reservation')
+            ->join(
+                'purchase_order_lines as line',
+                'line.id',
+                '=',
+                'reservation.purchase_order_line_id'
+            )
+            ->join(
+                'supplier_products as product',
+                'product.id',
+                '=',
+                'reservation.supplier_product_id'
+            )
+            ->where('line.purchase_order_id', $order->id)
+            ->where('product.supplier_profile_id', $supplierId)
+            ->orderBy('reservation.id')
+            ->get([
+                'reservation.public_id',
+                'reservation.quantity_milli',
+                'reservation.status',
+                'reservation.reserved_at',
+                'reservation.dispatched_at',
+                'reservation.released_at',
+                'product.sku',
+                'product.name_ar',
+                'product.name_en',
+                'product.unit',
+            ]);
+
+        $financial = DB::table('procurement_payables')
+            ->where('purchase_order_id', $order->id)
+            ->where('supplier_profile_id', $supplierId)
+            ->first([
+                'id',
+                'public_id',
+                'accepted_amount_minor',
+                'paid_amount_minor',
+                'outstanding_amount_minor',
+                'status',
+                'updated_at',
+            ]);
+
+        $payments = collect();
+
+        if ($financial) {
+            $payments = DB::table('procurement_payment_records')
+                ->where('procurement_payable_id', $financial->id)
+                ->orderByDesc('id')
+                ->get([
+                    'public_id',
+                    'amount_minor',
+                    'payment_channel',
+                    'status',
+                    'created_at',
+                    'reviewed_at',
+                ]);
+
+            unset($financial->id);
+        }
+
         unset($order->id);
 
         return [
             'order' => $order,
             'lines' => $lines,
+            'reservations' => $reservations,
+            'financial_summary' => $financial,
+            'payments' => $payments,
+            'financial_posting_enabled' => false,
         ];
     }
 }

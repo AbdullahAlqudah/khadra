@@ -19,7 +19,7 @@ class PaymentDatabaseIntegrationTest extends TestCase
 
         $this->assertTrue(
             $database === ':memory:'
-            || $database === 'khadra_testing_20261214_152927',
+            || $database === 'khadra_testing_wamp_20261216_141205',
             'Unsafe test database: ' . $database
         );
     }

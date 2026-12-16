@@ -1,0 +1,88 @@
+.procurement-finance {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #dce5df;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.procurement-finance h3,
+.procurement-finance h4 {
+    margin: 0;
+}
+
+.procurement-finance-notice {
+    padding: .85rem 1rem;
+    background: #fff7e5;
+    color: #79540d;
+    border-radius: 10px;
+    line-height: 1.7;
+}
+
+.procurement-finance-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 180px), 1fr)
+    );
+    gap: .75rem;
+}
+
+.procurement-finance-grid article {
+    display: grid;
+    gap: .65rem;
+    padding: 1rem;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+}
+
+.procurement-finance-grid strong {
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.procurement-finance-form,
+.procurement-finance-history {
+    display: grid;
+    gap: 1rem;
+}
+
+.procurement-finance-history article {
+    display: grid;
+    gap: .5rem;
+    border: 1px solid #dce5df;
+    padding: 1rem;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.procurement-finance-history article p {
+    margin: 0;
+}
+
+.procurement-finance [role="alert"] {
+    color: #b42318;
+    background: #fff1f0;
+    padding: .75rem;
+    border-radius: 8px;
+}
+
+.procurement-finance button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.procurement-finance button:focus-visible,
+.procurement-finance input:focus-visible,
+.procurement-finance textarea:focus-visible,
+.procurement-finance select:focus-visible {
+    outline: 2px solid #26754c;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .procurement-finance button {
+        width: 100%;
+    }
+}

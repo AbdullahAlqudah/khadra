@@ -80,6 +80,21 @@ class CatalogInventoryTest extends TestCase
         $this->postJson("{$base}/receipts", $receipt)->assertCreated()->assertJsonPath('data.receipt.public_id', $receiptId);
         $this->postJson("{$base}/receipts", [...$receipt, 'notes' => 'A different delivery'])->assertUnprocessable();
         $this->getJson("{$base}/orders/{$orderId}")->assertOk()->assertJsonPath('data.order.status', 'partially_received');
+
+        $plan = app(
+            \App\Modules\Procurement\Services\ProcurementPlanningService::class
+        )->plan($organizationId, [
+            'warehouse_id' => $warehouse,
+            'product_variant_id' => $variant,
+            'trigger_milli' => 3000,
+            'target_milli' => 5000,
+        ]);
+
+        $this->assertSame(1250, $plan['stock']['eligible_milli']);
+        $this->assertSame(1000, $plan['incoming_milli']);
+        $this->assertSame(2250, $plan['projected_milli']);
+        $this->assertSame(2750, $plan['recommended_milli']);
+        $this->assertTrue($plan['can_create_draft']);
         $this->postJson("{$base}/receipts", [
             ...$receipt, 'request_key' => 'excess',
             'lines' => [['purchase_order_line_id' => $line, 'received_milli' => 1001, 'accepted_milli' => 1001, 'rejected_milli' => 0]],
@@ -91,8 +106,653 @@ class CatalogInventoryTest extends TestCase
         $this->getJson("{$base}/orders/{$orderId}")->assertOk()->assertJsonPath('data.order.status', 'received');
         $this->assertDatabaseHas('stock_balances', ['id' => $first, 'on_hand_milli' => 2250]);
         $this->assertSame(2, DB::table('stock_movements')->where('kind', 'purchase_receipt')->where('stock_balance_id', $first)->count());
+
+        $performance = $this->getJson("{$base}/supplier-performance?days=30")
+            ->assertOk()
+            ->json('data.data');
+
+        $this->assertCount(1, $performance);
+        $this->assertSame(1, (int) $performance[0]['issued_orders']);
+        $this->assertSame(1, (int) $performance[0]['completed_orders']);
+        $this->assertSame(2, (int) $performance[0]['receipt_lines']);
+        $this->assertSame(1, (int) $performance[0]['rejected_lines']);
+
+        $this->getJson("/api/v1/admin/procurement/organizations/{$foreign->public_id}/supplier-performance")
+            ->assertOk()
+            ->assertJsonCount(0, 'data.data');
+        $payable = DB::table('procurement_payables')->where('organization_id', $organizationId)
+            ->where('purchase_order_id', DB::table('purchase_orders')->where('public_id', $orderId)->value('id'))->sole();
+        $this->assertSame(2813, (int) $payable->accepted_amount_minor);
+        $this->assertSame(0, (int) $payable->paid_amount_minor);
+        $claimService = app(
+            \App\Modules\Procurement\Services\ProcurementQualityClaimService::class
+        );
+
+        $claimLine = DB::table('goods_receipt_lines as l')
+            ->join('goods_receipts as r', 'r.id', '=', 'l.goods_receipt_id')
+            ->where('r.public_id', $receiptId)
+            ->where('l.rejected_milli', '>', 0)
+            ->value('l.id');
+
+        $claims = $this->getJson("{$base}/quality-claims?status=unclaimed")
+            ->assertOk();
+
+        $this->assertCount(1, $claims->json('data.data'));
+
+        $claimFields = [
+            'receipt_line_id' => $claimLine,
+            'notes' => 'Rejected damaged goods',
+        ];
+
+        $this->postJson(
+            "/api/v1/admin/procurement/organizations/{$foreign->public_id}/quality-claims",
+            $claimFields
+        )->assertNotFound();
+
+        $claimId = $this->postJson(
+            "{$base}/quality-claims",
+            $claimFields
+        )->assertCreated()->json('data.public_id');
+
+        $this->postJson("{$base}/quality-claims", $claimFields)
+            ->assertCreated()->assertJsonPath('data.public_id', $claimId);
+
+        $this->getJson("{$base}/quality-claims?status=unclaimed")
+            ->assertOk()->assertJsonCount(0, 'data.data');
+
+        $this->assertDatabaseHas('procurement_quality_claims', [
+            'public_id' => $claimId,
+            'quantity_milli' => 250,
+            'status' => 'open',
+        ]);
+
+        $this->assertSame(
+            1,
+            $claimService->supplierClaims(
+                $profile, $orderId, 1
+            )->total()
+        );
+
+        $supplierActor = $this->createTestUser();
+
+        try {
+            $claimService->respond(
+                $profile + 999999,
+                $supplierActor->id,
+                $orderId,
+                $claimId,
+                [
+                    'decision' => 'acknowledged',
+                    'notes' => 'Wrong supplier',
+                ]
+            );
+
+            $this->fail('Foreign supplier was allowed to respond.');
+        } catch (NotFoundHttpException) {
+            $this->assertTrue(true);
+        }
+
+        $response = [
+            'decision' => 'acknowledged',
+            'notes' => 'Damaged goods acknowledged',
+        ];
+
+        $claimService->respond(
+            $profile, $supplierActor->id, $orderId, $claimId, $response
+        );
+
+        $claimService->respond(
+            $profile, $supplierActor->id, $orderId, $claimId, $response
+        );
+
+        $resolution = [
+            'resolution' => 'returned',
+            'return_reference' => 'RETURN-TEST-001',
+            'notes' => 'Physical return documented',
+        ];
+
+        $this->postJson(
+            "{$base}/quality-claims/{$claimId}/close",
+            $resolution
+        )->assertUnprocessable();
+
+        $claimReviewer = $this->createTestUser();
+
+        $closed = $claimService->close(
+            $organizationId, $claimReviewer->id, $claimId, $resolution
+        );
+
+        $this->assertSame('closed', $closed->status);
+        $this->assertSame('returned', $closed->resolution);
+
+        $claimService->close(
+            $organizationId, $claimReviewer->id, $claimId, $resolution
+        );
+
+        $this->assertSame(
+            3,
+            DB::table('procurement_quality_claim_events')
+                ->where('claim_id', $closed->id)->count()
+        );
+
+        $this->assertDatabaseHas('stock_balances', [
+            'id' => $first,
+            'on_hand_milli' => 2250,
+        ]);
+
+        $this->assertDatabaseHas('procurement_payables', [
+            'id' => $payable->id,
+            'accepted_amount_minor' => 2813,
+            'paid_amount_minor' => 0,
+            'outstanding_amount_minor' => 2813,
+        ]);
+
+        $operations = app(
+            \App\Modules\Procurement\Services\ProcurementOperationsService::class
+        );
+
+        $operationsReport = $operations->overview($organizationId, true);
+
+        $this->assertSame(
+            0,
+            $operationsReport['counts']['open_quality_claims']
+        );
+
+        $this->assertSame(
+            0,
+            $operationsReport['counts']['unclaimed_rejections']
+        );
+
+        $this->assertSame(
+            0,
+            $operations->queue(
+                $foreignOrganization,
+                'open_quality_claims',
+                1
+            )->total()
+        );
+
+        $this->assertSame(2813, (int) $payable->outstanding_amount_minor);
+        $payments = app(\App\Modules\Procurement\Services\ProcurementPaymentService::class);
+        $review = app(\App\Modules\Procurement\Services\ProcurementPaymentReviewService::class);
+        $fields = ['amount_minor' => 1000, 'payment_channel' => 'direct', 'request_key' => 'acceptance-payment', 'external_reference' => 'TEST-ONLY'];
+        $payment = $payments->submit($organizationId, $actor->id, $payable->public_id, $fields);
+        $this->assertSame('pending_review', $payment['status']);
+
+        $paymentQueue = app(
+            \App\Modules\Procurement\Services\ProcurementOperationsService::class
+        )->queue(
+            $organizationId,
+            'pending_payments',
+            1,
+            true
+        );
+
+        $this->assertSame(1, $paymentQueue->total());
+        $this->assertSame(
+            $orderId,
+            $paymentQueue->items()[0]->target_public_id
+        );
+        $this->assertSame($payment['public_id'], $payments->submit($organizationId, $actor->id, $payable->public_id, $fields)['public_id']);
+        $this->assertSame(1, DB::table('procurement_payment_records')->where('procurement_payable_id', $payable->id)->count());
+        try {
+            $payments->submit($organizationId, $actor->id, $payable->public_id, [...$fields, 'request_key' => 'excess-payment', 'amount_minor' => 1814]);
+            $this->fail('Overpayment was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('procurement_payment', $exception->errors());
+        }
+        try {
+            $review->reject($organizationId, $actor->id, $payable->public_id, $payment['public_id'], ['review_notes' => 'Test rejection']);
+            $this->fail('Self review was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('payment', $exception->errors());
+        }
+        $reviewer = $this->createTestUser();
+        $rejected = $review->reject($organizationId, $reviewer->id, $payable->public_id, $payment['public_id'], ['review_notes' => 'Test rejection']);
+        $this->assertSame('rejected', $rejected['status']);
+        $this->assertDatabaseHas('procurement_payables', ['id' => $payable->id, 'paid_amount_minor' => 0, 'outstanding_amount_minor' => 2813]);
+        $external = $payments->submit(
+            $organizationId,
+            $actor->id,
+            $payable->public_id,
+            [...$fields,
+                'request_key' => 'external-confirmation',
+                'external_reference' => 'TEST-EXT',
+            ]
+        );
+
+        $confirmFields = [
+            'review_notes' => 'Verified external test payment',
+            'evidence_verified' => true,
+        ];
+
+        $confirmUrl = "{$base}/payables/{$payable->public_id}/payments/{$external['public_id']}/confirm-external";
+
+        $this->postJson($confirmUrl, $confirmFields)
+            ->assertUnprocessable();
+
+        $this->getJson("{$base}/payment-review-queue")
+            ->assertOk()
+            ->assertJsonPath('data.data.0.public_id', $external['public_id'])
+            ->assertJsonPath('data.data.0.can_review', false);
+
+        $confirmed = $review->confirmExternal(
+            $organizationId,
+            $reviewer->id,
+            $payable->public_id,
+            $external['public_id'],
+            $confirmFields
+        );
+
+        $this->assertSame('confirmed', $confirmed['status']);
+
+        $replay = $review->confirmExternal(
+            $organizationId,
+            $reviewer->id,
+            $payable->public_id,
+            $external['public_id'],
+            $confirmFields
+        );
+
+        $this->assertSame($confirmed['public_id'], $replay['public_id']);
+
+        $this->assertDatabaseHas('procurement_payables', [
+            'id' => $payable->id,
+            'paid_amount_minor' => 1000,
+            'outstanding_amount_minor' => 1813,
+            'status' => 'partially_paid',
+        ]);
+
+        $duplicate = $payments->submit(
+            $organizationId,
+            $actor->id,
+            $payable->public_id,
+            [...$fields,
+                'amount_minor' => 200,
+                'request_key' => 'duplicate-external',
+                'external_reference' => 'test-ext',
+            ]
+        );
+
+        try {
+            $review->confirmExternal(
+                $organizationId,
+                $reviewer->id,
+                $payable->public_id,
+                $duplicate['public_id'],
+                $confirmFields
+            );
+
+            $this->fail('Duplicate external payment was confirmed.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('payment', $exception->errors());
+        }
+
+        $review->reject(
+            $organizationId,
+            $reviewer->id,
+            $payable->public_id,
+            $duplicate['public_id'],
+            ['review_notes' => 'Duplicate payment reference']
+        );
+
+        $platform = $payments->submit(
+            $organizationId,
+            $actor->id,
+            $payable->public_id,
+            [...$fields,
+                'amount_minor' => 200,
+                'payment_channel' => 'platform',
+                'request_key' => 'platform-protection',
+                'external_reference' => null,
+            ]
+        );
+
+        try {
+            $review->confirmExternal(
+                $organizationId,
+                $reviewer->id,
+                $payable->public_id,
+                $platform['public_id'],
+                $confirmFields
+            );
+
+            $this->fail('Platform payment confirmation was allowed.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('payment', $exception->errors());
+        }
+
+        $review->reject(
+            $organizationId,
+            $reviewer->id,
+            $payable->public_id,
+            $platform['public_id'],
+            ['review_notes' => 'Platform execution is disabled']
+        );
+
+        $final = $payments->submit(
+            $organizationId,
+            $actor->id,
+            $payable->public_id,
+            [...$fields,
+                'amount_minor' => 1813,
+                'request_key' => 'final-external-payment',
+                'external_reference' => 'TEST-FINAL',
+            ]
+        );
+
+        $review->confirmExternal(
+            $organizationId,
+            $reviewer->id,
+            $payable->public_id,
+            $final['public_id'],
+            $confirmFields
+        );
+
+        $this->assertDatabaseHas('procurement_payables', [
+            'id' => $payable->id,
+            'paid_amount_minor' => 2813,
+            'outstanding_amount_minor' => 0,
+            'status' => 'paid',
+        ]);
+
+        $audit = app(
+            \App\Modules\Procurement\Services\ProcurementFinancialReconciliation::class
+        )->audit($organizationId);
+
+        $this->assertTrue($audit['healthy']);
+        $this->assertFalse($audit['financial_posting_enabled']);
+
+        $this->getJson("{$base}/payables/{$payable->public_id}")->assertOk()->assertJsonPath('data.financial_posting_enabled', false);
+        $this->getJson("/api/v1/admin/procurement/organizations/{$foreign->public_id}/payables/{$payable->public_id}")->assertNotFound();
+
     }
 
+
+    public function test_replenishment_uses_eligible_stock_and_blocks_duplicate_drafts(): void
+    {
+        [$organization, $balance, $warehouse, $item] = $this->balance();
+
+        [, , $foreignWarehouse] = $this->balance();
+
+        $actor = $this->createTestUser();
+
+        $variant = DB::table('inventory_items')
+            ->where('id', $item)
+            ->value('product_variant_id');
+
+        app(StockService::class)->adjust(
+            $organization,
+            $balance,
+            1500,
+            'replenishment-opening',
+            'Opening stock',
+            $actor->id
+        );
+
+        foreach ([
+            [500, now()->subDay()->toDateString()],
+            [1000, now()->addDays(30)->toDateString()],
+        ] as [$amount, $expiry]) {
+            DB::table('stock_batches')->insert([
+                'public_id' => (string) Str::ulid(),
+                'stock_balance_id' => $balance,
+                'batch_number' => (string) Str::ulid(),
+                'expires_at' => $expiry,
+                'quantity_milli' => $amount,
+                'status' => 'available',
+            ]);
+        }
+
+        $service = app(
+            \App\Modules\Procurement\Services\ProcurementPlanningService::class
+        );
+
+        $fields = [
+            'warehouse_id' => $warehouse,
+            'product_variant_id' => $variant,
+            'trigger_milli' => 2000,
+            'target_milli' => 5000,
+        ];
+
+        $plan = $service->plan($organization, $fields);
+
+        $this->assertSame(1000, $plan['stock']['eligible_milli']);
+        $this->assertSame(500, $plan['stock']['expired_milli']);
+        $this->assertSame(4000, $plan['recommended_milli']);
+        $this->assertTrue($plan['can_create_draft']);
+
+        try {
+            $service->createDraft(
+                $organization,
+                $actor->id,
+                [...$fields, 'expected_quantity_milli' => 3999]
+            );
+
+            $this->fail('Stale replenishment quantity was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('replenishment', $exception->errors());
+        }
+
+        $draft = $service->createDraft(
+            $organization,
+            $actor->id,
+            [...$fields, 'expected_quantity_milli' => 4000]
+        );
+
+        $this->assertSame('draft', $draft['request']->status);
+        $this->assertSame(4000, (int) $draft['lines'][0]->quantity_milli);
+
+        $next = $service->plan($organization, $fields);
+
+        $this->assertFalse($next['can_create_draft']);
+        $this->assertSame(4000, $next['open_requests_milli']);
+
+        try {
+            $service->createDraft(
+                $organization,
+                $actor->id,
+                [...$fields, 'expected_quantity_milli' => 4000]
+            );
+
+            $this->fail('Duplicate replenishment request was created.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('replenishment', $exception->errors());
+        }
+
+        $this->assertSame(
+            1,
+            DB::table('purchase_requests')
+                ->where('organization_id', $organization)
+                ->count()
+        );
+
+        $this->assertDatabaseHas('stock_balances', [
+            'id' => $balance,
+            'on_hand_milli' => 1500,
+        ]);
+
+        $this->expectException(NotFoundHttpException::class);
+
+        $service->plan(
+            $organization,
+            [...$fields, 'warehouse_id' => $foreignWarehouse]
+        );
+    }
+
+    public function test_reorder_policy_versions_and_warehouse_bound_replenishment(): void
+    {
+        [$organization, , $warehouse, $item] = $this->balance();
+        [, , $otherWarehouse] = $this->balance($organization);
+        [$foreignOrganization, , $foreignWarehouse] = $this->balance();
+
+        $actor = $this->createTestUser();
+        $reviewer = $this->createTestUser();
+
+        $variant = DB::table('inventory_items')
+            ->where('id', $item)->value('product_variant_id');
+
+        $policies = app(
+            \App\Modules\Procurement\Services\ProcurementReorderPolicyService::class
+        );
+
+        $planning = app(
+            \App\Modules\Procurement\Services\ProcurementPlanningService::class
+        );
+
+        $fields = [
+            'warehouse_id' => $warehouse,
+            'product_variant_id' => $variant,
+            'trigger_milli' => 1000,
+            'target_milli' => 5000,
+        ];
+
+        $first = $policies->save(
+            $organization,
+            $actor->id,
+            [...$fields, 'is_active' => true]
+        );
+
+        $this->assertSame(1, (int) $first->version);
+
+        try {
+            $policies->save(
+                $organization, $actor->id,
+                [...$fields, 'is_active' => true]
+            );
+
+            $this->fail('Duplicate policy creation was allowed.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('policy', $exception->errors());
+        }
+
+        $second = $policies->save(
+            $organization,
+            $actor->id,
+            [
+                ...$fields,
+                'target_milli' => 6000,
+                'is_active' => true,
+                'expected_version' => 1,
+            ]
+        );
+
+        $this->assertSame($first->public_id, $second->public_id);
+        $this->assertSame(2, (int) $second->version);
+        $this->assertSame(1, $policies->index($organization, 1)->total());
+        $this->assertSame(0, $policies->index($foreignOrganization, 1)->total());
+
+        try {
+            $planning->plan($organization, [
+                ...$fields,
+                'policy_public_id' => $first->public_id,
+                'policy_version' => 1,
+            ]);
+
+            $this->fail('Stale policy accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('policy', $exception->errors());
+        }
+
+        try {
+            $policies->save($organization, $actor->id, [
+                ...$fields,
+                'warehouse_id' => $foreignWarehouse,
+                'is_active' => true,
+            ]);
+
+            $this->fail('Cross-organization warehouse accepted.');
+        } catch (NotFoundHttpException) {
+            $this->assertTrue(true);
+        }
+
+        $current = [
+            ...$fields,
+            'target_milli' => 6000,
+            'policy_public_id' => $second->public_id,
+            'policy_version' => 2,
+        ];
+
+        $plan = $planning->plan($organization, $current);
+        $this->assertSame(6000, $plan['recommended_milli']);
+
+        $draft = $planning->createDraft(
+            $organization,
+            $actor->id,
+            [...$current, 'expected_quantity_milli' => 6000]
+        );
+
+        $this->assertSame(
+            $warehouse,
+            (int) $draft['replenishment_origin']->warehouse_id
+        );
+
+        $this->assertSame(
+            2,
+            (int) $draft['replenishment_origin']->policy_version
+        );
+
+        $this->assertFalse(
+            $planning->plan($organization, $current)['can_create_draft']
+        );
+
+        $otherPlan = $planning->plan($organization, [
+            ...$fields,
+            'warehouse_id' => $otherWarehouse,
+        ]);
+
+        $this->assertSame(0, $otherPlan['open_requests_milli']);
+        $this->assertTrue($otherPlan['can_create_draft']);
+
+        $requestService = app(
+            \App\Modules\Procurement\Services\PurchaseRequestService::class
+        );
+
+        $requestId = $draft['request']->public_id;
+
+        $requestService->submit(
+            $organization, $requestId, $actor->id
+        );
+
+        $requestService->decide(
+            $organization, $requestId, $reviewer->id, 'approved'
+        );
+
+        try {
+            app(\App\Modules\Procurement\Services\PurchaseOrderService::class)
+                ->create($organization, $actor->id, [
+                    'purchase_request_public_id' => $requestId,
+                    'supplier_profile_id' => 1,
+                    'warehouse_id' => $otherWarehouse,
+                    'currency_id' => 1,
+                    'request_key' => 'wrong-replenishment-warehouse',
+                    'lines' => [[
+                        'purchase_request_line_id' => $draft['lines'][0]->id,
+                        'quantity_milli' => 6000,
+                        'unit_price' => '1.000',
+                    ]],
+                ]);
+
+            $this->fail('Wrong warehouse accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('warehouse_id', $exception->errors());
+        }
+
+        $disabled = $policies->save($organization, $actor->id, [
+            ...$fields,
+            'target_milli' => 6000,
+            'expected_version' => 2,
+            'is_active' => false,
+        ]);
+
+        $this->assertFalse((bool) $disabled->is_active);
+        $this->assertSame(3, (int) $disabled->version);
+
+        $history = $requestService->show($organization, $requestId);
+
+        $this->assertSame(2, (int) $history['replenishment_origin']->policy_version);
+        $this->assertSame(6000, (int) $history['replenishment_origin']->target_milli);
+    }
 
     public function test_journal_reconciliation_backfills_missing_entries_and_reports_mismatches(): void
     {

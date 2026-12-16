@@ -11,10 +11,16 @@ use Illuminate\Http\Request;
 final class ErpActionCenterController
 {
     public function index(
+        Request $request,
         ErpActionCenterService $service
     ): JsonResponse {
         return response()->json([
-            'data' => $service->inspect(),
+            'data' => $service->inspect(
+                $request->user()->getAllPermissions()
+                    ->contains('name', 'procurement.view')
+                && $request->user()->getAllPermissions()
+                    ->contains('name', 'organizations.view')
+            ),
         ])->header('Cache-Control', 'private, no-store');
     }
 

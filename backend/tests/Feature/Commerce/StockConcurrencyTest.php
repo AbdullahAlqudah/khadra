@@ -15,7 +15,7 @@ class StockConcurrencyTest extends TestCase
 
     public function test_two_workers_cannot_hold_the_same_last_unit(): void
     {
-        $this->assertSame('khadra_testing_20261214_152927', DB::selectOne('SELECT DATABASE() AS name')->name);
+        $this->assertSame('khadra_testing_wamp_20261216_141205', DB::selectOne('SELECT DATABASE() AS name')->name);
         $fixture = DB::transaction(function () {
             $token = strtolower((string) Str::ulid());
             $public = fn () => (string) Str::ulid();
@@ -57,7 +57,7 @@ class StockConcurrencyTest extends TestCase
                 $worker = new Process([
                     PHP_BINARY, base_path('tests/Support/stock-reservation-worker.php'),
                     (string) $fixture['organizations'], (string) $balance, $buyer,
-                ], base_path(), ['APP_ENV' => 'testing', 'DB_DATABASE' => 'khadra_testing_20261214_152927'], timeout: 15);
+                ], base_path(), ['APP_ENV' => 'testing', 'DB_DATABASE' => 'khadra_testing_wamp_20261216_141205'], timeout: 15);
                 $workers[] = $worker;
                 $worker->start();
             }

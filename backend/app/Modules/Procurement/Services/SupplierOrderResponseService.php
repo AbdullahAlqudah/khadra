@@ -49,10 +49,15 @@ final class SupplierOrderResponseService
                 );
             }
 
-            if (!SupplierOrderResponsePolicy::allows(
+            $hasReceipts = DB::table('goods_receipts')
+                ->where('purchase_order_id', $order->id)
+                ->exists();
+
+            if (!ProcurementWorkflowRules::canRespond(
                 $order->status,
                 $latest?->status,
-                $target
+                $target,
+                $hasReceipts
             )) {
                 throw ValidationException::withMessages([
                     'status' => 'This response is not allowed.',
@@ -70,6 +75,35 @@ final class SupplierOrderResponseService
                     'tracking_reference' =>
                         'Tracking is allowed only for dispatch.',
                 ]);
+            }
+
+            $managed = app(SupplierOrderMappingService::class)
+                ->managed((int) $order->id);
+
+            if ($managed) {
+                $reservations = app(SupplierReservationService::class);
+
+                if ($target === 'accepted') {
+                    $reservations->reserve(
+                        (int) $order->id,
+                        $supplierId
+                    );
+                }
+
+                if ($target === 'declined') {
+                    $reservations->release(
+                        (int) $order->id,
+                        $supplierId
+                    );
+                }
+
+                if ($target === 'dispatched') {
+                    $reservations->dispatch(
+                        (int) $order->id,
+                        $supplierId,
+                        $actorId
+                    );
+                }
             }
 
             DB::table('supplier_order_responses')->insert([

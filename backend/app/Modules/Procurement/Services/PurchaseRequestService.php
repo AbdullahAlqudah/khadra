@@ -33,9 +33,45 @@ class PurchaseRequestService
             ->where('line.purchase_request_id', $request->id)->orderBy('line.id')
             ->get(['line.*', 'variant.sku', 'variant.name_ar', 'variant.name_en']);
 
+        $allocated = DB::table('purchase_order_lines as line')
+            ->join('purchase_orders as orders', 'orders.id', '=', 'line.purchase_order_id')
+            ->where('orders.organization_id', $organization)
+            ->where('orders.purchase_request_id', $request->id)
+            ->where('orders.status', '!=', 'cancelled')
+            ->groupBy('line.purchase_request_line_id')
+            ->selectRaw(
+                'line.purchase_request_line_id, SUM(line.quantity_milli) AS allocated_milli'
+            )
+            ->pluck('allocated_milli', 'purchase_request_line_id');
+
+        foreach ($lines as $line) {
+            $line->allocated_milli = (int) ($allocated[$line->id] ?? 0);
+            $line->remaining_milli = max(
+                0,
+                (int) $line->quantity_milli - $line->allocated_milli
+            );
+        }
+
         return [
             'request' => $request,
+            'replenishment_origin' => DB::table('procurement_replenishment_origins as origin')
+                ->join('warehouses as w', 'w.id', '=', 'origin.warehouse_id')
+                ->where('origin.purchase_request_id', $request->id)
+                ->where('origin.organization_id', $organization)
+                ->where('w.organization_id', $organization)
+                ->first([
+                    'origin.*',
+                    'w.code as warehouse_code',
+                    'w.name_ar as warehouse_name_ar',
+                    'w.name_en as warehouse_name_en',
+                ]),
             'lines' => $lines,
+            'related_orders' => DB::table('purchase_orders')
+                ->where('organization_id', $organization)
+                ->where('purchase_request_id', $request->id)
+                ->orderByDesc('id')
+                ->limit(30)
+                ->get(['public_id', 'reference', 'status']),
         ];
     }
 

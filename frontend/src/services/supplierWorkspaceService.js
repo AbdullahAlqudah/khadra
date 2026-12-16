@@ -68,6 +68,27 @@ const supplierWorkspaceService = {
         return response.data.data;
     },
 
+    async qualityClaims(key, publicId, page = 1) {
+        const response = await api.get(
+            `${base}/purchase-orders/${encodeURIComponent(publicId)}/quality-claims`,
+            config(key, { page })
+        );
+
+        return response.data.data;
+    },
+
+    async respondToClaim(key, publicId, claim, payload) {
+        await initializeCsrf();
+
+        const response = await api.post(
+            `${base}/purchase-orders/${encodeURIComponent(publicId)}/quality-claims/${encodeURIComponent(claim)}/response`,
+            payload,
+            config(key)
+        );
+
+        return response.data.data;
+    },
+
     async catalog(key, search) {
         const response = await api.get(
             `${base}/catalog`,

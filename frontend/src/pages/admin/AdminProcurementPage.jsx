@@ -1,5 +1,6 @@
 import { adminBusinessService } from '../../services/adminBusinessService';
 import { useState } from 'react';
+import ProcurementFinancePanel from '../../components/admin/ProcurementFinancePanel';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { adminProcurementService as service } from '../../services/adminProcurementService';
@@ -56,6 +57,11 @@ function ProcurementWorkspace({ organization, resource, ar }) {
     const list = useQuery({
         queryKey: ['procurement', organization, resource, page],
         queryFn: () => service.list(organization, resource, page),
+    });
+
+    const options = useQuery({
+        queryKey: ['procurement-options', organization],
+        queryFn: () => service.options(organization),
     });
 
     const details = useQuery({
@@ -143,6 +149,16 @@ function ProcurementWorkspace({ organization, resource, ar }) {
         </label>
     );
 
+    const selectField = (key, label, items, display) => (
+        <label className="account-field">
+            <span>{label}</span>
+            <select required value={form[key] ?? ''} onChange={(event) => update(key, event.target.value)}>
+                <option value="">{t('اختر', 'Select')}</option>
+                {(items ?? []).map(item => <option key={item.id} value={item.id}>{display(item)}</option>)}
+            </select>
+        </label>
+    );
+
     const runAction = (action, id, payload = {}) => {
         setError('');
         setSuccess('');
@@ -169,12 +185,13 @@ function ProcurementWorkspace({ organization, resource, ar }) {
                         runAction('create', null, form);
                     }}
                 >
+                    {resource === 'orders' && options.isError && <p role="alert">{t('تعذر تحميل الخيارات', 'Unable to load options')} <button type="button" onClick={() => options.refetch()}>{t('إعادة المحاولة', 'Retry')}</button></p>}
                     {resource === 'orders' && (
                         <>
                             {field('purchase_request_public_id', 'Purchase Request ULID')}
-                            {field('supplier_profile_id', 'Supplier Profile ID', 'number')}
-                            {field('warehouse_id', 'Warehouse ID', 'number')}
-                            {field('currency_id', 'Currency ID', 'number')}
+                            {selectField('supplier_profile_id', t('المورد', 'Supplier'), options.data?.suppliers, item => item.name)}
+                            {selectField('warehouse_id', t('المستودع', 'Warehouse'), options.data?.warehouses, item => (ar ? item.name_ar : item.name_en) || item.code)}
+                            {selectField('currency_id', t('العملة', 'Currency'), options.data?.currencies, item => item.code)}
                         </>
                     )}
 
@@ -360,6 +377,16 @@ function ProcurementWorkspace({ organization, resource, ar }) {
                         <p>Total: {record.grand_total}</p>
                     )}
 
+                    {resource === 'orders' && (
+                        <ProcurementFinancePanel
+                            key={`${organization}:${record.public_id}`}
+                            organization={organization}
+                            order={record}
+                            summary={details.data.financial_summary}
+                            ar={ar}
+                        />
+                    )}
+
                     {details.data.lines.map((line) => (
                         <div key={line.id}>
                             {Object.entries(line).map(([key, value]) => (
@@ -429,7 +456,7 @@ function ProcurementWorkspace({ organization, resource, ar }) {
                         (resource === 'requests' &&
                             ['draft', 'submitted'].includes(record.status)) ||
                         (resource === 'orders' &&
-                            ['draft', 'ordered'].includes(record.status))
+                            details.data.workflow?.can_cancel === true)
                     ) && (
                         <button
                             className="account-secondary"

@@ -39,6 +39,11 @@ Route::prefix('supplier-workspace')
                 ])->where('publicId', '[0-9A-HJKMNP-TV-Z]{26}')
                     ->name('purchase-orders.response.show');
 
+                Route::get('/purchase-orders/{publicId}/quality-claims', [
+                    SupplierProcurementController::class, 'qualityClaims',
+                ])->whereUlid('publicId')
+                    ->name('purchase-orders.quality-claims.index');
+
                 Route::get('/catalog', [
                     SupplierProcurementController::class, 'catalog',
                 ])->name('catalog.index');
@@ -61,6 +66,11 @@ Route::prefix('supplier-workspace')
                     'respond',
                 ])->where('publicId', '[0-9A-HJKMNP-TV-Z]{26}')
                     ->name('purchase-orders.response.store');
+
+                Route::post('/purchase-orders/{publicId}/quality-claims/{claim}/response', [
+                    SupplierProcurementController::class, 'respondToClaim',
+                ])->whereUlid('publicId')->whereUlid('claim')
+                    ->name('purchase-orders.quality-claims.respond');
 
                 Route::post('/products', [
                     SupplierProductController::class, 'store',

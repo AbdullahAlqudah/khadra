@@ -14,7 +14,7 @@ final class ErpReadinessTest extends TestCase
     public function test_safe_database(): void
     {
         $this->assertSame(
-            'khadra_testing_20261214_152927',
+            'khadra_testing_wamp_20261216_141205',
             DB::connection()->getDatabaseName()
         );
     }

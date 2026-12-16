@@ -222,6 +222,9 @@ class SupplierProductController
                 ]);
             }
 
+            app(\App\Modules\Partners\Services\SupplierReservedStockGuard::class)
+                ->validate($product, $data);
+
             $product->update($data);
 
             app(SupplierQuantityService::class)->record(
@@ -264,6 +267,9 @@ class SupplierProductController
                 409,
                 'Invalid product status transition.'
             );
+
+            app(\App\Modules\Partners\Services\SupplierReservedStockGuard::class)
+                ->validate($product, ['status' => 'archived']);
 
             $product->update(['status' => 'archived']);
 

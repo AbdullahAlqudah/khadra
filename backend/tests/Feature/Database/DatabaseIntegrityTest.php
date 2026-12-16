@@ -43,7 +43,7 @@ class DatabaseIntegrityTest extends TestCase
         );
 
         $this->assertSame(
-            'khadra_testing_20261214_152927',
+            'khadra_testing_wamp_20261216_141205',
             $result->database_name
         );
     }

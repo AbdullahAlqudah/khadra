@@ -1,4 +1,32 @@
 export const findingLabels = {
+    procurement_submitted_requests: [
+        "Purchase requests awaiting approval",
+        "طلبات شراء بانتظار الاعتماد",
+    ],
+    procurement_approved_requests: [
+        "Purchase requests awaiting allocation",
+        "طلبات شراء بانتظار استكمال التخصيص",
+    ],
+    procurement_draft_orders: [
+        "Draft purchase orders",
+        "أوامر شراء مسودة",
+    ],
+    procurement_overdue_orders: [
+        "Overdue purchase orders",
+        "أوامر شراء متأخرة",
+    ],
+    procurement_declined_orders: [
+        "Supplier-declined purchase orders",
+        "أوامر مرفوضة من المورد",
+    ],
+    procurement_unclaimed_rejections: [
+        "Rejected goods without claims",
+        "بضائع مرفوضة دون مطالبة",
+    ],
+    procurement_open_quality_claims: [
+        "Open procurement quality claims",
+        "مطالبات جودة مفتوحة",
+    ],
     inventory_integrity: [
         "Inventory integrity",
         "سلامة المخزون",

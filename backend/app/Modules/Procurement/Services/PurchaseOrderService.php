@@ -27,8 +27,54 @@ class PurchaseOrderService
 
         abort_unless($order, 404);
 
+        $supplierResponse = DB::table('supplier_order_responses')
+            ->where('purchase_order_id', $order->id)
+            ->orderByDesc('id')
+            ->first([
+                'public_id',
+                'status',
+                'notes',
+                'tracking_reference',
+                'created_at',
+            ]);
+
+        $hasReceipts = DB::table('goods_receipts')
+            ->where('purchase_order_id', $order->id)
+            ->exists();
+
         return [
             'order' => $order,
+            'request_link' => DB::table('purchase_requests')
+                ->where('organization_id', $organization)
+                ->where('id', $order->purchase_request_id)
+                ->first(['public_id', 'reference']),
+            'related_receipts' => DB::table('goods_receipts')
+                ->where('organization_id', $organization)
+                ->where('purchase_order_id', $order->id)
+                ->orderByDesc('id')
+                ->limit(30)
+                ->get(['public_id', 'reference', 'status', 'received_at']),
+            'supplier_response' => $supplierResponse,
+            'financial_summary' => DB::table('procurement_payables')
+                ->where('purchase_order_id', $order->id)
+                ->where('organization_id', $order->organization_id)
+                ->first([
+                    'public_id',
+                    'accepted_amount_minor',
+                    'paid_amount_minor',
+                    'outstanding_amount_minor',
+                    'currency_id',
+                    'status',
+                    'updated_at',
+                ]),
+            'workflow' => [
+                'can_cancel' => ProcurementWorkflowRules::canCancel(
+                    $order->status,
+                    $supplierResponse?->status,
+                    $hasReceipts
+                ),
+                'has_receipts' => $hasReceipts,
+            ],
             'lines' => DB::table('purchase_order_lines as line')
                 ->join('product_variants as variant', 'variant.id', '=', 'line.product_variant_id')
                 ->where('line.purchase_order_id', $order->id)->orderBy('line.id')
@@ -66,6 +112,12 @@ class PurchaseOrderService
             'lines' => ['required', 'array', 'min:1', 'max:100'],
             'lines.*.purchase_request_line_id' => [
                 'required', 'integer', 'distinct', 'min:1',
+            ],
+            'lines.*.supplier_product_public_id' => [
+                'nullable', 'ulid',
+            ],
+            'lines.*.supplier_unit' => [
+                'nullable', 'string', 'max:40',
             ],
             'lines.*.quantity_milli' => [
                 'required', 'integer',
@@ -111,6 +163,20 @@ class PurchaseOrderService
                 $this->invalid(
                     'purchase_request',
                     'Purchase request must be approved.'
+                );
+            }
+
+            $origin = DB::table('procurement_replenishment_origins')
+                ->where('purchase_request_id', $request->id)
+                ->first();
+
+            if ($origin && (
+                (int) $origin->organization_id !== $organization ||
+                (int) $origin->warehouse_id !== (int) $data['warehouse_id']
+            )) {
+                $this->invalid(
+                    'warehouse_id',
+                    'This replenishment request is assigned to another warehouse.'
                 );
             }
 
@@ -202,7 +268,16 @@ class PurchaseOrderService
                     ]
                 )->amount;
 
+                $mapping = app(SupplierOrderMappingService::class)->validate(
+                    (int) $data['supplier_profile_id'],
+                    (int) $requestLine->product_variant_id,
+                    (int) $data['currency_id'],
+                    $line['supplier_product_public_id'] ?? null,
+                    $line['supplier_unit'] ?? null
+                );
+
                 DB::table('purchase_order_lines')->insert([
+                    ...$mapping,
                     'purchase_order_id' => $orderId,
                     'purchase_request_line_id' => $requestLine->id,
                     'product_variant_id' => $requestLine->product_variant_id,
@@ -213,6 +288,8 @@ class PurchaseOrderService
                     'updated_at' => now(),
                 ]);
             }
+
+            app(SupplierOrderMappingService::class)->managed($orderId);
 
             $total = DB::table('purchase_order_lines')
                 ->where('purchase_order_id', $orderId)
@@ -248,6 +325,84 @@ class PurchaseOrderService
                     ->orWhere('name_ar', 'like', $term))->orderBy('id')->limit(40)->get(['id', 'sku', 'name_ar', 'name_en']),
             'currencies' => DB::table('currencies')->where('is_active', true)->where('decimal_places', '<=', 6)
                 ->orderBy('code')->get(['id', 'code']),
+        ];
+    }
+
+    /**
+     * Candidates are limited to the approved request, selected eligible supplier,
+     * selected currency and active mapped products. Read only; issue still reserves stock.
+     */
+    public function supplierProductOptions(
+        int $organization,
+        string $purchaseRequest,
+        int $supplier,
+        int $currency,
+        string $search = ''
+    ): array {
+        $request = DB::table('purchase_requests')
+            ->where('organization_id', $organization)
+            ->where('public_id', $purchaseRequest)
+            ->first(['id', 'status']);
+
+        abort_unless($request, 404);
+
+        if ($request->status !== 'approved') {
+            $this->invalid('purchase_request', 'Purchase request must be approved.');
+        }
+
+        if (!$this->suppliers()->where('profile.id', $supplier)->exists()) {
+            $this->invalid('supplier_profile_id', 'Invalid supplier.');
+        }
+
+        if (!DB::table('currencies')->where('id', $currency)
+            ->where('is_active', true)->whereBetween('decimal_places', [0, 6])->exists()) {
+            $this->invalid('currency_id', 'Invalid currency.');
+        }
+
+        $variants = DB::table('purchase_request_lines')
+            ->where('purchase_request_id', $request->id)
+            ->distinct()->pluck('product_variant_id');
+
+        // A ranked query caps each variant independently, so one large catalogue
+        // cannot hide products for the other request lines. MariaDB 10.4 / MySQL 8.
+        $ranked = DB::table('supplier_products')
+            ->where('supplier_profile_id', $supplier)
+            ->where('currency_id', $currency)
+            ->where('status', 'active')
+            ->whereIn('product_variant_id', $variants)
+            ->when($search !== '', function (Builder $query) use ($search): void {
+                $term = '%'.$search.'%';
+                $query->where(fn (Builder $fields) => $fields
+                    ->where('sku', 'like', $term)
+                    ->orWhere('name_ar', 'like', $term)
+                    ->orWhere('name_en', 'like', $term));
+            })
+            ->select([
+                'public_id', 'supplier_profile_id', 'currency_id', 'product_variant_id',
+                'sku', 'name_ar', 'name_en', 'unit', 'unit_price',
+                'available_quantity', 'minimum_order_quantity', 'lead_time_days',
+            ])
+            ->selectRaw('ROW_NUMBER() OVER (PARTITION BY product_variant_id ORDER BY id) AS candidate_rank');
+
+        $rows = DB::query()->fromSub($ranked, 'ranked')
+            ->where('candidate_rank', '<=', 21)
+            ->orderBy('product_variant_id')->orderBy('candidate_rank')
+            ->get();
+
+        $more = $rows->filter(fn ($row) => (int) $row->candidate_rank === 21)
+            ->pluck('product_variant_id')->map(fn ($id) => (int) $id)->values()->all();
+
+        $items = $rows->filter(fn ($row) => (int) $row->candidate_rank <= 20)
+            ->map(function ($row): array {
+                $item = (array) $row;
+                unset($item['candidate_rank']);
+                return $item;
+            })->values()->all();
+
+        return [
+            'items' => $items,
+            'truncated_variant_ids' => $more,
+            'stock_is_reserved_on_issue' => true,
         ];
     }
 
@@ -331,6 +486,15 @@ class PurchaseOrderService
                     'updated_at' => now(),
                 ]);
 
+            if (app(SupplierOrderMappingService::class)->managed(
+                (int) $order->id
+            )) {
+                app(SupplierReservationService::class)->reserve(
+                    (int) $order->id,
+                    (int) $order->supplier_profile_id
+                );
+            }
+
             return $this->show($organization, $publicId);
         }, 3);
     }
@@ -348,9 +512,27 @@ class PurchaseOrderService
                 return $this->show($organization, $publicId);
             }
 
-            if (!in_array($order->status, ['draft', 'ordered'], true)) {
+            $supplierStatus = DB::table('supplier_order_responses')
+                ->where('purchase_order_id', $order->id)
+                ->orderByDesc('id')
+                ->value('status');
+
+            $hasReceipts = DB::table('goods_receipts')
+                ->where('purchase_order_id', $order->id)
+                ->exists();
+
+            if (!ProcurementWorkflowRules::canCancel(
+                $order->status,
+                $supplierStatus,
+                $hasReceipts
+            )) {
                 $this->invalid('status', 'Order cannot be cancelled.');
             }
+
+            app(SupplierReservationService::class)->release(
+                (int) $order->id,
+                (int) $order->supplier_profile_id
+            );
 
             DB::table('purchase_orders')
                 ->where('id', $order->id)

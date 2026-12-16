@@ -26,7 +26,7 @@ class ErpIntegrationIntegrityTest extends TestCase
         $this->assertSame('testing', app()->environment());
 
         $this->assertSame(
-            'khadra_testing_20261214_152927',
+            'khadra_testing_wamp_20261216_141205',
             DB::selectOne('SELECT DATABASE() AS db')->db
         );
 

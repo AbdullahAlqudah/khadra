@@ -5,6 +5,11 @@ const base = (organization) =>
     `/admin/procurement/organizations/${organization}`;
 
 export const adminProcurementService = {
+    async options(organization) {
+        const response = await api.get(`${base(organization)}/options`);
+        return response.data.data;
+    },
+
     async list(organization, resource, page = 1) {
         const response = await api.get(
             `${base(organization)}/${resource}`,

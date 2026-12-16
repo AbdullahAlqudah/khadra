@@ -33,9 +33,22 @@ class GoodsReceiptService
 
         return [
             'receipt' => $receipt,
-            'lines' => DB::table('goods_receipt_lines')
-                ->where('goods_receipt_id', $receipt->id)
-                ->get(),
+            'order_link' => DB::table('purchase_orders')
+                ->where('organization_id', $organization)
+                ->where('id', $receipt->purchase_order_id)
+                ->first(['public_id', 'reference']),
+            'lines' => DB::table('goods_receipt_lines as line')
+                ->join('purchase_order_lines as pol', 'pol.id', '=', 'line.purchase_order_line_id')
+                ->join('product_variants as variant', 'variant.id', '=', 'pol.product_variant_id')
+                ->where('line.goods_receipt_id', $receipt->id)
+                ->where('pol.purchase_order_id', $receipt->purchase_order_id)
+                ->orderBy('line.id')
+                ->get([
+                    'line.*',
+                    'variant.sku',
+                    'variant.name_ar',
+                    'variant.name_en',
+                ]),
         ];
     }
 
@@ -120,6 +133,19 @@ class GoodsReceiptService
                 ->orderByDesc('id')
                 ->lockForUpdate()
                 ->first();
+
+            $managed = app(SupplierOrderMappingService::class)
+                ->managed((int) $order->id);
+
+            if ($managed && !ProcurementWorkflowRules::canReceiveManagedStock(
+                $order->status,
+                $supplierResponse?->status
+            )) {
+                $this->invalid(
+                    'status',
+                    'Managed supplier stock must be dispatched before receipt.'
+                );
+            }
 
             if (!SupplierReceiptPolicy::allows(
                 $order->status,
@@ -274,6 +300,11 @@ class GoodsReceiptService
                     'completed_at' => $remaining ? null : now(),
                     'updated_at' => now(),
                 ]);
+
+            app(ProcurementPayableService::class)->synchronize(
+                (int) $order->organization_id,
+                (string) $order->public_id
+            );
 
             return $this->show($organization, $publicId);
         }, 3);

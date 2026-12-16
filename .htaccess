@@ -1,0 +1,10 @@
+# KHADRA_WAMP_PROTECTION_BEGIN
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\. - [F,L,NC]
+    RewriteRule ^(?!backend/public(?:/|$)) - [F,L,NC]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>
+# KHADRA_WAMP_PROTECTION_END

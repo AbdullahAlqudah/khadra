@@ -1,6 +1,7 @@
 import BusinessOperationsPanel from "./BusinessOperationsPanel";
 import OperationsWorkflowPanel from "./OperationsWorkflowPanel";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import erpActionCenterService from "../../services/erpActionCenterService";
@@ -135,6 +136,14 @@ export default function ErpActionCenter({ userId }) {
                                 <strong className="kea-count">
                                     {finding.count}
                                 </strong>
+
+                                {finding.code.startsWith("procurement_")
+                                    && finding.count > 0 && (
+                                        <Link to="/admin/procurement"
+                                            className="account-secondary">
+                                            {ar ? "متابعة المشتريات" : "Manage procurement"}
+                                        </Link>
+                                )}
 
                                 {detailTarget(finding.code)
                                     && finding.count > 0 && (
