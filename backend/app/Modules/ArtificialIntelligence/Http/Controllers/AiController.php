@@ -18,10 +18,14 @@ class AiController extends Controller
         private AiUsageService $usage
     ) {}
 
-    public function status()
+    public function status(Request $request)
     {
         return response()->json([
-            'data' => $this->providers->status(),
+            'data' => [
+                ...$this->providers->status(),
+                'chat_consent_version' => \App\Modules\ArtificialIntelligence\Services\AiBudgetService::CHAT_CONSENT_VERSION,
+                'allowance' => app(\App\Modules\ArtificialIntelligence\Services\AiBudgetService::class)->allowance($request->user()->id),
+            ],
         ]);
     }
 
@@ -108,12 +112,35 @@ class AiController extends Controller
         );
     }
 
+    public function analyze(Request $request, string $diagnosis, \App\Modules\ArtificialIntelligence\Services\AiDiagnosisAnalysisService $analysis)
+    {
+        $data = $request->validate([
+            'consent' => ['required', 'accepted'],
+            'confirmed_provider' => ['required', 'in:openai,gemini'],
+            'consent_version' => ['required', 'string', 'max:30'],
+        ]);
+
+        if (!app()->environment('testing') && function_exists('set_time_limit')) {
+            @set_time_limit(70);
+        }
+
+        return response()->json([
+            'data' => $analysis->analyze($request->user()->id, $diagnosis, $data['confirmed_provider'], $data['consent_version']),
+        ]);
+    }
+
+    public function diagnosisAttempts(Request $request, string $diagnosis, \App\Modules\ArtificialIntelligence\Services\AiDiagnosisAnalysisService $analysis)
+    {
+        return response()->json(['data' => $analysis->attempts($request->user()->id, $diagnosis)]);
+    }
+
     public function overview()
     {
         return response()->json([
             'data' => [
                 'provider' => $this->providers->status(),
                 ...$this->usage->overview(),
+                'diagnosis_execution' => app(\App\Modules\ArtificialIntelligence\Services\AiDiagnosisAnalysisService::class)->overview(),
             ],
         ]);
     }

@@ -71,9 +71,10 @@ class EquipmentService
     {
         $data = Validator::make($input, [
             'equipment' => 'required|ulid',
-            'starts_on' => 'required|date_format:Y-m-d|after_or_equal:today',
+            'starts_on' => 'required|date_format:Y-m-d',
             'ends_on' => 'required|date_format:Y-m-d|after_or_equal:starts_on',
             'request_key' => 'required|uuid',
+            'quote_revision' => ['nullable', 'string', 'regex:/^[a-f0-9]{64}$/D'],
         ])->validate();
 
         return DB::transaction(function () use ($user, $data) {
@@ -99,9 +100,16 @@ class EquipmentService
                     'Request key conflict.'
                 );
 
+                if (isset($data['quote_revision'])) {
+                    $originalQuote = RentalQuote::make($equipment->public_id, $existing->starts_on, $existing->ends_on,
+                        (int) $existing->daily_rate_minor, $existing->currency, (int) $existing->currency_decimals);
+                    abort_unless(hash_equals($originalQuote['quote_revision'], $data['quote_revision']), 409, 'Request key identifies a different rental quote.');
+                }
+
                 return $existing;
             }
 
+            abort_unless($data['starts_on'] >= today()->toDateString(), 422, 'Rental start date is in the past.');
             abort_unless(
                 $equipment->is_rentable && $equipment->status === 'available',
                 422,
@@ -114,6 +122,10 @@ class EquipmentService
                 $data['ends_on']
             );
 
+            abort_if(app(EquipmentAvailabilityService::class)->hasBookingConflict(
+                (int) $equipment->id, $data['starts_on'], $data['ends_on']
+            ), 422, 'Equipment has an existing rental conflict.');
+
             $days = RentalRules::days($data['starts_on'], $data['ends_on']);
 
             abort_if($days > 365, 422, 'Rental period is too long.');
@@ -123,6 +135,11 @@ class EquipmentService
                 ->where('is_active', true)->first();
 
             abort_unless($currency, 422, 'Inactive currency.');
+            $quote = RentalQuote::make($equipment->public_id, $data['starts_on'], $data['ends_on'],
+                (int) $equipment->daily_rate_minor, $currency->code, (int) $currency->decimal_places);
+            if (isset($data['quote_revision'])) {
+                abort_unless(hash_equals($quote['quote_revision'], $data['quote_revision']), 409, 'Rental price changed. Review the current quote.');
+            }
 
             $id = DB::table('equipment_rentals')->insertGetId([
                 'public_id' => (string) Str::ulid(),
@@ -130,12 +147,9 @@ class EquipmentService
                 'user_id' => $user,
                 'starts_on' => $data['starts_on'],
                 'ends_on' => $data['ends_on'],
-                'rental_days' => $days,
-                'daily_rate_minor' => $equipment->daily_rate_minor,
-                'total_minor' => RentalRules::total(
-                    (int) $equipment->daily_rate_minor,
-                    $days
-                ),
+                'rental_days' => $quote['rental_days'],
+                'daily_rate_minor' => $quote['daily_rate_minor'],
+                'total_minor' => $quote['total_minor'],
                 'currency' => $currency->code,
                 'currency_decimals' => $currency->decimal_places,
                 'request_key' => $data['request_key'],
@@ -149,14 +163,15 @@ class EquipmentService
 
     public function rentals(?int $user = null)
     {
-        return DB::table('equipment_rentals')
-            ->when($user !== null, fn ($q) => $q->where('user_id', $user))
-            ->orderByDesc('id')->paginate(25);
+        return DB::table('equipment_rentals as r')
+            ->join('agricultural_equipment as e', 'e.id', '=', 'r.equipment_id')
+            ->when($user !== null, fn ($q) => $q->where('r.user_id', $user))
+            ->orderByDesc('r.id')->paginate(25, ['r.*', 'e.name_ar', 'e.name_en', 'e.public_id as equipment_public_id']);
     }
 
-    public function rentalTransition(string $publicId, string $status): object
+    public function rentalTransition(string $publicId, string $status, ?string $expectedStatus = null): object
     {
-        return DB::transaction(function () use ($publicId, $status) {
+        return DB::transaction(function () use ($publicId, $status, $expectedStatus) {
             $reference = DB::table('equipment_rentals')
                 ->where('public_id', $publicId)->first();
 
@@ -172,6 +187,10 @@ class EquipmentService
 
             if ($rental->status === $status) {
                 return $rental;
+            }
+
+            if ($expectedStatus !== null) {
+                abort_unless($rental->status === $expectedStatus, 409, 'Rental status changed. Refresh before saving.');
             }
 
             $allowed = [
@@ -207,13 +226,9 @@ class EquipmentService
                     $rental->ends_on
                 );
 
-                $overlap = DB::table('equipment_rentals')
-                    ->where('equipment_id', $equipment->id)
-                    ->where('id', '!=', $rental->id)
-                    ->whereIn('status', ['confirmed', 'active'])
-                    ->where('starts_on', '<=', $rental->ends_on)
-                    ->where('ends_on', '>=', $rental->starts_on)
-                    ->exists();
+                $overlap = app(EquipmentAvailabilityService::class)->hasBookingConflict(
+                    (int) $equipment->id, $rental->starts_on, $rental->ends_on, (int) $rental->id
+                );
 
                 abort_if($overlap, 422, 'Rental period overlaps an existing booking.');
             }
@@ -327,9 +342,9 @@ class EquipmentService
         }, 3);
     }
 
-    public function maintenanceTransition(string $publicId, string $status): object
+    public function maintenanceTransition(string $publicId, string $status, ?string $expectedStatus = null): object
     {
-        return DB::transaction(function () use ($publicId, $status) {
+        return DB::transaction(function () use ($publicId, $status, $expectedStatus) {
             $reference = DB::table('equipment_maintenance')
                 ->where('public_id', $publicId)->first();
 
@@ -345,6 +360,10 @@ class EquipmentService
 
             if ($record->status === $status) {
                 return $record;
+            }
+
+            if ($expectedStatus !== null) {
+                abort_unless($record->status === $expectedStatus, 409, 'Maintenance status changed. Refresh before saving.');
             }
 
             $allowed = [

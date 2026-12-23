@@ -1,3 +1,4 @@
+import PlanBenefits from '../../components/PlanBenefits';
 import OperationsPaymentWorkspace from "../../components/OperationsPaymentWorkspace";
 import CustomerEquipmentWorkspace from "../../components/CustomerEquipmentWorkspace";
 import WalletBalancePanel from "../../components/WalletBalancePanel";
@@ -10,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import { Tractor, CreditCard } from 'lucide-react';
 import { operationsService } from '../../services/operationsService';
 import { formatMinor } from '../../utils/invoiceMoney.js';
+import operationsWorkflowService from '../../services/operationsWorkflowService';
+import { validRentalDates } from '../../utils/operationsWorkflow';
 
 export default function OperationsCatalogPage({ equipment = false }) {
     const { i18n } = useTranslation();
@@ -36,11 +39,27 @@ export default function OperationsCatalogPage({ equipment = false }) {
         queryFn: () => operationsService.catalog(resource, page),
     });
 
+    const quote = useMutation({
+        mutationFn: () => operationsWorkflowService.availability(selected.public_id, start, end),
+    });
+    const quoteReady = Boolean(quote.data?.available && quote.data?.quote?.quote_revision &&
+        quote.data.public_id === selected?.public_id && quote.data.starts_on === start && quote.data.ends_on === end);
+
     const mutation = useMutation({
         mutationFn: payload => equipment
             ? operationsService.rent(payload)
             : operationsService.subscribe(payload),
 
+        onError: error => {
+            if (error?.response?.status === 409 && equipment) {
+                quote.reset();
+            }
+            if (error?.response?.status === 409 && !equipment) {
+                setSelected(null);
+                setRequestKey(null);
+                client.invalidateQueries({ queryKey: ['operations-catalog', 'plans'] });
+            }
+        },
         onSuccess: () => {
             client.invalidateQueries({
                 queryKey: ['my-operations'],
@@ -57,11 +76,13 @@ export default function OperationsCatalogPage({ equipment = false }) {
             }
             setSelected(null);
             setRequestKey(null);
+            quote.reset();
         },
     });
 
     function select(record) {
         mutation.reset();
+        quote.reset();
         setSelected(record);
         setRequestKey(crypto.randomUUID());
         setStart('');
@@ -71,13 +92,16 @@ export default function OperationsCatalogPage({ equipment = false }) {
     function submit(event) {
         event.preventDefault();
 
+        if (mutation.isPending || (equipment && !quoteReady)) return;
         mutation.mutate(equipment ? {
             equipment: selected.public_id,
             starts_on: start,
             ends_on: end,
+            quote_revision: quote.data.quote.quote_revision,
             request_key: requestKey,
         } : {
             plan: selected.public_id,
+            plan_revision: selected.revision,
             request_key: requestKey,
         });
     }
@@ -105,6 +129,10 @@ export default function OperationsCatalogPage({ equipment = false }) {
 
             {catalog.isError && (
                 <p role="alert">{t('Catalog unavailable.', 'تعذر تحميل الخيارات.')}</p>
+            )}
+
+            {mutation.isError && !selected && mutation.error?.response?.status === 409 && (
+                <p role="alert" className="text-red-700">{t('Plan terms changed. Review the updated plan and submit again.', 'تغيرت شروط الباقة. راجع الباقة المحدثة ثم أرسل الطلب مجدداً.')}</p>
             )}
 
             {mutation.isSuccess && (
@@ -136,12 +164,13 @@ export default function OperationsCatalogPage({ equipment = false }) {
                         <p>
                             {equipment
                                 ? t('Per day', 'لكل يوم')
-                                : record.billing_interval}
+                                : record.billing_interval === 'yearly' ? t('Yearly', 'سنوي') : t('Monthly', 'شهري')}
                         </p>
 
+                        {!equipment && <PlanBenefits plan={record} ar={ar} />}
                         <button
                             className="account-primary"
-                            disabled={mutation.isPending}
+                            disabled={mutation.isPending || quote.isPending}
                             onClick={() => select(record)}
                         >
                             {equipment
@@ -162,6 +191,7 @@ export default function OperationsCatalogPage({ equipment = false }) {
                         {ar ? selected.name_ar : selected.name_en}
                     </h2>
 
+                    {!equipment && <PlanBenefits plan={selected} ar={ar} showPrice />}
                     {equipment && (
                         <>
                             <label>
@@ -171,7 +201,10 @@ export default function OperationsCatalogPage({ equipment = false }) {
                                     type="date"
                                     required
                                     value={start}
+                                    disabled={quote.isPending || mutation.isPending}
                                     onChange={event => {
+                                        quote.reset();
+                                        mutation.reset();
                                         setStart(event.target.value);
                                         setRequestKey(crypto.randomUUID());
                                     }}
@@ -186,12 +219,32 @@ export default function OperationsCatalogPage({ equipment = false }) {
                                     required
                                     min={start}
                                     value={end}
+                                    disabled={quote.isPending || mutation.isPending}
                                     onChange={event => {
+                                        quote.reset();
+                                        mutation.reset();
                                         setEnd(event.target.value);
                                         setRequestKey(crypto.randomUUID());
                                     }}
                                 />
                             </label>
+                            <button type="button" className="account-secondary"
+                                disabled={!userId || !validRentalDates(start, end) || quote.isPending || mutation.isPending}
+                                onClick={() => { mutation.reset(); quote.mutate(); }}>
+                                {quote.isPending ? t('Checking…', 'جارٍ التحقق…') : t('Check availability and price', 'تحقق من التوفر والسعر')}
+                            </button>
+                            {!userId && <p>{t('Sign in to check and request a rental.', 'سجل الدخول للتحقق وطلب التأجير.')}</p>}
+                            {quote.isError && <p role="alert">{t('Could not check availability and price. Check the dates and try again.', 'تعذر التحقق من التوفر والسعر. تحقق من التواريخ وحاول مجدداً.')}</p>}
+                            {quote.data && <div className="rounded-xl border p-3 account-stack" role="status">
+                                <strong>{quote.data.available ? t('Currently available', 'متاحة مبدئياً') : t('Unavailable for these dates', 'غير متاحة لهذه الفترة')}</strong>
+                                {quote.data.maintenance_conflict && <p>{t('Maintenance conflict', 'تعارض مع الصيانة')}</p>}
+                                {quote.data.rental_conflict && <p>{t('Existing rental conflict', 'تعارض مع حجز قائم')}</p>}
+                                {quote.data.quote && <>
+                                    <p>{t('Rental days', 'عدد أيام التأجير')}: {quote.data.quote.rental_days}</p>
+                                    <strong><bdi>{formatMinor(quote.data.quote.total_minor, quote.data.quote.currency, quote.data.quote.currency_decimals)}</bdi></strong>
+                                </>}
+                                <p className="text-sm">{t('A request is not a confirmed booking. Availability is checked again when submitted.', 'الطلب لا يعني تأكيد الحجز. يُعاد التحقق من التوفر عند الإرسال.')}</p>
+                            </div>}
                         </>
                     )}
 
@@ -213,7 +266,7 @@ export default function OperationsCatalogPage({ equipment = false }) {
 
                     <button
                         className="account-primary"
-                        disabled={mutation.isPending}
+                        disabled={mutation.isPending || (equipment && (!quoteReady || quote.isPending || !userId))}
                         type="submit"
                     >
                         {t('Submit request', 'إرسال الطلب')}
@@ -264,7 +317,6 @@ export default function OperationsCatalogPage({ equipment = false }) {
                 <CustomerEquipmentWorkspace
                     key={userId}
                     userId={userId}
-                    selectedEquipment={selected?.public_id}
                 />
             )}
 

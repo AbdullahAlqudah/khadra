@@ -51,7 +51,10 @@ class OperationsController extends Controller
     {
         return $this->result(
             $this->subscriptions->requestPlan(
-                $request->user()->id, $request->all()
+                $request->user()->id, $request->validate([
+                    'plan' => ['required', 'ulid'], 'request_key' => ['required', 'uuid'],
+                    'plan_revision' => ['required', 'string', 'regex:/^[a-f0-9]{64}$/D'],
+                ])
             )
         );
     }
@@ -95,7 +98,7 @@ class OperationsController extends Controller
         $actor = (int) $request->user()->id;
 
         return $this->result(match ($resource) {
-            'plans' => $this->subscriptions->createPlan($request->all()),
+            'plans' => $this->subscriptions->createPlan($request->all(), $actor),
             'equipment' => $this->equipment->create($request->all()),
             'maintenance' => $this->equipment->scheduleMaintenance($actor, $request->all()),
             'vehicles', 'drivers', 'deliveries' => $this->logistics->create(
@@ -107,14 +110,17 @@ class OperationsController extends Controller
 
     public function transition(Request $request, string $resource, string $record)
     {
-        $data = $request->validate(['status' => 'required|string|max:30']);
+        $data = $request->validate([
+            'status' => 'required|string|max:30',
+            'expected_status' => 'nullable|string|max:30',
+        ]);
 
         return $this->result(match ($resource) {
             'subscriptions' => $data['status'] === 'active'
                 ? $this->subscriptions->activateFree($record, $request->user()->id)
                 : abort(422),
-            'rentals' => $this->equipment->rentalTransition($record, $data['status']),
-            'maintenance' => $this->equipment->maintenanceTransition($record, $data['status']),
+            'rentals' => $this->equipment->rentalTransition($record, $data['status'], $data['expected_status'] ?? null),
+            'maintenance' => $this->equipment->maintenanceTransition($record, $data['status'], $data['expected_status'] ?? null),
             'deliveries' => $this->logistics->transition(
                 $record, $request->user()->id, $request->all()
             ),
@@ -124,7 +130,7 @@ class OperationsController extends Controller
 
     public function feature(Request $request, string $record)
     {
-        $this->subscriptions->setFeature($record, $request->all());
+        $this->subscriptions->setFeature($record, $request->all(), (int) $request->user()->id);
 
         return $this->result(['saved' => true]);
     }

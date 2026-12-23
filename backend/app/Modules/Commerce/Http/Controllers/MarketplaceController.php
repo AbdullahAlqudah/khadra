@@ -144,8 +144,11 @@ class MarketplaceController
 
     public function sellerReturns(Request $request, string $activity, MarketplaceReturnService $returns)
     {
-        $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:10000']]);
-        $result = $returns->sellerReturns($this->seller($request, $activity)->id);
+        $data = $request->validate([
+            'page' => ['nullable', 'integer', 'min:1', 'max:10000'],
+            'status' => ['nullable', 'in:requested,rejected,refunded'],
+        ]);
+        $result = $returns->sellerReturns($this->seller($request, $activity)->id, $data['status'] ?? null);
 
         return ApiResponse::success($result['items'], meta: [
             ...$result['meta'], 'sandbox_refunds_available' => app(SandboxPaymentGateway::class)->enabled(),
@@ -220,8 +223,11 @@ class MarketplaceController
 
     public function sellerOrders(Request $request, string $activity, MarketplaceFulfillmentService $shipping)
     {
-        $request->validate(['page' => ['nullable', 'integer', 'min:1', 'max:10000']]);
-        $orders = $shipping->sellerQueue($this->seller($request, $activity)->id);
+        $data = $request->validate([
+            'page' => ['nullable', 'integer', 'min:1', 'max:10000'],
+            'status' => ['nullable', 'in:awaiting_dispatch,dispatched,delivered'],
+        ]);
+        $orders = $shipping->sellerQueue($this->seller($request, $activity)->id, $data['status'] ?? null);
 
         return ApiResponse::success($orders['items'], meta: $orders['meta']);
     }

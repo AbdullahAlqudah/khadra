@@ -135,6 +135,7 @@ export default function CustomerEquipmentWorkspace({
                         key={record.public_id}
                         className="rounded-xl border p-4 space-y-3"
                     >
+                        {(ar ? record.name_ar : record.name_en) && <h3 className="font-semibold">{ar ? record.name_ar : record.name_en}</h3>}
                         <div className="flex flex-wrap justify-between gap-2">
                             <strong>
                                 {statuses[record.status]?.[ar ? 1 : 0]
@@ -169,6 +170,7 @@ export default function CustomerEquipmentWorkspace({
                             {record.rental_days}
                         </p>
 
+                        {record.returned_at && <p>{t("Returned at", "وقت الإرجاع")}: <bdi>{record.returned_at}</bdi></p>}
                         {canCancelRental(record) && (
                             confirmId === record.public_id ? (
                                 <div className="flex flex-wrap gap-2">

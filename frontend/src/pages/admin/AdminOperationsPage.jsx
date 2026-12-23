@@ -1,4 +1,6 @@
+import PlanRevisionPanel from "../../components/admin/PlanRevisionPanel";
 import DeliveryHistoryPanel from "../../components/admin/DeliveryHistoryPanel";
+import MarketplaceDeliveryPanel from "../../components/admin/MarketplaceDeliveryPanel";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -35,13 +37,13 @@ export default function AdminOperationsPage() {
     });
 
     const mutation = useMutation({
-        mutationFn: ({ action, payload, id, status }) => {
+        mutationFn: ({ action, payload, id, status, expectedStatus }) => {
             if (action === 'feature') {
                 return operationsService.feature(id, payload);
             }
 
             if (action === 'transition') {
-                return operationsService.transition(resource, id, status);
+                return operationsService.transition(resource, id, status, expectedStatus);
             }
 
             return operationsService.create(resource, payload);
@@ -77,6 +79,7 @@ export default function AdminOperationsPage() {
             action: 'transition',
             id: record.public_id,
             status,
+            expectedStatus: record.status,
         });
     }
 
@@ -174,35 +177,9 @@ export default function AdminOperationsPage() {
                     />
                 )}
 
-                {selectedPlan && (
-                    <div className="rounded-xl border p-4">
-                        <h3 className="mb-4 font-bold">
-                            {t('Add or update plan feature', 'إضافة أو تعديل ميزة الاشتراك')}
-                        </h3>
-
-                        <ResourceForm
-                            key={selectedPlan}
-                            fields={[
-                                {
-                                    key: 'feature_code',
-                                    label: t('Feature code', 'رمز الميزة'),
-                                    type: 'text',
-                                },
-                                {
-                                    key: 'feature_limit',
-                                    label: t('Feature limit', 'حد الاستخدام'),
-                                    type: 'number',
-                                },
-                            ]}
-                            pending={mutation.isPending}
-                            label={t('Save feature', 'حفظ الميزة')}
-                            onSubmit={payload => mutation.mutate({
-                                action: 'feature',
-                                id: selectedPlan,
-                                payload,
-                            })}
-                        />
-                    </div>
+                {selectedPlan && resource === 'plans' && (
+                    <PlanRevisionPanel key={selectedPlan.public_id} plan={selectedPlan} currencies={currencies.data || []}
+                        ar={ar} onClose={() => setSelectedPlan(null)} />
                 )}
 
                 {records.isPending && (
@@ -242,7 +219,7 @@ export default function AdminOperationsPage() {
                                     ![
                                         'id', 'public_id', 'name_ar', 'name_en',
                                         'status', 'request_key', 'features_snapshot',
-                                        'created_at', 'updated_at',
+                                        'created_at', 'updated_at', 'revision', 'currency_active',
                                     ].includes(key) &&
                                     value !== null &&
                                     typeof value !== 'object'
@@ -275,9 +252,9 @@ export default function AdminOperationsPage() {
                                 <button
                                     className="account-secondary"
                                     disabled={mutation.isPending}
-                                    onClick={() => setSelectedPlan(record.public_id)}
+                                    onClick={() => setSelectedPlan(record)}
                                 >
-                                    {t('Manage features', 'إدارة المزايا')}
+                                    {t('Edit terms & benefits', 'تعديل الشروط والمزايا')}
                                 </button>
                             )}
                         </div>
@@ -309,9 +286,10 @@ export default function AdminOperationsPage() {
                 </div>
             </section>
         
-            {resource === 'deliveries' && (
+            {resource === 'deliveries' && <>
+                <MarketplaceDeliveryPanel />
                 <DeliveryHistoryPanel />
-            )}
+            </>}
 </main>
     );
 }

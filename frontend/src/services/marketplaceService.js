@@ -63,8 +63,8 @@ export const marketplaceService = {
     requestReturn(customer, order, line, fields) {
         return write("post", `${customers(customer)}/orders/${encodeURIComponent(order)}/lines/${line}/returns`, fields);
     },
-    async sellerReturns(activity, page) {
-        return (await api.get(`/marketplace/sellers/${encodeURIComponent(activity)}/returns`, { params: { page } })).data;
+    async sellerReturns(activity, page, status) {
+        return (await api.get(`/marketplace/sellers/${encodeURIComponent(activity)}/returns`, { params: { page, status: status || undefined } })).data;
     },
     decideReturn(activity, request, fields) {
         return write("post", `/marketplace/sellers/${encodeURIComponent(activity)}/returns/${encodeURIComponent(request)}/decision`, fields);
@@ -80,8 +80,8 @@ export const marketplaceService = {
     async journal(order, page) {
         return (await api.get("/admin/marketplace/journal", { params: { order: order || undefined, page } })).data;
     },
-    async sellerOrders(activity, page) {
-        return (await api.get(`/marketplace/sellers/${encodeURIComponent(activity)}/orders`, { params: { page } })).data;
+    async sellerOrders(activity, page, status) {
+        return (await api.get(`/marketplace/sellers/${encodeURIComponent(activity)}/orders`, { params: { page, status: status || undefined } })).data;
     },
     async sellerOrder(activity, order) {
         return (await api.get(`/marketplace/sellers/${encodeURIComponent(activity)}/orders/${encodeURIComponent(order)}`)).data.data;

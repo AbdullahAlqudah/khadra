@@ -1,3 +1,4 @@
+import CatalogImageManager from "../../components/media/CatalogImageManager";
 import { useEffect as useDialogEffect, useRef as useDialogRef } from "react";
 
 import { useState } from 'react';
@@ -19,6 +20,9 @@ import {
     X,
 } from 'lucide-react';
 import { agricultureService } from '../../services/agricultureService';
+import KnowledgePackPanel from '../../components/agriculture/KnowledgePackPanel';
+import CuratedPlantMediaPanel from '../../components/agriculture/CuratedPlantMediaPanel';
+import AgriculturalExpansionPanel from '../../components/agriculture/AgriculturalExpansionPanel';
 
 const field = (key, en, ar, type = 'text', required = false, options = []) =>
     ({ key, en, ar, type, required, options });
@@ -608,6 +612,21 @@ export default function AdminAgriculturePage() {
                 </div>
             </section>
 
+            <AgriculturalExpansionPanel ar={ar} onBrowse={(target, term) => {
+                changeResource(target);
+                setSearch(term);
+            }} />
+
+            <CuratedPlantMediaPanel ar={ar} onBrowse={(target, term) => {
+                changeResource(target);
+                setSearch(term);
+            }} />
+
+            <KnowledgePackPanel ar={ar} onBrowse={(target, term) => {
+                changeResource(target);
+                setSearch(term);
+            }} />
+
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 {[
                     [Sprout, 'Plant resources', 'الموارد النباتية', 'species'],
@@ -855,6 +874,10 @@ export default function AdminAgriculturePage() {
                     </div>
 
                     <strong>{rowName(currentReview, ar)}</strong>
+
+                    {resource === 'species' && reviewing.public_id && (
+                        <CatalogImageManager key={reviewing.public_id} kind="plant" owner={reviewing.public_id} ar={ar} />
+                    )}
 
                     {resource === 'sources' ? (
                         <>

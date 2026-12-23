@@ -1,4 +1,5 @@
 import api from './api';
+import { initializeCsrf } from './csrfService';
 
 const base = '/garden';
 const unwrap = (response) => response.data.data;
@@ -6,6 +7,30 @@ const unwrap = (response) => response.data.data;
 export const gardenService = {
     dashboard: () =>
         api.get(`${base}/dashboard`).then(unwrap),
+
+    adopt: async (garden, payload) => {
+        await initializeCsrf();
+        return api.post(`${base}/gardens/${garden}/adopt`, payload).then(unwrap);
+    },
+
+    carePlan: plant =>
+        api.get(`${base}/plants/${plant}/care-plan`).then(unwrap),
+
+    createCarePlan: async (plant, payload) => {
+        await initializeCsrf();
+        return api.post(`${base}/plants/${plant}/care-plan`, payload).then(unwrap);
+    },
+
+    aiHealthOptions: (plant, page = 1) =>
+        api.get(`${base}/plants/${plant}/ai-health-options`, { params: { page } }).then(unwrap),
+
+    aiHealthLinks: plant =>
+        api.get(`${base}/plants/${plant}/ai-health-links`).then(unwrap),
+
+    attachDiagnosis: async (plant, payload) => {
+        await initializeCsrf();
+        return api.post(`${base}/plants/${plant}/ai-health`, payload).then(unwrap);
+    },
 
     gardens: (page = 1) =>
         api.get(`${base}/gardens`, {

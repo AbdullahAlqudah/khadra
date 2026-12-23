@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
     useQuery,
     useMutation,
@@ -13,6 +13,8 @@ import {
     Upload,
 } from 'lucide-react';
 import { aiService } from '../../services/aiService';
+import DiagnosisAnalysisPanel from '../../components/ai/DiagnosisAnalysisPanel';
+import '../../styles/ai-diagnosis.css';
 
 export default function AgriculturalAiPage() {
     const { i18n } = useTranslation();
@@ -25,7 +27,12 @@ export default function AgriculturalAiPage() {
     const [title, setTitle] = useState('');
     const [conversation, setConversation] = useState(null);
     const [message, setMessage] = useState('');
+    const [chatConsent, setChatConsent] = useState(null);
+    const chatRequest = useRef(null);
+    const [canRestartChat, setCanRestartChat] = useState(false);
     const [image, setImage] = useState(null);
+    const [selectedDiagnosis, setSelectedDiagnosis] = useState(null);
+    const [fileRevision, setFileRevision] = useState(0);
     const [symptoms, setSymptoms] = useState('');
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
@@ -66,10 +73,13 @@ export default function AgriculturalAiPage() {
             client.invalidateQueries({ queryKey: ['ai-conversations'] });
             client.invalidateQueries({ queryKey: ['ai-messages'] });
             client.invalidateQueries({ queryKey: ['ai-diagnoses'] });
+            client.invalidateQueries({ queryKey: ['ai-status'] });
         },
 
         onError: (exception) => {
             const data = exception.response?.data;
+            client.invalidateQueries({ queryKey: ['ai-status'] });
+            client.invalidateQueries({ queryKey: ['ai-messages'] });
 
             setNotice('');
             setError(
@@ -96,16 +106,41 @@ export default function AgriculturalAiPage() {
             });
 
             setConversation(created.public_id);
+            setChatConsent(null);
+            setCanRestartChat(false);
             setTitle('');
         });
     };
 
+    const consentContext = conversation && status.data?.provider
+        ? conversation + ':' + status.data.provider + ':' + status.data.chat_consent_version : null;
+
     const send = (event) => {
         event.preventDefault();
+        if (!consentContext || chatConsent !== consentContext || mutation.isPending || !message.trim()) return;
 
+        if (!chatRequest.current || chatRequest.current.context !== consentContext
+            || chatRequest.current.message !== message.trim()) {
+            chatRequest.current = { context: consentContext, message: message.trim(), key: crypto.randomUUID() };
+        }
+        const payload = {
+            message: chatRequest.current.message,
+            request_key: chatRequest.current.key,
+            consent: true,
+            confirmed_provider: status.data.provider,
+            consent_version: status.data.chat_consent_version,
+        };
+        setCanRestartChat(false);
         run(async () => {
-            await aiService.send(conversation, message);
-            setMessage('');
+            try {
+                await aiService.send(conversation, payload);
+                chatRequest.current = null;
+                setMessage('');
+                setChatConsent(null);
+            } catch (error) {
+                setCanRestartChat(true);
+                throw error;
+            }
         });
     };
 
@@ -113,6 +148,10 @@ export default function AgriculturalAiPage() {
         event.preventDefault();
 
         if (!image) return;
+        if (image.size > 5 * 1024 * 1024) {
+            setError(t('Maximum image size is 5 MB.', 'الحد الأقصى لحجم الصورة 5 ميغابايت.'));
+            return;
+        }
 
         const form = new FormData();
 
@@ -121,7 +160,9 @@ export default function AgriculturalAiPage() {
         form.append('language', ar ? 'ar' : 'en');
 
         run(async () => {
-            await aiService.createDiagnosis(form);
+            const saved = await aiService.createDiagnosis(form);
+            setSelectedDiagnosis(saved.public_id);
+            setFileRevision(value => value + 1);
             setImage(null);
             setSymptoms('');
             setDiagnosisPage(1);
@@ -221,7 +262,12 @@ export default function AgriculturalAiPage() {
                                     <div key={row.public_id} className="rounded-xl border p-3">
                                         <button
                                             className="w-full text-start font-semibold"
-                                            onClick={() => setConversation(row.public_id)}
+                                            disabled={mutation.isPending}
+                                            onClick={() => {
+                                                setConversation(row.public_id);
+                                                setChatConsent(null);
+                                                setCanRestartChat(false);
+                                            }}
                                         >
                                             {row.title}
                                         </button>
@@ -284,15 +330,48 @@ export default function AgriculturalAiPage() {
                                 </div>
 
                                 <form className="account-stack" onSubmit={send}>
+                                    {status.data.allowance && (
+                                        <p className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm text-green-950" role="status">
+                                            {t('Chat requests remaining:', 'طلبات المحادثة المتبقية:')} {status.data.allowance.chat.remaining}
+                                            {' / '}{status.data.allowance.chat.daily_limit} {t('per rolling 24 hours (subscription limits may also apply).', 'خلال 24 ساعة متحركة (قد تنطبق حدود الاشتراك أيضاً).')}
+                                            {!status.data.allowance.platform_available && <span className="block">{t('Platform limit reached. Try again later.', 'تم بلوغ حد المنصة، حاول لاحقاً.')}</span>}
+                                        </p>
+                                    )}
                                     <textarea
                                         className="account-field"
                                         rows={4}
                                         maxLength={4000}
                                         value={message}
-                                        disabled={!status.data.available || !conversation}
+                                        disabled={!status.data.available || !conversation || mutation.isPending}
                                         placeholder={t('Ask an agricultural question...', 'اسأل سؤالاً زراعياً...')}
-                                        onChange={(event) => setMessage(event.target.value)}
+                                        onChange={(event) => {
+                                            setMessage(event.target.value);
+                                            setChatConsent(null);
+                                            setCanRestartChat(false);
+                                        }}
                                     />
+                                    {consentContext && (
+                                        <label className="flex items-start gap-2 rounded-xl border p-3 text-sm">
+                                            <input type="checkbox" checked={chatConsent === consentContext}
+                                                disabled={mutation.isPending || !message.trim()}
+                                                onChange={event => setChatConsent(event.target.checked ? consentContext : null)} />
+                                            <span>
+                                                {t('I consent to sending this message, recent conversation history and related public agricultural knowledge to', 'أوافق على إرسال هذه الرسالة وسجل المحادثة الأخير والمعرفة الزراعية العامة ذات الصلة إلى')} <strong>{status.data.provider}</strong>.
+                                                {' '}{t('Do not include personal or confidential information.', 'لا تدرج معلومات شخصية أو سرية.')}
+                                            </span>
+                                        </label>
+                                    )}
+                                    {canRestartChat && (
+                                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                                            <p>{t('Check your conversation before starting a new attempt. Sending again with the same request does not repeat a provider call.', 'تحقق من المحادثة قبل بدء محاولة جديدة. إعادة الإرسال بنفس الطلب لا تكرر الاتصال بالمزود.')}</p>
+                                            <button type="button" className="account-secondary mt-2" disabled={mutation.isPending}
+                                                onClick={() => {
+                                                    chatRequest.current = null;
+                                                    setChatConsent(null);
+                                                    setCanRestartChat(false);
+                                                }}>{t('Prepare new attempt', 'تهيئة محاولة جديدة')}</button>
+                                        </div>
+                                    )}
 
                                     <button
                                         className="account-primary"
@@ -300,6 +379,9 @@ export default function AgriculturalAiPage() {
                                             !status.data.available ||
                                             !conversation ||
                                             !message.trim() ||
+                                            !consentContext ||
+                                            chatConsent !== consentContext ||
+                                            ((!status.data.allowance?.platform_available || status.data.allowance?.chat?.remaining === 0) && !canRestartChat) ||
                                             mutation.isPending
                                         }
                                     >
@@ -317,20 +399,22 @@ export default function AgriculturalAiPage() {
 
                                 <p className="text-sm opacity-70">
                                     {t(
-                                        'Images are stored privately. Uploading does not currently perform AI analysis.',
-                                        'تخزن الصور بشكل خاص. رفع الصورة لا ينفذ تحليلاً بالذكاء الاصطناعي حالياً.'
+                                        'Images are stored privately without metadata. Save a request, then choose whether to send it to the AI provider for a preliminary assessment.',
+                                        'تُخزن الصور الجديدة بشكل خاص بعد إزالة بياناتها الوصفية. احفظ الطلب ثم اختر إرسال الصورة لمزود الذكاء الاصطناعي لإجراء تقييم أولي.'
                                     )}
                                 </p>
 
                                 <form className="account-stack" onSubmit={upload}>
                                     <input
                                         className="account-field"
+                                        key={fileRevision}
                                         type="file"
                                         accept="image/jpeg,image/png,image/webp"
                                         required
                                         onChange={(event) => setImage(event.target.files?.[0] || null)}
                                     />
 
+                                    <label>{t('Plant, symptoms, watering and recent changes (optional)', 'النبات والأعراض والري والتغيرات الأخيرة (اختياري)')}</label>
                                     <textarea
                                         className="account-field"
                                         rows={4}
@@ -361,13 +445,22 @@ export default function AgriculturalAiPage() {
 
                                 {(diagnoses.data?.data || []).map((row) => (
                                     <article key={row.public_id} className="rounded-xl border p-4">
-                                        <strong>{row.public_id}</strong>
-                                        <p>{row.symptoms}</p>
-                                        <p>
-                                            {row.status === 'awaiting_provider'
-                                                ? t('Awaiting AI configuration', 'بانتظار إعداد نموذج الذكاء الاصطناعي')
-                                                : row.status}
-                                        </p>
+                                        <p>{row.symptoms || t('Plant image request', 'طلب تحليل صورة نبات')}</p>
+                                        <p>{({
+                                            awaiting_provider: t('Ready for analysis', 'جاهز للتحليل'),
+                                            processing: t('Processing', 'قيد التحليل'),
+                                            completed: t('Preliminary result ready', 'التقييم الأولي جاهز'),
+                                            analysis_failed: t('Analysis incomplete', 'لم يكتمل التحليل'),
+                                        })[row.status] || row.status}</p>
+                                        <button type="button" className="account-secondary"
+                                            aria-expanded={selectedDiagnosis === row.public_id}
+                                            onClick={() => setSelectedDiagnosis(selectedDiagnosis === row.public_id ? null : row.public_id)}>
+                                            {selectedDiagnosis === row.public_id ? t('Close details', 'إغلاق التفاصيل') : t('Open request', 'فتح الطلب')}
+                                        </button>
+                                        {selectedDiagnosis === row.public_id && (
+                                            <DiagnosisAnalysisPanel key={row.public_id + (status.data.provider || '')}
+                                                id={row.public_id} ar={ar} provider={status.data} />
+                                        )}
                                     </article>
                                 ))}
 

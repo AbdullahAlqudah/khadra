@@ -14,6 +14,7 @@ import {
     MutationError,
 } from '../../components/agriculture/ServiceWorkspace';
 import { requestActions } from '../../components/agriculture/serviceWorkflow';
+import ServiceExecutionPanel from '../../components/agriculture/ServiceExecutionPanel';
 
 export default function AgriculturalServicesPage() {
     const { i18n } = useTranslation();
@@ -224,6 +225,13 @@ function CustomerWorkspace({ user, t, ar }) {
                         scope="customer"
                         requestId={detail}
                         requestStatus={details.data.request.status}
+                    />
+
+                    <ServiceExecutionPanel
+                        key={detail}
+                        data={details.data}
+                        ar={ar}
+                        user={user}
                     />
 
                     {(details.data.quotes || []).map(quote => (

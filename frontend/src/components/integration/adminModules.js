@@ -120,3 +120,9 @@ adminModules.push({
     ar: 'إنتاج المشاتل',
     group: 'Agriculture',
 });
+adminModules.push({
+    path: '/admin/reports',
+    en: 'Operational reports',
+    ar: 'التقارير التشغيلية',
+    group: 'Operations',
+});

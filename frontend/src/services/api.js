@@ -1,8 +1,11 @@
 import axios from "axios";
+import { assertApiRequestTarget } from "../utils/apiRequestScope";
+import { resolveApiOrigin } from "../utils/apiOrigin";
 
-export const API_ORIGIN = (
-    import.meta.env.VITE_API_URL || "http://localhost:8000"
-).replace(/\/+$/, "");
+export const API_ORIGIN = resolveApiOrigin(
+    import.meta.env.VITE_API_URL,
+    globalThis.location?.origin,
+);
 
 export const http = axios.create({
     baseURL: API_ORIGIN,
@@ -28,7 +31,12 @@ const api = axios.create({
     },
 });
 
+http.interceptors.request.use((config) =>
+    assertApiRequestTarget(config, API_ORIGIN)
+);
+
 api.interceptors.request.use((config) => {
+    assertApiRequestTarget(config, `${API_ORIGIN}/api/v1`);
     const language =
         document.documentElement.lang === "en" ? "en" : "ar";
 

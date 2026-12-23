@@ -18,6 +18,13 @@ Route::prefix('customer/agricultural-services')
         'account.active',
         'throttle:30,1',
     ])->group(function (): void {
+        Route::post('/requests/{record}/execution/reports/{report}/decision', [
+            \App\Modules\Services\Http\Controllers\ServiceExecutionController::class,
+            'decide',
+        ])->whereUlid('record')->whereUlid('report')
+            ->middleware('throttle:10,1')
+            ->name('execution.decide');
+
         Route::get('/requests', [Services::class, 'myRequests'])
             ->name('requests.index');
 
@@ -54,6 +61,24 @@ Route::prefix('admin')
         Route::prefix('agricultural-services')
             ->name('agricultural-services.')
             ->group(function (): void {
+                Route::post('/requests/{record}/execution', [
+                    \App\Modules\Services\Http\Controllers\ServiceExecutionController::class,
+                    'create',
+                ])->whereUlid('record')->middleware([
+                    'permission:services.update',
+                    'permission:projects.create',
+                    'throttle:10,1',
+                ])->name('execution.create');
+
+                Route::post('/requests/{record}/execution/reports', [
+                    \App\Modules\Services\Http\Controllers\ServiceExecutionController::class,
+                    'report',
+                ])->whereUlid('record')->middleware([
+                    'permission:services.update',
+                    'permission:projects.view',
+                    'throttle:10,1',
+                ])->name('execution.report');
+
                 Route::get('/catalog', [Services::class, 'adminCatalog'])
                     ->name('catalog');
 

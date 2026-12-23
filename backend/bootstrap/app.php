@@ -5,6 +5,7 @@ use App\Shared\Http\Middleware\EnsureAdministrativeTwoFactor;
 use App\Shared\Http\Middleware\EnsureStatefulSession;
 use App\Shared\Http\Middleware\EnsureSessionSecurityVersion;
 use App\Shared\Http\Middleware\PreventSensitiveResponseCaching;
+use App\Shared\Http\Middleware\ProtectApiResponses;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -28,6 +29,7 @@ return Application::configure(
     ->withMiddleware(function (Middleware $middleware): void {
 
         $middleware->statefulApi();
+        $middleware->prepend(ProtectApiResponses::class);
 
         $middleware->alias([
             'account.active' =>
@@ -97,14 +99,7 @@ return Application::configure(
         $exceptions->respond(
             function (Response $response): Response {
 
-                if (request()->is('api/v1/auth/*')) {
-                    $response->headers->set(
-                        'Cache-Control',
-                        'no-store, private'
-                    );
-                }
-
-                return $response;
+                return ProtectApiResponses::apply(request(), $response);
             }
         );
     })

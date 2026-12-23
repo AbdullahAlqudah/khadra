@@ -44,21 +44,11 @@ export default function AdminCommissionsPage() {
     });
 
     function status(partner) {
-        if (!partner.founding_started_at) {
-            return t('Not enrolled', 'غير مسجل');
-        }
-
-        if (partner.founding_revoked_at) {
-            return t('Revoked', 'ملغى');
-        }
-
-        const expiry = Date.parse(
-            partner.founding_expires_at.replace(' ', 'T') + 'Z'
-        );
-
-        return expiry > partners.dataUpdatedAt
-            ? t('Active', 'فعال')
-            : t('Expired', 'منتهي');
+        return ({
+            not_enrolled: t('Not enrolled', 'غير مسجل'), revoked: t('Revoked', 'ملغى'),
+            active: t('Active', 'فعال'), expired: t('Expired', 'منتهي'),
+            scheduled: t('Scheduled', 'مجدول'), invalid: t('Needs review', 'تحتاج مراجعة'),
+        })[partner.founding_state] || t('Unavailable', 'غير متاح');
     }
 
     function submit(event) {
@@ -134,6 +124,7 @@ export default function AdminCommissionsPage() {
                                 {[
                                     t('Partner', 'الشريك'),
                                     t('Custom rate', 'العمولة الخاصة'),
+                                    t('Effective sandbox rate', 'العمولة الفعلية التجريبية'),
                                     t('Founding status', 'حالة الإعفاء'),
                                     t('Expires', 'الانتهاء'),
                                     t('Actions', 'الإجراءات'),
@@ -153,6 +144,7 @@ export default function AdminCommissionsPage() {
                                             ? t('Default', 'الافتراضية')
                                             : `${partner.custom_commission_bps / 100}%`}
                                     </td>
+                                    <td className="p-3">{partner.effective_sandbox_bps == null ? '—' : `${partner.effective_sandbox_bps / 100}%`}</td>
                                     <td className="p-3">{status(partner)}</td>
                                     <td className="p-3">{partner.founding_expires_at || '-'}</td>
                                     <td className="p-3">

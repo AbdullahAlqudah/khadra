@@ -14,12 +14,14 @@ final class SubscriptionRenewalService
     public function request(
         int $user,
         string $subscription,
-        string $requestKey
+        string $requestKey,
+        ?string $planRevision = null
     ): object {
         return DB::transaction(function () use (
             $user,
             $subscription,
-            $requestKey
+            $requestKey,
+            $planRevision
         ) {
             $owner = DB::table('users')
                 ->where('id', $user)
@@ -69,6 +71,7 @@ final class SubscriptionRenewalService
             return $this->subscriptions->requestPlan($user, [
                 'plan' => $plan->public_id,
                 'request_key' => $requestKey,
+                'plan_revision' => $planRevision,
             ]);
         }, 3);
     }

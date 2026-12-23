@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import PlanBenefits from "./PlanBenefits";
 import {
   useMutation,
   useQuery,
@@ -20,6 +21,12 @@ export default function SubscriptionHistoryPanel({ userId }) {
   const [page, setPage] = useState(1);
   const [status, setStatus] = useState("");
   const requestKeys = useRef(new Map());
+  const [renewing, setRenewing] = useState(null);
+  const offer = useQuery({
+    queryKey: ["renewal-offer", userId, renewing],
+    queryFn: () => subscriptionLifecycleService.renewalOffer(renewing),
+    enabled: Boolean(userId && renewing), gcTime: 0, retry: false, staleTime: 0,
+  });
 
   const query = useQuery({
     queryKey: ["subscription-history", userId, page, status],
@@ -30,8 +37,8 @@ export default function SubscriptionHistoryPanel({ userId }) {
   });
 
   const renewal = useMutation({
-    mutationFn: (publicId) => {
-      const identity = `${userId}:${publicId}`;
+    mutationFn: ({ publicId, revision }) => {
+      const identity = `${userId}:${publicId}:${revision}`;
 
       if (!requestKeys.current.has(identity)) {
         requestKeys.current.set(identity, crypto.randomUUID());
@@ -39,11 +46,15 @@ export default function SubscriptionHistoryPanel({ userId }) {
 
       return subscriptionLifecycleService.renew(
         publicId,
-        requestKeys.current.get(identity)
+        requestKeys.current.get(identity), revision
       );
     },
 
+    onError: error => {
+      if (error?.response?.status === 409) offer.refetch();
+    },
     onSuccess: async () => {
+      setRenewing(null);
       await Promise.all([
         client.invalidateQueries({
           queryKey: ["subscription-history", userId],
@@ -155,10 +166,27 @@ export default function SubscriptionHistoryPanel({ userId }) {
                   type="button"
                   disabled={renewal.isPending}
                   className="mt-4 rounded-lg border px-4 py-2 disabled:opacity-50"
-                  onClick={() => renewal.mutate(record.public_id)}
+                  onClick={() => { renewal.reset(); setRenewing(record.public_id); }}
                 >
-                  {ar ? "طلب التجديد" : "Request renewal"}
+                  {ar ? "مراجعة عرض التجديد" : "Review renewal offer"}
                 </button>
+              )}
+              {renewing === record.public_id && (
+                <div className="mt-3 space-y-3 rounded-lg border p-3">
+                  {offer.isPending && <p role="status">{ar ? "جار تحميل العرض..." : "Loading offer..."}</p>}
+                  {offer.isError && <p role="alert">{ar ? "عرض التجديد غير متاح." : "Renewal offer unavailable."}</p>}
+                  {offer.isSuccess && (
+                    <>
+                      <p className="font-medium">{ar ? "السعر والمزايا الحالية للتجديد" : "Current renewal price and benefits"}</p>
+                      <PlanBenefits plan={offer.data} ar={ar} showPrice />
+                      <button type="button" className="account-primary" disabled={renewal.isPending || offer.isFetching}
+                        onClick={() => renewal.mutate({ publicId: record.public_id, revision: offer.data.revision })}>
+                        {ar ? "تأكيد طلب التجديد" : "Confirm renewal request"}
+                      </button>
+                    </>
+                  )}
+                  <button type="button" className="account-secondary" disabled={renewal.isPending} onClick={() => setRenewing(null)}>{ar ? "إغلاق" : "Close"}</button>
+                </div>
               )}
             </article>
           ))}

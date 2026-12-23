@@ -15,12 +15,14 @@ final class SubscriptionRenewalController
     ): JsonResponse {
         $data = $request->validate([
             'request_key' => ['required', 'uuid'],
+            'plan_revision' => ['required', 'string', 'regex:/^[a-f0-9]{64}$/D'],
         ]);
 
         $record = $service->request(
             (int) $request->user()->id,
             $subscription,
-            $data['request_key']
+            $data['request_key'],
+            $data['plan_revision']
         );
 
         return response()->json([

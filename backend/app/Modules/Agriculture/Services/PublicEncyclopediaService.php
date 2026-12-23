@@ -39,7 +39,7 @@ class PublicEncyclopediaService
             });
     }
 
-    private function speciesQuery()
+    public function speciesQuery()
     {
         return $this->published('plant_species')
             ->join(
@@ -90,7 +90,9 @@ class PublicEncyclopediaService
             $query->where('p.plant_type', $data['plant_type']);
         }
 
-        return $query->orderBy('p.name_en')->orderBy('p.id')->paginate(24);
+        $plants = $query->orderBy('p.name_en')->orderBy('p.id')->paginate(24);
+        app(\App\Modules\Commerce\Services\CatalogImageService::class)->attach('plant', $plants->items());
+        return $plants;
     }
 
     public function show(string $slug): array
@@ -100,6 +102,7 @@ class PublicEncyclopediaService
             ->first();
 
         abort_unless($species, 404);
+        app(\App\Modules\Commerce\Services\CatalogImageService::class)->attach('plant', [$species], true);
 
         $profiles = $this->published('plant_growing_profiles')
             ->where('p.plant_species_id', $species->id)

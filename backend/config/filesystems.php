@@ -38,6 +38,20 @@ return [
             'report' => false,
         ],
 
+        'catalog_media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/khadra-catalog-media'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
+        'khadra_ai_private' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/khadra-ai'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

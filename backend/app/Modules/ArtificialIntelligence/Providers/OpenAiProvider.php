@@ -104,7 +104,8 @@ PROMPT;
                     ' Assess visible plant symptoms only. '.
                     'Provide possible causes, uncertainty, safe next steps, '.
                     'and recommend expert confirmation. '.
-                    'Never present image analysis as a confirmed diagnosis.',
+                    'Never present image analysis as a confirmed diagnosis. '.
+                    app(\App\Modules\ArtificialIntelligence\Services\AiDiagnosisResult::class)->instructions(),
             ],
             [
                 'role' => 'user',
@@ -185,6 +186,10 @@ PROMPT;
             'content' => trim($content),
             'provider' => 'openai',
             'model' => config('khadra-ai.model'),
+            'usage' => [
+                'input' => $response->json('usage.prompt_tokens'),
+                'output' => $response->json('usage.completion_tokens'),
+            ],
         ];
     }
 }

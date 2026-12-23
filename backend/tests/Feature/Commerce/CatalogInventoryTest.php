@@ -22,9 +22,11 @@ class CatalogInventoryTest extends TestCase
     use DatabaseTransactions;
     use CreatesPartnerTestData;
     use CreatesAuthenticationTestData;
+    use \Tests\Support\ReadsAcceptanceReports;
 
     public function test_procurement_approval_partial_receipts_and_replay_are_scope_safe(): void
     {
+        $acceptanceBefore = $this->acceptanceReport('supply');
         [$organizationId, $first, $warehouse] = $this->balance();
         [$foreignOrganization] = $this->balance();
         $organization = \App\Modules\Organizations\Models\Organization::findOrFail($organizationId);
@@ -106,6 +108,12 @@ class CatalogInventoryTest extends TestCase
         $this->getJson("{$base}/orders/{$orderId}")->assertOk()->assertJsonPath('data.order.status', 'received');
         $this->assertDatabaseHas('stock_balances', ['id' => $first, 'on_hand_milli' => 2250]);
         $this->assertSame(2, DB::table('stock_movements')->where('kind', 'purchase_receipt')->where('stock_balance_id', $first)->count());
+
+        $acceptanceAfter = $this->acceptanceReport('supply');
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'purchase_requests', 1);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'purchase_orders', 1);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'goods_receipts', 2);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'queues', 'purchase_orders_open', 0);
 
         $performance = $this->getJson("{$base}/supplier-performance?days=30")
             ->assertOk()
@@ -278,6 +286,40 @@ class CatalogInventoryTest extends TestCase
         $fields = ['amount_minor' => 1000, 'payment_channel' => 'direct', 'request_key' => 'acceptance-payment', 'external_reference' => 'TEST-ONLY'];
         $payment = $payments->submit($organizationId, $actor->id, $payable->public_id, $fields);
         $this->assertSame('pending_review', $payment['status']);
+
+        $control = app(
+            \App\Modules\Finance\Services\FinancialControlService::class
+        );
+
+        $financialReport = $control->procurement(
+            $organization->public_id,
+            'JOD',
+            'pending',
+            1
+        );
+
+        $financialRow = $financialReport['summary']->sole();
+
+        $this->assertSame('2813', $financialRow->outstanding_minor);
+        $this->assertSame('1000', $financialRow->pending_minor);
+        $this->assertSame('0', $financialRow->confirmed_paid_minor);
+        $this->assertSame(0, (int) $financialRow->exception_count);
+        $this->assertSame(1, $financialReport['records']->total());
+
+        $this->assertSame(
+            $orderId,
+            $financialReport['records']->items()[0]->order_public_id
+        );
+
+        $this->assertSame(
+            0,
+            $control->procurement(
+                $foreign->public_id,
+                'JOD',
+                'all',
+                1
+            )['records']->total()
+        );
 
         $paymentQueue = app(
             \App\Modules\Procurement\Services\ProcurementOperationsService::class
@@ -798,6 +840,7 @@ class CatalogInventoryTest extends TestCase
 
     public function test_seller_offers_customer_scope_price_confirmation_and_checkout_replay(): void
     {
+        $acceptanceBefore = $this->acceptanceReport('commerce');
         [$organization, $balance] = $this->balance();
         [, $foreignBalance] = $this->balance();
         $seller = $this->createAuthenticationUser();
@@ -955,6 +998,14 @@ class CatalogInventoryTest extends TestCase
         $this->assertDatabaseMissing('stock_movements', ['request_key' => 'return:'.strtolower($withoutRestock)]);
         $this->postJson($returnPath, [...$details, 'request_key' => 'exhausted-return'])->assertUnprocessable();
         $this->assertDatabaseHas('stock_balances', ['id' => $balance, 'on_hand_milli' => 1000, 'reserved_milli' => 0]);
+
+        $acceptanceAfter = $this->acceptanceReport('commerce');
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'orders_created', 2);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'shipments_dispatched', 1);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'receipts_confirmed', 1);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'return_requests', 2);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'metrics', 'recorded_refunds', 2);
+        $this->assertAcceptanceDelta($acceptanceBefore, $acceptanceAfter, 'queues', 'open_returns', 0);
 
         $this->putJson("{$base}/cart/{$listing}", ['quantity' => 1])->assertOk();
         $oldOrder = $this->postJson("{$base}/checkout", ['request_key' => 'checkout-3'])->assertOk()->json('data.order.public_id');
@@ -1703,6 +1754,114 @@ class CatalogInventoryTest extends TestCase
             'id' => $line->id,
             'returned_milli' => 1000,
         ]);
+    }
+
+    public function test_warranty_coverage_claim_audit_and_independent_review(): void
+    {
+        [$organization, $balance] = $this->balance();
+        $customerUser = $this->createTestUser();
+        $reviewer = $this->createTestUser();
+        $other = $this->createTestUser();
+        $customer = $this->createTestCustomer(['customer_type' => 'individual', 'user_id' => $customerUser->id]);
+        $partner = $this->createTestPartner(['partner_type' => 'organization', 'organization_id' => $organization]);
+        $activity = \App\Modules\Partners\Models\Activity::query()->where('code', 'marketplace_seller')->first()
+            ?? $this->createTestActivity('marketplace_seller');
+        $approved = $this->createTestPartnerActivity($partner, $activity);
+        DB::table('currencies')->upsert([[
+            'code' => 'JOD', 'name_ar' => 'دينار أردني', 'name_en' => 'Jordanian dinar',
+            'symbol' => 'JD', 'decimal_places' => 3, 'is_active' => true,
+        ]], ['code'], ['is_active']);
+        $currency = DB::table('currencies')->where('code', 'JOD')->value('id');
+        $stock = app(StockService::class);
+        $stock->adjust($organization, $balance, 1000, 'warranty-fixture', 'Warranty test stock', $reviewer->id);
+        $hold = $stock->hold($organization, $balance, 1000, 'warranty-order', now()->addMinutes(10));
+        $stock->consume($organization, $balance, $hold->public_id);
+        $listing = DB::table('seller_listings')->insertGetId([
+            'public_id' => (string) Str::ulid(), 'partner_activity_id' => $approved->id,
+            'stock_balance_id' => $balance, 'currency_id' => $currency, 'unit_price_minor' => 1200,
+        ]);
+        $orderReference = (string) Str::ulid();
+        $order = DB::table('marketplace_orders')->insertGetId([
+            'public_id' => $orderReference, 'customer_id' => $customer->id, 'placed_by_user_id' => $customerUser->id,
+            'currency_id' => $currency, 'request_key' => 'warranty-order', 'status' => 'paid',
+            'total_minor' => 1200, 'expires_at' => now()->addMinutes(10),
+        ]);
+        $line = DB::table('marketplace_order_lines')->insertGetId([
+            'marketplace_order_id' => $order, 'seller_listing_id' => $listing,
+            'stock_reservation_id' => DB::table('stock_reservations')->where('public_id', $hold->public_id)->value('id'),
+            'sku' => 'WARRANTY-TEST', 'name_ar' => 'نبتة', 'name_en' => 'Plant',
+            'unit_price_minor' => 1200, 'quantity' => 1,
+        ]);
+        $coverage = app(\App\Modules\Quality\Services\WarrantyCoverageService::class);
+        $warranties = app(\App\Modules\Quality\Services\WarrantyService::class);
+        $this->assertSame([], $coverage->options($orderReference));
+        DB::table('marketplace_shipments')->insert([
+            'public_id' => (string) Str::ulid(), 'marketplace_order_id' => $order, 'partner_activity_id' => $approved->id,
+            'dispatched_by' => $reviewer->id, 'received_by' => $customerUser->id,
+            'carrier' => 'Test carrier', 'tracking_code' => 'test', 'dispatched_at' => now()->subDay(), 'delivered_at' => now(),
+        ]);
+        $this->assertSame($line, (int) $coverage->options($orderReference)[0]->line_id);
+        $warranty = $warranties->issue($reviewer->id, [
+            'marketplace_order_line_id' => $line, 'terms' => 'Test coverage',
+            'starts_on' => today()->toDateString(), 'ends_on' => today()->addYear()->toDateString(),
+        ]);
+        $this->assertSame([], $coverage->options($orderReference));
+        $this->assertSame(1, (int) $warranties->mine($customerUser->id)->items()[0]->claim_available);
+        $this->assertSame(0, $warranties->mine($other->id)->total());
+        $input = [
+            'warranty' => $warranty->public_id, 'description' => 'Test issue',
+            'request_key' => (string) Str::uuid(),
+        ];
+        $claim = $warranties->claim($customerUser->id, $input);
+        $this->assertSame($claim->public_id, $warranties->claim($customerUser->id, $input)->public_id);
+        $this->assertSame(0, (int) $warranties->mine($customerUser->id)->items()[0]->claim_available);
+        $decision = ['status' => 'under_review', 'notes' => 'Review started', 'expected_status' => 'submitted'];
+        try {
+            $warranties->decide($claim->public_id, $customerUser->id, $decision);
+            $this->fail('Self review was allowed.');
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            $this->assertSame(422, $e->getStatusCode());
+        }
+        $warranties->decide($claim->public_id, $reviewer->id, $decision);
+        $warranties->decide($claim->public_id, $reviewer->id, $decision);
+        try {
+            $warranties->decide($claim->public_id, $reviewer->id, [
+                'status' => 'approved', 'notes' => 'Stale action', 'expected_status' => 'submitted',
+            ]);
+            $this->fail('Stale review was allowed.');
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            $this->assertSame(409, $e->getStatusCode());
+        }
+        $history = $coverage->history($claim->public_id, $customerUser->id);
+        $this->assertSame(['submitted', 'under_review'], array_column($history['events'], 'status'));
+        $this->assertSame('under_review', $history['current_status']);
+        try {
+            $coverage->history($claim->public_id, $other->id);
+            $this->fail('Foreign claim history was exposed.');
+        } catch (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e) {
+            $this->assertSame(404, $e->getStatusCode());
+        }
+        $warranties->decide($claim->public_id, $reviewer->id, [
+            'status' => 'rejected', 'notes' => 'Review complete', 'expected_status' => 'under_review',
+        ]);
+        $capture = DB::table('marketplace_payment_attempts')->insertGetId([
+            'public_id' => (string) Str::ulid(), 'marketplace_order_id' => $order, 'provider' => 'sandbox',
+            'status' => 'captured', 'amount_minor' => 1200, 'currency' => 'JOD', 'captured_at' => now(),
+        ]);
+        DB::table('marketplace_returns')->insert([
+            'public_id' => (string) Str::ulid(), 'marketplace_order_line_id' => $line,
+            'requested_by' => $customerUser->id, 'decided_by' => $reviewer->id,
+            'payment_attempt_id' => $capture, 'request_key' => 'warranty-full-refund', 'quantity' => 1,
+            'reason' => 'Test refund', 'status' => 'refunded', 'refund_minor' => 1200, 'currency' => 'JOD',
+        ]);
+        $this->assertSame(0, $coverage->retainedQuantity($line, 1));
+        $this->assertSame(0, (int) $warranties->mine($customerUser->id)->items()[0]->claim_available);
+        try {
+            $warranties->claim($customerUser->id, [...$input, 'request_key' => (string) Str::uuid()]);
+            $this->fail('Claim for a fully refunded line was accepted.');
+        } catch (\Symfony\Component\HttpKernel\Exception\HttpException $e) {
+            $this->assertSame(422, $e->getStatusCode());
+        }
     }
 
     private function catalog(string $status = 'published', bool $active = true): array

@@ -23,6 +23,19 @@ class AiPlantDiagnosis extends Model
         'processed_at',
     ];
 
+    protected $appends = ['analysis_retry_available'];
+
+    public function attempts()
+    {
+        return $this->hasMany(AiDiagnosisAttempt::class, 'ai_plant_diagnosis_id');
+    }
+
+    public function getAnalysisRetryAvailableAttribute(): bool
+    {
+        return $this->status === 'processing' && $this->updated_at !== null
+            && $this->updated_at->lte(now()->subSeconds(180));
+    }
+
     protected $hidden = [
         'image_path',
     ];

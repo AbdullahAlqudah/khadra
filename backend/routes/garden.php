@@ -11,7 +11,7 @@ Route::prefix('garden')
         'auth:web',
         'session.security',
         'account.active',
-        'throttle:60,1',
+        'throttle:60,1,khadra-garden-user:',
     ])
     ->group(function (): void {
 
@@ -22,7 +22,7 @@ Route::prefix('garden')
             ->name('gardens.index');
 
         Route::post('/gardens', [GardenController::class, 'store'])
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:10,1,khadra-garden-create:')
             ->name('gardens.store');
 
         Route::prefix('gardens/{garden}')
@@ -41,8 +41,11 @@ Route::prefix('garden')
                     ->name('plants.index');
 
                 Route::post('/plants', [GardenController::class, 'storePlant'])
-                    ->middleware('throttle:10,1')
+                    ->middleware('throttle:10,1,khadra-garden-plant-create:')
                     ->name('plants.store');
+
+                Route::post('/adopt', [GardenController::class, 'adopt'])
+                    ->middleware('throttle:8,1,khadra-garden-adopt:')->name('plants.adopt');
             });
 
         Route::prefix('plants/{plant}')
@@ -58,13 +61,21 @@ Route::prefix('garden')
                 Route::post('/archive', [GardenController::class, 'archivePlant'])
                     ->name('plants.archive');
 
+                Route::get('/care-plan', [GardenController::class, 'carePlan'])->name('care-plan.show');
+                Route::post('/care-plan', [GardenController::class, 'createCarePlan'])
+                    ->middleware('throttle:8,1,khadra-garden-care-plan:')->name('care-plan.store');
+                Route::get('/ai-health-options', [GardenController::class, 'aiHealthOptions'])->name('ai-health.options');
+                Route::get('/ai-health-links', [GardenController::class, 'aiHealthLinks'])->name('ai-health.links');
+                Route::post('/ai-health', [GardenController::class, 'attachAiHealth'])
+                    ->middleware('throttle:8,1,khadra-garden-ai-health:')->name('ai-health.store');
+
                 Route::get('/{resource}', [GardenController::class, 'records'])
                     ->where('resource', 'tasks|growth|health')
                     ->name('records.index');
 
                 Route::post('/{resource}', [GardenController::class, 'storeRecord'])
                     ->where('resource', 'tasks|growth|health')
-                    ->middleware('throttle:15,1')
+                    ->middleware('throttle:15,1,khadra-garden-record-create:')
                     ->name('records.store');
 
                 Route::post('/tasks/{record}/complete', [

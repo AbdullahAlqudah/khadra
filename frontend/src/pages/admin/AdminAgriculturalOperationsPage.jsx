@@ -1,4 +1,5 @@
 import AppointmentWorkspace from "../../components/agriculture/AppointmentWorkspace";
+import ServiceExecutionPanel from "../../components/agriculture/ServiceExecutionPanel";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -364,6 +365,14 @@ function Workspace({ user, nursery, t, ar }) {
                         scope="admin"
                         requestId={detail}
                         requestStatus={details.data.request.status}
+                    />
+
+                    <ServiceExecutionPanel
+                        key={detail}
+                        data={details.data}
+                        ar={ar}
+                        admin
+                        user={user}
                     />
 
                     {(details.data.quotes || []).map(quote => (

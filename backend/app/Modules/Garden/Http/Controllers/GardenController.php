@@ -108,6 +108,36 @@ class GardenController extends Controller
         );
     }
 
+    public function adopt(Request $request, string $garden, \App\Modules\Garden\Services\GardenCarePlanService $plans)
+    {
+        return $this->result($plans->adopt($request->user()->id, $garden, $request->all()));
+    }
+
+    public function carePlan(Request $request, string $plant, \App\Modules\Garden\Services\GardenCarePlanService $plans)
+    {
+        return $this->result($plans->show($request->user()->id, $plant));
+    }
+
+    public function createCarePlan(Request $request, string $plant, \App\Modules\Garden\Services\GardenCarePlanService $plans)
+    {
+        return $this->result($plans->createForPlant($request->user()->id, $plant, $request->all()));
+    }
+
+    public function aiHealthOptions(Request $request, string $plant, \App\Modules\Garden\Services\GardenAiHealthService $health)
+    {
+        return $this->result($health->options($request->user()->id, $plant));
+    }
+
+    public function attachAiHealth(Request $request, string $plant, \App\Modules\Garden\Services\GardenAiHealthService $health)
+    {
+        return $this->result($health->attach($request->user()->id, $plant, $request->all()));
+    }
+
+    public function aiHealthLinks(Request $request, string $plant, \App\Modules\Garden\Services\GardenAiHealthService $health)
+    {
+        return $this->result($health->links($request->user()->id, $plant));
+    }
+
     public function records(
         Request $request, string $plant, string $resource
     ) {

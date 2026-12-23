@@ -1,3 +1,4 @@
+import CatalogGallery from "../../components/media/CatalogGallery";
 import ScientificProductIdentity from "../../components/agriculture/ScientificProductIdentity";
 import ScientificCatalogNotice from "../../components/agriculture/ScientificCatalogNotice";
 import {
@@ -12,7 +13,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
     Leaf, Search, ShoppingCart, UserRound,
-    ArrowRight, Sprout, Package, ArrowLeft
+    ArrowRight, Package, ArrowLeft
 } from "lucide-react";
 import LanguageSwitcher from "../../components/common/LanguageSwitcher";
 import Pagination from "../../components/common/Pagination";
@@ -25,13 +26,7 @@ import "../../styles/account.css";
 import "../../styles/onboarding.css";
 import "../../styles/marketplace.css";
 
-function ProductImage() {
-    return (
-        <div className="km-product-image">
-            <Sprout size={72} strokeWidth={1.2} />
-        </div>
-    );
-}
+
 
 export default function CatalogPage() {
     const { i18n } = useTranslation();
@@ -361,7 +356,7 @@ export default function CatalogPage() {
                             {products.map(item => (
                                 <article className="km-card" key={item.public_id}>
                                     <Link to={`/catalog/${encodeURIComponent(item.slug)}`} aria-label={`${t("عرض المنتج", "View product")}: ${title(item)}`}>
-                                        <ProductImage />
+                                        <CatalogGallery images={item.images} ar={ar} />
                                     </Link>
 
                                     <div className="km-card-body">
@@ -397,7 +392,7 @@ export default function CatalogPage() {
                 {product && (
                     <>
                         <article className="km-detail">
-                            <ProductImage />
+                            <CatalogGallery key={product.public_id} images={product.images} ar={ar} detail />
 
                             <div className="km-detail-content">
                                 <span className="km-eyebrow">

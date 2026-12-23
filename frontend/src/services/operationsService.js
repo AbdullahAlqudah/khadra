@@ -20,11 +20,17 @@ export const operationsService = {
     create: (resource, payload) =>
         post(`/admin/operations/${resource}`, payload),
 
-    transition: (resource, id, status) =>
-        post(`/admin/operations/${resource}/${id}/transition`, { status }),
+    transition: (resource, id, status, expectedStatus) =>
+        post(`/admin/operations/${resource}/${id}/transition`, {
+            status, ...(['deliveries', 'rentals', 'maintenance'].includes(resource) && expectedStatus ? { expected_status: expectedStatus } : {}),
+        }),
 
     feature: (id, payload) =>
         post(`/admin/operations/plans/${id}/features`, payload),
+
+    revisePlan: (id, payload) => post(`/admin/operations/plans/${id}/revise`, payload),
+
+    planRevisions: (id, page = 1) => get(`/admin/operations/plans/${id}/revision-history`, { page }),
 
     catalog: (resource, page = 1) =>
         get(`/operations/${resource}`, { page }),

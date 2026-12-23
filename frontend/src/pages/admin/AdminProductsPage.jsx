@@ -5,6 +5,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAuthStore } from "../../stores/authStore";
 import api from "../../services/api";
 import { initializeCsrf } from "../../services/csrfService";
+import CatalogImageManager from "../../components/media/CatalogImageManager";
 import "../../styles/admin-products.css";
 
 const management = "/admin/catalog/management";
@@ -1104,6 +1105,8 @@ function ProductManagement({ userId }) {
                             </form>
                         )}
                     </section>
+
+                    {productId && <CatalogImageManager key={productId} kind="product" owner={productId} ar={ar} />}
 
                     <section className="kh-product-panel">
                         <h2>{tr("المواصفات الديناميكية", "Dynamic specifications")}</h2>

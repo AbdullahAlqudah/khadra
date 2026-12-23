@@ -1,0 +1,208 @@
+{
+  "version": "MEGA51-PLANTS-v1",
+  "plants": [
+    {
+      "scientific_name": "Asparagus officinalis",
+      "slug": "asparagus",
+      "name_ar": "الهليون",
+      "name_en": "Asparagus",
+      "family": {
+        "scientific_name": "Asparagaceae",
+        "name_ar": "الهليونية",
+        "name_en": "Asparagus family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "perennial",
+      "description_ar": "محصول معمر ينمو من تيجان جذرية وتُحصد سوقه الغضة.",
+      "description_en": "A perennial vegetable grown from crowns for its young shoots.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-asparagus",
+        "title": "Growing asparagus in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "اختر موقعاً دائماً وحافظ على رطوبة التربة أثناء تأسيس الجذور. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Choose a permanent site and maintain moisture during establishment. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Eruca vesicaria",
+      "slug": "garden-rocket",
+      "name_ar": "الجرجير",
+      "name_en": "Garden rocket",
+      "family": {
+        "scientific_name": "Brassicaceae",
+        "name_ar": "الصليبية",
+        "name_en": "Mustard family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "annual",
+      "description_ar": "خضار ورقية حولية تفضل الجو المعتدل إلى البارد.",
+      "description_en": "An annual leafy crop suited to cooler growing conditions.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/eruca-vesicaria/",
+        "title": "Eruca vesicaria",
+        "publisher": "North Carolina Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "يفضل موسم النمو البارد؛ اختر موعد الزراعة وفق المناخ المحلي. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Favor the cool growing season; select timing for the local climate. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Vicia faba",
+      "slug": "broad-bean",
+      "name_ar": "الفول",
+      "name_en": "Broad bean",
+      "family": {
+        "scientific_name": "Fabaceae",
+        "name_ar": "البقولية",
+        "name_en": "Legume family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "annual",
+      "description_ar": "نبات بقولي قائم ينمو في الأجواء المعتدلة والباردة نسبياً.",
+      "description_en": "An upright annual legume adapted to relatively cool conditions.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/vicia-faba/",
+        "title": "Vicia faba",
+        "publisher": "North Carolina Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "اختر تربة طميية رطبة دون إغراق؛ قد يقل الإنتاج عند ارتفاع الحرارة. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Prefer moist loam and avoid establishing the crop during hot weather. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Citrullus lanatus",
+      "slug": "watermelon",
+      "name_ar": "البطيخ الأحمر",
+      "name_en": "Watermelon",
+      "family": {
+        "scientific_name": "Cucurbitaceae",
+        "name_ar": "القرعية",
+        "name_en": "Gourd family"
+      },
+      "plant_type": "fruit",
+      "life_cycle": "annual",
+      "description_ar": "نبات حولي زاحف من القرعيات ينتج ثماراً كبيرة.",
+      "description_en": "A trailing annual cucurbit cultivated for its large fruits.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+        "title": "Citrullus lanatus",
+        "publisher": "North Carolina Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "يحتاج موقعاً مشمساً وتربة دافئة؛ حافظ على الرطوبة دون تشبع. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Provide a sunny site and warm soil; maintain moisture without saturation. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Cucumis melo",
+      "slug": "melon",
+      "name_ar": "الشمام",
+      "name_en": "Melon",
+      "family": {
+        "scientific_name": "Cucurbitaceae",
+        "name_ar": "القرعية",
+        "name_en": "Gourd family"
+      },
+      "plant_type": "fruit",
+      "life_cycle": "annual",
+      "description_ar": "يشمل النوع مجموعات متنوعة من الشمام والبطيخ الأصفر.",
+      "description_en": "This cucurbit species encompasses several cultivated melon groups.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/cucumis-melo/",
+        "title": "Cucumis melo",
+        "publisher": "North Carolina Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "يفضل الدفء والشمس والتربة الرطبة جيدة الصرف؛ وفّر مساحة للكروم. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Favor warmth, sun and moist, well-drained soil; provide space for vines. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Brassica oleracea",
+      "slug": "cole-crops",
+      "name_ar": "الملفوف ومجموعات الكرنب",
+      "name_en": "Cole crops",
+      "family": {
+        "scientific_name": "Brassicaceae",
+        "name_ar": "الصليبية",
+        "name_en": "Mustard family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": null,
+      "description_ar": "يشمل مجموعات زراعية مثل الملفوف والبروكلي والقرنبيط والكرنب الورقي. تختلف إدارة كل مجموعة.",
+      "description_en": "The species includes cultivated groups such as cabbage, broccoli, cauliflower and kale; crop-specific management differs.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea/",
+        "title": "Brassica oleracea",
+        "publisher": "North Carolina Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "تختلف احتياجات الأصناف؛ عموماً يلائمها الضوء الجيد والصرف المناسب. لا يعتمد تقويم موحد للمجموعات. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Cultivated groups differ; favor good light and drainage, without assigning a single calendar to all groups. Validate local conditions before use."
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Brassica rapa",
+      "slug": "turnip-and-bok-choy",
+      "name_ar": "اللفت والملفوف الصيني",
+      "name_en": "Turnip and bok choy",
+      "family": {
+        "scientific_name": "Brassicaceae",
+        "name_ar": "الصليبية",
+        "name_en": "Mustard family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": null,
+      "description_ar": "يشمل النوع اللفت ومجموعات ورقية مثل البوك تشوي.",
+      "description_en": "Turnip and leafy groups such as bok choy belong to this species.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-turnips-and-rutabagas",
+        "title": "Growing turnips and rutabagas in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_ar": "تتحسن جودة جذور اللفت في الجو البارد نسبياً؛ تجنب إجهاد الجفاف. تختلف احتياجات المجموعات الورقية. راجع ملاءمة الظروف محلياً قبل الاعتماد.",
+        "notes_en": "Turnip roots perform better in cooler weather; avoid drought stress. Leafy groups have different requirements. Validate local conditions before use."
+      },
+      "irrigation": null
+    }
+  ]
+}

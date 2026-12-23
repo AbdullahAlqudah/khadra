@@ -53,9 +53,13 @@ class CatalogController
         );
 
         $products = $query
+            ->addSelect('p.id')
             ->orderBy('p.name_en')
             ->orderBy('p.id')
             ->paginate(20);
+
+        app(\App\Modules\Commerce\Services\CatalogImageService::class)->attach('product', $products->items());
+        foreach ($products->items() as $item) { unset($item->id); }
 
         return ApiResponse::success(
             $products->items(),
@@ -101,6 +105,7 @@ class CatalogController
             (int) $product->id
         );
 
+        app(\App\Modules\Commerce\Services\CatalogImageService::class)->attach('product', [$product], true);
         unset($product->id);
 
         return ApiResponse::success($product);
@@ -137,7 +142,7 @@ class CatalogController
             ->where('u.is_active', true);
     }
 
-    private function published(): Builder
+    public function published(): Builder
     {
         return DB::table('products as p')
             ->join(

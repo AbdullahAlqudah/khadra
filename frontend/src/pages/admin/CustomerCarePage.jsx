@@ -1,4 +1,12 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
+import { useAuthStore } from '../../stores/authStore';
+import SupportInboxPanel from '../../components/customerCare/SupportInboxPanel';
+import { SupportQueueFilters, TicketTriage } from '../../components/customerCare/SupportQueueTools';
+import AppointmentNotificationPanel from '../../components/agriculture/AppointmentNotificationPanel';
+import { supportLabel } from '../../utils/supportLabels';
+import WarrantyIssueForm from '../../components/customerCare/WarrantyIssueForm';
+import WarrantyClaimHistory from '../../components/customerCare/WarrantyClaimHistory';
+import { warrantyStatusLabel } from '../../utils/warrantyStatus';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { ShieldCheck, Headphones, Plus } from 'lucide-react';
@@ -12,6 +20,12 @@ import {
 } from '../../components/customerCare/careConfig';
 
 export default function CustomerCarePage({ admin = false }) {
+    const userKey = useAuthStore(state => state.user?.id || state.user?.public_id);
+    if (!userKey) return null;
+    return <CustomerCareWorkspace key={`${admin}:${userKey}`} admin={admin} userKey={userKey} />;
+}
+
+function CustomerCareWorkspace({ admin, userKey }) {
     const { i18n } = useTranslation();
     const ar = i18n.language?.startsWith('ar');
     const t = (en, arabic) => ar ? arabic : en;
@@ -22,20 +36,24 @@ export default function CustomerCarePage({ admin = false }) {
     const [creating, setCreating] = useState(false);
     const [requestKey, setRequestKey] = useState(null);
     const [decision, setDecision] = useState(null);
+    const [selectedWarranty, setSelectedWarranty] = useState(null);
+    const [claimHistory, setClaimHistory] = useState(null);
     const [ticketId, setTicketId] = useState(null);
     const [messagePage, setMessagePage] = useState(1);
     const [message, setMessage] = useState('');
     const [internal, setInternal] = useState(false);
+    const [filters, setFilters] = useState({});
+    const replyAttempt = useRef(null);
 
     const records = useQuery({
-        queryKey: ['customer-care', admin, resource, page],
-        queryFn: () => customerCareService.list(admin, resource, page),
+        queryKey: ['customer-care', admin, userKey, resource, page, filters],
+        queryFn: () => customerCareService.list(admin, resource, page, resource === 'tickets' ? Object.fromEntries(Object.entries(filters).filter(([,value]) => value !== '')) : {}),
         retry: false,
         gcTime: 0,
     });
 
     const ticket = useQuery({
-        queryKey: ['customer-care-ticket', admin, ticketId, messagePage],
+        queryKey: ['customer-care-ticket', admin, userKey, ticketId, messagePage],
         queryFn: () => customerCareService.ticket(admin, ticketId, messagePage),
         enabled: Boolean(ticketId),
         retry: false,
@@ -55,17 +73,30 @@ export default function CustomerCarePage({ admin = false }) {
             return customerCareService.create(admin, resource, payload);
         },
 
+        onError: error => {
+            if (error?.response?.status === 409) {
+                client.invalidateQueries({ queryKey: ['customer-care'] });
+                client.invalidateQueries({ queryKey: ['customer-care-ticket'] });
+            }
+        },
         onSuccess: (_, variables) => {
             client.invalidateQueries({ queryKey: ['customer-care'] });
             client.invalidateQueries({ queryKey: ['customer-care-ticket'] });
+            client.invalidateQueries({ queryKey: ['support-inbox', admin, userKey] });
+            client.invalidateQueries({ queryKey: ['support-queue', userKey] });
+            client.invalidateQueries({ queryKey: ['warranty-claim-history'] });
+            client.invalidateQueries({ queryKey: ['warranty-eligible-lines'] });
 
             if (variables.action === 'reply') {
+                replyAttempt.current = null;
+                setMessagePage(1);
                 setMessage('');
                 setInternal(false);
             } else {
                 setCreating(false);
                 setDecision(null);
                 setRequestKey(null);
+                setSelectedWarranty(null);
             }
         },
     });
@@ -80,7 +111,11 @@ export default function CustomerCarePage({ admin = false }) {
 
     function changeResource(next) {
         setResource(next);
+        setSelectedWarranty(null);
+        setClaimHistory(null);
         setPage(1);
+        setFilters({});
+        replyAttempt.current = null;
         setCreating(false);
         setDecision(null);
         setTicketId(null);
@@ -90,11 +125,38 @@ export default function CustomerCarePage({ admin = false }) {
         mutation.reset();
     }
 
+    function openTicket(id) {
+        if (mutation.isPending) return;
+        setResource('tickets');
+        setPage(1);
+        setDecision(null);
+        setCreating(false);
+        setTicketId(id);
+        setMessagePage(1);
+        setMessage('');
+        setInternal(false);
+        replyAttempt.current = null;
+        mutation.reset();
+    }
+
+    function sendReply(event) {
+        event.preventDefault();
+        if (!message.trim() || mutation.isPending) return;
+        const signature = JSON.stringify([ticketId, message, admin && internal]);
+        if (replyAttempt.current?.signature !== signature) {
+            replyAttempt.current = { signature, key: crypto.randomUUID() };
+        }
+        mutation.mutate({
+            action: 'reply', id: ticketId,
+            payload: { message, is_internal: admin && internal, request_key: replyAttempt.current.key },
+        });
+    }
+
     function submit(payload) {
         mutation.mutate({
             action: 'create',
             payload: !admin && ['tickets', 'claims'].includes(resource)
-                ? { ...payload, request_key: requestKey }
+                ? { ...payload, ...(!admin && resource === 'claims' && selectedWarranty ? { warranty: selectedWarranty } : {}), request_key: requestKey }
                 : payload,
         });
     }
@@ -120,6 +182,8 @@ export default function CustomerCarePage({ admin = false }) {
                 </p>
             </header>
 
+            <SupportInboxPanel admin={admin} userKey={userKey} ar={ar} onOpen={openTicket} busy={mutation.isPending} />
+            {!admin && <AppointmentNotificationPanel />}
             <nav className="account-panel flex flex-wrap gap-2">
                 {visibleResources.map(([key, en, arabic]) => (
                     <button
@@ -147,6 +211,7 @@ export default function CustomerCarePage({ admin = false }) {
                             disabled={mutation.isPending}
                             onClick={() => {
                                 setCreating(!creating);
+                                setSelectedWarranty(null);
                                 setRequestKey(crypto.randomUUID());
                                 setDecision(null);
                                 mutation.reset();
@@ -157,6 +222,8 @@ export default function CustomerCarePage({ admin = false }) {
                         </button>
                     )}
                 </div>
+
+                {resource === 'tickets' && <SupportQueueFilters admin={admin} userKey={userKey} ar={ar} filters={filters} onChange={next => { setFilters(next); setPage(1); }} />}
 
                 {mutation.isError && (
                     <div role="alert" className="rounded-xl border border-red-300 p-3 text-red-700">
@@ -177,10 +244,16 @@ export default function CustomerCarePage({ admin = false }) {
                     </p>
                 )}
 
-                {creating && (
+                {creating && admin && resource === 'warranties' && <WarrantyIssueForm
+                    key={requestKey} ar={ar} userKey={userKey} pending={mutation.isPending} onSubmit={submit}
+                />}
+                {creating && selectedWarranty && !admin && resource === 'claims' && <p>{t('Selected warranty', 'الضمان المحدد')}: <bdi>{selectedWarranty}</bdi></p>}
+                {creating && !(admin && resource === 'warranties') && (
                     <ResourceForm
                         key={`${resource}-${requestKey}`}
-                        fields={fields}
+                        fields={selectedWarranty && !admin && resource === 'claims'
+                            ? fields.filter(field => field.key !== 'warranty') : fields}
+                        initial={selectedWarranty ? { warranty: selectedWarranty } : {}}
                         pending={mutation.isPending}
                         label={t('Submit', 'إرسال')}
                         onSubmit={submit}
@@ -219,6 +292,7 @@ export default function CustomerCarePage({ admin = false }) {
                                 payload: {
                                     ...payload,
                                     status: decision.status,
+                                    ...(['tickets', 'claims'].includes(resource) ? { expected_status: decision.expectedStatus } : {}),
                                 },
                             })}
                         />
@@ -245,14 +319,14 @@ export default function CustomerCarePage({ admin = false }) {
                             </h3>
 
                             <span className="rounded-full border px-3 py-1 text-sm">
-                                {record.status}
+                                {resource === 'tickets' ? supportLabel(record.status, ar) : resource === 'claims' ? warrantyStatusLabel(record.status, ar) : record.status}
                             </span>
                         </div>
 
                         <dl className="mt-4 grid gap-3 text-sm md:grid-cols-2">
                             {Object.entries(record)
                                 .filter(([key, value]) =>
-                                    !['request_key', 'created_at', 'updated_at'].includes(key) &&
+                                    !['request_key', 'created_at', 'updated_at', 'revision', 'claim_available'].includes(key) &&
                                     (admin || ![
                                         'id', 'user_id', 'issued_by',
                                         'decided_by', 'assigned_to',
@@ -266,7 +340,7 @@ export default function CustomerCarePage({ admin = false }) {
                                         <dt className="opacity-60">
                                             {key.replaceAll('_', ' ')}
                                         </dt>
-                                        <dd className="break-words">{String(value)}</dd>
+                                        <dd className="break-words">{resource === 'tickets' && ['status','priority','category'].includes(key) ? supportLabel(value, ar) : String(value)}</dd>
                                     </div>
                                 ))}
                         </dl>
@@ -282,27 +356,38 @@ export default function CustomerCarePage({ admin = false }) {
                                         setDecision({
                                             id: record.public_id,
                                             status,
+                                            expectedStatus: record.status,
                                         });
                                     }}
                                 >
-                                    {status.replaceAll('_', ' ')}
+                                    {resource === 'tickets' ? supportLabel(status, ar) : resource === 'claims' ? warrantyStatusLabel(status, ar) : status.replaceAll('_', ' ')}
                                 </button>
                             ))}
 
                             {resource === 'tickets' && (
                                 <button
                                     className="account-primary"
-                                    onClick={() => {
-                                        setTicketId(record.public_id);
-                                        setMessagePage(1);
-                                        setMessage('');
-                                        setInternal(false);
-                                    }}
+                                    disabled={mutation.isPending}
+                                    onClick={() => openTicket(record.public_id)}
                                 >
                                     {t('Conversation', 'المحادثة')}
                                 </button>
                             )}
 
+                            {resource === 'claims' && <button type="button" className="account-secondary"
+                                onClick={() => setClaimHistory(claimHistory === record.public_id ? null : record.public_id)}>
+                                {t('Claim history', 'سجل المطالبة')}
+                            </button>}
+                            {!admin && resource === 'warranties' && Number(record.claim_available) === 1 && <button
+                                type="button" className="account-primary" disabled={mutation.isPending}
+                                onClick={() => {
+                                    changeResource('claims');
+                                    setSelectedWarranty(record.public_id);
+                                    setRequestKey(crypto.randomUUID());
+                                    setCreating(true);
+                                }}>
+                                {t('Submit claim', 'تقديم مطالبة')}
+                            </button>}
                             {!admin && resource === 'warranties' && (
                                 <button
                                     className="account-secondary"
@@ -312,6 +397,8 @@ export default function CustomerCarePage({ admin = false }) {
                                 </button>
                             )}
                         </div>
+                        {resource === 'claims' && claimHistory === record.public_id && <WarrantyClaimHistory
+                            admin={admin} ar={ar} userKey={userKey} claim={record.public_id} />}
                     </article>
                 ))}
 
@@ -350,12 +437,15 @@ export default function CustomerCarePage({ admin = false }) {
 
                         <button
                             className="account-secondary"
+                            disabled={mutation.isPending}
                             onClick={() => setTicketId(null)}
                         >
                             {t('Close panel', 'إغلاق النافذة')}
                         </button>
                     </div>
 
+                    {ticket.isSuccess && <p className="text-sm">{supportLabel(ticket.data.ticket.status, ar)} · {supportLabel(ticket.data.ticket.priority, ar)}</p>}
+                    {admin && ticket.isSuccess && <TicketTriage key={ticket.data.ticket.public_id} ticket={ticket.data.ticket} userKey={userKey} ar={ar} />}
                     {ticket.isPending && <p>{t('Loading...', 'جاري التحميل...')}</p>}
                     {ticket.isError && <p>{t('Unable to load.', 'تعذر التحميل.')}</p>}
 
@@ -367,7 +457,7 @@ export default function CustomerCarePage({ admin = false }) {
                             }`}
                         >
                             <p className="text-xs opacity-60">
-                                {item.created_at}
+                                {item.sender_kind === 'customer' ? t('Customer', 'العميل') : t('Support team', 'فريق الدعم')} · {item.created_at}
                                 {item.is_internal
                                     ? ` - ${t('Internal note', 'ملاحظة داخلية')}`
                                     : ''}
@@ -400,24 +490,15 @@ export default function CustomerCarePage({ admin = false }) {
                     {ticket.isSuccess && ticket.data.ticket.status !== 'closed' && (
                         <form
                             className="account-stack"
-                            onSubmit={event => {
-                                event.preventDefault();
-
-                                mutation.mutate({
-                                    action: 'reply',
-                                    id: ticketId,
-                                    payload: {
-                                        message,
-                                        is_internal: admin && internal,
-                                    },
-                                });
-                            }}
+                            onSubmit={sendReply}
                         >
+                            {mutation.isError && mutation.variables?.action === 'reply' && <p role="alert" className="text-red-700">{mutation.error?.response?.data?.message || t('Unable to send reply.', 'تعذر إرسال الرد.')}</p>}
                             <textarea
                                 className="account-field"
                                 required
                                 maxLength={5000}
                                 value={message}
+                                disabled={mutation.isPending}
                                 onChange={event => setMessage(event.target.value)}
                             />
 
@@ -426,6 +507,7 @@ export default function CustomerCarePage({ admin = false }) {
                                     <input
                                         type="checkbox"
                                         checked={internal}
+                                        disabled={mutation.isPending}
                                         onChange={event => setInternal(event.target.checked)}
                                     />
                                     {t('Internal note', 'ملاحظة داخلية')}

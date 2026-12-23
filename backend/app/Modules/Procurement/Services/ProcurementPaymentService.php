@@ -59,6 +59,8 @@ final class ProcurementPaymentService
 
             abort_unless($payable, 404);
 
+            ProcurementFinancialStateGuard::assertScope($payable);
+
             $existing = DB::table('procurement_payment_records')
                 ->where('procurement_payable_id', $payable->id)
                 ->where('request_key', $data['request_key'])
@@ -84,6 +86,8 @@ final class ProcurementPaymentService
 
                 return (array) $existing;
             }
+
+            ProcurementFinancialStateGuard::assertBalance($payable);
 
             $pending = DB::table('procurement_payment_records')
                 ->where('procurement_payable_id', $payable->id)

@@ -362,3 +362,11 @@ Route::get(
         ]
     )->name('admin.erp.action-center.batches');
 });
+\Illuminate\Support\Facades\Route::get(
+    'admin/operations/marketplace-delivery-monitor',
+    \App\Modules\Commerce\Http\Controllers\MarketplaceDeliveryMonitorController::class
+)->middleware([
+    'stateful.session', 'sensitive.no-cache', 'auth:web', 'session.security',
+    'account.active', 'admin.2fa', 'role:super_admin',
+    'throttle:20,1,khadra-marketplace-delivery-monitor:',
+])->name('admin.operations.marketplace-delivery-monitor');

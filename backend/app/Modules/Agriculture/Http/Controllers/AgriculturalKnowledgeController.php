@@ -12,6 +12,16 @@ class AgriculturalKnowledgeController extends Controller
         private AgriculturalKnowledgeService $knowledge
     ) {}
 
+    public function knowledgePack(\App\Modules\Agriculture\Services\KnowledgePackService $pack)
+    {
+        return response()->json(['data' => $pack->report()]);
+    }
+
+    public function expansionPack(\App\Modules\Agriculture\Services\AgriculturalExpansionPack $pack)
+    {
+        return response()->json(['data' => $pack->report()]);
+    }
+
     public function index(Request $request, string $resource)
     {
         return response()->json([

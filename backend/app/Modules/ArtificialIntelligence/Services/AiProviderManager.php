@@ -33,6 +33,10 @@ class AiProviderManager
         return [
             'available' => $provider->available(),
             'supports_images' => $provider->supportsImages(),
+            'provider' => $provider->available() ? config('khadra-ai.provider') : null,
+            'diagnosis_consent_version' => AiDiagnosisResult::CONSENT_VERSION,
+            'diagnosis_attempt_limit' => AiDiagnosisAnalysisService::MAX_ATTEMPTS,
+            'diagnosis_daily_limit' => AiDiagnosisAnalysisService::DAILY_LIMIT,
         ];
     }
 }

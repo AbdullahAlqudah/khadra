@@ -37,6 +37,14 @@ Route::prefix('admin/agriculture')
     ])
     ->group(function (): void {
 
+        Route::get('/knowledge-pack', [
+            AgriculturalKnowledgeController::class, 'knowledgePack',
+        ])->middleware('permission:agriculture.view')->name('knowledge-pack');
+
+        Route::get('/expansion-pack', [
+            AgriculturalKnowledgeController::class, 'expansionPack',
+        ])->middleware('permission:agriculture.view')->name('expansion-pack');
+
         Route::get('/{resource}', [
             AgriculturalKnowledgeController::class, 'index',
         ])->middleware('permission:agriculture.view')

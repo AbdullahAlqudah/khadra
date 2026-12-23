@@ -10,7 +10,7 @@ Route::prefix('agriculture/advisor')
         Route::post('/recommend', [
             GrowingAdvisorController::class,
             'recommend',
-        ])->middleware('throttle:10,1')
+        ])->middleware('throttle:10,1,khadra-growing-recommend:')
           ->name('recommend');
 
         Route::middleware([
@@ -19,13 +19,13 @@ Route::prefix('agriculture/advisor')
             'auth:web',
             'session.security',
             'account.active',
-            'throttle:30,1',
+            'throttle:30,1,khadra-growing-sessions:',
         ])->group(function (): void {
 
             Route::post('/sessions', [
                 GrowingAdvisorController::class,
                 'save',
-            ])->middleware('throttle:10,1')
+            ])->middleware('throttle:10,1,khadra-growing-save:')
               ->name('sessions.store');
 
             Route::get('/sessions', [

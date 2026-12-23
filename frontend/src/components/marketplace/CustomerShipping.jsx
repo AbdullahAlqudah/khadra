@@ -8,6 +8,7 @@ export default function CustomerShipping({ customer, order, shipping, arabic }) 
     const t = (ar, en) => arabic ? ar : en;
     const client = useQueryClient();
     const [editing, setEditing] = useState(!shipping.destination_saved);
+    const [confirming, setConfirming] = useState(null);
     const update = (result) => client.setQueryData(["marketplace-order", customer, order], (data) => ({ ...data, shipping: result }));
     const save = useMutation({
         mutationFn: (fields) => marketplaceService.destination(customer, order, fields),
@@ -17,6 +18,7 @@ export default function CustomerShipping({ customer, order, shipping, arabic }) 
         mutationFn: (id) => marketplaceService.receive(customer, order, id),
         onSuccess(result) {
             update(result);
+            setConfirming(null);
             client.invalidateQueries({ queryKey: ["marketplace-order", customer, order] });
         },
     });
@@ -40,14 +42,30 @@ export default function CustomerShipping({ customer, order, shipping, arabic }) 
             <p>{t("حُفظ العنوان. بانتظار الشحن.", "Address saved. Awaiting dispatch.")}</p>
             <button type="button" className="account-secondary" onClick={() => setEditing(true)}>{t("تعديل العنوان", "Change address")}</button>
         </>}
+        {Number.isInteger(shipping.seller_count) && shipping.seller_count > 0 && <dl className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {[
+                [t("بانتظار الشحن", "Awaiting dispatch"), shipping.awaiting_dispatch],
+                [t("بانتظار الاستلام", "Awaiting receipt"), shipping.awaiting_receipt],
+                [t("تم تأكيد الاستلام", "Receipt confirmed"), shipping.received],
+            ].map(([label, count]) => <div key={label} className="rounded-lg border border-slate-200 p-3">
+                <dt className="text-sm">{label}</dt><dd className="font-semibold">{count}</dd>
+            </div>)}
+        </dl>}
         {shipping.shipments.length > 0 && <ul className="account-stack">{shipping.shipments.map((shipment) => (
             <li key={shipment.public_id} className="account-panel account-stack">
                 <strong>{shipment.seller_name}</strong>
                 <span>{shipment.carrier} · <bdi>{shipment.tracking_code}</bdi></span>
-                {shipment.delivered_at ? <p>{t("تم تأكيد الاستلام", "Delivery confirmed")}</p> :
-                    <button type="button" className="account-secondary" disabled={receive.isPending} onClick={() => receive.mutate(shipment.public_id)}>
-                        {t("تأكيد الاستلام", "Confirm receipt")}
-                    </button>}
+                {shipment.dispatched_at && <p>{t("وقت الإرسال", "Dispatched at")}: <bdi>{shipment.dispatched_at}</bdi></p>}
+                {shipment.delivered_at ? <>
+                    <p>{t("تم تأكيد الاستلام", "Delivery confirmed")}: <bdi>{shipment.delivered_at}</bdi></p>
+                    {shipment.return_deadline && <p>{t("آخر موعد للإرجاع (UTC)", "Return deadline (UTC)")}: <bdi>{shipment.return_deadline}</bdi></p>}
+                </> : confirming === shipment.public_id ? <div className="account-stack" role="group" aria-label={t("تأكيد الاستلام الفعلي", "Confirm actual receipt")}>
+                    <p>{t("أكد فقط بعد استلام كامل شحنة هذا البائع. يبدأ احتساب فترة الإرجاع من الاستلام.", "Confirm only after receiving this seller's entire shipment. The return window starts at receipt.")}</p>
+                    <button type="button" className="account-primary" disabled={receive.isPending} onClick={() => receive.mutate(shipment.public_id)}>{t("نعم، استلمت الشحنة", "Yes, I received the shipment")}</button>
+                    <button type="button" className="account-secondary" disabled={receive.isPending} onClick={() => setConfirming(null)}>{t("ليس الآن", "Not now")}</button>
+                </div> : <button type="button" className="account-secondary" disabled={receive.isPending} onClick={() => { receive.reset(); setConfirming(shipment.public_id); }}>
+                    {t("تأكيد الاستلام", "Confirm receipt")}
+                </button>}
             </li>
         ))}</ul>}
     </section>;

@@ -11,7 +11,8 @@ class SubscriptionService
 {
     public function plans(bool $public = false)
     {
-        return DB::table('subscription_plans as p')
+        return DB::transaction(function () use ($public) {
+            $page = DB::table('subscription_plans as p')
             ->join('currencies as c', 'c.id', '=', 'p.currency_id')
             ->when($public, fn ($q) => $q
                 ->where('p.is_active', true)
@@ -21,10 +22,13 @@ class SubscriptionService
                 'p.*',
                 'c.code as currency',
                 'c.decimal_places as currency_decimals',
+                'c.is_active as currency_active',
             ]);
+            return app(SubscriptionPlanGovernance::class)->decorate($page);
+        }, 3);
     }
 
-    public function createPlan(array $input): object
+    public function createPlan(array $input, ?int $actor = null): object
     {
         $data = Validator::make($input, [
             'code' => 'required|string|max:50|alpha_dash|unique:subscription_plans,code',
@@ -42,6 +46,7 @@ class SubscriptionService
 
         abort_unless($currency, 422, 'Invalid currency.');
 
+        return DB::transaction(function () use ($data, $actor) {
         $id = DB::table('subscription_plans')->insertGetId([
             ...$data,
             'public_id' => (string) Str::ulid(),
@@ -49,23 +54,29 @@ class SubscriptionService
             'updated_at' => now(),
         ]);
 
-        return DB::table('subscription_plans')->find($id);
+        $record = DB::table('subscription_plans')->find($id);
+        $governance = app(SubscriptionPlanGovernance::class);
+        $governance->audit($id, $actor, 'plan_created', null, $governance->current($record), 'Plan created');
+        return $record;
+        }, 3);
     }
 
-    public function setFeature(string $plan, array $input): void
+    public function setFeature(string $plan, array $input, ?int $actor = null): void
     {
         $data = Validator::make($input, [
-            'feature_code' => 'required|alpha_dash|max:80',
+            'feature_code' => ['required', 'string', 'regex:/^[a-zA-Z0-9_-]{1,80}$/D'],
             'feature_limit' => 'nullable|integer|min:0|max:1000000',
         ])->validate();
 
-        DB::transaction(function () use ($plan, $data) {
+        DB::transaction(function () use ($plan, $data, $actor) {
             $record = DB::table('subscription_plans')
                 ->where('public_id', $plan)
                 ->lockForUpdate()->first();
 
             abort_unless($record, 404);
 
+            $governance = app(SubscriptionPlanGovernance::class);
+            $previous = $governance->current($record, true);
             DB::table('subscription_plan_features')->upsert([[
                 'subscription_plan_id' => $record->id,
                 'feature_code' => $data['feature_code'],
@@ -76,7 +87,11 @@ class SubscriptionService
                 'subscription_plan_id',
                 'feature_code',
             ], ['feature_limit', 'updated_at']);
-        });
+            $current = $governance->current($record, true);
+            if ($previous['revision'] !== $current['revision']) {
+                $governance->audit((int) $record->id, $actor, 'plan_feature_changed', $previous, $current, 'Feature updated');
+            }
+        }, 3);
     }
 
     public function requestPlan(int $user, array $input): object
@@ -84,6 +99,7 @@ class SubscriptionService
         $data = Validator::make($input, [
             'plan' => 'required|ulid',
             'request_key' => 'required|uuid',
+            'plan_revision' => ['nullable', 'string', 'regex:/^[a-f0-9]{64}$/D'],
         ])->validate();
 
         return DB::transaction(function () use ($user, $data) {
@@ -131,20 +147,16 @@ class SubscriptionService
 
             $currency = DB::table('currencies')
                 ->where('id', $plan->currency_id)
-                ->where('is_active', true)->first();
+                ->where('is_active', true)->lockForUpdate()->first();
 
             abort_unless($currency, 422, 'Inactive currency.');
 
-            $features = DB::table('subscription_plan_features')
-                ->where('subscription_plan_id', $plan->id)
-                ->orderBy('feature_code')
-                ->get(['feature_code', 'feature_limit'])
-                ->map(fn ($feature) => [
-                    'feature_code' => $feature->feature_code,
-                    'feature_limit' => $feature->feature_limit === null
-                        ? null
-                        : (int) $feature->feature_limit,
-                ])->values();
+            $governance = app(SubscriptionPlanGovernance::class);
+            $features = $governance->features((int) $plan->id, true);
+            $governance->assertRevision(
+                $governance->describe($plan, $currency, $features),
+                $data['plan_revision'] ?? null
+            );
 
             $id = DB::table('user_subscriptions')->insertGetId([
                 'public_id' => (string) Str::ulid(),
@@ -187,6 +199,7 @@ class SubscriptionService
                 ->lockForUpdate()->first();
 
             if ($record->status === 'active') {
+                abort_unless((string) $record->price_minor === '0', 422, 'Paid activation is unavailable.');
                 abort_unless(
                     (new SubscriptionPeriodPolicy())->active(
                         $record,
@@ -212,7 +225,8 @@ class SubscriptionService
                 ->first();
 
             abort_unless(
-                $plan && $plan->is_active,
+                $plan && $plan->is_active
+                    && DB::table('currencies')->where('id', $plan->currency_id)->where('is_active', true)->exists(),
                 422,
                 'Subscription plan is no longer available.'
             );

@@ -21,3 +21,11 @@ Route::prefix('admin')
             [AdminDashboardController::class, 'overview']
         )->name('admin.dashboard.overview');
     });
+\Illuminate\Support\Facades\Route::get(
+    'admin/reports/operational-activity',
+    \App\Modules\Reporting\Http\Controllers\OperationalActivityController::class
+)->middleware([
+    'stateful.session', 'sensitive.no-cache', 'auth:web', 'session.security', 'account.active',
+    'admin.2fa', 'role:super_admin', 'permission:dashboard.admin',
+    'throttle:20,1,khadra-operational-report:',
+])->name('admin.reports.operational-activity');

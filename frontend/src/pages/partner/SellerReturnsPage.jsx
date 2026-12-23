@@ -22,13 +22,14 @@ function Returns({ activity, arabic }) {
     const t = (ar, en) => arabic ? ar : en;
     const client = useQueryClient();
     const [page, setPage] = useState(1);
+    const [filter, setFilter] = useState("");
     const [selected, setSelected] = useState(null);
     const [decision, setDecision] = useState("reject");
     const [formError, setFormError] = useState("");
     const [notice, setNotice] = useState("");
     const decisionLock = useRef(false);
     const key = ["seller-returns", activity];
-    const query = useQuery({ queryKey: [...key, page], queryFn: () => marketplaceService.sellerReturns(activity, page) });
+    const query = useQuery({ queryKey: [...key, page, filter], queryFn: () => marketplaceService.sellerReturns(activity, page, filter) });
     const decide = useMutation({
         mutationFn: (fields) => marketplaceService.decideReturn(activity, selected.public_id, fields),
         async onSuccess() {
@@ -55,6 +56,12 @@ function Returns({ activity, arabic }) {
 
     return <main className="account-panel account-stack">
         <h1 className="text-xl font-bold">{t("طلبات الإرجاع", "Return requests")}</h1>
+        {!selected && <label className="account-field">{t("حالة الإرجاع", "Return status")}
+            <select value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>
+                <option value="">{t("جميع الحالات", "All statuses")}</option>
+                {Object.entries(status).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+        </label>}
         {notice && (
             <p role="status" className="rounded-lg border border-green-200 bg-green-50 p-3 text-green-800">
                 {notice}
@@ -68,7 +75,8 @@ function Returns({ activity, arabic }) {
             <strong>{arabic ? item.name_ar : item.name_en} × {item.quantity}</strong>
             <bdi>{item.order_public_id}</bdi>
             <p>{item.reason}</p>
-            <p>{status[item.status]}</p>
+            <p>{status[item.status]}{item.created_at && <> · <bdi>{item.created_at}</bdi></>}</p>
+            {item.decision_note && <p>{t("سبب القرار", "Decision note")}: {item.decision_note}</p>}
             {item.status === "requested" && <button type="button" className="account-secondary" onClick={() => {
                 decide.reset();
                 setFormError("");

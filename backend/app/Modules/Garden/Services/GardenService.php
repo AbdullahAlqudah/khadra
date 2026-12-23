@@ -220,6 +220,16 @@ class GardenService
             $userId,
             $id,
             function ($plant) use ($data) {
+                if (array_key_exists('plant_species_id', $data)
+                    && (int) ($data['plant_species_id'] ?? 0) !== (int) ($plant->plant_species_id ?? 0)) {
+                    abort_if(
+                        DB::table('garden_care_plans')->where('garden_plant_id', $plant->id)->exists()
+                        || DB::table('garden_ai_health_links as h')->join('plant_health_logs as r', 'r.id', '=', 'h.plant_health_log_id')
+                            ->where('r.garden_plant_id', $plant->id)->exists(),
+                        409, 'Species cannot change while linked plan or AI health history exists. Archive and record a new plant instead.'
+                    );
+                }
+
                 $plant->update($data);
 
                 return $plant->refresh();

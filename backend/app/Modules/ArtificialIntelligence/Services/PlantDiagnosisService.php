@@ -18,6 +18,7 @@ class PlantDiagnosisService
     public function index(int $userId)
     {
         return AiPlantDiagnosis::query()
+            ->withCount('attempts')
             ->where('user_id', $userId)
             ->latest('id')
             ->paginate(20);
@@ -26,6 +27,7 @@ class PlantDiagnosisService
     public function find(int $userId, string $id): AiPlantDiagnosis
     {
         return AiPlantDiagnosis::query()
+            ->withCount('attempts')
             ->where('user_id', $userId)
             ->where('public_id', $id)
             ->firstOrFail();
@@ -56,21 +58,27 @@ class PlantDiagnosisService
         /** @var UploadedFile $image */
         $image = $data['image'];
 
-        $path = $this->storage->store($userId, $image);
+        if (isset($data['plant_species_id'])) {
+            abort_unless(app(\App\Modules\Agriculture\Services\PublicEncyclopediaService::class)
+                ->speciesQuery()->where('p.id', $data['plant_species_id'])->exists(), 422, 'Choose a published and reviewed species.');
+        }
+
+        $stored = $this->storage->store($userId, $image);
+        $path = $stored['path'];
 
         try {
             return DB::transaction(function () use (
                 $userId,
                 $data,
-                $image,
+                $stored,
                 $path
             ) {
                 $diagnosis = AiPlantDiagnosis::create([
                     'user_id' => $userId,
                     'plant_species_id' => $data['plant_species_id'] ?? null,
                     'image_path' => $path,
-                    'image_mime' => $image->getMimeType(),
-                    'image_size' => $image->getSize(),
+                    'image_mime' => $stored['mime'],
+                    'image_size' => $stored['size'],
                     'symptoms' => $data['symptoms'] ?? null,
                     'language' => $data['language'],
                     'status' => 'awaiting_provider',
@@ -97,7 +105,7 @@ class PlantDiagnosisService
         $diagnosis = $this->find($userId, $id);
 
         return $this->storage->disk()->response(
-            $diagnosis->image_path,
+            $this->storage->ownedPath($userId, $diagnosis->image_path),
             null,
             [
                 'Content-Type' => $diagnosis->image_mime,

@@ -103,6 +103,7 @@ const AdminPlatformPage = lazy(() => import('../pages/admin/AdminPlatformPage'))
 const ContentCenterPage = lazy(() => import('../pages/public/ContentCenterPage'));
 const UnifiedFinancePage = lazy(() => import('../pages/admin/UnifiedFinancePage'));
 const AdminModuleCenterPage = lazy(() => import('../pages/admin/AdminModuleCenterPage'));
+const AdminReportsPage = lazy(() => import('../pages/admin/AdminReportsPage'));
 const ServiceDirectoryPage = lazy(() => import('../pages/public/ServiceDirectoryPage'));
 
 const GrowingAdvisorPage = lazy(() => import('../pages/public/GrowingAdvisorPage'));
@@ -366,6 +367,7 @@ export default function AppRouter() {
     <Route path="agricultural-services" element={<Suspense fallback={<PageLoader />}><AdminAgriculturalOperationsPage /></Suspense>} />
     <Route path="unified-finance" element={<Suspense fallback={<PageLoader />}><UnifiedFinancePage /></Suspense>} />
     <Route path="modules" element={<Suspense fallback={<PageLoader />}><AdminModuleCenterPage /></Suspense>} />
+    <Route path="reports" element={<Suspense fallback={<PageLoader />}><AdminReportsPage /></Suspense>} />
                             <Route path="settlements" element={<MarketplaceSettlementsPage finance />} />
                             <Route path="journal" element={<MarketplaceJournalPage />} />
     <Route path="finance" element={<Suspense fallback={<PageLoader />}><AdminFinancePage /></Suspense>} />

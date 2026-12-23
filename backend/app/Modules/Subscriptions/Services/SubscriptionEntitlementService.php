@@ -18,7 +18,6 @@ final class SubscriptionEntitlementService
         $records = DB::table('user_subscriptions')
             ->where('user_id', $user)
             ->where('status', 'active')
-            ->where('price_minor', 0)
             ->where('starts_at', '<=', $at)
             ->where('ends_at', '>', $at)
             ->limit(2)
@@ -35,7 +34,7 @@ final class SubscriptionEntitlementService
 
         $record = $records->first();
 
-        if (!$this->periods->active($record, $at)) {
+        if ((string) $record->price_minor !== '0' || !$this->periods->active($record, $at)) {
             return [
                 'active' => false,
                 'conflict' => false,

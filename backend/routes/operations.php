@@ -207,3 +207,21 @@ Route::prefix('admin/operations')->middleware([
     'role:super_admin',
     'throttle:10,1,khadra-admin.erp.business-operations:',
 ])->name('admin.erp.business-operations');
+\Illuminate\Support\Facades\Route::prefix('admin/operations/plans')->middleware([
+    'stateful.session', 'sensitive.no-cache', 'auth:web', 'session.security',
+    'account.active', 'admin.2fa', 'role:super_admin', 'throttle:20,1,khadra-plan-governance:',
+])->group(function () {
+    \Illuminate\Support\Facades\Route::post('/{plan}/revise', [
+        \App\Modules\Subscriptions\Http\Controllers\SubscriptionPlanGovernanceController::class, 'revise',
+    ])->whereUlid('plan')->middleware('throttle:5,1,khadra-plan-revise:')->name('operations.plans.revise');
+    \Illuminate\Support\Facades\Route::get('/{plan}/revision-history', [
+        \App\Modules\Subscriptions\Http\Controllers\SubscriptionPlanGovernanceController::class, 'history',
+    ])->whereUlid('plan')->name('operations.plans.revision-history');
+});
+
+\Illuminate\Support\Facades\Route::get('my-operations/subscriptions/{subscription}/renewal-offer', [
+    \App\Modules\Subscriptions\Http\Controllers\SubscriptionPlanGovernanceController::class, 'renewalOffer',
+])->whereUlid('subscription')->middleware([
+    'stateful.session', 'sensitive.no-cache', 'auth:web', 'session.security',
+    'account.active', 'throttle:20,1,khadra-renew-offer:',
+])->name('operations.subscriptions.renewal-offer');

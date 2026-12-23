@@ -154,7 +154,8 @@ class MarketplaceService
             ->select(['line.id as line_id', 'line.sku', 'line.name_ar', 'line.name_en', 'line.unit_price_minor', 'line.quantity'])
             ->selectRaw('EXISTS (SELECT 1 FROM marketplace_shipments s WHERE s.marketplace_order_id = line.marketplace_order_id
                 AND s.partner_activity_id = listing.partner_activity_id AND s.delivered_at IS NOT NULL
-                AND (s.return_deadline IS NULL OR s.return_deadline > ?)) AS return_eligible', [now()->utc()->toDateTimeString()])
+                AND (s.return_deadline IS NULL OR s.return_deadline > ?)
+                AND NOT EXISTS (SELECT 1 FROM marketplace_settlements st WHERE st.marketplace_shipment_id = s.id)) AS return_eligible', [now()->utc()->toDateTimeString()])
             ->get();
         unset($order->id);
         return ['order' => $this->presentOrder($order), 'lines' => $lines];

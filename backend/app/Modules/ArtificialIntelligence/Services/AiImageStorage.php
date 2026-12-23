@@ -12,47 +12,44 @@ class AiImageStorage
 {
     public function disk(): FilesystemAdapter
     {
-        return Storage::build([
-            'driver' => 'local',
-            'root' => storage_path('app/private/khadra-ai'),
-            'visibility' => 'private',
-            'throw' => true,
-        ]);
+        return Storage::disk('khadra_ai_private');
     }
 
-    public function store(int $userId, UploadedFile $file): string
+    public function store(int $userId, UploadedFile $file): array
     {
-        $extensions = [
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/webp' => 'webp',
-        ];
-
-        $extension = $extensions[$file->getMimeType()] ?? null;
-
-        if (!$extension) {
-            throw ValidationException::withMessages([
-                'image' => 'Unsupported image format.',
-            ]);
+        $bytes = file_get_contents($file->getRealPath());
+        if ($bytes === false) {
+            throw ValidationException::withMessages(['image' => 'Unable to read uploaded image.']);
         }
 
-        $path = $userId.'/'.Str::ulid().'.'.$extension;
+        $normalized = app(AiVisionImage::class)->normalize($bytes);
+        $path = $userId.'/'.Str::ulid().'.jpg';
+        $this->disk()->put($path, $normalized);
 
-        $stream = fopen($file->getRealPath(), 'rb');
+        return ['path' => $path, 'mime' => 'image/jpeg', 'size' => strlen($normalized)];
+    }
 
-        if ($stream === false) {
-            throw new \RuntimeException('Unable to read uploaded image.');
-        }
+    public function ownedPath(int $userId, string $path): string
+    {
+        abort_unless(
+            preg_match('/^'.preg_quote((string) $userId, '/').'\/[0-9A-HJKMNP-TV-Z]{26}\.(jpg|png|webp)$/D', $path) === 1,
+            404
+        );
 
-        try {
-            $this->disk()->put($path, $stream);
-        } finally {
-            if (is_resource($stream)) {
-                fclose($stream);
-            }
-        }
-
+        abort_unless($this->disk()->exists($path), 404);
         return $path;
+    }
+
+    public function forAnalysis(int $userId, string $path): string
+    {
+        $path = $this->ownedPath($userId, $path);
+        $size = $this->disk()->size($path);
+        if ($size < 1 || $size > 5 * 1024 * 1024) {
+            throw ValidationException::withMessages(['image' => 'Stored image size is invalid.']);
+        }
+
+        // Older uploads might still contain metadata; never transmit the original.
+        return app(AiVisionImage::class)->normalize($this->disk()->get($path));
     }
 
     public function delete(string $path): void

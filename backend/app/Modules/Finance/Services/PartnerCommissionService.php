@@ -87,7 +87,40 @@ class PartnerCommissionService
                 'policy.founding_started_at',
                 'policy.founding_expires_at',
                 'policy.founding_revoked_at',
+            ])->through(fn ($row) => $this->withPreview($row, now('UTC')));
+    }
+
+    public function withPreview(object $row, CarbonInterface $at): object
+    {
+        $row->effective_sandbox_bps = null;
+        $row->founding_state = 'not_enrolled';
+        try {
+            $start = $row->founding_started_at ? CarbonImmutable::parse($row->founding_started_at, 'UTC') : null;
+            $end = $row->founding_expires_at ? CarbonImmutable::parse($row->founding_expires_at, 'UTC') : null;
+            $revoked = $row->founding_revoked_at ? CarbonImmutable::parse($row->founding_revoked_at, 'UTC') : null;
+            if (($start === null) !== ($end === null) || ($start && $end && !$end->greaterThan($start))
+                || ($revoked && (!$start || $revoked->lessThan($start)))) {
+                $row->founding_state = 'invalid';
+                return $row;
+            }
+            if ($start && $end) {
+                $row->founding_state = match (true) {
+                    $revoked !== null && $at->greaterThanOrEqualTo($revoked) => 'revoked',
+                    $at->lessThan($start) => 'scheduled',
+                    $at->lessThan($end) => 'active',
+                    default => 'expired',
+                };
+            }
+            $default = filter_var(config('marketplace.sandbox_settlement.commission_bps'), FILTER_VALIDATE_INT, [
+                'options' => ['min_range' => 0, 'max_range' => 10000],
             ]);
+            if ($default !== false) {
+                $row->effective_sandbox_bps = $this->effectiveRate($row, $at, $default);
+            }
+        } catch (\Exception) {
+            $row->founding_state = 'invalid';
+        }
+        return $row;
     }
 
     public function change(

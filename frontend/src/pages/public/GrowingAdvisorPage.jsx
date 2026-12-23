@@ -1,10 +1,12 @@
 import GrowingJourneyNavigation from "../../components/common/GrowingJourneyNavigation";
 import AgriculturalJourney from "../../components/agriculture/AgriculturalJourney";
+import GardenAdoption from "../../components/agriculture/GardenAdoption";
+import SavedAdvisor from "../../components/agriculture/SavedAdvisor";
 
 import { useRef, useState } from 'react';
 import GrowingRecommendationDetails from '../../components/agriculture/GrowingRecommendationDetails';
 import { validateGrowingInput } from '../../utils/growingAdvisorRules';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { Sprout, Thermometer, Sun, Droplets } from 'lucide-react';
 import api from '../../services/api';
@@ -29,6 +31,7 @@ export default function GrowingAdvisorPage() {
     const { i18n } = useTranslation();
     const ar = i18n.language?.startsWith('ar');
     const t = (en, arabic) => ar ? arabic : en;
+    const client = useQueryClient();
 
     const [form, setForm] = useState(() => ({
         temperature_c: '',
@@ -61,6 +64,9 @@ export default function GrowingAdvisorPage() {
     });
 
     const saveMutation = useMutation({
+        onSuccess() {
+            client.invalidateQueries({ queryKey: ['advisor-history'] });
+        },
         onSettled() {
             saveLock.current = false;
         },
@@ -119,7 +125,8 @@ export default function GrowingAdvisorPage() {
         saveMutation.mutate(mutation.data.input);
     }
 
-    const records = mutation.data?.recommendations ?? [];
+    const savedSession = saveMutation.data?.data;
+    const records = savedSession?.recommendations ?? mutation.data?.recommendations ?? [];
 
     const valid = validation.valid;
 
@@ -329,6 +336,8 @@ export default function GrowingAdvisorPage() {
                                         ))}
                                     </div>
                                 )}
+                                {savedSession?.public_id && <GardenAdoption key={savedSession.public_id + record.public_id}
+                                    species={record} session={savedSession} ar={ar} />}
                                 <AgriculturalJourney
                                     species={record}
                                     current="advisor"
@@ -338,6 +347,7 @@ export default function GrowingAdvisorPage() {
                         ))}
                     </div>
 
+                    {!savedSession && records.length > 0 && <p>{t('Save the assessment to create a linked garden plan.', 'احفظ التقييم لتتمكن من إنشاء خطة مرتبطة به في الحديقة.')}</p>}
                     <button
                         type="button"
                         className="account-secondary"
@@ -375,6 +385,7 @@ export default function GrowingAdvisorPage() {
                     </p>
                 </section>
             )}
+            <SavedAdvisor ar={ar} />
         </main>
     );
 }

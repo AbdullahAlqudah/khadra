@@ -20,12 +20,12 @@ export default function CustomerReturns({ customer, order, lines, returns, arabi
     if (!eligible.length && !returns.length) return null;
     const failure = send.error && normalizeApiError(send.error);
     const remaining = (line) => line.quantity - returns.filter((item) =>
-        item.line_id === line.line_id && item.status !== "rejected").reduce((total, item) => total + Number(item.quantity), 0);
+        String(item.line_id) === String(line.line_id) && ["requested", "refunded"].includes(item.status)).reduce((total, item) => total + Number(item.quantity), 0);
 
     return <section className="account-stack">
         <h2 className="font-semibold">{t("الإرجاع", "Returns")}</h2>
         {returns.map((item) => <p key={item.public_id}>{arabic ? item.name_ar : item.name_en} × {item.quantity} · {states[item.status]}
-            {item.decision_note ? ` · ${item.decision_note}` : ""}</p>)}
+            {item.decision_note ? ` · ${item.decision_note}` : ""}{item.created_at && <> · <bdi>{item.created_at}</bdi></>}</p>)}
         {!draft && eligible.filter((line) => remaining(line) > 0).map((line) => (
             <button key={line.line_id} type="button" className="account-secondary" onClick={() => {
                 send.reset();

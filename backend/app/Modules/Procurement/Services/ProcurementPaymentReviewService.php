@@ -58,6 +58,8 @@ final class ProcurementPaymentReviewService
 
             abort_unless($payment, 404);
 
+            ProcurementFinancialStateGuard::assertScope($payable);
+
             $reference = trim((string) $payment->external_reference);
 
             if ($payment->payment_channel !== 'direct' || $reference === '') {

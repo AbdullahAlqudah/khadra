@@ -114,6 +114,9 @@ class ProjectService
 
         return [
             'project' => $project,
+            'service_execution' => app(
+                \App\Modules\Services\Services\ServiceExecutionService::class
+            )->projectContext((int) $project->id),
             'metrics' => [
                 'tasks' => $total,
                 'completed_tasks' => $completed,
@@ -252,9 +255,15 @@ class ProjectService
             'team_id' => ['required', 'integer'],
         ])->validate();
 
-        DB::table('teams')
-            ->where('id', $data['team_id'])
-            ->where('status', 'active')->firstOrFail();
+        $team = DB::table('teams as t')
+            ->join('departments as d', 'd.id', '=', 't.department_id')
+            ->where('d.organization_id', $project->organization_id)
+            ->where('d.is_active', true)
+            ->where('t.id', $data['team_id'])
+            ->where('t.status', 'active')
+            ->first(['t.id']);
+
+        abort_unless($team, 404);
 
         DB::table('project_team_assignments')->insertOrIgnore([
             'project_id' => $project->id,
@@ -280,6 +289,16 @@ class ProjectService
         $member = DB::table('team_members as m')
             ->join('project_team_assignments as a', 'a.team_id', '=', 'm.team_id')
             ->join('teams as t', 't.id', '=', 'm.team_id')
+            ->join('departments as d', 'd.id', '=', 't.department_id')
+            ->join('employees as e', 'e.id', '=', 'm.employee_id')
+            ->join('organization_members as om', 'om.id', '=', 'e.organization_member_id')
+            ->where('d.organization_id', $project->organization_id)
+            ->where('d.is_active', true)
+            ->where('om.organization_id', $project->organization_id)
+            ->where('om.status', 'active')
+            ->whereNotNull('om.joined_at')
+            ->whereNull('om.left_at')
+            ->where('e.status', 'active')
             ->where('a.project_id', $project->id)
             ->where('m.id', $data['team_member_id'])
             ->where('m.status', 'active')
@@ -387,6 +406,13 @@ class ProjectService
             409
         );
 
+        app(
+            \App\Modules\Services\Services\ServiceExecutionService::class
+        )->assertProjectStatus(
+            (int) $project->id,
+            $data['status']
+        );
+
         if ($data['status'] === 'completed') {
             abort_unless(
                 $this->tasks($project->id)->exists() &&
@@ -416,14 +442,27 @@ class ProjectService
         $project = $this->project($id);
 
         return [
-            'teams' => DB::table('teams')
-                ->where('status', 'active')
-                ->select('id', 'name_ar', 'name_en')
-                ->orderBy('name_en')->limit(200)->get(),
+            'teams' => DB::table('teams as t')
+                ->join('departments as d', 'd.id', '=', 't.department_id')
+                ->where('d.organization_id', $project->organization_id)
+                ->where('d.is_active', true)
+                ->where('t.status', 'active')
+                ->select('t.id', 't.name_ar', 't.name_en')
+                ->orderBy('t.name_en')->limit(200)->get(),
 
             'members' => DB::table('team_members as m')
                 ->join('project_team_assignments as a', 'a.team_id', '=', 'm.team_id')
                 ->join('teams as t', 't.id', '=', 'm.team_id')
+                ->join('departments as d', 'd.id', '=', 't.department_id')
+                ->join('employees as e', 'e.id', '=', 'm.employee_id')
+                ->join('organization_members as om', 'om.id', '=', 'e.organization_member_id')
+                ->where('d.organization_id', $project->organization_id)
+                ->where('d.is_active', true)
+                ->where('om.organization_id', $project->organization_id)
+                ->where('om.status', 'active')
+                ->whereNotNull('om.joined_at')
+                ->whereNull('om.left_at')
+                ->where('e.status', 'active')
                 ->where('a.project_id', $project->id)
                 ->where('m.status', 'active')
                 ->where('t.status', 'active')

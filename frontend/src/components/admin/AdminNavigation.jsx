@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 
 import {
     LayoutGrid,
+    LayoutDashboard,
     Users,
     UserRound,
     ShieldCheck,
@@ -54,6 +55,12 @@ export default function AdminNavigation({ user, onNavigate }) {
                     path: "/admin/modules",
                     label: t("مركز إدارة خضراء", "Management center"),
                     icon: LayoutGrid,
+                    allowed: superAdmin,
+                },
+                {
+                    path: "/admin/reports",
+                    label: t("التقارير التشغيلية", "Operational reports"),
+                    icon: LayoutDashboard,
                     allowed: superAdmin,
                 },
             ],

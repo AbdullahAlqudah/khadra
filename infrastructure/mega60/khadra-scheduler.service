@@ -1,0 +1,12 @@
+[Unit]
+Description=Khadra scheduled jobs
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/khadra/current/backend
+ExecStart=/usr/bin/php artisan schedule:run --no-interaction
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true

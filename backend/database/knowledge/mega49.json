@@ -1,0 +1,408 @@
+{
+  "version": "MEGA49-2026-12-17-UTC-v1.1",
+  "plants": [
+    {
+      "scientific_name": "Phaseolus vulgaris",
+      "slug": "common-bean",
+      "name_ar": "الفاصولياء الشائعة",
+      "name_en": "Common bean",
+      "family": {
+        "scientific_name": "Fabaceae",
+        "name_ar": "الفصيلة البقولية",
+        "name_en": "Legume family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "annual",
+      "description_ar": "محصول خضري له أصناف شجيرية ومتسلقة، يزرع للحصول على القرون والبذور.",
+      "description_en": "A vegetable crop grown as bush or climbing forms for its pods and seeds.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-beans",
+        "title": "Growing beans in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Warm soil favours establishment; suitable soil drains freely and is slightly acidic to neutral. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "تساعد التربة الدافئة على الإنبات، وتلائمها تربة جيدة التصريف تميل إلى الحموضة الخفيفة أو التعادل. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7,
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Check moisture more frequently in sandy soil than in soil that retains water. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "راقب الرطوبة بوتيرة أعلى في التربة الرملية مقارنة بالتربة المحتفظة بالماء. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Pisum sativum",
+      "slug": "garden-pea",
+      "name_ar": "البازلاء",
+      "name_en": "Garden pea",
+      "family": {
+        "scientific_name": "Fabaceae",
+        "name_ar": "الفصيلة البقولية",
+        "name_en": "Legume family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "annual",
+      "description_ar": "محصول بقولي يفضل الأجواء الباردة نسبياً، وله أصناف تقشّر وأخرى تؤكل قرونها.",
+      "description_en": "A cool-season legume with shelling and edible-pod varieties.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-peas",
+        "title": "Growing peas in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Good growing conditions include cool temperatures and soil that drains well. The source describes roughly 13–18°C as favourable, not survival limits. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "تلائمه درجات حرارة معتدلة إلى باردة وتربة جيدة التصريف. يصف المرجع نحو 13–18 درجة مئوية باعتبارها ظروفاً مفضلة لا حدود البقاء. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7.5,
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "During dry conditions direct irrigation toward the soil rather than wetting foliage. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "في ظروف الجفاف وجّه الري نحو التربة بدلاً من تبليل المجموع الخضري. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Allium cepa",
+      "slug": "bulb-onion",
+      "name_ar": "البصل",
+      "name_en": "Bulb onion",
+      "family": {
+        "scientific_name": "Amaryllidaceae",
+        "name_ar": "الفصيلة النرجسية",
+        "name_en": "Amaryllis family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "biennial",
+      "description_ar": "محصول بصلي تختلف أصنافه في طول النهار المطلوب لتكوين الأبصال.",
+      "description_en": "A bulb crop whose cultivars differ in day length needed for bulb development.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-onions",
+        "title": "Growing onions in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Choose cultivars for local day length. The reference favours well-draining soil with organic matter and a sunny site. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "اختر الأصناف الملائمة لطول النهار المحلي. يفضل المرجع التربة الغنية بالمادة العضوية والجيدة التصريف وموقعاً مشمساً. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7,
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Monitor moisture regularly because the roots are shallow. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "راقب الرطوبة بانتظام لأن الجذور سطحية. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Allium sativum",
+      "slug": "garlic",
+      "name_ar": "الثوم",
+      "name_en": "Garlic",
+      "family": {
+        "scientific_name": "Amaryllidaceae",
+        "name_ar": "الفصيلة النرجسية",
+        "name_en": "Amaryllis family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": null,
+      "description_ar": "محصول يكون أبصالاً تتألف عند النضج من فصوص.",
+      "description_en": "A bulb-forming crop whose mature bulb is divided into cloves.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-garlic",
+        "title": "Growing garlic in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Use loose ground that retains adequate moisture while allowing excess water to drain. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "يناسبه وسط مفكك يحتفظ برطوبة مناسبة ويصرف الماء الزائد. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7,
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Inspect soil moisture during growth, particularly on sandy ground. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "افحص رطوبة التربة خلال النمو وخاصة في الأراضي الرملية. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Solanum tuberosum",
+      "slug": "potato",
+      "name_ar": "البطاطا",
+      "name_en": "Potato",
+      "family": {
+        "scientific_name": "Solanaceae",
+        "name_ar": "الفصيلة الباذنجانية",
+        "name_en": "Nightshade family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": null,
+      "description_ar": "محصول يزرع للحصول على درنات تتكون على سيقان تحت الأرض.",
+      "description_en": "A crop cultivated for underground tubers formed on stems.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-potatoes",
+        "title": "Growing potatoes in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Loose, draining soil with mildly acidic reaction favours tuber development. The pH values describe the preferred range, not all tolerated conditions. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "تلائم تكوين الدرنات تربة مفككة جيدة التصريف وحامضية نسبياً. تمثل قيم الأس الهيدروجيني المجال المفضل لا كل الظروف المحتملة. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 6.5,
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Avoid sustained soil dryness during early development and tuber growth. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "تجنب استمرار جفاف التربة خلال النمو المبكر وتكوين الدرنات. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Capsicum annuum",
+      "slug": "pepper",
+      "name_ar": "الفلفل",
+      "name_en": "Pepper",
+      "family": {
+        "scientific_name": "Solanaceae",
+        "name_ar": "الفصيلة الباذنجانية",
+        "name_en": "Nightshade family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": null,
+      "description_ar": "يضم الفلفل المزروع أنواعاً حلوة وحارة تتنوع أشكال ثمارها.",
+      "description_en": "Cultivated pepper includes sweet and pungent fruit types with varied shapes.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-peppers",
+        "title": "Growing peppers in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "Warm conditions suit pepper growth; the cited pH range relates to home garden soil. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "تلائم الفلفل الأجواء الدافئة؛ ومجال الأس الهيدروجيني الوارد في المرجع يتعلق بتربة الحدائق المنزلية. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6.5,
+        "soil_ph_max": 7
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Maintain even soil moisture and minimise overhead wetting of leaves. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "حافظ على رطوبة متوازنة للتربة وقلل تبليل الأوراق من الأعلى. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Allium schoenoprasum",
+      "slug": "chives",
+      "name_ar": "الثوم المعمر",
+      "name_en": "Chives",
+      "family": {
+        "scientific_name": "Amaryllidaceae",
+        "name_ar": "الفصيلة النرجسية",
+        "name_en": "Amaryllis family"
+      },
+      "plant_type": "herb",
+      "life_cycle": "perennial",
+      "description_ar": "عشبة معمرة تتجمع في خصل ولها أوراق ضيقة مجوفة ونكهة تشبه البصل.",
+      "description_en": "A clump-forming herb with narrow hollow leaves and a mild onion-like taste.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-chives",
+        "title": "Growing chives in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "A bright outdoor site and draining soil rich in organic material are favourable. The reference allows some shade. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "يناسبها موقع خارجي مضيء وتربة جيدة التصريف غنية بالمادة العضوية، ويشير المرجع إلى تحمل بعض الظل. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7,
+        "requires_good_drainage": true
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Ocimum basilicum",
+      "slug": "sweet-basil",
+      "name_ar": "الريحان",
+      "name_en": "Sweet basil",
+      "family": {
+        "scientific_name": "Lamiaceae",
+        "name_ar": "الفصيلة الشفوية",
+        "name_en": "Mint family"
+      },
+      "plant_type": "herb",
+      "life_cycle": "annual",
+      "description_ar": "عشبة عطرية تزرع عادة للاستفادة من أوراقها في الطهي.",
+      "description_en": "An aromatic culinary herb commonly cultivated for its leaves.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-problems/growing-basil",
+        "title": "Growing basil in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "The reference favours a sunny location, at least about six hours of bright light, and freely draining soil. Reference context: outdoor gardening in the United States; adapt to local cultivar and site. pH range is a preferred reference range, not a hard survival limit.",
+        "notes_ar": "يفضل المرجع موقعاً مشمساً يحصل على ست ساعات تقريباً على الأقل من الضوء الساطع وتربة جيدة التصريف. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي. مجال الأس الهيدروجيني مرجعي مفضل وليس حداً لبقاء النبات.",
+        "soil_ph_min": 6,
+        "soil_ph_max": 7.5,
+        "sunlight_hours_min": 6,
+        "requires_good_drainage": true
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Mentha spicata",
+      "slug": "spearmint",
+      "name_ar": "النعناع البلدي",
+      "name_en": "Spearmint",
+      "family": {
+        "scientific_name": "Lamiaceae",
+        "name_ar": "الفصيلة الشفوية",
+        "name_en": "Mint family"
+      },
+      "plant_type": "herb",
+      "life_cycle": "perennial",
+      "description_ar": "عشبة عطرية معمرة تنتشر في المساحة المحيطة وتنتمي للفصيلة الشفوية.",
+      "description_en": "An aromatic, spreading perennial of the mint family.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata/",
+        "title": "Mentha spicata",
+        "publisher": "NC State Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "The reference describes vigorous growth in moist soil with organic matter and good drainage, in a sunny setting. Reference context: outdoor gardening in the United States; adapt to local cultivar and site.",
+        "notes_ar": "يصف المرجع نمواً جيداً في تربة رطبة غنية بالمادة العضوية وجيدة التصريف ضمن موقع مشمس. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي.",
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Observe soil moisture and avoid a poorly drained planting site. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "راقب رطوبة التربة وتجنب موقع زراعة سيئ التصريف. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Thymus vulgaris",
+      "slug": "common-thyme",
+      "name_ar": "الزعتر الشائع",
+      "name_en": "Common thyme",
+      "family": {
+        "scientific_name": "Lamiaceae",
+        "name_ar": "الفصيلة الشفوية",
+        "name_en": "Mint family"
+      },
+      "plant_type": "herb",
+      "life_cycle": "perennial",
+      "description_ar": "عشبة دائمة الخضرة ذات سيقان خشبية وأوراق عطرية.",
+      "description_en": "A woody-stemmed evergreen herb with aromatic foliage.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/thymus-vulgaris/common-name/thyme/",
+        "title": "Thyme – Thymus vulgaris",
+        "publisher": "NC State Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "The reference favours a sunny, well-draining site and describes dry, sandy or rocky ground as suitable. Reference context: outdoor gardening in the United States; adapt to local cultivar and site.",
+        "notes_ar": "يفضل المرجع موقعاً مشمساً جيد التصريف ويصف الأراضي الجافة الرملية أو الصخرية بأنها ملائمة. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي.",
+        "requires_good_drainage": true
+      },
+      "irrigation": {
+        "growth_stage": "vegetative",
+        "instructions_en": "Check drainage and avoid maintaining the growing medium in a saturated state. Adjust to actual soil and weather; no fixed local dose is provided.",
+        "instructions_ar": "تحقق من التصريف وتجنب إبقاء الوسط الزراعي مشبعاً بالماء. اضبط الري حسب التربة والطقس الفعليين؛ لا توجد جرعة محلية ثابتة."
+      }
+    },
+    {
+      "scientific_name": "Origanum vulgare",
+      "slug": "oregano",
+      "name_ar": "الأوريغانو (المردقوش البري)",
+      "name_en": "Oregano",
+      "family": {
+        "scientific_name": "Lamiaceae",
+        "name_ar": "الفصيلة الشفوية",
+        "name_en": "Mint family"
+      },
+      "plant_type": "herb",
+      "life_cycle": "perennial",
+      "description_ar": "عشبة عطرية معمرة تنتشر في محيطها، وتختلف عن المردقوش الحلو.",
+      "description_en": "A spreading aromatic perennial herb distinct from sweet marjoram.",
+      "source": {
+        "url": "https://plants.ces.ncsu.edu/plants/origanum-vulgare/",
+        "title": "Origanum vulgare",
+        "publisher": "NC State Extension Gardener Plant Toolbox",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": {
+        "growing_environment": "outdoor",
+        "notes_en": "The reference describes sun or partial shade and a range of soil textures with good drainage. Reference context: outdoor gardening in the United States; adapt to local cultivar and site.",
+        "notes_ar": "يصف المرجع تحمل الشمس أو الظل الجزئي وتنوع قوام التربة شريطة التصريف الجيد. سياق المرجع: الحدائق الخارجية في الولايات المتحدة؛ يلزم التحقق وفق الصنف والموقع المحلي.",
+        "requires_good_drainage": true
+      },
+      "irrigation": null
+    },
+    {
+      "scientific_name": "Beta vulgaris",
+      "slug": "beet-and-chard",
+      "name_ar": "الشمندر والسلق",
+      "name_en": "Beet and Swiss chard",
+      "family": {
+        "scientific_name": "Amaranthaceae",
+        "name_ar": "الفصيلة القطيفية",
+        "name_en": "Amaranth family"
+      },
+      "plant_type": "vegetable",
+      "life_cycle": "biennial",
+      "description_ar": "ينتمي الشمندر والسلق إلى النوع النباتي نفسه؛ تزرع أصناف الشمندر للجذور المتضخمة وتزرع أصناف السلق للأوراق.",
+      "description_en": "Beet and Swiss chard belong to the same species; beet cultivars are grown for swollen roots, while chard is grown for foliage.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-spinach-and-swiss-chard",
+        "title": "Growing spinach and Swiss chard in home gardens",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "profile": null,
+      "irrigation": null
+    }
+  ]
+}

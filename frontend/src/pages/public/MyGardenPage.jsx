@@ -1,5 +1,8 @@
 import GrowingJourneyNavigation from "../../components/common/GrowingJourneyNavigation";
 import AgriculturalJourney from "../../components/agriculture/AgriculturalJourney";
+import GardenPlanPanel from "../../components/agriculture/GardenPlanPanel";
+import GardenAiHealthPanel from "../../components/agriculture/GardenAiHealthPanel";
+import { useAuthStore } from "../../stores/authStore";
 
 import { useState } from 'react';
 import {
@@ -56,6 +59,7 @@ export default function MyGardenPage() {
     const ar = i18n.language?.startsWith('ar');
     const t = (en, arabic) => ar ? arabic : en;
     const client = useQueryClient();
+    const userId = useAuthStore(state => state.user?.id);
 
     const [garden, setGarden] = useState(null);
     const [plant, setPlant] = useState(null);
@@ -85,31 +89,38 @@ export default function MyGardenPage() {
     const [resolution, setResolution] = useState('');
 
     const dashboard = useQuery({
-        queryKey: ['garden', 'dashboard'],
+        queryKey: ['garden', userId, 'dashboard'],
         queryFn: gardenService.dashboard,
         retry: false,
     });
 
     const gardens = useQuery({
-        queryKey: ['garden', 'gardens', gardenPage],
+        queryKey: ['garden', userId, 'gardens', gardenPage],
         queryFn: () => gardenService.gardens(gardenPage),
         enabled: dashboard.isSuccess,
     });
 
     const plants = useQuery({
-        queryKey: ['garden', 'plants', garden, plantPage],
+        queryKey: ['garden', userId, 'plants', garden, plantPage],
         queryFn: () => gardenService.plants(garden, plantPage),
         enabled: Boolean(garden),
     });
 
     const records = useQuery({
-        queryKey: ['garden', 'records', plant, tab, recordPage],
+        queryKey: ['garden', userId, 'records', plant, tab, recordPage],
         queryFn: () => gardenService.records(plant, tab, recordPage),
         enabled: Boolean(plant),
     });
 
+    const linkedHealth = useQuery({
+        queryKey: ['garden', 'ai-health-links', userId, plant],
+        queryFn: () => gardenService.aiHealthLinks(plant),
+        enabled: Boolean(plant) && tab === 'health',
+        retry: false,
+    });
+
     const speciesList = useQuery({
-        queryKey: ['garden', 'species', speciesSearch],
+        queryKey: ['garden', userId, 'species', speciesSearch],
         enabled: Boolean(garden),
         queryFn: async () => {
             const response = await api.get(
@@ -522,6 +533,7 @@ export default function MyGardenPage() {
                     {plant && (
                         <section className="account-panel account-stack">
                             <h2 className="text-xl font-bold">{activePlant?.name}</h2>
+                            <GardenPlanPanel key={plant} plant={plant} editable={plantEditable} speciesId={activePlant?.plant_species_id} ar={ar} />
 
                             <div className="flex flex-wrap gap-3">
                                 {[
@@ -658,6 +670,8 @@ export default function MyGardenPage() {
                                 <p role="alert">{t('Unable to load records.', 'تعذر تحميل السجلات.')}</p>
                             )}
 
+                            {tab === 'health' && <GardenAiHealthPanel key={plant} plant={plant} editable={plantEditable} ar={ar} />}
+
                             {tab === 'health' && plantEditable && (
                                 <input
                                     className="account-field"
@@ -670,6 +684,9 @@ export default function MyGardenPage() {
                             {(records.data?.data || []).map((row) => (
                                 <article key={row.public_id} className="rounded-xl border p-4 space-y-2">
                                     <strong>{row.title || row.symptoms || row.observed_on}</strong>
+                                    {tab === 'health' && linkedHealth.data?.some(link => link.health_public_id === row.public_id) && (
+                                        <p className="font-semibold">{t('Linked preliminary AI assessment — not a confirmed diagnosis.', 'مرتبط بتقييم ذكاء اصطناعي أولي — وليس تشخيصاً مؤكداً.')}</p>
+                                    )}
                                     <p>{row.due_on || row.observed_on}</p>
                                     <p>{row.status || row.growth_stage}</p>
                                     <p>{row.notes || row.actions_taken}</p>

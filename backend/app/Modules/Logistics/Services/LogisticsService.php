@@ -140,6 +140,7 @@ class LogisticsService
         $data = Validator::make($input, [
             'status' => 'required|in:in_transit,delivered,cancelled',
             'notes' => 'nullable|string|max:2000',
+            'expected_status' => 'nullable|in:scheduled,in_transit,delivered,cancelled',
         ])->validate();
 
         return DB::transaction(function () use ($publicId, $actor, $data) {
@@ -151,6 +152,10 @@ class LogisticsService
 
             if ($delivery->status === $data['status']) {
                 return $delivery;
+            }
+
+            if (isset($data['expected_status'])) {
+                abort_unless($delivery->status === $data['expected_status'], 409, 'Delivery status changed. Refresh before saving.');
             }
 
             $allowed = [

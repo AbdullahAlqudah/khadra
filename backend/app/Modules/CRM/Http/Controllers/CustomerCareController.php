@@ -4,6 +4,7 @@ namespace App\Modules\CRM\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\CRM\Services\CustomerCareService;
+use App\Modules\CRM\Services\SupportWorkflowService;
 use App\Modules\Quality\Services\QualityService;
 use App\Modules\Quality\Services\WarrantyService;
 use Illuminate\Http\Request;
@@ -32,9 +33,12 @@ class CustomerCareController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function index(string $resource)
+    public function index(Request $request, string $resource)
     {
         abort_unless(isset(self::TABLES[$resource]), 404);
+        if ($resource === 'tickets') {
+            return $this->result(app(SupportWorkflowService::class)->tickets((int) $request->user()->id, true, $request->all()));
+        }
 
         return $this->result(
             DB::table(self::TABLES[$resource])->orderByDesc('id')->paginate(25)
@@ -78,6 +82,9 @@ class CustomerCareController extends Controller
         }
 
         abort_unless(in_array($resource, ['tickets', 'claims', 'feedback'], true), 404);
+        if ($resource === 'tickets') {
+            return $this->result(app(SupportWorkflowService::class)->tickets($user, false, $request->all()));
+        }
 
         return $this->result(
             DB::table(self::TABLES[$resource])
@@ -90,8 +97,12 @@ class CustomerCareController extends Controller
     {
         $user = (int) $request->user()->id;
 
+        if ($resource === 'tickets') {
+            $ticket = $this->care->createTicket($user, $request->all());
+            unset($ticket->assigned_to, $ticket->request_key);
+            return $this->result($ticket);
+        }
         return $this->result(match ($resource) {
-            'tickets' => $this->care->createTicket($user, $request->all()),
             'claims' => $this->warranty->claim($user, $request->all()),
             'feedback' => $this->care->feedback($user, $request->all()),
             default => abort(404),

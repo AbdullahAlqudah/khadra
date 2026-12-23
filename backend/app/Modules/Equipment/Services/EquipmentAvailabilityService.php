@@ -60,6 +60,21 @@ final class EquipmentAvailabilityService
         );
     }
 
+    public function hasBookingConflict(int $equipmentId, string $startsOn, string $endsOn, ?int $excludeRental = null): bool
+    {
+        return DB::table('equipment_rentals')
+            ->where('equipment_id', $equipmentId)
+            ->when($excludeRental !== null, fn ($query) => $query->where('id', '!=', $excludeRental))
+            ->where(function ($query) use ($startsOn, $endsOn) {
+                $query->where('status', 'active')
+                    ->orWhere(function ($confirmed) use ($startsOn, $endsOn) {
+                        $confirmed->where('status', 'confirmed')
+                            ->where('starts_on', '<=', $endsOn)
+                            ->where('ends_on', '>=', $startsOn);
+                    });
+            })->exists();
+    }
+
     public function inspect(
         string $publicId,
         string $startsOn,
@@ -73,24 +88,13 @@ final class EquipmentAvailabilityService
             ->first([
                 'e.id',
                 'e.public_id',
-                'e.status',
+                'e.status', 'e.daily_rate_minor',
+                'c.code as currency', 'c.decimal_places as currency_decimals',
             ]);
 
         abort_unless($equipment, 404);
 
-        $rentalConflict = DB::table('equipment_rentals')
-            ->where('equipment_id', $equipment->id)
-            ->where(function ($query) use ($startsOn, $endsOn) {
-                $query->where('status', 'active')
-                    ->orWhere(function ($confirmed) use (
-                        $startsOn,
-                        $endsOn
-                    ) {
-                        $confirmed->where('status', 'confirmed')
-                            ->where('starts_on', '<=', $endsOn)
-                            ->where('ends_on', '>=', $startsOn);
-                    });
-            })->exists();
+        $rentalConflict = $this->hasBookingConflict((int) $equipment->id, $startsOn, $endsOn);
 
         $maintenanceConflict = $this->hasMaintenanceConflict(
             (int) $equipment->id,
@@ -110,6 +114,10 @@ final class EquipmentAvailabilityService
             'rental_conflict' => $rentalConflict,
             'maintenance_conflict' => $maintenanceConflict,
             'reservation_guaranteed' => false,
+            'quote' => RentalQuote::make(
+                $equipment->public_id, $startsOn, $endsOn,
+                (int) $equipment->daily_rate_minor, $equipment->currency, (int) $equipment->currency_decimals
+            ),
         ];
     }
 }

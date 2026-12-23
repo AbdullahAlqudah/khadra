@@ -22,6 +22,7 @@ export default function SellerFulfillmentPage() {
 
 function Fulfillment({ activity, order, arabic }) {
     const [page, setPage] = useState(1);
+    const [filter, setFilter] = useState("");
     const [formError, setFormError] = useState("");
     const [notice, setNotice] = useState("");
     const dispatchLock = useRef(false);
@@ -30,8 +31,8 @@ function Fulfillment({ activity, order, arabic }) {
     const listKey = ["seller-fulfillment", activity];
     const orderKey = ["seller-fulfillment-order", activity, order];
     const query = useQuery({
-        queryKey: order ? orderKey : [...listKey, page],
-        queryFn: () => order ? marketplaceService.sellerOrder(activity, order) : marketplaceService.sellerOrders(activity, page),
+        queryKey: order ? orderKey : [...listKey, page, filter],
+        queryFn: () => order ? marketplaceService.sellerOrder(activity, order) : marketplaceService.sellerOrders(activity, page, filter),
     });
     const send = useMutation({
         mutationFn: (fields) => marketplaceService.dispatch(activity, order, fields),
@@ -49,13 +50,21 @@ function Fulfillment({ activity, order, arabic }) {
     });
     const failure = (send.error || query.error) && normalizeApiError(send.error || query.error);
     const state = (shipment) => ({
-        delivered: t("تم التسليم", "Delivered"),
+        delivered: t("تم تأكيد الاستلام", "Receipt confirmed"),
         dispatched: t("تم الشحن", "Dispatched"),
         awaiting_dispatch: t("بانتظار الشحن", "Awaiting dispatch"),
     })[shipmentStatus(shipment)];
 
     return <main className="account-panel account-stack">
         <h1 className="text-xl font-bold">{t("تجهيز الطلبات", "Order fulfillment")}</h1>
+        {!order && <label className="account-field">{t("حالة الشحنة", "Shipment status")}
+            <select value={filter} onChange={event => { setFilter(event.target.value); setPage(1); }}>
+                <option value="">{t("جميع الحالات", "All statuses")}</option>
+                <option value="awaiting_dispatch">{t("بانتظار الشحن", "Awaiting dispatch")}</option>
+                <option value="dispatched">{t("بانتظار الاستلام", "Awaiting receipt")}</option>
+                <option value="delivered">{t("تم تأكيد الاستلام", "Receipt confirmed")}</option>
+            </select>
+        </label>}
         {order && <Link to="/partner/fulfillment" className="auth-link">{t("العودة للطلبات", "Back to orders")}</Link>}
         {notice && <div className="kh-lifecycle-success" role="status">{notice}</div>}
         {formError && <FormError message={formError} />}
@@ -102,7 +111,7 @@ function Fulfillment({ activity, order, arabic }) {
                     <button type="submit" className="account-primary" disabled={send.isPending}>{t("تسجيل الشحن", "Record dispatch")}</button>
                 </form>}
         </> : <>
-            {!query.data.data.length && <p>{t("لا توجد طلبات جاهزة للشحن.", "No orders are ready for dispatch.")}</p>}
+            {!query.data.data.length && <p>{t("لا توجد طلبات بهذه الحالة.", "No orders match this status.")}</p>}
             <ul className="account-stack">{query.data.data.map((item) => <li key={item.order_public_id} className="account-panel">
                 <Link className="auth-link" to={`/partner/fulfillment/${item.order_public_id}`}><bdi>{item.order_public_id}</bdi></Link>
                 <p>{state(item)}</p>

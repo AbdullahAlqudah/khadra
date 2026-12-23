@@ -77,6 +77,7 @@ Route::prefix('v1')
         require __DIR__ . '/admin-workforce-work-logs.php';
 
         require __DIR__ . '/catalog.php';
+        require __DIR__ . '/catalog-media.php';
 
         require __DIR__ . '/admin-inventory.php';
     require __DIR__ . '/agriculture.php';

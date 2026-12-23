@@ -136,7 +136,7 @@ final class GeminiProvider implements AiProvider
             Explain uncertainty and alternative explanations.
             Recommend safe next steps and expert confirmation.
             Do not claim a confirmed diagnosis from an image.
-        ');
+        '.app(\App\Modules\ArtificialIntelligence\Services\AiDiagnosisResult::class)->instructions());
     }
 
     private function instructions(string $language): string
@@ -250,6 +250,10 @@ PROMPT;
             'content' => $content,
             'provider' => 'gemini',
             'model' => $model,
+            'usage' => [
+                'input' => $response->json('usageMetadata.promptTokenCount'),
+                'output' => $response->json('usageMetadata.candidatesTokenCount'),
+            ],
         ];
     }
 }

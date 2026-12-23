@@ -149,6 +149,10 @@ class AgriculturalServiceManager
 
         return [
             'request' => $request,
+            'execution' => app(ServiceExecutionService::class)->details(
+                (int) $request->id,
+                $userId === null
+            ),
             'service' => AgriculturalService::findOrFail(
                 $request->agricultural_service_id
             ),
@@ -410,6 +414,11 @@ class AgriculturalServiceManager
                         (int) $provider->organization_id,
                         (int) $appointment->expert_user_id
                     );
+            }
+
+            if ($action === 'complete') {
+                app(ServiceExecutionService::class)
+                    ->assertCanComplete((int) $request->id);
             }
 
             if ($appointment && $action === 'complete') {

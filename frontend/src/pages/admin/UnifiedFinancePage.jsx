@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import FinancialControlPanel from '../../components/admin/FinancialControlPanel';
 import { useTranslation } from 'react-i18next';
 import { Wallet } from 'lucide-react';
 import { useAuthStore } from '../../stores/authStore';
@@ -61,6 +62,8 @@ export default function UnifiedFinancePage() {
                     'عروض الأسعار والاشتراكات والتأجير ومحاولات الدفع ليست إيرادات محققة. لا تجمع قيم هذه الأقسام معاً.'
                 )}
             </div>
+
+            <FinancialControlPanel key={user?.id ?? user?.public_id} user={user} />
 
             {query.isPending && <p>{t('Loading...', 'جاري التحميل...')}</p>}
 

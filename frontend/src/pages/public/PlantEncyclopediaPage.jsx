@@ -1,5 +1,7 @@
+import CatalogGallery from "../../components/media/CatalogGallery";
 import GrowingJourneyNavigation from "../../components/common/GrowingJourneyNavigation";
 import AgriculturalJourney from "../../components/agriculture/AgriculturalJourney";
+import GardenAdoption from "../../components/agriculture/GardenAdoption";
 
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -225,9 +227,7 @@ export default function PlantEncyclopediaPage() {
                                         onClick={() => setSlug(plant.slug)}
                                         className="account-panel text-start transition hover:shadow-lg"
                                     >
-                                        <div className="flex h-32 items-center justify-center rounded-2xl bg-green-50 text-green-700">
-                                            <Leaf size={54} />
-                                        </div>
+                                        <CatalogGallery images={plant.images} ar={ar} plant />
 
                                         <h2 className="mt-4 text-xl font-bold">
                                             {localized(plant, 'name')}
@@ -298,6 +298,7 @@ export default function PlantEncyclopediaPage() {
                     ) : detail.data && (
                         <>
                             <section className="account-panel">
+                                <CatalogGallery key={detail.data.species.public_id} images={detail.data.species.images} ar={ar} detail plant />
                                 <h2 className="text-3xl font-bold">
                                     {localized(detail.data.species, 'name')}
                                 </h2>
@@ -309,6 +310,7 @@ export default function PlantEncyclopediaPage() {
                                 <p className="mt-4 whitespace-pre-wrap">
                                     {localized(detail.data.species, 'description')}
                                 </p>
+                                <GardenAdoption key={detail.data.species.public_id} species={detail.data.species} ar={ar} />
                             </section>
 
                             {sections.map(([key, en, arabic]) => (

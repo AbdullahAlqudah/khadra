@@ -36,23 +36,35 @@ class MarketplaceFulfillmentService
             ->join('partners as p', 'p.id', '=', 'a.partner_id')
             ->join('organizations as org', 'org.id', '=', 'p.organization_id')
             ->where('s.marketplace_order_id', $order->id)->orderBy('s.id')->get([
-                's.public_id', 's.carrier', 's.tracking_code', 's.dispatched_at', 's.delivered_at',
+                's.public_id', 's.carrier', 's.tracking_code', 's.dispatched_at', 's.delivered_at', 's.return_deadline',
                 DB::raw('COALESCE(org.commercial_name, org.legal_name) AS seller_name'),
             ]);
+
+        $sellerCount = DB::table('marketplace_order_lines as line')
+            ->join('seller_listings as l', 'l.id', '=', 'line.seller_listing_id')
+            ->where('line.marketplace_order_id', $order->id)
+            ->distinct()->count('l.partner_activity_id');
 
         return [
             'destination_saved' => $order->delivery_destination !== null,
             'shipments' => $shipments,
+            'seller_count' => $sellerCount,
+            'awaiting_dispatch' => max(0, $sellerCount - $shipments->count()),
+            'awaiting_receipt' => $shipments->whereNull('delivered_at')->count(),
+            'received' => $shipments->whereNotNull('delivered_at')->count(),
         ];
     }
 
-    public function sellerQueue(int $seller): array
+    public function sellerQueue(int $seller, ?string $status = null): array
     {
         $orders = DB::table('marketplace_orders as o')
             ->where('o.status', 'paid')->whereNotNull('o.delivery_destination')
             ->whereExists($this->sellerLines($seller)->selectRaw('1')->whereColumn('line.marketplace_order_id', 'o.id'))
             ->leftJoin('marketplace_shipments as s', fn ($join) => $join->on('s.marketplace_order_id', '=', 'o.id')
                 ->where('s.partner_activity_id', $seller))
+            ->when($status === 'awaiting_dispatch', fn ($query) => $query->whereNull('s.id'))
+            ->when($status === 'dispatched', fn ($query) => $query->whereNotNull('s.dispatched_at')->whereNull('s.delivered_at'))
+            ->when($status === 'delivered', fn ($query) => $query->whereNotNull('s.delivered_at'))
             ->orderByDesc('o.id')->paginate(20, ['o.public_id as order_public_id', 'o.created_at', 's.dispatched_at', 's.delivered_at']);
 
         return ['items' => $orders->items(), 'meta' => [
@@ -73,7 +85,7 @@ class MarketplaceFulfillmentService
             'lines' => $lines,
             'destination' => json_decode(Crypt::decryptString($order->delivery_destination), true, flags: JSON_THROW_ON_ERROR),
             'shipment' => DB::table('marketplace_shipments')->where('marketplace_order_id', $order->id)
-                ->where('partner_activity_id', $seller)->first(['public_id', 'carrier', 'tracking_code', 'dispatched_at', 'delivered_at']),
+                ->where('partner_activity_id', $seller)->first(['public_id', 'carrier', 'tracking_code', 'dispatched_at', 'delivered_at', 'return_deadline']),
         ];
     }
 

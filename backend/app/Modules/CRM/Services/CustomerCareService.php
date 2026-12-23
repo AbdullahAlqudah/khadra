@@ -19,8 +19,9 @@ class CustomerCareService
         ])->validate();
 
         return DB::transaction(function () use ($user, $data) {
-            DB::table('users')->where('id', $user)
+            $owner = DB::table('users')->where('id', $user)
                 ->lockForUpdate()->first();
+            abort_unless($owner, 404);
 
             $existing = DB::table('support_tickets')
                 ->where('user_id', $user)
@@ -60,7 +61,9 @@ class CustomerCareService
                 'created_at' => now(),
             ]);
 
-            return DB::table('support_tickets')->find($id);
+            $ticket = DB::table('support_tickets')->find($id);
+            app(SupportWorkflowService::class)->notify($user, $ticket, 'ticket_created');
+            return $ticket;
         }, 3);
     }
 
@@ -73,13 +76,20 @@ class CustomerCareService
 
         abort_unless($ticket, 404);
 
-        return [
-            'ticket' => $ticket,
-            'messages' => DB::table('support_ticket_messages')
-                ->where('support_ticket_id', $ticket->id)
-                ->when($user !== null, fn ($q) => $q->where('is_internal', false))
-                ->orderByDesc('id')->paginate(50),
-        ];
+        $messages = DB::table('support_ticket_messages')
+            ->where('support_ticket_id', $ticket->id)
+            ->when($user !== null, fn ($q) => $q->where('is_internal', false))
+            ->orderByDesc('id')->paginate(50)
+            ->through(function ($message) use ($ticket, $user) {
+                $message->sender_kind = (int) $message->sender_user_id === (int) $ticket->user_id ? 'customer' : 'support';
+                $message->is_internal = (bool) $message->is_internal;
+                if ($user !== null) unset($message->sender_user_id, $message->support_ticket_id);
+                return $message;
+            });
+        if ($user === null) $ticket->revision = app(SupportWorkflowService::class)->revision($ticket);
+        else unset($ticket->assigned_to, $ticket->request_key);
+
+        return ['ticket' => $ticket, 'messages' => $messages];
     }
 
     public function reply(
@@ -91,8 +101,10 @@ class CustomerCareService
         $data = Validator::make($input, [
             'message' => 'required|string|max:5000',
             'is_internal' => 'sometimes|boolean',
+            'request_key' => 'required|uuid',
         ])->validate();
 
+        abort_if(!$admin && ($data['is_internal'] ?? false), 422, 'Internal notes are restricted to support staff.');
         DB::transaction(function () use ($publicId, $actor, $data, $admin) {
             $ticket = DB::table('support_tickets')
                 ->where('public_id', $publicId)
@@ -101,13 +113,18 @@ class CustomerCareService
 
             abort_unless($ticket, 404);
 
+            $workflow = app(SupportWorkflowService::class);
+            $internal = $admin && ($data['is_internal'] ?? false);
+            $digest = hash('sha256', json_encode([$data['message'], $internal, $admin], JSON_THROW_ON_ERROR));
+            if ($workflow->replyReplay($ticket, $actor, $data['request_key'], $digest)) return;
+
             abort_if($ticket->status === 'closed', 422, 'Ticket is closed.');
 
-            DB::table('support_ticket_messages')->insert([
+            $messageId = DB::table('support_ticket_messages')->insertGetId([
                 'support_ticket_id' => $ticket->id,
                 'sender_user_id' => $actor,
                 'message' => $data['message'],
-                'is_internal' => $admin && ($data['is_internal'] ?? false),
+                'is_internal' => $internal,
                 'created_at' => now(),
             ]);
 
@@ -117,6 +134,8 @@ class CustomerCareService
                 ) ? 'in_progress' : $ticket->status,
                 'updated_at' => now(),
             ]);
+            $after = DB::table('support_tickets')->where('id', $ticket->id)->lockForUpdate()->first();
+            $workflow->recordReply($ticket, $after, $actor, $admin, $internal, $messageId, $data['request_key'], $digest);
         }, 3);
     }
 
@@ -202,6 +221,7 @@ class CustomerCareService
         $data = Validator::make($input, [
             'status' => 'required|string|max:30',
             'notes' => 'nullable|string|max:5000',
+            'expected_status' => 'nullable|in:open,in_progress,waiting_customer,resolved,closed',
         ])->validate();
 
         $table = match ($resource) {
@@ -219,6 +239,10 @@ class CustomerCareService
                 ->lockForUpdate()->first();
 
             abort_unless($record, 404);
+
+            if ($resource === 'tickets' && isset($data['expected_status'])) {
+                abort_unless($record->status === $data['expected_status'], 409, 'Ticket changed. Refresh before updating.');
+            }
 
             abort_unless(
                 WorkflowRules::allows($resource, $record->status, $data['status']),
@@ -250,7 +274,11 @@ class CustomerCareService
 
             DB::table($table)->where('id', $record->id)->update($changes);
 
-            return DB::table($table)->find($record->id);
+            $after = DB::table($table)->where('id', $record->id)->lockForUpdate()->first();
+            if ($resource === 'tickets') {
+                app(SupportWorkflowService::class)->recordTransition($record, $after, $actor, $data['notes'] ?? null);
+            }
+            return $after;
         }, 3);
     }
 }

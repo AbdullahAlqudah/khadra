@@ -37,6 +37,9 @@ class MarketplaceReturnService
             }
             $shipment = DB::table('marketplace_shipments')->where('marketplace_order_id', $order->id)
                 ->where('partner_activity_id', $line->partner_activity_id)->whereNotNull('delivered_at')->first();
+            if ($shipment && DB::table('marketplace_settlements')->where('marketplace_shipment_id', $shipment->id)->exists()) {
+                throw ValidationException::withMessages(['return' => 'This shipment has already been settled. Contact support for assistance.']);
+            }
             if ($shipment?->return_deadline !== null && $shipment->return_deadline <= now()->utc()->toDateTimeString()) {
                 throw ValidationException::withMessages(['return' => 'The return window for this shipment has closed.']);
             }
@@ -58,9 +61,11 @@ class MarketplaceReturnService
             ->orderBy('r.id')->get($this->columns())->all();
     }
 
-    public function sellerReturns(int $seller): array
+    public function sellerReturns(int $seller, ?string $status = null): array
     {
-        $page = $this->records()->where('l.partner_activity_id', $seller)->orderByDesc('r.id')
+        $page = $this->records()->where('l.partner_activity_id', $seller)
+            ->when($status !== null, fn ($query) => $query->where('r.status', $status))
+            ->orderByDesc('r.id')
             ->paginate(20, $this->columns());
 
         return ['items' => $page->items(), 'meta' => [
@@ -85,6 +90,12 @@ class MarketplaceReturnService
             }
             if ($current->status !== 'requested' || $order->status !== 'paid') {
                 throw ValidationException::withMessages(['return' => 'This return request cannot be decided.']);
+            }
+            if ($refund && DB::table('marketplace_settlements as st')
+                ->join('marketplace_shipments as s', 's.id', '=', 'st.marketplace_shipment_id')
+                ->where('s.marketplace_order_id', $order->id)
+                ->where('s.partner_activity_id', $seller)->exists()) {
+                throw ValidationException::withMessages(['return' => 'A settled shipment cannot create a new refund. Contact support.']);
             }
             $settlement = $refund ? $this->refund($order, $current, $target, $actor, $data['restock']) : [];
             $return->update([
@@ -143,7 +154,7 @@ class MarketplaceReturnService
     {
         return [
             'r.public_id', 'r.marketplace_order_line_id as line_id', 'r.quantity', 'r.reason', 'r.status',
-            'r.decision_note', 'r.refund_minor', 'r.currency', 'r.restocked', 'r.decided_at',
+            'r.decision_note', 'r.refund_minor', 'r.currency', 'r.restocked', 'r.decided_at', 'r.created_at',
             'o.public_id as order_public_id', 'line.name_ar', 'line.name_en',
         ];
     }

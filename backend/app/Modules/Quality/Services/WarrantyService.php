@@ -21,8 +21,12 @@ class WarrantyService
     {
         return $this->ownedLines($user)
             ->join('product_warranties as w', 'w.marketplace_order_line_id', '=', 'l.id')
-            ->orderByDesc('w.id')
-            ->paginate(25, ['w.*', 'l.name_ar', 'l.name_en']);
+            ->select(['w.public_id', 'w.terms', 'w.starts_on', 'w.ends_on', 'w.status', 'l.name_ar', 'l.name_en', 'o.public_id as order_public_id'])
+            ->selectRaw("CASE WHEN o.status = 'paid' AND w.status = 'active' AND w.starts_on <= ? AND w.ends_on >= ?
+                AND l.quantity > (SELECT COALESCE(SUM(r.quantity),0) FROM marketplace_returns r WHERE r.marketplace_order_line_id = l.id AND r.status = 'refunded')
+                AND NOT EXISTS (SELECT 1 FROM warranty_claims wc WHERE wc.product_warranty_id = w.id AND wc.status IN ('submitted','under_review','approved'))
+                THEN 1 ELSE 0 END AS claim_available", [today()->toDateString(), today()->toDateString()])
+            ->orderByDesc('w.id')->paginate(25);
     }
 
     public function issue(int $actor, array $input): object
@@ -55,6 +59,8 @@ class WarrantyService
                 ->exists();
 
             abort_unless($delivered, 422, 'Delivery is required.');
+            abort_unless(app(WarrantyCoverageService::class)->retainedQuantity((int) $line->id, (int) $line->quantity) > 0,
+                422, 'A fully refunded item cannot receive a new warranty.');
 
             abort_if(
                 DB::table('product_warranties')
@@ -72,7 +78,9 @@ class WarrantyService
                 'updated_at' => now(),
             ]);
 
-            return DB::table('product_warranties')->find($id);
+            $warranty = DB::table('product_warranties')->find($id);
+            app(WarrantyCoverageService::class)->audit('product_warranty', $id, $actor, null, $warranty->status);
+            return $warranty;
         }, 3);
     }
 
@@ -91,7 +99,7 @@ class WarrantyService
             $warranty = $this->ownedLines($user)
                 ->join('product_warranties as w', 'w.marketplace_order_line_id', '=', 'l.id')
                 ->where('w.public_id', $data['warranty'])
-                ->select('w.*')
+                ->select('w.*', 'o.status as order_status', 'l.quantity as ordered_quantity')
                 ->lockForUpdate()->first();
 
             abort_unless($warranty, 404);
@@ -110,6 +118,10 @@ class WarrantyService
 
                 return $existing;
             }
+
+            abort_unless($warranty->order_status === 'paid' && app(WarrantyCoverageService::class)
+                ->retainedQuantity((int) $warranty->marketplace_order_line_id, (int) $warranty->ordered_quantity) > 0,
+                422, 'The order line no longer has eligible retained items.');
 
             $today = today()->toDateString();
 
@@ -140,7 +152,9 @@ class WarrantyService
                 'updated_at' => now(),
             ]);
 
-            return DB::table('warranty_claims')->find($id);
+            $claim = DB::table('warranty_claims')->find($id);
+            app(WarrantyCoverageService::class)->audit('warranty_claim', $id, $user, null, $claim->status);
+            return $claim;
         }, 3);
     }
 
@@ -149,6 +163,7 @@ class WarrantyService
         $data = Validator::make($input, [
             'status' => 'required|in:under_review,approved,rejected,resolved',
             'notes' => 'required|string|max:5000',
+            'expected_status' => 'nullable|in:submitted,under_review,approved,rejected,resolved',
         ])->validate();
 
         return DB::transaction(function () use ($publicId, $actor, $data) {
@@ -157,6 +172,14 @@ class WarrantyService
                 ->lockForUpdate()->first();
 
             abort_unless($record, 404);
+            abort_if((int) $record->user_id === $actor, 422, 'A claim requires an independent reviewer.');
+            if ($record->status === $data['status'] && (int) $record->decided_by === $actor
+                && $record->decision_note === $data['notes']) {
+                return $record;
+            }
+            if (isset($data['expected_status'])) {
+                abort_unless($record->status === $data['expected_status'], 409, 'Claim status changed. Refresh before saving.');
+            }
 
             abort_unless(
                 WorkflowRules::allows('claims', $record->status, $data['status']),
@@ -172,6 +195,7 @@ class WarrantyService
                 'updated_at' => now(),
             ]);
 
+            app(WarrantyCoverageService::class)->audit('warranty_claim', (int) $record->id, $actor, $record->status, $data['status']);
             return DB::table('warranty_claims')->find($record->id);
         }, 3);
     }

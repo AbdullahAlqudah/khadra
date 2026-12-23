@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import ProjectMaterialReadinessPanel from '../../components/agriculture/ProjectMaterialReadinessPanel';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { FolderKanban, ListChecks, Wallet, Users } from 'lucide-react';
@@ -12,7 +14,14 @@ export default function AdminProjectsPage() {
 
     const client = useQueryClient();
 
-    const [selected, setSelected] = useState(null);
+    const [params] = useSearchParams();
+    const linkedProject = params.get("project");
+
+    const [selected, setSelected] = useState(
+        /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(linkedProject ?? "")
+            ? linkedProject
+            : null
+    );
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
     const [tab, setTab] = useState('phase');
@@ -277,6 +286,24 @@ export default function AdminProjectsPage() {
                             {ar ? project.name_ar : project.name_en}
                         </h2>
                         <p>{project.status}</p>
+
+                        {data.service_execution && (
+                            <div className="rounded-xl border p-4">
+                                <strong>
+                                    {t("Linked agricultural service", "الخدمة الزراعية المرتبطة")}
+                                </strong>
+                                <p>{data.service_execution.request_status}</p>
+                                <Link className="auth-link" to="/admin/agricultural-services">
+                                    {t("Open services workspace", "فتح إدارة الخدمات")}
+                                </Link>
+                            </div>
+                        )}
+
+                        <ProjectMaterialReadinessPanel
+                            key={project.public_id}
+                            projectId={project.public_id}
+                            ar={ar}
+                        />
 
                         <div className="grid gap-3 md:grid-cols-4">
                             {[

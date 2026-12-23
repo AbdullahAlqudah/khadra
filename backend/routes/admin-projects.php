@@ -25,6 +25,14 @@ Route::prefix('admin/projects')
         Route::get('/{project}', [ProjectController::class, 'show'])
             ->whereUlid('project')->name('show');
 
+        Route::get('/{project}/material-readiness', [
+            \App\Modules\Services\Http\Controllers\ServiceExecutionController::class,
+            'materials',
+        ])->whereUlid('project')->middleware([
+            'permission:projects.view',
+            'permission:inventory.view',
+        ])->name('material-readiness');
+
         Route::get('/{project}/options', [ProjectController::class, 'options'])
             ->whereUlid('project')->name('options');
 

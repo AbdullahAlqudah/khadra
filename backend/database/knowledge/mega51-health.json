@@ -1,0 +1,225 @@
+{
+  "version": "MEGA51-HEALTH-v1",
+  "conditions": [
+    {
+      "slug": "cucurbit-powdery-mildew",
+      "scientific_name": "Podosphaera xanthii",
+      "name_ar": "البياض الدقيقي في القرعيات",
+      "name_en": "Cucurbit powdery mildew",
+      "condition_type": "fungal",
+      "description_ar": "مرض فطري يصيب الأوراق والكروم ويضعف نمو النبات.",
+      "description_en": "A fungal foliar disease that can reduce vine vigor.",
+      "symptoms_ar": "بقع فاتحة يتبعها نمو مسحوقي أبيض على الأوراق.",
+      "symptoms_en": "Pale spots followed by white powdery growth on foliage.",
+      "causes_ar": "من المسببات الرئيسية الفطر Podosphaera xanthii.",
+      "causes_en": "Podosphaera xanthii is a major causal fungus.",
+      "prevention_ar": "حسّن تهوية النباتات وراقب الأوراق، خاصة في الزراعات الكثيفة.",
+      "prevention_en": "Improve airflow and monitor foliage in crowded plantings.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/powdery-mildew-of-cucurbits",
+        "title": "Powdery mildew of cucurbits",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Cucumis sativus",
+        "Cucurbita pepo",
+        "Cucumis melo",
+        "Citrullus lanatus"
+      ]
+    },
+    {
+      "slug": "cucurbit-downy-mildew",
+      "scientific_name": "Pseudoperonospora cubensis",
+      "name_ar": "البياض الزغبي في القرعيات",
+      "name_en": "Cucurbit downy mildew",
+      "condition_type": "other",
+      "description_ar": "مرض ورقي يسببه كائن شبيه بالفطريات؛ لا يصنف فطراً حقيقياً.",
+      "description_en": "A foliar disease caused by an oomycete, not a true fungus.",
+      "symptoms_ar": "بقع صفراء زاويّة تحدها العروق وقد يظهر نمو رمادي داكن أسفل الورقة.",
+      "symptoms_en": "Angular yellow lesions bounded by veins; gray growth may form beneath leaves.",
+      "causes_ar": "يزدهر المسبب في الرطوبة العالية أو ابتلال الأوراق.",
+      "causes_en": "The pathogen thrives with moisture and high humidity.",
+      "prevention_ar": "راقب النبات أثناء فترات الرطوبة العالية وتجنب نشر الأمراض عبر الأدوات. اطلب تشخيصاً متخصصاً عند الاشتباه.",
+      "prevention_en": "Monitor during humid conditions, avoid transferring disease on tools and seek specialist identification.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/downy-mildew-of-cucurbits",
+        "title": "Downy mildew of cucumber, melon and squash",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Cucumis sativus",
+        "Cucurbita pepo",
+        "Cucumis melo",
+        "Citrullus lanatus"
+      ]
+    },
+    {
+      "slug": "solanaceae-early-blight",
+      "scientific_name": null,
+      "name_ar": "اللفحة المبكرة في البندورة والبطاطا",
+      "name_en": "Tomato and potato early blight",
+      "condition_type": "fungal",
+      "description_ar": "مرض ورقي وساقي قد يضعف محصول البندورة والبطاطا.",
+      "description_en": "A disease of tomato and potato foliage and stems.",
+      "symptoms_ar": "بقع بنية تبدأ عادة على الأوراق الأكبر عمراً وقد تحمل حلقات متداخلة.",
+      "symptoms_en": "Brown spots often begin on older foliage; larger lesions may show concentric rings.",
+      "causes_ar": "مرض فطري؛ لا تكفي البقع وحدها لتحديد المسبب.",
+      "causes_en": "Fungal disease; appearance alone is not definitive.",
+      "prevention_ar": "راقب الأوراق القريبة من التربة واطلب تأكيد الهوية قبل اتخاذ إجراءات علاجية.",
+      "prevention_en": "Monitor lower foliage and obtain identification before treatment.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/early-blight-in-tomato-and-potato",
+        "title": "Early blight in tomato and potato",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Solanum lycopersicum",
+        "Solanum tuberosum"
+      ]
+    },
+    {
+      "slug": "solanaceae-late-blight",
+      "scientific_name": "Phytophthora infestans",
+      "name_ar": "اللفحة المتأخرة في البندورة والبطاطا",
+      "name_en": "Tomato and potato late blight",
+      "condition_type": "other",
+      "description_ar": "مرض سريع الانتشار قد يسبب خسائر كبيرة ويحتاج تشخيصاً سريعاً.",
+      "description_en": "A rapidly spreading disease that can cause severe crop damage.",
+      "symptoms_ar": "بقع بنية كبيرة غير منتظمة وحواف خضراء رمادية؛ قد تتضرر الدرنات.",
+      "symptoms_en": "Large irregular brown leaf lesions with gray-green margins; tubers may be affected.",
+      "causes_ar": "المسبب كائن شبيه بالفطريات، ويساعد الجو الرطب على التطور.",
+      "causes_en": "An oomycete pathogen favored by moist conditions.",
+      "prevention_ar": "راقب الأعراض في الطقس الرطب واعزل المواد النباتية المشتبه بإصابتها عن التداول لحين مراجعة مختص.",
+      "prevention_en": "Monitor in wet weather and keep suspect material out of circulation pending specialist review.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/late-blight",
+        "title": "Late blight of tomato and potato",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Solanum lycopersicum",
+        "Solanum tuberosum"
+      ]
+    },
+    {
+      "slug": "colorado-potato-beetle",
+      "scientific_name": "Leptinotarsa decemlineata",
+      "name_ar": "خنفساء البطاطا كولورادو",
+      "name_en": "Colorado potato beetle",
+      "condition_type": "pest",
+      "description_ar": "حشرة تتغذى أطوارها اليرقية والبالغة على أوراق البطاطا. تسجيلها هنا لا يثبت وجودها محلياً.",
+      "description_en": "Larvae and adults feed on potato foliage. This entry does not establish local occurrence.",
+      "symptoms_ar": "تآكل الأوراق؛ قد ترى خنافس مخططة أو يرقات.",
+      "symptoms_en": "Leaf feeding damage; striped adults or larvae may be present.",
+      "causes_ar": "تغذية الخنفساء على النبات.",
+      "causes_en": "Feeding by the beetle.",
+      "prevention_ar": "راقب النباتات واستشر جهة مختصة عند الاشتباه بآفة غير مألوفة.",
+      "prevention_en": "Scout the crop and consult specialists about suspected unfamiliar pests.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/colorado-potato-beetle",
+        "title": "Colorado potato beetle",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Solanum tuberosum",
+        "Solanum melongena"
+      ]
+    },
+    {
+      "slug": "tomato-fusarium-wilt",
+      "scientific_name": "Fusarium oxysporum f. sp. lycopersici",
+      "name_ar": "ذبول الفيوزاريوم في البندورة",
+      "name_en": "Tomato Fusarium wilt",
+      "condition_type": "fungal",
+      "description_ar": "مرض وعائي ينتقل عبر الجذور ويمكن أن يلتبس مع أمراض ذبول أخرى.",
+      "description_en": "A vascular wilt entering through roots; other wilts may look similar.",
+      "symptoms_ar": "اصفرار وذبول تدريجي؛ يحتاج تأكيد المسبب إلى فحص مختص.",
+      "symptoms_en": "Yellowing and progressive wilt; expert confirmation is needed.",
+      "causes_ar": "يمكن أن يبقى الفطر في التربة وينتقل عبر تربة ملوثة أو شتلات مصابة.",
+      "causes_en": "The fungus can persist in soil and move with contaminated soil or transplants.",
+      "prevention_ar": "تجنب نقل التربة المشتبه بتلوثها واستعمل شتلات سليمة، وراجع اختصاصياً.",
+      "prevention_en": "Avoid moving suspect soil, use healthy transplants and seek professional review.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-management/fusarium-wilt",
+        "title": "Fusarium wilt",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Solanum lycopersicum"
+      ]
+    },
+    {
+      "slug": "tomato-pepper-bacterial-spot",
+      "scientific_name": null,
+      "name_ar": "التبقع البكتيري في البندورة والفلفل",
+      "name_en": "Bacterial spot of tomato and pepper",
+      "condition_type": "bacterial",
+      "description_ar": "مرض بكتيري قد يصيب الأوراق والثمار والسوق.",
+      "description_en": "A bacterial disease of above-ground tomato and pepper tissues.",
+      "symptoms_ar": "بقع بنية صغيرة وقد تحيط بها هالة صفراء؛ قد تتضرر الثمار.",
+      "symptoms_en": "Small brown spots may have yellow halos; fruit damage is possible.",
+      "causes_ar": "تسببه عدة بكتيريا من جنس Xanthomonas؛ تساعد الرطوبة والدفء على تطوره.",
+      "causes_en": "Several Xanthomonas bacteria cause the disease; warm humid conditions favor it.",
+      "prevention_ar": "راقب الأعراض بعد الفترات الرطبة واطلب تحديد المسبب قبل تقرير المكافحة.",
+      "prevention_en": "Monitor after humid periods and confirm the cause before selecting controls.",
+      "source": {
+        "url": "https://extension.umn.edu/agriculture/specialty-crops/vegetable-farming/disease-and-insect-management/bacterial-spot-of-tomato-and-pepper",
+        "title": "Bacterial spot of tomato and pepper",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Solanum lycopersicum",
+        "Capsicum annuum"
+      ]
+    },
+    {
+      "slug": "cole-crop-caterpillar-complex",
+      "scientific_name": null,
+      "name_ar": "يرقات الفراش والعث على محاصيل الكرنب",
+      "name_en": "Caterpillars on cole crops",
+      "condition_type": "pest",
+      "description_ar": "مجموعة آفات تتغذى يرقاتها على أوراق محاصيل العائلة الصليبية.",
+      "description_en": "A group of leaf-feeding caterpillar pests of cole crops.",
+      "symptoms_ar": "ثقوب وتآكل مساحات من الأوراق بين العروق الكبيرة.",
+      "symptoms_en": "Holes and feeding damage between major leaf veins.",
+      "causes_ar": "يمكن أن تنتج الأضرار عن أنواع مختلفة من اليرقات؛ يلزم التمييز بينها.",
+      "causes_en": "Different caterpillar species can cause similar damage; identification matters.",
+      "prevention_ar": "افحص الأوراق مبكراً وحدد النوع قبل المكافحة.",
+      "prevention_en": "Inspect foliage early and identify the pest before control.",
+      "source": {
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/caterpillars-on-cole-crops",
+        "title": "Caterpillars on cole crops",
+        "publisher": "University of Minnesota Extension",
+        "source_type": "university",
+        "language": "en",
+        "accessed_on": "2026-12-17"
+      },
+      "hosts": [
+        "Brassica oleracea",
+        "Brassica rapa",
+        "Raphanus sativus"
+      ]
+    }
+  ]
+}

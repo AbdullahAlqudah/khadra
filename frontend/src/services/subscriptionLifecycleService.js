@@ -1,4 +1,5 @@
 import api from "./api";
+import { initializeCsrf } from "./csrfService";
 
 export const subscriptionLifecycleService = {
   async history(page = 1, status = "") {
@@ -15,10 +16,15 @@ export const subscriptionLifecycleService = {
     return response.data;
   },
 
-  async renew(publicId, requestKey) {
+  async renewalOffer(publicId) {
+    return (await api.get(`/my-operations/subscriptions/${publicId}/renewal-offer`)).data.data;
+  },
+
+  async renew(publicId, requestKey, revision) {
+    await initializeCsrf();
     const response = await api.post(
       `/my-operations/subscriptions/${publicId}/renew`,
-      { request_key: requestKey }
+      { request_key: requestKey, plan_revision: revision }
     );
 
     return response.data.data;

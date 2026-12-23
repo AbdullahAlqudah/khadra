@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Navigate } from "react-router-dom";
+import { Navigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import FormError from "../../components/common/FormError";
 import Pagination from "../../components/common/Pagination";
@@ -28,7 +28,15 @@ function Failure({ error }) {
 export default function ProcurementPage() {
     const { i18n } = useTranslation();
     const user = useAuthStore((state) => state.user);
-    const [organization, setOrganization] = useState("");
+    const [params, setParams] = useSearchParams();
+
+    const validId = (value) =>
+        /^[0-7][0-9A-HJKMNP-TV-Z]{25}$/.test(value ?? "") ? value : "";
+
+    const linkedOrganization = validId(params.get("organization"));
+    const linkedOrder = validId(params.get("order"));
+
+    const [organization, setOrganization] = useState(linkedOrganization);
     const [page, setPage] = useState(1);
     const permissions = user?.permissions ?? [];
     const canRead = user?.roles?.includes("super_admin") && permissions.includes("organizations.view") && permissions.includes("procurement.view");
@@ -44,15 +52,29 @@ export default function ProcurementPage() {
             <h1 className="text-xl font-bold">{t("المشتريات", "Procurement")}</h1>
             <Failure error={organizations.error} />
             <label className="account-field">{t("المؤسسة", "Organization")}
-                <select value={organization} onChange={(event) => setOrganization(event.target.value)}>
+                <select value={organization} onChange={(event) => {
+                    setOrganization(event.target.value);
+                    setParams({}, { replace: true });
+                }}>
                     <option value="">{t("اختر مؤسسة", "Select organization")}</option>
+                    {organization && !organizations.data?.items?.some(
+                        item => item.public_id === organization
+                    ) && (
+                        <option value={organization}>{organization}</option>
+                    )}
                     {organizations.data?.items.map((item) => <option key={item.public_id} value={item.public_id}>{item.commercial_name || item.legal_name}</option>)}
                 </select>
             </label>
             <Pagination meta={organizations.data?.meta} onChange={(value) => { setOrganization(""); setPage(value); }} />
         </section>
         {organization && <>
-            <Workspace key={"workflow:" + organization} organization={organization} actor={user} arabic={arabic} t={t} />
+            <Workspace key={"workflow:" + organization}
+                organization={organization}
+                actor={user}
+                arabic={arabic}
+                t={t}
+                initialOrder={organization === linkedOrganization ? linkedOrder : ""}
+            />
             <ProcurementReconciliationPanel key={"reconciliation:" + organization} organization={organization} ar={arabic} />
         </>}
     </main>;
@@ -64,10 +86,10 @@ const names = {
     receipts: ["إيصالات الاستلام", "Goods receipts"],
 };
 
-function Workspace({ organization, actor, arabic, t }) {
-    const [tab, setTab] = useState("requests");
+function Workspace({ organization, actor, arabic, t, initialOrder = "" }) {
+    const [tab, setTab] = useState(initialOrder ? "orders" : "requests");
     const [page, setPage] = useState(1);
-    const [record, setRecord] = useState("");
+    const [record, setRecord] = useState(initialOrder);
     const [action, setAction] = useState(null);
     const client = useQueryClient();
     const key = ["procurement", organization];
