@@ -10,61 +10,222 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    services:
-      mysql:
-        image: mysql:8.4
-        env:
-          MYSQL_ROOT_PASSWORD: ci-root
-          MYSQL_DATABASE: khadra_testing
-          MYSQL_USER: khadra_ci
-          MYSQL_PASSWORD: ci-only
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysql -h 127.0.0.1 -u khadra_ci -pci-only khadra_testing -e 'SELECT 1'"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=12
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: backend
+        shell: bash
     env:
       APP_ENV: testing
+      APP_DEBUG: 'false'
+      APP_URL: http://localhost
       DB_CONNECTION: mysql
       DB_HOST: 127.0.0.1
-      DB_PORT: 3306
-      DB_DATABASE: khadra_testing
+      DB_PORT: '3307'
+      # Keep the exact database contract enforced by the existing test guards.
+      # This database exists only inside a disposable CI container.
+      DB_DATABASE: khadra_testing_wamp_20261216_141205
       DB_USERNAME: khadra_ci
-      DB_PASSWORD: ci-only
+      DB_URL: ''
+      DB_SOCKET: ''
       CACHE_STORE: array
       SESSION_DRIVER: array
       QUEUE_CONNECTION: sync
       MAIL_MAILER: array
+      FILESYSTEM_DISK: local
+      KHADRA_AI_ENABLED: 'false'
+      KHADRA_AI_IMAGES_ENABLED: 'false'
+      KHADRA_AI_PROVIDER: disabled
+      KHADRA_AI_API_KEY: ''
+      KHADRA_GEMINI_API_KEY: ''
+      KHADRA_STRIPE_ENABLED: 'false'
+      KHADRA_ORANGE_MONEY_ENABLED: 'false'
+      KHADRA_CLIQ_ENABLED: 'false'
+      KHADRA_BANK_TRANSFER_ENABLED: 'false'
+      KHADRA_WALLET_ENABLED: 'false'
+      KHADRA_SANDBOX_ENABLED: 'false'
+      KHADRA_WALLET_SANDBOX_ENABLED: 'false'
+      MARKETPLACE_SANDBOX_PAYMENTS: 'false'
+      MARKETPLACE_SANDBOX_WEBHOOK_SECRET: ''
+      STRIPE_SECRET: ''
+      STRIPE_WEBHOOK_SECRET: ''
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
-          extensions: mbstring, pdo_mysql
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, gd, exif, intl, fileinfo, curl
           coverage: none
-      - run: cp .env.example .env.testing
+      - name: Start isolated MariaDB 11.4
+        run: |
+          set -euo pipefail
+          password="$(openssl rand -hex 24)"
+          root_password="$(openssl rand -hex 24)"
+          container="khadra-ci-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          echo "::add-mask::$password"
+          echo "::add-mask::$root_password"
+          printf 'DB_PASSWORD=%s\nCI_DB_CONTAINER=%s\n' "$password" "$container" >> "$GITHUB_ENV"
+          docker run --detach --rm --name "$container" \
+            --publish 127.0.0.1:3307:3307 \
+            --env "MARIADB_ROOT_PASSWORD=$root_password" \
+            --env MARIADB_ROOT_HOST=localhost \
+            --env "MARIADB_DATABASE=$DB_DATABASE" \
+            --env "MARIADB_USER=$DB_USERNAME" \
+            --env "MARIADB_PASSWORD=$password" \
+            mariadb:11.4 --port=3307 --bind-address=0.0.0.0 --default-storage-engine=InnoDB
+          for attempt in $(seq 1 90); do
+            if docker exec --env "MYSQL_PWD=$password" "$container" \
+              mariadb --protocol=tcp -h 127.0.0.1 -P 3307 -u "$DB_USERNAME" \
+              --database="$DB_DATABASE" --batch --skip-column-names -e 'SELECT 1' >/dev/null 2>&1; then
+              echo 'CI MariaDB ready'
+              exit 0
+            fi
+            sleep 2
+          done
+          echo 'CI MariaDB did not become ready on the expected port.'
+          exit 1
+      - name: Create disposable CI configuration
+        run: |
+          set -euo pipefail
+          cp .env.example .env.testing
+          # A new key is used only on this runner. No repository secret is required.
+          app_key="base64:$(openssl rand -base64 32)"
+          echo "::add-mask::$app_key"
+          printf 'APP_KEY=%s\n' "$app_key" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+
+          ET.register_namespace('xsi', 'http://www.w3.org/2001/XMLSchema-instance')
+          tree = ET.parse('phpunit.xml')
+          nodes = tree.getroot().findall('./php/env')
+          required = {
+              'APP_ENV': 'testing',
+              'DB_CONNECTION': 'mysql',
+              'DB_HOST': '127.0.0.1',
+              'DB_PORT': '3307',
+              'DB_DATABASE': 'khadra_testing_wamp_20261216_141205',
+              'DB_USERNAME': 'root',
+              'DB_PASSWORD': '',
+              'DB_URL': '',
+          }
+          for key, expected in required.items():
+              matches = [node for node in nodes if node.get('name') == key]
+              if (len(matches) != 1 or matches[0].get('value') != expected
+                      or matches[0].get('force') != 'true'):
+                  raise SystemExit(f'Unsafe local PHPUnit contract: {key}')
+              if key in ('DB_USERNAME', 'DB_PASSWORD'):
+                  matches[0].set('value', os.environ[key])
+              elif os.environ.get(key, '') != expected:
+                  raise SystemExit(f'Unexpected CI database contract: {key}')
+          if os.environ.get('DB_USERNAME') != 'khadra_ci' or not os.environ.get('DB_PASSWORD'):
+              raise SystemExit('CI account must be isolated and authenticated')
+          tree.write('phpunit.ci.xml', encoding='utf-8', xml_declaration=True)
+          print('CI PHPUnit configuration prepared; local configuration unchanged.')
+          PY
       - run: composer install --no-interaction --prefer-dist
       - run: composer audit --locked --no-interaction
-      - run: php artisan key:generate --env=testing
+      - name: Verify effective database before migration
+        run: |
+          php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+          $app = require 'bootstrap/app.php';
+          $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          $expected = 'khadra_testing_wamp_20261216_141205';
+          $config = $app['config']->get('database.connections.mysql');
+          if (!$app->environment('testing')
+              || $app['config']->get('database.default') !== 'mysql'
+              || ($config['database'] ?? null) !== $expected
+              || ($config['host'] ?? null) !== '127.0.0.1'
+              || (string) ($config['port'] ?? '') !== '3307'
+              || ($config['username'] ?? null) !== 'khadra_ci'
+              || empty($config['password']) || !empty($config['url'])
+              || !empty($config['unix_socket'])
+              || $app['config']->get('cache.default') !== 'array'
+              || $app['config']->get('mail.default') !== 'array') {
+              throw new RuntimeException('Unsafe effective CI configuration.');
+          }
+          $db = $app['db']->connection();
+          $actual = $db->selectOne(
+              'SELECT DATABASE() AS db, @@port AS port, VERSION() AS version, '
+              .'@@default_storage_engine AS engine, CURRENT_USER() AS account'
+          );
+          if ($actual->db !== $expected || (string) $actual->port !== '3307'
+              || !str_starts_with($actual->version, '11.4.')
+              || stripos($actual->version, 'MariaDB') === false
+              || strcasecmp($actual->engine, 'InnoDB') !== 0
+              || !str_starts_with($actual->account, 'khadra_ci@')) {
+              throw new RuntimeException('Unsafe physical CI database.');
+          }
+          // The CI account must not be able to see any application schema.
+          $schemas = array_map(fn ($row) => $row->Database, $db->select('SHOW DATABASES'));
+          foreach ($schemas as $schema) {
+              if (!in_array($schema, [$expected, 'information_schema', 'performance_schema', 'test'], true)) {
+                  throw new RuntimeException('Unexpected database visible to CI account.');
+              }
+          }
+          echo "CI_DATABASE_VERIFIED\n";
+          PHP
       - run: find app bootstrap config routes database tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php artisan migrate --seed --env=testing --no-interaction
+      - name: Verify transactional tables
+        run: |
+          php <<'PHP'
+          <?php
+          require 'vendor/autoload.php';
+          $app = require 'bootstrap/app.php';
+          $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+          $db = $app['db']->connection();
+          $schema = $db->selectOne('SELECT DATABASE() AS db, @@port AS port');
+          if (!$app->environment('testing')
+              || $schema->db !== 'khadra_testing_wamp_20261216_141205'
+              || (string) $schema->port !== '3307') {
+              throw new RuntimeException('Unexpected database after migrations.');
+          }
+          $tables = $db->select("SELECT TABLE_NAME AS name, ENGINE AS engine FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'");
+          $names = array_map(fn ($table) => $table->name, $tables);
+          foreach ([
+              'migrations', 'users', 'countries', 'organizations', 'products',
+              'stock_balances', 'goods_receipts', 'supplier_order_responses',
+              'procurement_reorder_policies', 'procurement_quality_claims',
+              'agricultural_service_execution_links', 'catalog_images',
+              'ai_diagnosis_attempts', 'garden_care_plans',
+              'ai_admission_guard', 'ai_chat_attempts',
+          ] as $required) {
+              if (!in_array($required, $names, true)) {
+                  throw new RuntimeException('Expected migration table missing: '.$required);
+              }
+          }
+          foreach ($tables as $table) {
+              if (strcasecmp((string) $table->engine, 'InnoDB') !== 0) {
+                  throw new RuntimeException('Nontransactional CI table: '.$table->name);
+              }
+          }
+          echo 'CI_INNODB_TABLES_VERIFIED: '.count($tables)."\n";
+          PHP
       - run: php artisan khadra:inspect-database --env=testing --no-interaction
-      - run: php artisan test --do-not-cache-result
+      - name: Backend regression
+        run: php -d memory_limit=768M -d max_execution_time=0 vendor/bin/phpunit --configuration phpunit.ci.xml --do-not-cache-result --colors=never
+      - name: Remove disposable MariaDB container
+        if: always()
+        run: |
+          if [[ -n "${CI_DB_CONTAINER:-}" ]]; then
+            docker rm -f -v "$CI_DB_CONTAINER" >/dev/null 2>&1 || true
+          fi
 
   frontend:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
