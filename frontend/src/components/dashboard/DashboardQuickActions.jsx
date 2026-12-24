@@ -1,4 +1,5 @@
 import { matchesNavigationText } from "../../utils/businessNavigation";
+import { roleOperationAnchor, roleOperationLabel, roleOperationModes } from "../../utils/roleOperationsExperience";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -57,6 +58,13 @@ export default function DashboardQuickActions({ type, search = "" }) {
         add(ShieldCheck, "طلبات التحقق", "Verification", "/account/verification");
     }
 
+    if (workspace?.type === type) {
+        for (const mode of roleOperationModes(workspace)) {
+            add(ClipboardList, roleOperationLabel(mode, true), roleOperationLabel(mode, false),
+                `/${type}/dashboard#${roleOperationAnchor(mode)}`);
+        }
+    }
+
     if (type === "admin") {
         const has = permission =>
             user?.permissions?.includes(permission);
@@ -83,6 +91,11 @@ export default function DashboardQuickActions({ type, search = "" }) {
                 {t("الوصول السريع", "Quick actions")}
             </h2>
 
+            {!actions.length && (
+                <p className="dashboard-action-empty" role="status">
+                    {t("لا توجد إجراءات مطابقة. جرّب مصطلح بحث آخر.", "No matching actions. Try another search term.")}
+                </p>
+            )}
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {actions.map(({ icon: Icon, label, to }) => (
                     <Link
@@ -98,7 +111,7 @@ export default function DashboardQuickActions({ type, search = "" }) {
                             {label}
                         </span>
 
-                        <ArrowRight size={18} />
+                        <ArrowRight size={18} className="dashboard-quick-arrow" aria-hidden="true" />
                     </Link>
                 ))}
             </div>

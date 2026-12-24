@@ -4,6 +4,8 @@ import {
 } from "../utils/accountNavigation";
 import AdminNavigation from "../components/admin/AdminNavigation";
 import { useState } from "react";
+import useDashboardDrawer from "../hooks/useDashboardDrawer";
+import { roleOperationAnchor, roleOperationLabel, roleOperationModes } from "../utils/roleOperationsExperience";
 
 import {
     Link,
@@ -44,6 +46,7 @@ import { normalizeApiError } from "../utils/apiErrors";
 import { canShop, marketplaceActivity } from "../services/marketplaceService";
 
 import "../styles/dashboard.css";
+import "../styles/dashboard-ux.css";
 
 export default function DashboardLayout({ type }) {
     const { i18n } = useTranslation();
@@ -62,6 +65,8 @@ export default function DashboardLayout({ type }) {
     );
 
     const [sidebarOpen, setSidebarOpen] = useState(false);
+    const { sidebarRef, menuRef } = useDashboardDrawer(sidebarOpen, setSidebarOpen);
+    const operations = workspace?.type === type ? roleOperationModes(workspace) : [];
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
@@ -135,12 +140,18 @@ export default function DashboardLayout({ type }) {
                 <button
                     type="button"
                     className="dashboard-overlay"
+                    tabIndex={-1}
                     aria-label={t("إغلاق القائمة", "Close menu")}
                     onClick={() => setSidebarOpen(false)}
                 />
             )}
 
             <aside id="dashboard-sidebar"
+                ref={sidebarRef}
+                tabIndex={-1}
+                role={sidebarOpen ? "dialog" : undefined}
+                aria-modal={sidebarOpen ? true : undefined}
+                aria-label={t("قائمة مساحة العمل", "Workspace menu")}
                 className={`dashboard-sidebar ${
                     sidebarOpen ? "is-open" : ""
                 }`}
@@ -188,6 +199,18 @@ export default function DashboardLayout({ type }) {
 
                         {t("لوحة التحكم", "Dashboard")}
                     </NavLink>
+
+                    {operations.map(mode => (
+                        <Link
+                            key={mode}
+                            className="dashboard-operation-link"
+                            to={`/${type}/dashboard#${roleOperationAnchor(mode)}`}
+                            onClick={() => setSidebarOpen(false)}
+                        >
+                            <ClipboardList size={19} aria-hidden="true" />
+                            {roleOperationLabel(mode, ar)}
+                        </Link>
+                    ))}
 
                     {type === "customer" && canShop(workspace) && (
                         <>
@@ -278,11 +301,12 @@ export default function DashboardLayout({ type }) {
                 </div>
             </aside>
 
-            <div className="dashboard-main">
+            <div className="dashboard-main" inert={sidebarOpen ? true : undefined}>
                 <header className="dashboard-header">
                     <div className="flex items-center gap-4">
                         <button
                             type="button"
+                            ref={menuRef}
                             className="dashboard-menu" aria-expanded={sidebarOpen} aria-controls="dashboard-sidebar"
                             aria-label={t("فتح القائمة", "Open menu")}
                             onClick={() => setSidebarOpen(true)}
@@ -315,7 +339,7 @@ export default function DashboardLayout({ type }) {
                     </div>
                 </header>
 
-                <main className="dashboard-content">
+                <main className="dashboard-content" id="main-content">
                     <FormError message={error?.message} />
 
                     {workspace?.operational !== true && (

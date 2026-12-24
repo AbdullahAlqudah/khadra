@@ -38,13 +38,13 @@ export default function CommercialWorkspace({
         returns: [t("المرتجعات", "Returns"), RotateCcw],
         settlements: [t("المستحقات", "Settlements"), Wallet],
         supplierProducts: [t("منتجات التوريد", "Supply products"), Package],
-        quotations: [t("عروض الأسعار", "Quotations"), ClipboardList],
+        quotations: [t("عروض أسعار التوريد", "Supply quotations"), ClipboardList],
         purchaseOrders: [t("طلبات التوريد", "Purchase orders"), ClipboardList],
         nurseryInventory: [t("مخزون المشتل", "Nursery inventory"), Warehouse],
         production: [t("الإنتاج الزراعي", "Production"), Package],
-        services: [t("إدارة الخدمات", "Services"), ClipboardList],
-        bookings: [t("الحجوزات", "Bookings"), CalendarDays],
-        consultations: [t("الاستشارات", "Consultations"), CalendarDays],
+        services: [t("طلبات الخدمات وعروضها", "Service requests and quotes"), ClipboardList],
+        bookings: [t("المواعيد (عرض فقط)", "Appointments (read only)"), CalendarDays],
+        consultations: [t("ملف الخبير والمواعيد", "Expert profile and appointments"), CalendarDays],
     };
 
     const reasons = {
@@ -59,6 +59,18 @@ export default function CommercialWorkspace({
         activity: t(
             "يتطلب اعتماد النشاط وتفعيله.",
             "Activity approval and activation required."
+        ),
+        organizationScope: t(
+            "تتوفر هذه المساحة لمالك أو مدير المؤسسة المؤهل فقط.",
+            "This workspace is available to an eligible organization owner or manager only."
+        ),
+        individualScope: t(
+            "إدارة الملف المهني متاحة لحساب الخبير الفردي.",
+            "Professional profile management is available to individual expert accounts."
+        ),
+        supplyQuotations: t(
+            "لا توجد عروض توريد مستقلة هنا؛ تابع طلبات الشراء وردودها في إدارة التوريد.",
+            "Separate supply quotations are not available here. Manage purchase orders and their responses in supplier management."
         ),
         unavailable: t(
             "لا توجد واجهة تشغيل مستقلة لهذه الوظيفة هنا حاليا.",
@@ -114,14 +126,15 @@ export default function CommercialWorkspace({
                                 <Link
                                     className="cw-link"
                                     to={item.path}
+                                    aria-label={t("فتح", "Open") + " — " + label}
                                 >
-                                    {t("فتح", "Open")}
+                                    <span>{t("فتح", "Open")}</span>
                                     <ArrowRight size={18} aria-hidden="true" />
                                 </Link>
                             ) : (
                                 <div className="cw-reason">
                                     <LockKeyhole size={16} aria-hidden="true" />
-                                    <span>{reasons[item.reason]}</span>
+                                    <span>{item.key === "quotations" && item.reason === "unavailable" ? reasons.supplyQuotations : reasons[item.reason]}</span>
                                 </div>
                             )}
                         </article>

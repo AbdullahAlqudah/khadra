@@ -26,6 +26,7 @@ import LanguageSwitcher from "../../components/common/LanguageSwitcher";
 
 import { normalizeApiError } from "../../utils/apiErrors";
 import {
+    canContinuePartnerOnboarding,
     validWorkspaceType,
     verifiedWorkspace,
     workspaceDestination,
@@ -269,8 +270,6 @@ function WorkspaceSelectionPageContent() {
     return (
         <main className="min-h-screen bg-khadra-cream p-4 sm:p-6 md:p-12">
             <div className="mx-auto max-w-5xl">
-                <PartnerOnboardingEntry />
-
                 {/* Header */}
 
                 <header className="flex flex-wrap items-center justify-between gap-4 mb-12">
@@ -332,6 +331,8 @@ function WorkspaceSelectionPageContent() {
                     }
                 />
 
+                <PartnerOnboardingEntry />
+
                 {/* Loading */}
 
                 {loading && (
@@ -373,10 +374,19 @@ function WorkspaceSelectionPageContent() {
                     !error &&
                     workspaces.length === 0 && (
                         <div className="bg-white rounded-2xl p-8 border border-gray-200">
-                            {t(
-                                "لا توجد مساحات عمل متاحة حالياً. تحقق من حالة حسابك.",
-                                "No workspaces are available. Check your account status."
-                            )}
+                            <h3 className="text-lg font-semibold">{t("لا توجد مساحة عمل نشطة", "No active workspace yet")}</h3>
+                            <p className="mt-2 text-sm text-gray-600">
+                                {canContinuePartnerOnboarding(user?.roles, workspaces)
+                                    ? t("أكمل التسجيل والتوثيق من الخطوة الموضحة أعلاه. لن يتم منح صلاحيات تشغيلية قبل الاعتماد.",
+                                        "Continue registration and verification above. Operational access remains subject to approval.")
+                                    : t("راجع ملفك وحالة حسابك أو أعد تحميل مساحات العمل بعد استكمال الاعتماد.",
+                                        "Review your account profile or refresh workspaces after any outstanding approval.")}
+                            </p>
+                            <div className="flex flex-wrap gap-4 mt-4">
+                                <OnboardingLink to="/account/profile" className="auth-link">{t("ملفي الشخصي", "My profile")}</OnboardingLink>
+                                <button type="button" className="auth-link" disabled={signingOut}
+                                    onClick={() => load().catch(() => {})}>{t("تحديث مساحات العمل", "Refresh workspaces")}</button>
+                            </div>
                         </div>
                     )}
 
@@ -491,13 +501,12 @@ function PartnerOnboardingEntry() {
 
     const roles = Array.isArray(user?.roles) ? user.roles : [];
     const arabic = i18n.language?.startsWith("ar");
+    const expert = roles.includes("agricultural_expert");
 
     if (
         loading ||
         error ||
-        !roles.includes("partner") ||
-        roles.some((role) => ["admin", "super_admin", "employee"].includes(role)) ||
-        workspaces.some((workspace) => workspace.type === "partner")
+        !canContinuePartnerOnboarding(roles, workspaces)
     ) {
         return null;
     }
@@ -520,13 +529,15 @@ function PartnerOnboardingEntry() {
             }}
         >
             <h2 id="partner-onboarding-title">
-                {arabic
+                {expert ? (arabic ? "استكمال تسجيل الخبير الزراعي" : "Complete agricultural expert registration") : arabic
                     ? "\u0627\u0633\u062a\u0643\u0645\u0627\u0644 \u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u0634\u0631\u064a\u0643"
                     : "Complete your partner registration"}
             </h2>
 
             <p>
-                {arabic
+                {expert ? (arabic
+                    ? "تابع تسجيل الشريك واختر النشاط المهني المناسب، ثم استكمل التوثيق. تبقى الاستشارات خاضعة للاعتماد."
+                    : "Continue partner registration, choose the professional activity, then complete verification. Consultation access remains subject to approval.") : arabic
                     ? "\u0623\u0646\u0634\u0626 \u0645\u0644\u0641 \u0627\u0644\u0634\u0631\u064a\u0643 \u0648\u062d\u062f\u062f \u0623\u0646\u0634\u0637\u062a\u0643 \u0644\u0628\u062f\u0621 \u0631\u062d\u0644\u0629 \u0627\u0644\u0627\u0639\u062a\u0645\u0627\u062f."
                     : "Create your partner profile and select your activities to begin the approval process."}
             </p>

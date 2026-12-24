@@ -1,3 +1,4 @@
+import RoleOperationsPanel from "../../components/workforce/RoleOperationsPanel";
 import SupplierManagementPanel from "../../components/partner/SupplierManagementPanel";
 import CommercialWorkspace from "../../components/partner/CommercialWorkspace";
 import BusinessReadiness from "../../components/partner/BusinessReadiness";
@@ -120,6 +121,7 @@ export default function PartnerDashboard() {
                 workspace={workspace}
                 canManage={canManage}
             />
+            <RoleOperationsPanel workspace={workspace} canManage={canManage} />
             <DashboardOverview type="partner" />
 
             <div className="partner-dashboard-toolbar">
@@ -222,9 +224,10 @@ export default function PartnerDashboard() {
             />
 
             {isExpert && (
-                <ExpertManagementPanel
-                    key={partner.public_id}
-                />
+                <section id="kh-expert-profile" tabIndex={-1}
+                    aria-label={t("ملف الخبير والمواعيد", "Expert profile and appointments")}>
+                    <ExpertManagementPanel key={partner.public_id} />
+                </section>
             )}
         </div>
     );

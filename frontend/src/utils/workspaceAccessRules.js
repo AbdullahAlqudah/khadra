@@ -66,6 +66,13 @@ export function hasBusinessAccountAccess(roles) {
     );
 }
 
+export function canContinuePartnerOnboarding(roles, workspaces) {
+    return hasBusinessAccountAccess(roles) &&
+        !roles.some(role => ["admin", "super_admin", "employee"].includes(role)) &&
+        Array.isArray(workspaces) &&
+        !workspaces.some(workspace => workspace?.type === "partner");
+}
+
 export function verifiedWorkspace(candidate, selected) {
     return Boolean(
         candidate &&

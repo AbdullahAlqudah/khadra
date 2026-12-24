@@ -580,7 +580,7 @@ function SupplierContent({ workspaceKey }) {
                                             <button
                                                 type="button"
                                                 className="account-secondary"
-                                                disabled={busy || (key === "unit" && Boolean(editing))}
+                                                disabled={busy}
                                                 onClick={() => archive(item)}
                                             >
                                                 <Archive size={16} aria-hidden="true" />

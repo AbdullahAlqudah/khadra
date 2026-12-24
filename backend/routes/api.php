@@ -39,6 +39,7 @@ Route::prefix('v1')
         require __DIR__ . '/administrative-approvals.php';
 
         require __DIR__ . '/workspaces.php';
+        require __DIR__ . '/workspace-operations.php';
 
         require __DIR__ . '/organization-administration.php';
 

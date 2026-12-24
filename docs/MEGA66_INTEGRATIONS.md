@@ -1,0 +1,10 @@
+# KHADRA — MEGA66 final integration provisioning
+- Operator decision: no provider credentials are available; no external calls are authorized in this batch.
+- Use the existing OpenAI/Gemini providers, consent and budget controls. The current adapters require compatible model IDs; a configured model is not proof of compatibility or agricultural accuracy.
+- Use the existing Laravel notification templates and signed links. Memory transport verifies rendering, not SMTP delivery. The example assumes authenticated implicit TLS (465); a different approved mail setup requires corresponding configuration review.
+- Stripe is the existing external adapter, not an approved merchant gateway. Only a test-mode secret is accepted by this readiness report. No live checkout is exposed; test credentials alone do not make the payment flow production-ready.
+- The secret-free reference is infrastructure/mega60/integrations.env.example. Keep it separate from .env; do not overwrite .env or commit real values. The runtime application's configuration and activation flags remain unchanged.
+- Run `php artisan khadra:integration-readiness` for a redacted configuration-only report; `--strict` fails when prerequisites are missing or the closed-pilot flags are unsafe. Even complete configuration never represents provider verification or release approval.
+- The MEGA66 batch tests the existing AI conversation/diagnosis, Stripe simulation and payment/notification contracts using the validated isolated test database and no external requests. New notification tests use in-memory mail delivery.
+- When credentials become available, provision them on a fresh isolated staging copy of the current source. Obtain consent before paid AI requests, send emails only to an operator-approved mailbox, and exercise payment sandbox checkout, webhook and refund/reconciliation before asking to enable any live posting. Provider and merchant account availability must be established separately.
+- MEGA67 includes acceptance/release sign-off. Missing credentials and live external testing remain explicit launch blockers; a local pass is not full production readiness.

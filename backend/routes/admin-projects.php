@@ -13,13 +13,13 @@ Route::prefix('admin/projects')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:60,1',
+        'throttle:60,1,khadra-mega68-admin-projects-1:',
     ])->group(function (): void {
         Route::get('/', [ProjectController::class, 'index'])
             ->name('index');
 
         Route::post('/', [ProjectController::class, 'store'])
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:10,1,khadra-mega68-admin-projects-2:')
             ->name('store');
 
         Route::get('/{project}', [ProjectController::class, 'show'])
@@ -42,6 +42,6 @@ Route::prefix('admin/projects')
                 'phase', 'task', 'task-status', 'team',
                 'assignment', 'material', 'expense', 'status', 'note',
             ])
-            ->middleware('throttle:20,1')
+            ->middleware('throttle:20,1,khadra-mega68-admin-projects-3:')
             ->name('action');
     });

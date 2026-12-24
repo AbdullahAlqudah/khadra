@@ -13,7 +13,7 @@ Route::prefix('admin/agricultural-profiles')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:60,1',
+        'throttle:60,1,khadra-mega73-agriculture-total:',
     ])
     ->group(function (): void {
         $profiles = 'growing-profiles|seasons|irrigation|nutrition|treatments';
@@ -37,7 +37,7 @@ Route::prefix('admin/agricultural-profiles')
         ])->where('resource', $profiles)
           ->middleware([
               'permission:agriculture.create',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('store');
 
         Route::put('/{resource}/{record}', [
@@ -46,7 +46,7 @@ Route::prefix('admin/agricultural-profiles')
           ->whereUlid('record')
           ->middleware([
               'permission:agriculture.update',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('update');
 
         Route::post('/sources/{record}/verify', [
@@ -54,7 +54,7 @@ Route::prefix('admin/agricultural-profiles')
         ])->whereUlid('record')
           ->middleware([
               'permission:agriculture.approve',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('sources.verify');
 
         Route::post('/conditions/{record}/species', [
@@ -62,7 +62,7 @@ Route::prefix('admin/agricultural-profiles')
         ])->whereUlid('record')
           ->middleware([
               'permission:agriculture.update',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('conditions.species');
 
         Route::post('/{resource}/{record}/citations', [
@@ -71,7 +71,7 @@ Route::prefix('admin/agricultural-profiles')
           ->whereUlid('record')
           ->middleware([
               'permission:agriculture.update',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('citations.store');
 
         Route::post('/{resource}/{record}/publish', [
@@ -80,7 +80,7 @@ Route::prefix('admin/agricultural-profiles')
           ->whereUlid('record')
           ->middleware([
               'permission:agriculture.approve',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('publish');
 
         Route::post('/{resource}/{record}/unpublish', [
@@ -89,6 +89,6 @@ Route::prefix('admin/agricultural-profiles')
           ->whereUlid('record')
           ->middleware([
               'permission:agriculture.approve',
-              'throttle:10,1',
+              'throttle:10,1,khadra-mega73-agriculture-write:',
           ])->name('unpublish');
     });

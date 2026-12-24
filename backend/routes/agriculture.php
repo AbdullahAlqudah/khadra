@@ -33,7 +33,7 @@ Route::prefix('admin/agriculture')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:60,1',
+        'throttle:60,1,khadra-mega73-agriculture-total:',
     ])
     ->group(function (): void {
 
@@ -59,20 +59,20 @@ Route::prefix('admin/agriculture')
             AgriculturalKnowledgeController::class, 'store',
         ])->middleware([
             'permission:agriculture.create',
-            'throttle:10,1',
+            'throttle:10,1,khadra-mega73-agriculture-write:',
         ])->name('store');
 
         Route::put('/{resource}/{record}', [
             AgriculturalKnowledgeController::class, 'update',
         ])->middleware([
             'permission:agriculture.update',
-            'throttle:10,1',
+            'throttle:10,1,khadra-mega73-agriculture-write:',
         ])->name('update');
 
         Route::patch('/{resource}/{record}/status', [
             AgriculturalKnowledgeController::class, 'status',
         ])->middleware([
             'permission:agriculture.update',
-            'throttle:10,1',
+            'throttle:10,1,khadra-mega73-agriculture-write:',
         ])->name('status');
     });

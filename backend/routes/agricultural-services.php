@@ -5,7 +5,7 @@ use App\Modules\Nursery\Http\Controllers\NurseryController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('agricultural-services', [Services::class, 'catalog'])
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:60,1,khadra-mega68-agricultural-services-1:')
     ->name('agricultural-services.catalog');
 
 Route::prefix('customer/agricultural-services')
@@ -16,13 +16,13 @@ Route::prefix('customer/agricultural-services')
         'auth:web',
         'session.security',
         'account.active',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-2:',
     ])->group(function (): void {
         Route::post('/requests/{record}/execution/reports/{report}/decision', [
             \App\Modules\Services\Http\Controllers\ServiceExecutionController::class,
             'decide',
         ])->whereUlid('record')->whereUlid('report')
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:10,1,khadra-mega68-agricultural-services-3:')
             ->name('execution.decide');
 
         Route::get('/requests', [Services::class, 'myRequests'])
@@ -30,7 +30,7 @@ Route::prefix('customer/agricultural-services')
 
         Route::post('/{service}/requests', [Services::class, 'requestService'])
             ->whereUlid('service')
-            ->middleware('throttle:5,1')
+            ->middleware('throttle:5,1,khadra-mega68-agricultural-services-4:')
             ->name('requests.store');
 
         Route::get('/requests/{record}', [Services::class, 'myDetails'])
@@ -55,7 +55,7 @@ Route::prefix('admin')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:60,1',
+        'throttle:60,1,khadra-mega68-agricultural-services-5:',
     ])->group(function (): void {
 
         Route::prefix('agricultural-services')
@@ -67,7 +67,7 @@ Route::prefix('admin')
                 ])->whereUlid('record')->middleware([
                     'permission:services.update',
                     'permission:projects.create',
-                    'throttle:10,1',
+                    'throttle:10,1,khadra-mega68-agricultural-services-6:',
                 ])->name('execution.create');
 
                 Route::post('/requests/{record}/execution/reports', [
@@ -76,7 +76,7 @@ Route::prefix('admin')
                 ])->whereUlid('record')->middleware([
                     'permission:services.update',
                     'permission:projects.view',
-                    'throttle:10,1',
+                    'throttle:10,1,khadra-mega68-agricultural-services-7:',
                 ])->name('execution.report');
 
                 Route::get('/catalog', [Services::class, 'adminCatalog'])
@@ -129,7 +129,7 @@ Route::prefix('customer/agricultural-services')
         'auth:web',
         'session.security',
         'account.active',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-8:',
     ])->group(function (): void {
 
         Route::get('/requests/{record}/appointments', [
@@ -156,7 +156,7 @@ Route::prefix('account/agricultural-appointments')
         'auth:web',
         'session.security',
         'account.active',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-9:',
     ])->group(function (): void {
 
         Route::get('/', [
@@ -185,7 +185,7 @@ Route::prefix('admin/agricultural-services')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-10:',
     ])->group(function (): void {
 
         Route::get('/requests/{record}/appointments', [
@@ -197,7 +197,7 @@ Route::prefix('admin/agricultural-services')
             \App\Modules\Services\Http\Controllers\AgriculturalAppointmentController::class,
             'propose',
         ])->whereUlid('record')
-          ->middleware('throttle:10,1')
+          ->middleware('throttle:10,1,khadra-mega68-agricultural-services-11:')
           ->name('store');
 
         Route::post('/appointments/{appointment}/cancel', [
@@ -214,7 +214,7 @@ Route::prefix('account/agricultural-appointment-notifications')
         'auth:web',
         'session.security',
         'account.active',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-12:',
     ])
     ->group(function (): void {
         Route::get('/', [
@@ -244,7 +244,7 @@ Route::prefix('admin/agricultural-appointment-audit')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:30,1',
+        'throttle:30,1,khadra-mega68-agricultural-services-13:',
     ])
     ->group(function (): void {
         Route::get('/{appointment}', [
@@ -264,7 +264,7 @@ Route::prefix('admin/agricultural-appointment-experts')
         'account.active',
         'admin.2fa',
         'role:super_admin',
-        'throttle:60,1',
+        'throttle:60,1,khadra-mega68-agricultural-services-14:',
     ])
     ->group(function (): void {
         Route::get('/{record}', [

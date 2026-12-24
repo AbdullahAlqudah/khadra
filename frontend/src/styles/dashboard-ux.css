@@ -1,0 +1,28 @@
+/* Shared dashboard accessibility and responsive refinements. */
+.khadra-dashboard :is(button, a, input, select, textarea):focus-visible {
+    outline: 3px solid #40916c;
+    outline-offset: 3px;
+}
+.dashboard-sidebar :is(button, a, input):focus-visible {
+    outline-color: #b7e4c7;
+}
+.dashboard-main, .dashboard-header > div, .dashboard-content { min-width: 0; }
+.dashboard-nav a { overflow-wrap: anywhere; }
+.dashboard-nav .dashboard-operation-link { padding-inline-start: 22px; font-size: 13px; }
+.dashboard-nav .dashboard-operation-link svg { color: #95d5b2; }
+.dashboard-action-empty { padding: 1rem; border: 1px dashed #cadacf; border-radius: 12px; color: #52645a; text-align: center; }
+[dir="rtl"] .dashboard-quick-arrow { transform: rotate(180deg); }
+@media (max-width: 850px) {
+    .dashboard-menu, .dashboard-close { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 10px; }
+    .dashboard-menu:hover { background: #edf5ee; }
+    .dashboard-close:hover { background: #ffffff15; }
+    .dashboard-sidebar { max-height: 100dvh; padding-block-end: max(18px, env(safe-area-inset-bottom)); }
+    .dashboard-header { gap: 8px; padding-inline: 12px; }
+    .dashboard-header > div { gap: 8px; }
+    .dashboard-header h1 { font-size: clamp(.9rem, 4vw, 1.1rem); overflow-wrap: anywhere; }
+    .dashboard-content { padding: clamp(12px, 3vw, 18px); }
+}
+@media (max-width: 380px) {
+    .dashboard-avatar { width: 34px; height: 34px; }
+    .dashboard-header > div { gap: 5px; }
+}

@@ -1,3 +1,5 @@
+import { roleOperationModes, roleOperationAnchor } from "./roleOperationsExperience";
+
 export function commercialCapabilities(workspace, canManage) {
     if (workspace?.type !== "partner") return [];
 
@@ -5,6 +7,7 @@ export function commercialCapabilities(workspace, canManage) {
         ? workspace.activities
         : [];
 
+    const modes = roleOperationModes(workspace, canManage);
     const definitions = [
         {
             code: "marketplace_seller",
@@ -26,21 +29,21 @@ export function commercialCapabilities(workspace, canManage) {
         {
             code: "nursery",
             features: [
-                { key: "nurseryInventory" },
-                { key: "production" },
+                { key: "nurseryInventory", mode: "nursery", section: "stock" },
+                { key: "production", mode: "nursery", section: "batches" },
             ],
         },
         {
             code: "service_provider",
             features: [
-                { key: "services" },
-                { key: "bookings" },
+                { key: "services", mode: "services", section: "requests" },
+                { key: "bookings", mode: "services", section: "appointments" },
             ],
         },
         {
             code: "agricultural_expert",
             features: [
-                { key: "consultations" },
+                { key: "consultations", individualOnly: true, path: "/partner/dashboard#kh-expert-profile" },
             ],
         },
     ];
@@ -57,6 +60,12 @@ export function commercialCapabilities(workspace, canManage) {
         );
 
         return definition.features.map(feature => {
+            const path = feature.mode
+                ? (modes.includes(feature.mode)
+                    ? "/partner/dashboard#" + roleOperationAnchor(feature.mode) + "-" + feature.section
+                    : undefined)
+                : feature.individualOnly && workspace.owner_type !== "individual"
+                    ? undefined : feature.path;
             let reason = null;
 
             if (!canManage) {
@@ -65,12 +74,14 @@ export function commercialCapabilities(workspace, canManage) {
                 reason = "workspace";
             } else if (!operational) {
                 reason = "activity";
-            } else if (!feature.path) {
-                reason = "unavailable";
+            } else if (!path) {
+                reason = feature.mode ? "organizationScope"
+                    : feature.individualOnly ? "individualScope" : "unavailable";
             }
 
             return {
                 ...feature,
+                path,
                 activity: definition.code,
                 enabled: reason === null,
                 reason,
